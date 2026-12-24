@@ -1,0 +1,174 @@
+// GTRAX — Application Entry Point, Data Loader & Tab Orchestration
+import {
+  STORAGE_KEYS, lsGet, lsSet, state,
+  deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
+  showToast
+} from './utils.js';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js';
+import { renderCatalysts } from './calendar.js';
+import {
+  closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
+  renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
+} from './renderers.js';
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+  });
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderActiveTab() {
+  if (!state.data) return;
+  switch (state.activeTab) {
+    case 'overview': renderOverview(); break;
+    case 'markets': renderMarkets(); break;
+    case 'catalysts': renderCatalysts(); break;
+    case 'monitor': renderMonitorFeed(); break;
+    case 'players': renderPlayers(); break;
+    case 'threats': renderThreats(); break;
+    case 'sources': renderSources(); break;
+    case 'nuclear': renderNuclear(); break;
+    case 'ai_ic': renderAiIc(); break;
+  }
+}
+
+window.__gtraxSwitchTab = switchTab;
+registerSyncCallback(renderActiveTab);
+
+function updateClocksAndCountdowns() {
+  const now = new Date();
+  const utc = now.toISOString().slice(11, 19) + 'Z';
+  const pt = now.toLocaleTimeString('en-US', {
+    timeZone: 'America/Los_Angeles', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  const clk = document.getElementById('header-clock');
+  if (clk) clk.textContent = `UTC ${utc} • PT ${pt}`;
+
+  document.querySelectorAll('.dtg-countdown').forEach(el => {
+    const cd = formatCountdown(parseDtgUtc(el.dataset.dtg));
+    el.textContent = cd.label;
+    el.className = `shrink-0 font-mono text-[11px] tabular-nums dtg-countdown ${cd.tone}`;
+  });
+}
+
+function setupAutoRefresh(sec) {
+  if (state.autoRefreshTimer) {
+    clearInterval(state.autoRefreshTimer);
+    state.autoRefreshTimer = null;
+  }
+  state.autoRefreshSec = Number(sec) || 0;
+  lsSet(STORAGE_KEYS.autoRefresh, String(state.autoRefreshSec));
+  if (state.autoRefreshSec > 0) {
+    state.autoRefreshTimer = setInterval(() => {
+      if (!document.hidden) syncLiveSheet(true);
+    }, state.autoRefreshSec * 1000);
+  }
+}
+
+function openSyncModal() {
+  const m = document.getElementById('sync-modal');
+  const sidInput = document.getElementById('sheet-id-input');
+  const urlInput = document.getElementById('apps-script-url');
+  const keyInput = document.getElementById('apps-script-key');
+  const sel = document.getElementById('auto-refresh-select');
+  if (sidInput) sidInput.value = lsGet(STORAGE_KEYS.sheetId, '');
+  if (urlInput) urlInput.value = lsGet(STORAGE_KEYS.gasUrl, '');
+  if (keyInput) keyInput.value = lsGet(STORAGE_KEYS.gasKey, '');
+  if (sel) sel.value = String(state.autoRefreshSec || 0);
+  if (m) m.classList.remove('hidden');
+}
+
+function closeSyncModal() {
+  const m = document.getElementById('sync-modal');
+  if (m) m.classList.add('hidden');
+}
+
+async function init() {
+  // Tab navigation
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Sync button & settings modal
+  document.getElementById('btn-sync')?.addEventListener('click', () => syncLiveSheet(false));
+  document.getElementById('btn-sync-settings')?.addEventListener('click', openSyncModal);
+  document.getElementById('modal-close')?.addEventListener('click', closeSyncModal);
+  document.getElementById('sync-modal')?.addEventListener('click', e => {
+    if (e.target.id === 'sync-modal') closeSyncModal();
+  });
+
+  // Drawer close handlers
+  document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
+  document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeDrawer(); closeSyncModal(); }
+  });
+
+  // Save sync settings strictly in browser localStorage
+  document.getElementById('btn-save-sync')?.addEventListener('click', () => {
+    const sid = (document.getElementById('sheet-id-input')?.value || '').trim();
+    const url = (document.getElementById('apps-script-url')?.value || '').trim();
+    const key = (document.getElementById('apps-script-key')?.value || '').trim();
+    const sec = document.getElementById('auto-refresh-select')?.value || '0';
+    lsSet(STORAGE_KEYS.sheetId, sid);
+    lsSet(STORAGE_KEYS.gasUrl, url);
+    lsSet(STORAGE_KEYS.gasKey, key);
+    setupAutoRefresh(sec);
+    closeSyncModal();
+    showToast('Private sync settings saved locally in browser storage.', 'success');
+  });
+
+  document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
+    try {
+      const resp = await fetch('./data/snapshot.json', { cache: 'no-store' });
+      const snap = await resp.json();
+      state.data = deduplicateAndNormalize(deepClone(snap));
+      state.syncMode = 'snapshot';
+      state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
+      state.lastSyncNote = 'Verified 15-tab snapshot loaded';
+      updateSyncIndicator();
+      closeSyncModal();
+      renderActiveTab();
+      showToast('Restored bundled 15-tab snapshot.json.', 'info');
+    } catch (err) {
+      showToast('Could not reload ./data/snapshot.json: ' + err.message, 'error');
+    }
+  });
+
+  // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
+  try {
+    const resp = await fetch('./data/snapshot.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const snap = await resp.json();
+    state.data = deduplicateAndNormalize(deepClone(snap));
+    state.syncMode = 'snapshot';
+    state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
+    state.lastSyncNote = 'Verified 15-tab snapshot loaded';
+  } catch (err) {
+    console.error('Failed to load ./data/snapshot.json:', err);
+    showToast('Failed to fetch ./data/snapshot.json. Serve over HTTP (e.g. python3 -m http.server) instead of file://.', 'error');
+    const ov = document.getElementById('tab-overview');
+    if (ov) {
+      ov.innerHTML = `<div class="bg-rose-950/40 border border-rose-500/40 rounded-lg p-6 text-sm text-rose-200 space-y-2">
+        <div class="font-semibold">Unable to load <code>./data/snapshot.json</code></div>
+        <p class="text-xs text-slate-300">ES modules and <code>fetch()</code> require an HTTP server. Run <code>python3 -m http.server 8000</code> inside the <code>GTRAX/</code> folder and open <code>http://localhost:8000</code>.</p>
+      </div>`;
+    }
+    return;
+  }
+
+  updateClocksAndCountdowns();
+  setInterval(updateClocksAndCountdowns, 1000);
+  updateSyncIndicator();
+  const savedRefresh = Number(lsGet(STORAGE_KEYS.autoRefresh, 0)) || 0;
+  if (savedRefresh > 0) setupAutoRefresh(savedRefresh);
+  renderActiveTab();
+}
+
+window.addEventListener('DOMContentLoaded', init);
