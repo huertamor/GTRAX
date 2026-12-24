@@ -44,6 +44,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+                    <div id="lens-switcher" class="inline-flex items-center rounded-md bg-slate-900 border border-slate-800 p-0.5 text-[11px]" role="group" aria-label="Perspective lens">
+            <button type="button" data-lens="all" class="lens-btn px-2 py-0.5 rounded font-medium text-slate-300 hover:text-white transition">All</button>
+            <button type="button" data-lens="policymaker" class="lens-btn px-2 py-0.5 rounded font-medium text-slate-400 hover:text-indigo-200 transition">Policymaker</button>
+            <button type="button" data-lens="capital" class="lens-btn px-2 py-0.5 rounded font-medium text-slate-400 hover:text-emerald-200 transition">Capital</button>
+            <button type="button" data-lens="military" class="lens-btn px-2 py-0.5 rounded font-medium text-slate-400 hover:text-amber-200 transition">Military</button>
+          </div>
           <div id="header-clock" class="hidden md:block font-mono text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded px-2.5 py-1 tabular-nums">UTC --:--:--Z • PT --:--:--</div>
           <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
             <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>

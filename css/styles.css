@@ -82,3 +82,15 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 3-Pillar Perspective Lens active states */
+.lens-btn.active[data-lens="all"] { background: rgba(34, 211, 238, 0.18); color: #a5f3fc; }
+.lens-btn.active[data-lens="policymaker"] { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
+.lens-btn.active[data-lens="capital"] { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+.lens-btn.active[data-lens="military"] { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+
+/* Improve line-height/wrapping on multi-word status pills */
+.intel-card span.rounded-full,
+.intel-card span.rounded {
+  line-height: 1.3;
+}
