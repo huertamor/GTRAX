@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:14:46Z",
+  "generatedAt": "2026-12-24T20:32:28Z",
   "spreadsheetId": "1DC8cuIYSr5fG_r6xLyCp0eRQ-awzbuhRKBDKFhyvYCk",
   "collectionCounts": {
     "corePrimes": 12,
@@ -26,23 +26,16 @@
     "aiRecommendations": 12
   },
   "summary": {
-    "totalIssues": 8,
+    "totalIssues": 5,
     "bySeverity": {
-      "high": 2,
       "medium": 1,
-      "low": 5
+      "low": 4
     },
     "legacyDefenseGovUrls": [
-      "powerPlayers[Private].newsUrl: https://www.defense.gov/News/Contracts/",
-      "powerPlayers[Private (KPS Capital)].newsUrl: https://www.defense.gov/News/Contracts/",
-      "catalysts[Defense.gov daily contract awards release ($7.5M+ awards, FMS funding notices, completion dates).].sourceUrl: https://www.defense.gov/News/Contracts/",
-      "sources[DoD Daily Contracts (War.gov / Defense.gov)].url: https://www.defense.gov/News/Contracts/",
       "threats[TH-01].refUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
       "threats[TH-03].refUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
-      "threats[TH-11].refUrl: https://www.defense.gov/News/Contracts/",
       "apts[Salt Typhoon].sourceUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
       "precedents[Salt Typhoon Telecom Espionage (PRC MSS-attributed)].sourceUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
-      "intelBlueprint[BP-13].url: https://www.defense.gov/News/Contracts/",
       "aiPrograms[2026 DoW Cyber Strategy].sourceUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
       "aiStates[United States].sourceUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF"
     ],
@@ -175,22 +168,10 @@
   },
   "issues": [
     {
-      "severity": "high",
-      "category": "reused_source_url",
-      "target": "contracts",
-      "detail": "Same URL used on 3 unrelated contract rows (Lockheed Martin (LMT), RTX Corporation / Raytheon (RTX), Saab AB (SAAB-B)): https://app.fundz.net/agreements/rtx-corporation-contract-427966"
-    },
-    {
-      "severity": "high",
-      "category": "reused_source_url",
-      "target": "contracts",
-      "detail": "Same URL used on 2 unrelated contract rows (COMLOG (RTX / MBDA JV), Lockheed Martin (LMT)): https://www.tradingview.com/news/stocktwits:181578023094b:0-ondas-lands-500m-deal-rtx-bags-nato-contract-but-defense-stocks-face-selling-pressure-this-week/"
-    },
-    {
       "severity": "medium",
       "category": "legacy_domain",
       "target": "defense.gov -> war.gov",
-      "detail": "12 URL(s) still point to defense.gov (sample: powerPlayers[Private].newsUrl: https://www.defense.gov/News/Contracts/)"
+      "detail": "6 URL(s) still point to defense.gov (sample: threats[TH-01].refUrl: https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF)"
     },
     {
       "severity": "low",
@@ -208,29 +189,25 @@
       "severity": "low",
       "category": "missing_market_price",
       "target": "globalTech",
-      "detail": "3 public Global & Defense-Tech row(s) missing price: Mitsubishi Heavy Industries, Embraer, Orbit Communication Systems"
+      "detail": "2 public Global & Defense-Tech row(s) missing price: Mitsubishi Heavy Industries, Orbit Communication Systems"
     },
     {
       "severity": "low",
       "category": "missing_market_price",
       "target": "adjacentLayers",
       "detail": "4 Adjacent Layers proxy row(s) missing price: Physical / Benchmark, CURRENCY:EURUSD, CURRENCY:USDKRW, CURRENCY:USDPLN"
-    },
-    {
-      "severity": "low",
-      "category": "generic_ir_url",
-      "target": "powerPlayers",
-      "detail": "6 entity row(s) use generic SEC EDGAR link instead of corporate IR page: Curtiss-Wright, Woodward, Moog Inc., Spire Global, Cognyte Software, Analog Devices"
     }
   ],
   "diffs": {
-    "threats": {
-      "oldCount": 22,
-      "newCount": 23,
+    "globalTech": {
+      "oldCount": 33,
+      "newCount": 33,
       "added": [
-        "TH-23"
+        "NYSE:EMBJ"
       ],
-      "removed": []
+      "removed": [
+        "NYSE:ERJ"
+      ]
     }
   }
 }
