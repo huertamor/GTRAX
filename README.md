@@ -1,6 +1,8 @@
 # GTRAX — Global Defense & Cross-Market Intelligence Tracker
 
-An objective, multipolar intelligence dashboard tracking the global military-industrial complex (MIC), dual-use technology, nuclear capital, cyber threats, and strategic supply chains. Maintained as a single-file interactive dashboard (`index.html`) backed by a private 15-tab Google Sheet source of truth.
+An objective, multipolar intelligence dashboard tracking the global military-industrial complex (MIC), dual-use technology, nuclear capital, cyber threats, and strategic supply chains. Built as a zero-build, GitHub Pages–ready modular dashboard (`index.html` + `src/` + `data/snapshot.json`) backed by a private 15-tab Google Sheet source of truth, plus a generated standalone offline bundle (`Global_Defense_Intelligence_Dashboard.html`).
+
+> **Status:** Pre-public build-up (private repository). All data is strictly unclassified, lawful public OSINT, open-spectrum telemetry, and primary regulatory/corporate disclosures. Informational & research use only — not investment advice.
 
 ## Mission & Audience
 GTRAX synthesizes triangulated, unclassified open-source streams for three core audiences:
@@ -9,31 +11,62 @@ GTRAX synthesizes triangulated, unclassified open-source streams for three core 
 - **Military Professionals:** Geostrategic posture, chokepoints/logistics resilience, and multi-domain readiness across **Space**, **Naval**, **Territorial**, and **Cyber** domains.
 
 ## Scope & Architecture
-- **Dashboard:** `index.html` — zero-build, dark-mode institutional UI with global search, multi-facet filters (Domain, Sphere of Influence, Channel Type, Discipline, Bias/Reliability Tier), slide-over detail drawers, 10-language OSINT query templates, and an interactive **Visual Calendar** (Month, Agenda, List views + one-click `.ics` export in military `DDHHMMZ MMM YY` UTC / PT format).
+- **Dashboard (`index.html` + `src/`):** Zero-build, dark-mode institutional UI with global search (`/` shortcut), URL hash deep-links (`#overview` … `#ai_ic`), multi-facet filters (Domain, Sphere of Influence, Channel Type, Discipline, Bias/Reliability Tier), CSV/JSON exports, slide-over detail drawers, 10-language OSINT query templates, print stylesheet, and an interactive **Visual Calendar** (Month, Agenda, List views + one-click `.ics` export in military `DDHHMMZ MMM YY` UTC / PT format).
 - **Coverage Baseline (15-Tab Schema, Dec 2026):**
   - **Core Equities & Challengers:** 12 core primes/ETFs, 33 Global & Defense-Tech companies (incl. emerging private challengers screened on contract velocity, TRL inflection, and displacement), 14 macro/commodity/FX proxies, and 169 deduplicated Power Players.
   - **OSINT / SIGINT / HUMINT:** 206 verified global sources (U.S. congressional budget books `R-1`/`P-1`/`O-1`/`C-1`/`M-1`, CBO/CRS/GAO, allied parliamentary budgets, Israel defense/budget ecosystem, Five Eyes/EU/Indo-Pacific/MENA/Americas incl. Mexico, and tagged near-peer portals), 80 Multi-Platform Intel Blueprint entries across social media, websites, registries, and open-spectrum feeds, and 121 deduplicated Telegram OSINT channels.
   - **Threats & Cyber:** 23 forward-looking threat vectors (`TH-01`–`TH-23`, incl. the Dec 24, 2026 DoW Cyber Strategy and ARTEX-class autonomous multi-agent AI exploitation loops), 20 international APT/spyware actors, 8 historical precedents, 4 CISA public feeds, and recent KEV/ICS advisories.
   - **Nuclear & Strategic Capital:** 34 triad/fuel-cycle/SMR/AI-power entities, 10 state/bloc deterrence profiles, and 12 active 2026–2030 treaty/policy catalysts (New START, NPT, CTBT, IAEA safeguards, H.R. 1042, NRC Part 53, FERC co-location).
   - **AI, Tech & IC Nexus:** 28 hyperscalers/frontier AI labs/compute players, 9 DoW/IC pipelines & rules (`S. 6088`, JWCC Next, IC C2E, In-Q-Tel), 7-state/bloc multipolar comparison matrix, and 12 prioritized U.S. policy recommendations (`PR-01`–`PR-12`).
-- **Automated Cadence:** Weekday monitoring logs new developments to `Weekday Monitor Feed`, and a weekday evening snapshot sync refreshes the embedded fallback snapshot.
+- **Automated Sync & Audit:** Weekday monitoring logs new developments to `Weekday Monitor Feed`. Run `python3 scripts/sync_and_audit.py --write` to refresh `data/snapshot.json` and `data/audit-report.json` from all 15 Google Sheet tabs, and `python3 scripts/build_single.py` to rebuild the standalone single-file HTML copy.
 
 ## Private Live Sync Setup
-The backing Google Sheet stays **Restricted** (private). To pull live updates into `index.html` without exposing sheet permissions:
+The backing Google Sheet stays **Restricted** (private). Public visitors load `data/snapshot.json` cleanly with zero auth errors. To pull live updates directly into the browser without exposing sheet permissions:
 1. Open the Sheet → **Extensions → Apps Script** and deploy a read-only `doGet` Web App guarded by a random `API_KEY` (`Execute as: Me`, `Who has access: Anyone`).
 2. Open the dashboard → **Sync Setup** and paste your Web App URL with `?key=YOUR_TOKEN`. The URL is stored solely in your browser's `localStorage` and never committed to git.
-3. Click **Sync Live Sheet** anytime to refresh; offline or unconfigured browsers fall back cleanly to the embedded snapshot.
+3. Click **Sync Live Sheet** anytime to refresh; offline or unconfigured browsers fall back cleanly to the verified snapshot.
 
 ## Local Preview & Deployment
-- **Local:** Open `index.html` directly in any modern browser (no build step required).
-- **GitHub Pages:** Enable **Settings → Pages → Deploy from a branch** (`main`, `/ (root)`). Live site serves at `https://huertamor.github.io/GTRAX/`.
+- **Modular preview (GitHub Pages mode):**
+  ```bash
+  python3 -m http.server 8080
+  ```
+  Then open `http://localhost:8080`.
+- **Standalone offline file:** Double-click `Global_Defense_Intelligence_Dashboard.html` (generated by `scripts/build_single.py`) in any modern browser.
+- **GitHub Pages:** `.nojekyll` is included at the repo root. Enable **Settings → Pages → Deploy from a branch** (`main`, `/ (root)`). Live site serves at `https://huertamor.github.io/GTRAX/`.
 
-## Recommended Repo Structure
+## Sync, Audit & Build Commands
+```bash
+python3 scripts/sync_and_audit.py          # Dry-run diff & audit vs data/snapshot.json
+python3 scripts/sync_and_audit.py --write  # Pull all 15 Sheet tabs into data/snapshot.json
+python3 scripts/build_single.py            # Rebuild Global_Defense_Intelligence_Dashboard.html
+```
+
+See [docs/SHEET_AUDIT.md](docs/SHEET_AUDIT.md) for current 15-tab data-quality findings (reused contract URLs, legacy `defense.gov` → `war.gov` links, unverified Telegram handles, and missing quotes) to resolve before publishing.
+
+## Repository Structure
 ```text
 GTRAX/
-├── index.html          # Standalone interactive dashboard
-├── README.md           # Project charter & setup guide
-├── ANTIGRAVITY.md      # Workspace conventions & schema rules
-├── apps-script/        # Read-only private Google Sheets proxy (no secrets)
-├── data/snapshots/     # Optional versioned public JSON snapshots
-└── .gitignore          # Blocks .env, API keys, service accounts, private dumps
+├── index.html                                  # GitHub Pages modular dashboard entry point
+├── assets/
+│   └── styles.css                              # Shared dark-theme, focus & print styles
+├── data/
+│   ├── snapshot.json                           # Diffable, normalized 15-tab snapshot
+│   └── audit-report.json                       # Latest Sheet-vs-snapshot audit report
+├── src/
+│   ├── config.js                               # Sheet ID, tab map, storage keys, app state
+│   ├── utils.js                                # Formatting, DTG/countdowns, sorting, CSV/JSON export
+│   ├── normalize.js                            # Deduplication & normalization engine
+│   ├── ui.js                                   # Drawer, Chart.js helpers, shared row/sort binders
+│   ├── sync.js                                 # Static snapshot loader + optional GViz/Apps Script sync
+│   ├── app.js                                  # Hash routing, global search (/), clocks, bootstrap
+│   └── tabs/                                   # 9 modular view renderers
+├── scripts/
+│   ├── sync_and_audit.py                       # Pulls all 15 Sheet tabs via gsheets CLI, diffs & audits
+│   └── build_single.py                         # Bundles standalone single-file HTML for Drive/offline
+├── docs/
+│   └── SHEET_AUDIT.md                          # 15-tab data quality & expansion audit
+├── Global_Defense_Intelligence_Dashboard.html  # Generated standalone offline bundle
+├── .nojekyll                                   # Clean GitHub Pages static serving
+└── .gitignore                                  # Blocks .env, caches, temp files
+```

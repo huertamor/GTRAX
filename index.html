@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTRAX — Global Defense &amp; Cross-Market Intelligence Tracker</title>
+  <meta name="description" content="Multipolar global defense and cross-market intelligence tracker covering primes, defense-tech, contracts, threat vectors, APTs, nuclear deterrence, AI/IC nexus, and OSINT sources." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#050912',
+              900: '#09101f',
+              850: '#0d1629',
+              800: '#111c33',
+              750: '#162440',
+              700: '#1d2f52'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Sticky Top Command Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-navy-900/90 backdrop-blur-md">
+    <div class="mx-auto max-w-[1600px] px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18" />
+              <path d="M12 3a14 14 0 0 1 0 18" />
+              <path d="M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="truncate text-sm sm:text-base font-semibold tracking-tight text-slate-100">
+                Global Defense &amp; Cross-Market Intelligence
+              </h1>
+              <span class="hidden md:inline-flex items-center rounded border border-slate-700 bg-navy-800 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                GTRAX • Read-Only
+              </span>
+            </div>
+            <p class="truncate text-[11px] text-slate-400 font-mono tabular-nums" id="header-clock">
+              UTC --:--:-- • PT --:--:--
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Sync Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="sync-status-pill" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400" id="sync-status-dot"></span>
+            <span id="sync-status-text">Loading Snapshot...</span>
+          </div>
+
+          <select id="auto-refresh-select" aria-label="Auto refresh interval" class="rounded-lg border border-slate-700/80 bg-navy-850 px-2 py-1.5 text-[11px] text-slate-300 focus:border-sky-500 focus:outline-none">
+            <option value="0">Auto: Off</option>
+            <option value="60">Auto: 1m</option>
+            <option value="300">Auto: 5m</option>
+            <option value="900">Auto: 15m</option>
+            <option value="1800">Auto: 30m</option>
+          </select>
+
+          <button id="sync-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/25 active:scale-[0.99] transition">
+            <svg id="sync-icon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            <span>Sync Live Sheet</span>
+          </button>
+
+          <button id="sync-setup-btn" type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-navy-850 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-slate-100 transition">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z" />
+            </svg>
+            <span class="hidden sm:inline">Sync Setup</span>
+          </button>
+
+          <a id="open-sheet-link" href="https://docs.google.com/spreadsheets/d/1DC8cuIYSr5fG_r6xLyCp0eRQ-awzbuhRKBDKFhyvYCk/edit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-navy-850 px-2.5 py-1.5 text-xs text-slate-300 hover:border-emerald-500/40 hover:text-emerald-300 transition">
+            <span>Live Sheet</span>
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs + Global Instant Search -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 border-t border-slate-800/80 pt-1">
+        <nav id="main-tabs" role="tablist" class="flex items-center gap-0.5 overflow-x-auto thin-scroll pb-1 lg:pb-0 shrink-0" aria-label="Dashboard sections">
+          <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn whitespace-nowrap active rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Overview</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="markets" class="tab-btn whitespace-nowrap rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Market &amp; Equities</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="catalysts" class="tab-btn whitespace-nowrap rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Catalyst DTGs</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="monitor" class="tab-btn whitespace-nowrap rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Weekday Feed</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="players" class="tab-btn whitespace-nowrap rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Power Players</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="threats" class="tab-btn whitespace-nowrap rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100">Threats &amp; CISA/DoW</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="sources" class="tab-btn rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100 whitespace-nowrap">Intel Blueprint</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="nuclear" class="tab-btn rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100 whitespace-nowrap">Nuclear &amp; Strategic</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="ai_ic" class="tab-btn rounded-t-md px-2 py-2 text-[11.5px] font-medium text-slate-400 hover:text-slate-100 whitespace-nowrap">AI, Tech &amp; IC</button>
+        </nav>
+
+        <div class="relative w-full lg:w-64 xl:w-72 pb-2 lg:pb-1">
+          <svg class="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search" type="search" aria-label="Global dashboard search" placeholder="Search tickers, APTs, channels... (/)" class="w-full rounded-lg border border-slate-700/80 bg-navy-950/90 py-1.5 pl-8 pr-16 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
+          <span id="search-clear-btn" class="hidden absolute right-2 top-1.5 cursor-pointer rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300 hover:bg-slate-700">Clear</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-bar" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-lg border border-slate-700 bg-navy-800 px-4 py-2.5 text-xs text-slate-100 shadow-2xl"></div>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-[1600px] px-4 sm:px-6 py-5 space-y-5">
+    <section id="tab-overview" class="tab-panel space-y-5 fade-in"></section>
+    <section id="tab-markets" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-catalysts" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-monitor" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-players" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-threats" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-sources" class="tab-panel hidden space-y-4 fade-in"></section>
+    <section id="tab-nuclear" class="tab-panel hidden space-y-5 fade-in"></section>
+    <section id="tab-ai_ic" class="tab-panel hidden space-y-5 fade-in"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-navy-900/60 py-4 mt-8">
+    <div class="mx-auto max-w-[1600px] px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-500">
+      <div id="footer-meta">Source of Truth: Global Defense &amp; Cross-Market Intelligence Tracker (15 tabs, read-only).</div>
+      <div>Neutral multipolar framing • Verify single-side OSINT claims independently • No investment advice.</div>
+    </div>
+  </footer>
+
+  <!-- Detail Slide-Over Drawer -->
+  <div id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0"></div>
+    <aside class="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-slate-700/80 bg-navy-900 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-800 px-5 py-4">
+        <div class="min-w-0">
+          <div id="drawer-badge-row" class="mb-1 flex flex-wrap items-center gap-1.5"></div>
+          <h2 id="drawer-title" class="text-base font-semibold text-slate-100 leading-snug"></h2>
+          <p id="drawer-subtitle" class="mt-0.5 text-xs text-slate-400 font-mono"></p>
+        </div>
+        <button id="drawer-close" type="button" class="rounded-lg border border-slate-700 bg-navy-850 p-1.5 text-slate-400 hover:text-slate-100 hover:border-slate-500" aria-label="Close detail panel">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto thin-scroll px-5 py-4 space-y-4 text-xs leading-relaxed text-slate-300"></div>
+    </aside>
+  </div>
+
+  <!-- Sync Setup Modal -->
+  <div id="sync-modal" role="dialog" aria-modal="true" aria-label="Live Google Sheets Sync Setup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="sync-modal-backdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-xl border border-slate-700 bg-navy-900 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-100">Live Google Sheets Sync Setup</h2>
+          <p class="text-[11px] text-slate-400">Read-only browser sync across all 15 tabs • Falls back gracefully to static snapshot</p>
+        </div>
+        <button id="sync-modal-close" type="button" class="rounded-lg border border-slate-700 bg-navy-850 p-1.5 text-slate-400 hover:text-slate-100" aria-label="Close sync modal">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="max-h-[75vh] overflow-y-auto thin-scroll px-5 py-4 space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3.5 space-y-1.5">
+          <div class="font-semibold text-emerald-300">Public-Ready Static Mode (Default)</div>
+          <p>This site loads its verified dataset from <code>data/snapshot.json</code>, so public visitors never hit authentication errors even while the backing Google Sheet stays private. Refresh the snapshot with <code>python3 scripts/sync_and_audit.py --write</code>.</p>
+        </div>
+
+        <div class="rounded-lg border border-sky-500/25 bg-sky-500/5 p-3.5 space-y-1.5">
+          <div class="font-semibold text-sky-300">Option 1 — Direct GViz JSON Endpoint</div>
+          <p>If the Google Sheet is shared as <em>“Anyone with the link — Viewer”</em> or published to the web, clicking <strong>Sync Live Sheet</strong> pulls all 15 tabs from:</p>
+          <code class="block rounded bg-navy-950 px-2.5 py-2 font-mono text-[11px] text-sky-200 break-all">
+            https://docs.google.com/spreadsheets/d/1DC8cuIYSr5fG_r6xLyCp0eRQ-awzbuhRKBDKFhyvYCk/gviz/tq?tqx=out:json&amp;sheet=&lt;TAB_NAME&gt;
+          </code>
+        </div>
+
+        <div class="rounded-lg border border-slate-700/80 bg-navy-850 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-100">Option 2 — Private Sheet via Google Apps Script Web App URL</span>
+            <span class="text-[10px] font-mono text-emerald-400">Stored in localStorage only</span>
+          </div>
+          <p class="text-slate-400">To keep the sheet strictly private, deploy a read-only Apps Script Web App inside the spreadsheet (<strong>Extensions → Apps Script</strong>) and paste its Web App URL below:</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="apps-script-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 font-mono text-[11px] text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none" />
+            <button id="save-script-url-btn" type="button" class="rounded-lg bg-sky-500/20 border border-sky-500/40 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/30">Save &amp; Sync</button>
+            <button id="clear-script-url-btn" type="button" class="rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 text-xs text-slate-400 hover:text-slate-200">Clear</button>
+          </div>
+          <div class="relative mt-2">
+            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+              <span>Read-only Apps Script snippet (Deploy as Web App → Execute as: Me)</span>
+              <button id="copy-gas-btn" type="button" class="rounded border border-slate-700 bg-navy-900 px-2 py-0.5 text-[10px] text-sky-300 hover:border-sky-500/50">Copy Snippet</button>
+            </div>
+            <pre id="gas-snippet" class="rounded bg-navy-950 p-2.5 font-mono text-[10px] text-slate-300 overflow-x-auto thin-scroll">function doGet(e) {
+  const ss = SpreadsheetApp.openById('1DC8cuIYSr5fG_r6xLyCp0eRQ-awzbuhRKBDKFhyvYCk');
+  const out = {};
+  ss.getSheets().forEach(sh => {
+    out[sh.getName()] = sh.getDataRange().getValues();
+  });
+  return ContentService
+    .createTextOutput(JSON.stringify(out))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-navy-950/60 px-3.5 py-2.5 text-[11px]">
+          <div>
+            <span class="text-slate-400">Current data mode:</span>
+            <strong id="modal-sync-mode" class="ml-1 text-slate-200">Static Snapshot</strong>
+          </div>
+          <button id="reset-snapshot-btn" type="button" class="text-sky-400 hover:text-sky-300 underline-offset-2 hover:underline">Revert to Verified Snapshot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
