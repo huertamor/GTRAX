@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.20';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.20';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.20';
-import { trackEvent } from './analytics.js?v=2.20';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.23';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.23';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.23';
+import { trackEvent } from './analytics.js?v=2.23';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -67,11 +67,14 @@ function buildRingPath(lon, lat, radiusKm, steps = 48) {
 // Theater jump presets (viewBox x, y, w, h)
 const THEATERS = [
   { id: 'global', label: 'Global', vb: [0, 0, 1000, 500] },
-  { id: 'europe', label: 'E. Europe / Ukraine', vb: [470, 55, 220, 115] },
-  { id: 'mena', label: 'MENA / Hormuz', vb: [545, 130, 195, 105] },
-  { id: 'indopac', label: 'Indo-Pacific / Taiwan', vb: [725, 115, 235, 135] },
-  { id: 'baltic', label: 'Baltic / Arctic', vb: [445, 12, 210, 110] },
-  { id: 'americas', label: 'Americas', vb: [120, 80, 320, 210] },
+  { id: 'europe', label: 'E. Europe', vb: [470, 55, 220, 115] },
+  { id: 'eurasia', label: 'Russia / Eurasia', vb: [540, 20, 320, 150] },
+  { id: 'mena', label: 'Middle East', vb: [545, 130, 195, 105] },
+  { id: 'indopac', label: 'Indo-Pacific', vb: [725, 100, 245, 150] },
+  { id: 'sasia', label: 'S. Asia', vb: [650, 120, 175, 145] },
+  { id: 'oceania', label: 'Oceania', vb: [765, 245, 215, 170] },
+  { id: 'narctic', label: 'N. America / Arctic', vb: [110, 15, 340, 200] },
+  { id: 'samerica', label: 'S. America', vb: [220, 215, 220, 240] },
 ];
 
 // Strategic Tension & Watch Corridors (open-source watch corridors — NOT fabricated frontlines)
@@ -190,6 +193,7 @@ const geoState = {
   showNuclear: false,
   showCyber: false,
   showNexus: false,
+  showRegions: true,
   // Live feed runtime caches (zero fake tracks)
   aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
@@ -518,7 +522,7 @@ function buildSpotReportHtml(item) {
           <span class="font-mono text-[10px] px-1.5 py-0.5 border border-[#2A2A32] text-[#E8E8EC] mr-1.5">${esc(item.id)}</span>
           <span class="font-semibold text-[#E8E8EC]">${esc(item.name)}</span>
         </div>
-        <button id="gm-spot-close" type="button" class="text-[10px] font-mono px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC]">CLOSE</button>
+        ${sel.countryJumpId ? `<button id="gm-spot-country-jump" type="button" data-cp-id="${esc(sel.countryJumpId)}" data-cp-name="${esc(sel.countryJumpName || sel.countryJumpId)}" class="text-[10px] font-mono px-2 py-0.5 border border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC] hover:bg-[#162433]">COUNTRIES →</button>` : ''}<button id="gm-spot-close" type="button" class="text-[10px] font-mono px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC]">CLOSE</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-[11px] font-mono">
         <div><span class="text-[#5E5E68]">DTG:</span> <span class="text-[#E8E8EC]">${esc(item.dtg || 'N/A')}</span></div>
@@ -626,6 +630,18 @@ function renderMapSvgContent() {
         return `<g class="gm-tact-item cursor-pointer" data-tkind="airmil" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${Math.round(a.hdg)})"><circle r="9" fill="transparent" pointer-events="all"/><polygon points="0,-3.4 2.3,2.8 0,1.4 -2.3,2.8" fill="#9E7A38" stroke="#050507" stroke-width="0.3"/></g>`;
       }).join('');
     }
+  }
+  if (geoState.showRegions && state.data) {
+    tacticalSvg += (state.data.countryProfiles || []).filter(cp => typeof cp.lat === 'number' && typeof cp.lon === 'number').map(cp => {
+      const [rx, ry] = proj(cp.lon, cp.lat);
+      const code = cp.isoCode || cp.id;
+      const isSel = geoState.selected && geoState.selected.id === cp.id;
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="region" data-tid="${esc(cp.id)}">
+        <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="12" fill="transparent" pointer-events="all"/>
+        <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="${isSel ? '5.2' : '4.0'}" fill="#08080A" stroke="${isSel ? '#E8E8EC' : '#5D7F9E'}" stroke-width="${isSel ? '1.3' : '0.9'}" vector-effect="non-scaling-stroke"><title>${esc(cp.id)} — ${esc(cp.country)} (${esc(cp.theater || '')})</title></circle>
+        <text x="${rx.toFixed(1)}" y="${(ry - 5.8).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.4" fill="${isSel ? '#FFFFFF' : '#9EB8D4'}" stroke="#050507" stroke-width="1.4" paint-order="stroke">${esc(code)}</text>
+      </g>`;
+    }).join('');
   }
   if (geoState.showNexus && state.data) {
     const drawNx = (arr, kind, col) => (arr || []).filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').map(x => {
@@ -967,6 +983,7 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">48 HUBS</span></button>
+            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">35 IC PROFILES</span></button>
             <button type="button" id="gm-toggle-nexus" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNexus ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nexus <span class="ml-1 text-[9px] text-[#9E7A38]">52 HUBS</span></button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
@@ -991,6 +1008,7 @@ export function renderGeoMapCommand() {
             ${geoState.showAirComm ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#8E8E98] text-[#E8E8EC]">AIR-COMM: ${geoState.airCommStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — CORRIDORS' : geoState.airCommStatus}</span>` : ''}
             ${geoState.showNuclear ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2F7D57] text-[#E8E8EC]">NUCLEAR: ${(state.data?.nuclearSites||[]).length} SITES · ${(state.data?.nuclearAgencies||[]).length} HQs</span>` : ''}
             ${geoState.showCyber ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">CYBER: 48 HUBS (NO FAKE ARCS)</span>` : ''}
+            ${geoState.showRegions ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">REGIONS: ${(state.data?.countryProfiles||[]).length} IC PROFILES</span>` : ''}
             ${geoState.showNexus ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">NEXUS: 26 ROBOTICS · 26 LABS</span>` : ''}
             ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
           </div>
@@ -1123,6 +1141,11 @@ function bindGeoMapEvents(host) {
     if (geoState.showAirComm) enableAirCommLayer();
     renderGeoMapCommand();
   });
+  document.getElementById('gm-toggle-regions')?.addEventListener('click', () => {
+    geoState.showRegions = !geoState.showRegions;
+    trackEvent('layer', `regions:${geoState.showRegions ? 'on' : 'off'}`);
+    renderGeoMapCommand();
+  });
   document.getElementById('gm-toggle-nexus')?.addEventListener('click', () => {
     geoState.showNexus = !geoState.showNexus;
     trackEvent('layer', `nexus:${geoState.showNexus ? 'on' : 'off'}`);
@@ -1152,7 +1175,26 @@ function bindGeoMapEvents(host) {
     const kind = el.dataset.tkind;
     const tid = el.dataset.tid;
     const live = getTheaterLiveLinks();
-    if (kind === 'conflict') {
+    if (kind === 'region') {
+      const cp = (state.data?.countryProfiles || []).find(x => x.id === tid);
+      if (cp) {
+        geoState.selected = {
+          id: cp.id,
+          name: `${cp.id} — ${cp.country}`,
+          lon: cp.lon,
+          lat: cp.lat,
+          dtg: `POSTURE // ${cp.theater || 'GLOBAL'}`,
+          layer: 'regions / ic profile',
+          confidence: `Confidence: ${cp.confidence || 'OSINT'}`,
+          flow: `Primary IC Agencies: ${cp.intelAgencies || 'Unverified'} | Leadership: ${cp.intelLeadership || 'Unverified'}`,
+          impact: `HQ / Commands: ${cp.intelHq || 'Unverified'} • Oversight: ${cp.intelOversight || 'Unverified'} • Flashpoints: ${cp.flashpoints || '—'}`,
+          links: `DIB / Primes: ${cp.dib || '—'} • ${cp.capabilities || '—'}`,
+          countryJumpId: cp.id,
+          countryJumpName: cp.country
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'conflict') {
       const cf = CONFLICT_POINTS.find(x => x.id === tid);
       if (cf) {
         geoState.selected = {
@@ -1304,6 +1346,14 @@ function bindGeoMapEvents(host) {
   });
   document.querySelectorAll('#gm-spot-report [data-eq-chip]').forEach(btn => {
     btn.addEventListener('click', () => openEquityDeepDive(btn.dataset.eqChip));
+  });
+  document.getElementById('gm-spot-country-jump')?.addEventListener('click', (e) => {
+    const id = e.currentTarget.dataset.cpId;
+    if (id && state) {
+      state.v2CpSearch = id;
+      state.v2CpRegionPill = 'all';
+    }
+    if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('countries');
   });
   document.getElementById('gm-spot-close')?.addEventListener('click', () => {
     geoState.selected = null;
@@ -1575,6 +1625,7 @@ export function applyLensToGeoMap(lens) {
     geoState.showConflicts = true;
     geoState.showNuclear = true;
     geoState.showCyber = true;
+    geoState.showRegions = true;
     geoState.showMaritime = false;
     geoState.showAirMil = false;
     geoState.showAirComm = false;
@@ -1587,6 +1638,7 @@ export function applyLensToGeoMap(lens) {
     geoState.showAirComm = false;
     geoState.showNuclear = false;
     geoState.showCyber = false;
+    geoState.showRegions = false;
   } else if (l === 'military') {
     geoState.showConflicts = true;
     geoState.showAirMil = true;
@@ -1595,6 +1647,7 @@ export function applyLensToGeoMap(lens) {
     geoState.showAirComm = false;
     geoState.showCyber = false;
     geoState.showNexus = false;
+    geoState.showRegions = false;
   } else {
     geoState.showConflicts = false;
     geoState.showMaritime = false;
@@ -1603,6 +1656,7 @@ export function applyLensToGeoMap(lens) {
     geoState.showNuclear = false;
     geoState.showCyber = false;
     geoState.showNexus = false;
+    geoState.showRegions = true;
   }
 }
 
@@ -1615,5 +1669,6 @@ export function getGeoMapLayerState() {
     showNuclear: geoState.showNuclear,
     showCyber: geoState.showCyber,
     showNexus: geoState.showNexus,
+    showRegions: geoState.showRegions,
   };
 }

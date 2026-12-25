@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.20';
+import { state, esc, safeUrl } from './utils.js?v=2.23';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -611,11 +611,19 @@ export function renderScenarios() {
         const tickerPart = (tickerSplit[0] || '').trim();
         const bottleneckPart = (tickerSplit[1] || '').trim();
         const hasCoords = typeof r.lat === 'number' && typeof r.lon === 'number';
-        const xHref = safeUrl(r.xUrl);
-        const bskyHref = safeUrl(r.bskyUrl);
-        const newsQuery = (r.newsTerms || r.title || '').split(',')[0].trim();
-        const newsHref = safeUrl(`https://news.google.com/search?q=${encodeURIComponent(newsQuery || r.title)}&hl=en-US&gl=US&ceid=US:en`);
+        const qPrimary = (r.newsTerms || r.title || '').split(',')[0].trim() || r.title || r.id;
+        const qEnc = encodeURIComponent(qPrimary);
+        const qTag = encodeURIComponent(qPrimary.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || 'defense');
+        const newsHref = safeUrl(`https://news.google.com/search?q=${qEnc}&hl=en-US&gl=US&ceid=US:en`);
+        const xHref = safeUrl(r.xUrl) || safeUrl(`https://x.com/search?q=${qEnc}&f=live`);
+        const bskyHref = safeUrl(r.bskyUrl) || safeUrl(`https://bsky.app/search?q=${qEnc}`);
+        const igHref = safeUrl(`https://www.instagram.com/explore/tags/${qTag}/`);
+        const tiktokHref = safeUrl(`https://www.tiktok.com/search?q=${qEnc}`);
+        const redditHref = safeUrl(`https://www.reddit.com/search/?q=${qEnc}&sort=new`);
+        const substackHref = safeUrl(`https://substack.com/search/${qEnc}`);
+        const ytHref = safeUrl(`https://www.youtube.com/results?search_query=${qEnc}`);
         const hubTags = String(r.hubRefs || '').split(',').map(x => x.trim()).filter(Boolean);
+        const isOpen = state.v2ScOpenSources === r.id;
         return `
           <article class="sc-card ${lensCls}" data-sc-id="${esc(r.id)}" data-lens="${esc(r.primaryLens || 'Cross-Lens')}">
             <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#1E1E24]">
@@ -670,15 +678,41 @@ export function renderScenarios() {
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1E1E24]">
-              <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="sc-card-footer pt-2 border-t border-[#1E1E24]">
+              <div class="flex items-center gap-2">
                 ${hasCoords ? `<button type="button" class="sc-action-btn sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : ''}
-                ${xHref ? `<a href="${esc(xHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">X.COM ↗</a>` : ''}
-                ${bskyHref ? `<a href="${esc(bskyHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">BLUESKY ↗</a>` : ''}
-                ${newsHref ? `<a href="${esc(newsHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">NEWS ↗</a>` : ''}
+                <button type="button" class="sc-action-btn sc-sources-toggle ${isOpen ? 'active' : ''}" data-sc-src-toggle="${esc(r.id)}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="sc-src-panel-${esc(r.id)}">SOURCES ${isOpen ? '▴' : '▾'}</button>
               </div>
-              <div class="flex items-center gap-1 flex-wrap">
-                ${hubTags.map(tag => `<span class="sc-hub-tag">${esc(tag)}</span>`).join('')}
+            </div>
+
+            <div id="sc-src-panel-${esc(r.id)}" class="sc-sources-panel ${isOpen ? '' : 'hidden'}" role="region" aria-label="Sources for ${esc(r.id)}">
+              <div class="sc-src-group">
+                <div class="sc-src-label">News &amp; Wire</div>
+                <div class="sc-src-links">
+                  ${newsHref ? `<a href="${esc(newsHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">Google News ↗</a>` : '<span class="text-[10px] font-mono text-[#5E5E68]">—</span>'}
+                </div>
+              </div>
+              <div class="sc-src-group">
+                <div class="sc-src-label">Social Media &amp; Open OSINT</div>
+                <div class="sc-src-links">
+                  ${xHref ? `<a href="${esc(xHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">X ↗</a>` : ''}
+                  ${bskyHref ? `<a href="${esc(bskyHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">Bluesky ↗</a>` : ''}
+                  ${igHref ? `<a href="${esc(igHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">Instagram ↗</a>` : ''}
+                  ${tiktokHref ? `<a href="${esc(tiktokHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">TikTok ↗</a>` : ''}
+                  ${redditHref ? `<a href="${esc(redditHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">Reddit ↗</a>` : ''}
+                  ${substackHref ? `<a href="${esc(substackHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">Substack ↗</a>` : ''}
+                  ${ytHref ? `<a href="${esc(ytHref)}" target="_blank" rel="noopener noreferrer" class="sc-src-link">YouTube ↗</a>` : ''}
+                </div>
+              </div>
+              <div class="sc-src-group">
+                <div class="sc-src-label">OSINT Hub / Telegram Refs</div>
+                <div class="sc-src-links">
+                  ${hubTags.length ? hubTags.map(tag => `<span class="sc-hub-tag">${esc(tag)}</span>`).join('') : '<span class="text-[10px] font-mono text-[#5E5E68]">None logged</span>'}
+                </div>
+              </div>
+              <div class="sc-src-group">
+                <div class="sc-src-label">Market Odds Anchor</div>
+                <div class="text-[10px] font-mono text-[#9E7A38]">${esc(r.marketOdds || 'No liquid market / Unverified')}</div>
               </div>
             </div>
           </article>
@@ -697,6 +731,20 @@ export function renderScenarios() {
   el.querySelectorAll('.sc-map-btn').forEach(btn => btn.addEventListener('click', () => {
     if (window.__gtraxFocusScenarioOnMap) window.__gtraxFocusScenarioOnMap(btn.dataset.scMap);
   }));
+  el.querySelectorAll('.sc-sources-toggle').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.scSrcToggle;
+    state.v2ScOpenSources = state.v2ScOpenSources === id ? null : id;
+    renderScenarios();
+  }));
+  if (!window.__gtraxScEscBound) {
+    window.__gtraxScEscBound = true;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.v2ScOpenSources) {
+        state.v2ScOpenSources = null;
+        if (state.activeTab === 'scenarios') renderScenarios();
+      }
+    });
+  }
 }
 
 // 5. NEW TAB: SUPPLY CHAIN BOTTLENECKS (SC-M01..SC-M20)
@@ -941,15 +989,43 @@ export function renderBudgets() {
 }
 
 // 8. NEW TAB: COUNTRY & REGIONAL PROFILES (CP-01..CP-18)
+const CP_REGION_PILLS = [
+  ['all', 'All'],
+  ['china', 'China'],
+  ['india', 'India'],
+  ['mena', 'Middle East'],
+  ['australia', 'Australia'],
+  ['canada', 'Canada'],
+  ['samerica', 'S. America'],
+  ['europe', 'Europe'],
+  ['us', 'U.S.'],
+];
+
+function _cpMatchesPill(r, pill) {
+  if (!pill || pill === 'all') return true;
+  const blob = `${r.country || ''} ${r.theater || ''} ${r.id || ''}`.toLowerCase();
+  if (pill === 'china') return /china|prc|taiwan/.test(blob);
+  if (pill === 'india') return /india|south asia/.test(blob);
+  if (pill === 'mena') return /israel|iran|saudi|türkiye|turkiye|egypt|suez|mena|middle east|gulf|levant/.test(blob);
+  if (pill === 'australia') return /australia|pacific|cofa|oceania/.test(blob);
+  if (pill === 'canada') return /canada|arctic|greenland/.test(blob);
+  if (pill === 'samerica') return /brazil|argentina|chile|peru|venezuela|guyana|south america|latam/.test(blob);
+  if (pill === 'europe') return /ukraine|russia|poland|nato|europe|caucasus|greenland/.test(blob);
+  if (pill === 'us') return /united states|^cp-01/.test(blob);
+  return true;
+}
+
 export function renderCountries() {
   const el = document.getElementById('tab-countries');
   if (!el || !state.data) return;
   const rows = state.data.countryProfiles || [];
   const q = (state.v2CpSearch || '').toLowerCase();
   const theater = state.v2CpTheater || 'all';
+  const regionPill = state.v2CpRegionPill || 'all';
   const theaters = [...new Set(rows.map(r => r.theater).filter(Boolean))];
   const filtered = rows.filter(r => {
     if (theater !== 'all' && r.theater !== theater) return false;
+    if (!_cpMatchesPill(r, regionPill)) return false;
     if (!q) return true;
     return [r.id, r.country, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities, r.intelAgencies, r.intelLeadership, r.intelHq, r.intelOversight].join(' ').toLowerCase().includes(q);
   });
@@ -965,6 +1041,11 @@ export function renderCountries() {
             ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
           </select>
         </div>
+      </div>
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" id="v2-cp-region-pills">
+        ${CP_REGION_PILLS.map(([val, lbl]) => `
+          <button type="button" class="sc-hz-pill whitespace-nowrap ${regionPill === val ? 'active' : ''}" data-cp-pill="${val}">${lbl}</button>
+        `).join('')}
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
@@ -1004,6 +1085,7 @@ export function renderCountries() {
   `;
   document.getElementById('v2-cp-search')?.addEventListener('input', e => { state.v2CpSearch = e.target.value; renderCountries(); });
   document.getElementById('v2-cp-theater')?.addEventListener('change', e => { state.v2CpTheater = e.target.value; renderCountries(); });
+  el.querySelectorAll('[data-cp-pill]').forEach(btn => btn.addEventListener('click', () => { state.v2CpRegionPill = btn.dataset.cpPill || 'all'; renderCountries(); }));
   el.querySelectorAll('.v2-cp-row').forEach(tr => tr.addEventListener('click', () => {
     const r = filtered[Number(tr.dataset.idx)];
     if (!r) return;
