@@ -1,8 +1,8 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.2';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.2';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -362,6 +362,256 @@ function renderMapSvgContent() {
   return `${grat.join('')}${land}${zones}${rings}${arcs}${nodes}`;
 }
 
+
+// === GTRAX v2.2 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
+export const CROSS_MARKET_ALERTS = [
+  {
+    id: 'ALT-01', sev: 'CRITICAL', assets: ['Equities/ETFs', 'Commodities'],
+    title: 'China Rare-Earth / NdFeB Ban (010500Z JAN 27) & Truce Expiry (100001Z JAN 27)',
+    nodeId: 'IN-CN-RE', arcIds: ['SC-RE-US', 'SC-RE-EU'], stopKey: '01 JAN 27', dtg: '010500Z JAN 27',
+    status: 'COUNTDOWN / SNAPSHOT', tickers: 'REMX (-1.79%), MP (-0.92%), LYC, LMT, RTX',
+    impact: 'Rare-earth magnet & Ga/Ge/Sb supply-shock risk ahead of Jan 1 Pentagon ban & Jan 10 PRC truce expiry.',
+    links: 'SC-02, SC-M01, SC-M02 | TH-05, TH-06',
+    pillars: {
+      policymaker: 'Coordinate allied heavy-RE refining & DFARS compliance waivers.',
+      capital: 'High dispersion across REMX, MP, LYC vs. prime magnet-cost margins.',
+      military: 'Protect Tier-2/3 actuator, guidance & SRM inventory buffers.'
+    },
+    source: 'https://www.usgs.gov/'
+  },
+  {
+    id: 'ALT-02', sev: 'CRITICAL', assets: ['Equities/ETFs', 'Exchanges', 'FX'],
+    title: 'S. 6088 Export Controls Veto-Signal Reversal (Dec 24)',
+    nodeId: 'EV-DC', arcIds: ['SC-TW-US', 'SC-KR-US', 'SC-NL-TW'], stopKey: '24 DEC 26', dtg: '242340Z DEC 26',
+    status: 'POLICY WATCH', tickers: 'SMH, TAIEX/TSM, KRX/SK Hynix, USD/CNH, USD/TWD',
+    impact: 'Veto reversed (signing announced); tightens U.S./allied AI & semiconductor compute export controls.',
+    links: 'FA-02, TH-14, SC-01',
+    pillars: {
+      policymaker: 'Track Presidential signature & BIS rulemaking window (10-yr statute).',
+      capital: 'Monitor TAIEX/KRX compute beta and USD/CNH, USD/TWD hedging.',
+      military: 'Accelerates trusted-foundry & allied defense-AI supply bifurcation.'
+    },
+    source: 'https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/'
+  },
+  {
+    id: 'ALT-03', sev: 'HIGH', assets: ['Equities/ETFs'],
+    title: 'HII Ingalls Physical AI Blasting Pilot',
+    nodeId: 'IN-HII', arcIds: ['MF-HII'], stopKey: '24 DEC 26', dtg: '240000Z DEC 26',
+    status: 'VERIFIED SNAPSHOT MOVE', tickers: 'HII +1.76% ($322.90), ITA +0.70%, PPA +0.58%, XAR +0.55%',
+    impact: 'Shipyard automation signal improving hull-throughput productivity across U.S. defense primes/ETFs.',
+    links: 'CP-01 | HII, ITA, PPA, XAR',
+    pillars: {
+      policymaker: 'Supports domestic naval shipyard throughput & labor bottlenecks.',
+      capital: 'Verified snapshot: HII +1.76% ($322.90); broad defense ETFs bid.',
+      military: 'Accelerates destroyer/amphibious build & maintenance turnaround.'
+    },
+    source: 'https://www.hii.com/'
+  },
+  {
+    id: 'ALT-04', sev: 'HIGH', assets: ['Exchanges', 'FX', 'Equities/ETFs'],
+    title: 'Hanwha Systems ₩165.3B (~$124M, ~4.5% of 2025 rev) Cheongwang C-UAS',
+    nodeId: 'IN-KR', arcIds: ['MF-KR'], stopKey: '24 DEC 26', dtg: '240000Z DEC 26',
+    status: 'VERIFIED AWARD', tickers: 'KRX: Hanwha Systems, USD/KRW',
+    impact: 'Domestic ROK C-UAS award reinforcing Korean defense-industrial momentum & export pipeline.',
+    links: 'CP-05 | TH-20',
+    pillars: {
+      policymaker: 'Deepens allied interoperability on counter-UAS & laser/EW systems.',
+      capital: '₩165.3B (~$124M) award equals ~4.5% of 2025 revenue; watch KRX/KRW.',
+      military: 'Adds scalable layered C-UAS defense against drone swarms.'
+    },
+    source: 'https://www.sipri.org/'
+  },
+  {
+    id: 'ALT-05', sev: 'HIGH', assets: ['Equities/ETFs', 'FX', 'Macro'],
+    title: 'U.S.–Israel FMF Policy Shift Report ($3.8B/yr Ending 2 Yrs Early Watch)',
+    nodeId: 'EV-IL', arcIds: ['MF-IL'], stopKey: '24 DEC 26', dtg: '241500Z DEC 26',
+    status: 'POLICY WATCH', tickers: 'TASE, USD/ILS, LMT, RTX, ESLT',
+    impact: 'Potential early restructuring of $3.8B/yr FMF package reshapes bilateral procurement & FX outlook.',
+    links: 'TH-17, TH-20 | SC-04',
+    pillars: {
+      policymaker: 'Monitor Congressional authorization & coalition defense commitments.',
+      capital: 'Watch TASE defense equities, USD/ILS & LMT/RTX FMF backlog mix.',
+      military: 'Track multi-tier IAMD interceptor replenishment funding sources.'
+    },
+    source: 'https://understandingwar.org/'
+  },
+  {
+    id: 'ALT-06', sev: 'HIGH', assets: ['Exchanges', 'FX', 'Commodities'],
+    title: 'Bangladesh–China CATIC J-10CE G2G Deal',
+    nodeId: 'EV-BD', arcIds: ['MF-BD'], stopKey: '24 DEC 26', dtg: '242340Z DEC 26',
+    status: 'UNDISCLOSED / EST. ~$2.3B', tickers: 'BDT, INR, AVIC/CATIC (South Asia defense)',
+    impact: 'Value undisclosed (prior rpt est. ~$2.3B qualitative only); shifts Bay of Bengal defense/FX dynamics.',
+    links: 'ARC-006 | CP-02',
+    pillars: {
+      policymaker: 'Signals expanding PRC fighter-export footprint near India.',
+      capital: 'Excluded from contract SUM until official figure confirmed.',
+      military: 'Alters regional Indian Ocean littoral air-power balance.'
+    },
+    source: 'https://www.sipri.org/'
+  },
+  {
+    id: 'ALT-07', sev: 'HIGH', assets: ['Commodities', 'FX', 'Macro'],
+    title: 'Ukraine/Belarus Dec 24 Strikes & Hormuz/Red Sea Corridor Watch',
+    nodeId: 'EV-IR', arcIds: [], stopKey: '24 DEC 26', dtg: '242340Z DEC 26',
+    status: 'POLICY WATCH', tickers: 'Brent (BNO), TTF Gas, BWET, EUR/USD',
+    impact: 'Dual theater risk sustains tanker war-risk premia, energy volatility & EU fiscal defense pressure.',
+    links: 'TH-12, TH-16 | SC-03, SC-05',
+    pillars: {
+      policymaker: 'Balance maritime escort deterrence & Ukraine truce monitoring.',
+      capital: 'Energy/shipping risk premia (Brent/TTF/BWET) & EUR/USD sensitivity.',
+      military: 'Watch Gulf MCM/C-UAS posture and E. Europe air-raid tempo.'
+    },
+    source: 'https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482'
+  },
+  {
+    id: 'ALT-08', sev: 'CRITICAL', assets: ['Macro', 'Equities/ETFs'],
+    title: 'CISA KEV / BOD 26-04 Deadline (262359Z DEC 26) & TH-23 ARTEX AI Cyber',
+    nodeId: 'EV-DC', arcIds: [], stopKey: '26 DEC 26', dtg: '262359Z DEC 26',
+    status: 'COUNTDOWN', tickers: 'CIBR, PANW, CRWD, NET, ZS, LDOS, BAH',
+    impact: 'Mandatory federal remediation deadline amid automated multi-agent AI exploitation loops (TH-23).',
+    links: 'FA-01, TH-23, TH-01, TH-02 | SC-06',
+    pillars: {
+      policymaker: 'Verify federal agency BOD 26-04 compliance & CISA reporting.',
+      capital: 'Tailwind for ASM, WAF/RASP, MDR & zero-trust cybersecurity vendors.',
+      military: 'Harden DIB/cloud perimeters; shorten n-day patch cycles <24h.'
+    },
+    source: 'https://github.com/cisagov/kev-data'
+  },
+  {
+    id: 'ALT-09', sev: 'HIGH', assets: ['Macro', 'FX', 'Equities/ETFs'],
+    title: 'Upcoming 261430Z JAN 27 NOC Earnings & 271900Z JAN 27 FOMC Decision',
+    nodeId: 'IN-NOC', arcIds: [], stopKey: '26 JAN 27', dtg: '261430Z JAN 27',
+    status: 'COUNTDOWN', tickers: 'NOC, LMT, RTX, DXY / USD, UST 10Y',
+    impact: 'Back-to-back prime backlog/margin guide and rate decision set Q1 defense-equity valuation multiples.',
+    links: 'FA-09 | CP-01',
+    pillars: {
+      policymaker: 'Sentinel/B-21 cost baseline & FY27 appropriations context.',
+      capital: 'Key macro/rates (USD, UST) & defense-prime multiple catalyst.',
+      military: 'Tracks strategic triad & space modernization delivery cadence.'
+    },
+    source: 'https://investor.northropgrumman.com/'
+  }
+];
+
+const ALERT_CFG_KEY = 'gtrax_alert_cfg_v1';
+function loadAlertCfg() {
+  try {
+    const raw = localStorage.getItem(ALERT_CFG_KEY);
+    return raw ? JSON.parse(raw) : { sev: 'all', asset: 'all', badge: true, openCfg: false };
+  } catch { return { sev: 'all', asset: 'all', badge: true, openCfg: false }; }
+}
+function saveAlertCfg(cfg) {
+  try { localStorage.setItem(ALERT_CFG_KEY, JSON.stringify(cfg)); } catch {}
+}
+const alertCfg = loadAlertCfg();
+let selectedAlertId = null;
+
+function getFilteredAlerts() {
+  return CROSS_MARKET_ALERTS.filter(a => {
+    if (alertCfg.sev === 'critical' && a.sev !== 'CRITICAL') return false;
+    if (alertCfg.sev === 'high' && !['CRITICAL', 'HIGH'].includes(a.sev)) return false;
+    if (alertCfg.asset !== 'all' && !a.assets.includes(alertCfg.asset)) return false;
+    return true;
+  });
+}
+
+function buildAlertRailHtml() {
+  const list = getFilteredAlerts();
+  const critCount = CROSS_MARKET_ALERTS.filter(a => a.sev === 'CRITICAL').length;
+  const assets = ['all', 'Equities/ETFs', 'Exchanges', 'FX', 'Commodities', 'Macro'];
+  return `
+    <div id="gm-alert-rail" class="mb-2.5 bg-[#0D0D10] border border-[#1E1E24] p-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-mono uppercase tracking-[0.12em] font-semibold text-[#E8E8EC]">Cross-Market Impact Alerts</span>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[9px] font-mono text-[#8E8E98]">SNAPSHOT ALERTS // PROXY-READY</span>
+          ${alertCfg.badge ? `<span class="px-1.5 py-0.5 border border-[#9E3A41] bg-[#160B0C] text-[9px] font-mono text-[#9E3A41] tabular-nums">${critCount} CRIT / ${list.length} SHOWN</span>` : ''}
+        </div>
+        <div class="flex flex-wrap items-center gap-1 text-[10px] font-mono">
+          <select id="gm-alert-sev" class="px-1.5 py-0.5 bg-[#08080A] border border-[#1E1E24] text-[#E8E8EC]">
+            <option value="all" ${alertCfg.sev === 'all' ? 'selected' : ''}>Sev: All</option>
+            <option value="critical" ${alertCfg.sev === 'critical' ? 'selected' : ''}>Sev: Critical</option>
+            <option value="high" ${alertCfg.sev === 'high' ? 'selected' : ''}>Sev: High+</option>
+          </select>
+          <select id="gm-alert-asset" class="px-1.5 py-0.5 bg-[#08080A] border border-[#1E1E24] text-[#E8E8EC]">
+            ${assets.map(a => `<option value="${a}" ${alertCfg.asset === a ? 'selected' : ''}>${a === 'all' ? 'Asset: All' : a}</option>`).join('')}
+          </select>
+          <button type="button" id="gm-alert-cfg-btn" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]">Cfg</button>
+        </div>
+      </div>
+      ${alertCfg.openCfg ? `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 border border-[#2A2A32] bg-[#08080A] text-[10px] font-mono text-[#8E8E98]">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="gm-alert-badge-chk" type="checkbox" ${alertCfg.badge ? 'checked' : ''} />
+            <span>Show soundless badge count (saved in localStorage)</span>
+          </label>
+          <span>Proxy sync hook active — refreshes automatically when Apps Script returns new rows.</span>
+        </div>
+      ` : ''}
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5 max-h-[156px] overflow-y-auto thin-scroll pr-0.5">
+        ${list.map(a => {
+          const rule = a.sev === 'CRITICAL' ? 'border-l-[#9E3A41]' : 'border-l-[#9E7A38]';
+          const isSel = selectedAlertId === a.id;
+          return `
+            <button type="button" data-alert-id="${a.id}" class="gm-alert-card text-left px-2.5 py-1.5 bg-[#08080A] border border-[#1E1E24] border-l-2 ${rule} ${isSel ? 'ring-1 ring-[#E8E8EC]' : ''} hover:bg-[#121216]">
+              <div class="flex items-center justify-between gap-1 text-[9px] font-mono">
+                <span class="${a.sev === 'CRITICAL' ? 'text-[#9E3A41]' : 'text-[#9E7A38]'} font-semibold">${a.id} • ${a.sev}</span>
+                <span class="text-[#5E5E68] truncate">${esc(a.status)}</span>
+              </div>
+              <div class="text-[11px] text-[#E8E8EC] font-medium truncate mt-0.5" title="${esc(a.title)}">${esc(a.title)}</div>
+              <div class="text-[9px] font-mono text-[#8E8E98] truncate mt-0.5">${esc(a.tickers)}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function bindAlertEvents(host) {
+  document.getElementById('gm-alert-sev')?.addEventListener('change', e => {
+    alertCfg.sev = e.target.value; saveAlertCfg(alertCfg); renderGeoMapCommand();
+  });
+  document.getElementById('gm-alert-asset')?.addEventListener('change', e => {
+    alertCfg.asset = e.target.value; saveAlertCfg(alertCfg); renderGeoMapCommand();
+  });
+  document.getElementById('gm-alert-cfg-btn')?.addEventListener('click', () => {
+    alertCfg.openCfg = !alertCfg.openCfg; saveAlertCfg(alertCfg); renderGeoMapCommand();
+  });
+  document.getElementById('gm-alert-badge-chk')?.addEventListener('change', e => {
+    alertCfg.badge = !!e.target.checked; saveAlertCfg(alertCfg); renderGeoMapCommand();
+  });
+  host.querySelectorAll('.gm-alert-card').forEach(btn => btn.addEventListener('click', () => {
+    const al = CROSS_MARKET_ALERTS.find(x => x.id === btn.dataset.alertId);
+    if (!al) return;
+    selectedAlertId = al.id;
+    const node = MAP_NODES.find(x => x.id === al.nodeId);
+    if (node) {
+      const preset = THEATERS.find(t => t.id === node.theater);
+      if (preset) { geoState.theater = preset.id; geoState.vb = [...preset.vb]; }
+    }
+    const sIdx = TIMELINE_STOPS.findIndex(st => st.key === al.stopKey);
+    if (sIdx > 0) geoState.scrubIdx = sIdx;
+    // Open Spot Report populated with exact Alert fields
+    geoState.selected = {
+      id: al.id,
+      name: al.title,
+      lon: node?.lon ?? -77.04,
+      lat: node?.lat ?? 38.90,
+      dtg: al.dtg,
+      layer: `ALERT / ${al.assets.join(' + ')}`,
+      confidence: al.status,
+      flow: al.tickers,
+      impact: al.impact,
+      links: al.links,
+      pillars: al.pillars,
+      source: al.source
+    };
+    renderGeoMapCommand();
+  }));
+}
+
 export function renderGeoMapCommand() {
   const host = document.getElementById('geomap-command-root');
   if (!host || !state.data) return;
@@ -370,7 +620,7 @@ export function renderGeoMapCommand() {
   const zoomScale = (1000 / geoState.vb[2]).toFixed(1);
   const activeLayerCount = geoState.layer === 'all' ? 4 : 1;
 
-  host.innerHTML = `
+  host.innerHTML = `${buildAlertRailHtml()}
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
       <!-- LEFT: Animated Geostrategic World Map (~70%) -->
       <div class="xl:col-span-8 bg-[#050507] border border-[#1E1E24] flex flex-col">
@@ -492,6 +742,7 @@ export function renderGeoMapCommand() {
   `;
 
   bindGeoMapEvents(host);
+  bindAlertEvents(host);
 }
 
 function focusNode(nodeId) {

@@ -1,4 +1,4 @@
-/* GTRAX v3 — Austere, Severe, Performance-First Terminal Design System
+/* GTRAX v2.2 — Austere, Severe, Performance-First Terminal Design System
  * Tokens:
  *   Canvas:       #050507 (primary) / #08080A (frame)
  *   Surface:      #0D0D10 (card)    / #121216 (elevated / hover)
@@ -203,4 +203,11 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gm-arc-anim, .gm-pulse { animation: none !important; }
+}
+
+/* GTRAX v2.2 — Compact nav bar so all 15 tabs fit cleanly at 1265px */
+.tab-btn {
+  padding: 0.45rem 0.48rem !important;
+  font-size: 10px !important;
+  letter-spacing: 0.04em !important;
 }
