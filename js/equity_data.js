@@ -1,4 +1,4 @@
-// GTRAX v2.17 — Verified Historical Equity & ETF Datasets
+// GTRAX v2.18 — Verified Historical Equity & ETF Datasets
 // Source: Google Finance (snapshot as of 2026-12-24 close, USD)
 // Zero fabricated prices;tickers outside this set are honestly labeled PRIVATE / HISTORY UNAVAILABLE.
 

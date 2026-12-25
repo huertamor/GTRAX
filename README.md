@@ -1,6 +1,6 @@
-# GTRAX v2.17 — Austere Defense & Cross-Market Intelligence Terminal
+# GTRAX v2.18 — Austere Defense & Cross-Market Intelligence Terminal
 
-Modular, static, performance-first GitHub Pages dashboard (`25T // v2.17 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
+Modular, static, performance-first GitHub Pages dashboard (`25T // v2.18 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
 
 ## 20-Tab Consolidated Snapshot (`./data/snapshot.json`)
 - **Global Source Directory:** **246** verified sources (Wave 1 global expansion incl. 18 U.S. IC agencies)
@@ -42,3 +42,8 @@ Deploy via **Settings → Pages → `main` / `/ (root)`**. `.nojekyll` is includ
 ## v2.17 — PDB Midday Turnover (M1)
 - Syncs `PDB-2026-12-25-M1` (`251959Z DEC 26`): 4 Delta rows, 4 BLUF, 6 Domains, 5 COAs, 10 Watchlist rows (`100001Z JAN 27` marked `Superseded / Horizon Watch (extended +6 mos)`).
 - Adds 7 new `Weekday Monitor Feed` rows (`23` total) and `ARC-020` (`20` archive rows).
+
+## v2.18 — P2–P4 Data Hygiene Cleanup & Patriot Transfer
+- Syncs `Weekday Monitor Feed` (`24` rows, incl. U.S.–NATO Patriot transfer for Ukraine, 0 empty trailing rows).
+- Consolidates APT & RaaS roster into `Cyber` (`74` total: `21` Blue, `12` Red, `15` White, `26` Black Hat incl. APT31, Andariel, NSO Group, Intellexa); `Threat Summaries` displays a consolidation pointer.
+- Deduplicates `Global Source Directory` (`242`) and `Unified Intel & OSINT Hub` (`213`); logs `ARC-021` (`21` archive rows).

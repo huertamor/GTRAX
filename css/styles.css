@@ -213,7 +213,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 
 /* =========================================================================
- * GTRAX v2.17 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
+ * GTRAX v2.18 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
  * Desktop (>768px) layout remains completely untouched.
  * ========================================================================= */
 #mobile-nav-wrap { display: none; }
@@ -419,10 +419,10 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   .gm-node, .gm-arc, .gm-tact-item { cursor: pointer; }
 }
 
-/* GTRAX v2.17 — Tactical Layer Toggle Styling (austere flat obsidian) */
+/* GTRAX v2.18 — Tactical Layer Toggle Styling (austere flat obsidian) */
 .gm-tact-btn { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-/* GTRAX v2.17 — Ensure all 19 desktop nav tabs fit visibly at 1280px with zero clipping */
+/* GTRAX v2.18 — Ensure all 19 desktop nav tabs fit visibly at 1280px with zero clipping */
 @media (min-width: 769px) {
   nav.mobile-nav-desktop {
     flex-wrap: wrap !important;

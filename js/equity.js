@@ -1,12 +1,12 @@
-// GTRAX v2.17 — Company / Equity Deep-Dive & Threat-Adjusted Scenario Projection Engine
+// GTRAX v2.18 — Company / Equity Deep-Dive & Threat-Adjusted Scenario Projection Engine
 import {
   state, esc, fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, cleanNum
-} from './utils.js?v=2.17';
-import { trackEvent } from './analytics.js?v=2.17';
+} from './utils.js?v=2.18';
+import { trackEvent } from './analytics.js?v=2.18';
 import {
   EQUITY_DATA_AS_OF, EQUITY_HISTORY, EQUITY_TICKERS,
   normalizeTickerSymbol, lookupEquityData
-} from './equity_data.js?v=2.17';
+} from './equity_data.js?v=2.18';
 
 const EQUITY_CHART_ID = 'equity-deep-dive-chart';
 let _activeRange = '5Y';

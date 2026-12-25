@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.17';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.17';
+import { renderGeoMapCommand } from './geomap.js?v=2.18';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.18';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,9 +7,9 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.17';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.17';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.17';
+} from './utils.js?v=2.18';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.18';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.18';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -110,7 +110,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         },
         military: {
           title: 'Military & Geostrategic Lens',
-          desc: `Priority: Space/Naval/Territorial/Cyber posture, ${d.threats.length} threat vectors (TH-01–TH-23), ${d.apts.length} APTs, ${(d.intelBlueprint||[]).length} OSINT/SIGINT/HUMINT nodes & UTC DTGs.`,
+          desc: `Priority: Space/Naval/Territorial/Cyber posture, ${d.threats.length} threat vectors (TH-01–TH-23), ${(d.cyberBlack||[]).length} Black Hat actors, ${(d.intelBlueprint||[]).length} OSINT/SIGINT/HUMINT nodes & UTC DTGs.`,
           accent: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
           jumps: [['threats', 'Threats & APTs'], ['sources', 'Intel Blueprint'], ['catalysts', 'UTC DTG Calendar']]
         }
@@ -135,7 +135,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           ${kpiCard('Tracked Entities', d.powerPlayers.length, `${ds.corePrimesMerged || 8} primes + ${ds.globalTechMerged || 14} global merged`, 'sky')}
           ${kpiCard('Disclosed Def Rev', fmtBillions(totalDefRev), `Top prime: LMT ($75.05B)`, 'emerald')}
           ${kpiCard('Threat Vectors', d.threats.length, `${critCount} Critical • ${highCount} High • ${immCount} <30d`, 'rose')}
-          ${kpiCard('APT / Cyber Actors', d.apts.length, `${d.cisaAdvisories.length} Dec 2026 CISA KEV/ICS`, 'amber')}
+          ${kpiCard('APT / Cyber Actors', (d.cyberBlack||[]).length, `${d.cisaAdvisories.length} Dec 2026 CISA KEV/ICS`, 'amber')}
           ${kpiCard('Catalyst DTGs', d.catalysts.length, `${d.catalysts.filter(c=>c.status==='Confirmed').length} Confirmed • ${d.catalysts.filter(c=>c.status!=='Confirmed').length} Est/Rec`, 'indigo')}
           ${kpiCard('Intel Blueprint & OSINT', (d.intelBlueprint||[]).length + d.telegram.length + d.sources.length, `${(d.intelBlueprint||[]).length} blueprint • ${tgVerified}/${d.telegram.length} TG • ${d.sources.length} regs`, 'cyan')}
         </div>
@@ -912,7 +912,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
 
       const subTabs = [
         ['vectors', `Threat Vectors (${d.threats.length})`],
-        ['apts', `International APT & Spyware Actors (${d.apts.length})`],
+        ['apts', `APT & RaaS Roster (Consolidated → Cyber: ${(d.cyberBlack||[]).length})`],
         ['precedents', `Historical Precedents (${d.precedents.length})`],
         ['cisa', `CISA Feeds & Advisories (${d.cisaAdvisories.length})`]
       ];
@@ -1005,52 +1005,26 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           ]
         }));
       } else if (sub === 'apts') {
-        const origins = uniqueVals(d.apts, 'origin');
-        const rows = sortRows(
-          d.apts.filter(a => (state.filters.aptOrigin === 'All' || a.origin === state.filters.aptOrigin) && matchSearch(a, state.search)),
-          state.sort.apts
-        );
+        const blkCount = (d.cyberBlack || []).length;
         body = `
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <select id="f-apt-orig" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
-              <option value="All">All Origins / Ecosystems</option>
-              ${origins.map(o => `<option value="${esc(o)}" ${state.filters.aptOrigin===o?'selected':''}>${esc(o)}</option>`).join('')}
-            </select>
-            <span class="text-slate-400 ml-auto">${rows.length} actors • Public unclassified attributions • Click row for backers &amp; TTPs</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-            ${rows.map((a, i) => `
-              <article class="intel-card intel-card-hover rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-2.5 transition" data-idx="${i}">
-                <div class="space-y-1.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="text-sm font-semibold text-slate-100">${esc(a.actor)}</h3>
-                    <span class="shrink-0 rounded border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-300">${esc(a.origin)}</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400"><strong class="text-slate-300">Attributed Backer:</strong> ${esc(a.backer)}</p>
-                  <p class="text-xs text-slate-200 line-clamp-2"><strong class="text-slate-400">Targets:</strong> ${esc(a.targets)}</p>
-                </div>
-                <div class="border-t border-slate-800/80 pt-2 text-[11px] text-emerald-300 line-clamp-2">
-                  <strong class="text-slate-400">Beneficiaries:</strong> ${esc(a.beneficiaries)}
-                </div>
-              </article>`).join('')}
+          <div class="border border-[#5D7F9E] bg-[#0E161E] p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#E8E8EC] font-semibold">
+                CONSOLIDATED — Full APT &amp; RaaS Roster in Cyber tab
+              </div>
+              <span class="px-2 py-0.5 border border-[#9E3A41] bg-[#1A0D0E] font-mono text-[10px] text-[#E08A90] tabular-nums">${blkCount} BLACK HAT ACTORS</span>
+            </div>
+            <p class="text-xs text-[#8E8E98] leading-relaxed">
+              The legacy 20-row APT table previously duplicated here has been consolidated into <strong class="text-[#E8E8EC]">Tab 23 — Cyber Operations &amp; Threat Ecosystem (Section 4: Black Hat)</strong>, including the 4 migrated actors: <span class="font-mono text-[#E8E8EC]">APT31 (Zirconium)</span>, <span class="font-mono text-[#E8E8EC]">Andariel (Silent Chollima)</span>, <span class="font-mono text-[#E8E8EC]">NSO Group (Pegasus)</span>, and <span class="font-mono text-[#E8E8EC]">Intellexa / Predator Alliance</span>.
+            </p>
+            <button type="button" id="btn-jump-cyber-apts" class="px-3 py-1.5 border border-[#5D7F9E] bg-[#121A22] hover:bg-[#1A2633] font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC]">
+              Open Cyber Tab (${blkCount} Black Hat) →
+            </button>
           </div>`;
         el.innerHTML = buildThreatsShell(subTabs, body);
-        document.getElementById('f-apt-orig').addEventListener('change', e => { state.filters.aptOrigin = e.target.value; renderThreats(); });
-        bindRowClicks(el, rows, a => openDrawer({
-          title: a.actor,
-          subtitle: a.origin,
-          badges: [`<span class="rounded border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] text-rose-300">${esc(a.origin)}</span>`],
-          sections: [
-            { label: 'Publicly Attributed Backer / Sponsor', value: a.backer },
-            { label: 'Support / Infrastructure Pattern', value: a.infrastructure },
-            { label: 'Primary Targets / Sectors', value: a.targets },
-            { label: 'Primary Beneficiaries (Strategic / Financial)', value: a.beneficiaries },
-            { label: 'Notable TTPs / Flagship Operations', value: a.ttps },
-            { label: 'Mitigation / Market Beneficiary (Defense/Cyber Spend)', value: a.marketBeneficiary },
-            { label: 'Key Public Attribution Source', value: a.source },
-            { type: 'link', label: 'Open Attribution Reference', url: a.sourceUrl }
-          ]
-        }));
+        document.getElementById('btn-jump-cyber-apts')?.addEventListener('click', () => {
+          if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('cyber');
+        });
       } else if (sub === 'precedents') {
         const rows = d.precedents.filter(p => matchSearch(p, state.search));
         body = `
@@ -1830,7 +1804,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         });
       });
 
-      // GTRAX v2.17 — Append Major Nuclear Sites (32) & Agencies/Regulators (22)
+      // GTRAX v2.18 — Append Major Nuclear Sites (32) & Agencies/Regulators (22)
       const sitesAll = state.data.nuclearSites || [];
       const agenciesAll = state.data.nuclearAgencies || [];
       const siteCats = ['All', ...Array.from(new Set(sitesAll.map(s => s.category).filter(Boolean))).sort()];
