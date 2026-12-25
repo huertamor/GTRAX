@@ -1,7 +1,7 @@
 # GTRAX — Global Defense & Cross-Market Intelligence Tracker
 
 - **Live App:** [https://huertamor.github.io/GTRAX/](https://huertamor.github.io/GTRAX/)
-- **Release:** `v2.24` (`25T // v2.24 // COP`)
+- **Release:** `v2.25` (`25T // v2.25 // COP`)
 - **Backing Model:** 25-tab unclassified OSINT workbook (`DTG 252225Z DEC 26`)
 - **Archive:** `ARC-001`–`ARC-028`
 - **Status:** Active
@@ -22,7 +22,7 @@ Global defense and geopolitical intelligence rarely lives in the same place as t
 
 *Connect:* GitHub [@huertamor](https://github.com/huertamor) · Inquiries [gtrax-contact@yourdomain.com](mailto:gtrax-contact@yourdomain.com)
 
-## What's Inside (v2.24)
+## What's Inside (v2.25)
 
 - **3-Lens Engine (`All | Policymaker | Capital | Military`):** Persists in `localStorage`, auto-configures GeoMap tactical layers, highlights priority nav tabs, and re-ranks PDB COAs, Overview alerts, Calendar DTG rail, Monitor Feed items, and Scenario cards.
 - **Executive Brief (`PDB-2026-12-25-M1`):** Living daily wipe-and-reconcile cockpit with `4` reconciled delta rows, `4` BLUF priorities, `6` Domain Briefs, `5` Decision Matrix COAs, and `10` Watchlist catalysts.

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "GTRAX v2.24 — Global Defense & Cross-Market Intelligence Tracker",
+    "title": "GTRAX v2.25 — Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
     "snapshotTimestamp": "2026-12-25T22:25:00Z",
     "tabsRead": 25,
@@ -67,7 +67,7 @@
       "cyberFeeds": 4,
       "cyberAdvisories": 6
     },
-    "modelVersion": "v2.24",
+    "modelVersion": "v2.25",
     "sheetTabs": [
       "Start Here",
       "Dashboard",
@@ -97,15 +97,16 @@
     ],
     "budgetTotalB": 1207.18,
     "disciplineCounts": {
-      "OSINT": 225,
-      "SIGINT": 2,
-      "Commercial Telemetry": 11
+      "OSINT": 226,
+      "Commercial Telemetry": 10,
+      "SIGINT": 1,
+      "HUMINT": 0
     },
-    "admiraltyAB": 95,
-    "admiraltyCF": 143,
+    "admiraltyAB": 93,
+    "admiraltyCF": 144,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "25T // v2.24 // COP",
+    "versionBadge": "25T // v2.25 // COP",
     "lastSyncedDtg": "252225Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 35,

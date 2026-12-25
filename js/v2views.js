@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.24';
+import { state, esc, safeUrl } from './utils.js?v=2.25';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.19 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.25 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -428,14 +428,24 @@ export function buildContractQualityHtml(d) {
 
 export function buildUnifiedHubBannerHtml(d) {
   const hub = d.unifiedHub || [];
-  const disc = d.meta?.disciplineCounts || {};
-  const ab = d.meta?.admiraltyAB ?? 95;
-  const cf = d.meta?.admiraltyCF ?? 143;
+  const grpCounts = {};
+  const disc = { OSINT: 0, 'Commercial Telemetry': 0, SIGINT: 0, HUMINT: 0 };
+  let ab = 0, cf = 0;
+  hub.forEach(h => {
+    const g = h.sourceGroup || 'Other';
+    grpCounts[g] = (grpCounts[g] || 0) + 1;
+    const di = h.discipline || 'OSINT';
+    disc[di] = (disc[di] || 0) + 1;
+    const rel = String(h.reliability || '').toUpperCase().slice(0, 1);
+    if (rel === 'A' || rel === 'B') ab++;
+    else if (['C', 'D', 'E', 'F'].includes(rel)) cf++;
+  });
+  const grpSummary = Object.entries(grpCounts).map(([k, v]) => `${v} ${k}`).join(' + ');
   return `
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Unified Intel &amp; OSINT Hub (${hub.length} = 80 BP + 121 TG + 23 Dec 2026 + 14 GitHub)</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Unified Intel &amp; OSINT Hub (${hub.length} = ${esc(grpSummary)})</h3>
           <p class="text-[10px] font-mono text-[#5E5E68]">Corrected IC discipline taxonomy &amp; Admiralty A–F / 1–6 reliability/credibility grading</p>
         </div>
         <div class="flex flex-wrap gap-1.5 text-[10px] font-mono tabular-nums">
@@ -933,7 +943,7 @@ export function renderBudgets() {
       <div class="h-56"><canvas id="chart-v2-budgets"></canvas></div>
     </div>
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Global Defense Budgets &amp; Procurement (18 Entities)</h3>
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Global Defense Budgets &amp; Procurement (${rows.length} Entities)</h3>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
@@ -1131,15 +1141,21 @@ export function renderCountries() {
 export function renderArchive() {
   const el = document.getElementById('tab-archive');
   if (!el || !state.data) return;
-  const rows = (state.data.archive || []).slice().reverse();
+  const allRows = state.data.archive || [];
+  const firstId = allRows[0]?.id || 'ARC-001';
+  const lastId = allRows[allRows.length - 1]?.id || `ARC-${String(allRows.length).padStart(3, '0')}`;
+  const rows = allRows.slice().reverse();
   const ctype = state.v2ArcType || 'all';
-  const types = [...new Set(rows.map(r => r.changeType).filter(Boolean))];
-  const filtered = rows.filter(r => ctype === 'all' || r.changeType === ctype);
+  const getTab = r => r.tab || r.tabAffected || '—';
+  const getType = r => r.type || r.changeType || '—';
+  const getSrc = r => r.source || r.url || '';
+  const types = [...new Set(rows.map(r => getType(r)).filter(t => t && t !== '—'))];
+  const filtered = rows.filter(r => ctype === 'all' || getType(r) === ctype);
 
   el.innerHTML = `
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Intelligence Archive &amp; Change History (ARC-001–ARC-014)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Intelligence Archive &amp; Change History (${esc(firstId)}–${esc(lastId)})</h2>
         <select id="v2-arc-type" class="px-2 py-1 text-xs font-mono">
           <option value="all">All Change Types</option>
           ${types.map(t => `<option value="${esc(t)}" ${ctype === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
@@ -1162,10 +1178,10 @@ export function renderArchive() {
               <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-arc-row" data-idx="${i}">
                 <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
                 <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.dtg)}</td>
-                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.tabAffected)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.changeType)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium max-w-[260px] truncate" title="${esc(getTab(r))}">${esc(getTab(r))}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(getType(r))}</td>
                 <td class="py-1.5 pr-2 text-[#8E8E98]">${esc(r.reason)}</td>
-                <td class="py-1.5">${safeLink(r.url)}</td>
+                <td class="py-1.5">${safeLink(getSrc(r))}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -1177,14 +1193,11 @@ export function renderArchive() {
   el.querySelectorAll('.v2-arc-row').forEach(tr => tr.addEventListener('click', () => {
     const r = filtered[Number(tr.dataset.idx)];
     if (!r) return;
-    showDetail(`${r.id} // ${r.tabAffected}`, `${r.dtg} • ${r.changeType}`, `<span class="font-mono text-[10px] text-[#5D7F9E]">${esc(r.changeType)}</span>`, [
-      { label: 'Original Value / State', value: r.original },
-      { label: 'Updated Value / State', value: r.updated },
-      { label: 'Reason for Modification', value: r.reason },
-      { label: 'Previous Assessment', value: r.prevAssessment },
-      { label: 'Updated Assessment', value: r.updatedAssessment },
-      { label: 'Analyst Notes', value: r.notes },
-      { label: 'Supporting Source', value: safeLink(r.url, r.url), isHtml: true },
+    showDetail(`${r.id} // ${getTab(r)}`, `${r.dtg} • ${getType(r)}`, `<span class="font-mono text-[10px] text-[#5D7F9E]">${esc(getType(r))}</span>`, [
+      { label: 'Original Value / State', value: r.before || r.original || '—' },
+      { label: 'Updated Value / State', value: r.after || r.updated || '—' },
+      { label: 'Reason for Modification', value: r.reason || '—' },
+      { label: 'Supporting Source', value: safeLink(getSrc(r), getSrc(r)), isHtml: true },
     ]);
   }));
 }
