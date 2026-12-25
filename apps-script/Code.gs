@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.10 — Read-Only Private Google Apps Script Web App Proxy (22 Tabs)
+ * GTRAX v2.11 — Read-Only Private Google Apps Script Web App Proxy (22 Tabs)
  * Replace PLACEHOLDER values or use Project Settings -> Script Properties.
  */
 const SHEET_ID = '<YOUR_PRIVATE_SHEET_ID>';

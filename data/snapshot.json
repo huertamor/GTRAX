@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "GTRAX v2.3 — Global Defense & Cross-Market Intelligence Tracker",
+    "title": "GTRAX v2.11 — Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
     "snapshotTimestamp": "2026-12-25T15:28:00Z",
-    "tabsRead": 20,
+    "tabsRead": 22,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
       "• US-CERT / ICS-CERT → cisa@messages.cisa.gov (consolidated CISA cybersecurity, KEV, and ICS advisory distribution)."
@@ -14,10 +14,10 @@
       "corePrimes": 12,
       "globalTech": 33,
       "adjacentLayers": 14,
-      "contracts": 12,
-      "powerPlayersUnique": 169,
-      "catalysts": 12,
-      "monitorFeed": 13,
+      "contracts": 14,
+      "powerPlayersUnique": 204,
+      "catalysts": 14,
+      "monitorFeed": 16,
       "sourcesUnique": 246,
       "threats": 23,
       "apts": 20,
@@ -39,11 +39,13 @@
       "scenarios": 9,
       "supplyChain": 28,
       "forecasts": 14,
-      "defenseBudgets": 18,
-      "countryProfiles": 18,
-      "archive": 10
+      "defenseBudgets": 30,
+      "countryProfiles": 35,
+      "archive": 14,
+      "academia": 30,
+      "lobbying": 34
     },
-    "modelVersion": "v2.3",
+    "modelVersion": "v2.11",
     "sheetTabs": [
       "Start Here",
       "Dashboard",
@@ -64,7 +66,9 @@
       "Forecast Audit & Validation",
       "Global Defense Budgets & Procur",
       "Country & Regional Intelligence",
-      "Intelligence Archive & Change H"
+      "Intelligence Archive & Change H",
+      "Academia & Think Tanks",
+      "Lobbying & Influence Groups"
     ],
     "budgetTotalB": 1207.18,
     "disciplineCounts": {
@@ -76,12 +80,12 @@
     "admiraltyCF": 143,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "22T // v2.10 // COP",
-    "lastSyncedDtg": "251335Z DEC 26",
+    "versionBadge": "22T // v2.11 // COP",
+    "lastSyncedDtg": "251526Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 35,
     "defenseBudgetsCount": 30,
-    "archiveCount": 11,
+    "archiveCount": 14,
     "tabCount": 22
   },
   "corePrimes": [
