@@ -1,4 +1,4 @@
-// GTRAX v2.12 — Cookieless, Zero-Bloat Usage Analytics (GoatCounter + Local Diagnostics)
+// GTRAX v2.13 — Cookieless, Zero-Bloat Usage Analytics (GoatCounter + Local Diagnostics)
 // Strictly respects DNT & GPC. Zero cookies, zero IP storage, zero PII, zero 404s when unconfigured.
 
 const LOCAL_STATS_KEY = 'gtrax_usage_local_v1';

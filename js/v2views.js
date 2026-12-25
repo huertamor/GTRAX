@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.12';
+import { state, esc, safeUrl } from './utils.js?v=2.13';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.12 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.13 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -944,7 +944,7 @@ export function renderArchive() {
 }
 
 // =============================================================================
-// GTRAX v2.12 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// GTRAX v2.13 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
 // =============================================================================
 export function renderAcademia() {
   const el = document.getElementById('tab-academia');
@@ -1056,7 +1056,7 @@ export function renderAcademia() {
 }
 
 // =============================================================================
-// GTRAX v2.12 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// GTRAX v2.13 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
 // =============================================================================
 export function renderLobbying() {
   const el = document.getElementById('tab-lobbying');
@@ -1166,4 +1166,211 @@ export function renderLobbying() {
     state.lobbyingCat = e.target.value;
     renderLobbying();
   });
+}
+
+// =============================================================================
+// GTRAX v2.13 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
+// =============================================================================
+export function renderCyber() {
+  const el = document.getElementById('tab-cyber');
+  if (!el || !state.data) return;
+  const blueAll = state.data.cyberBlue || [];
+  const redAll = state.data.cyberRed || [];
+  const whiteAll = state.data.cyberWhite || [];
+  const blackAll = state.data.cyberBlack || [];
+  const total = blueAll.length + redAll.length + whiteAll.length + blackAll.length;
+  const geoTotal = [...blueAll, ...redAll, ...whiteAll].filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').length;
+
+  const hat = state.cyberHat || 'All';
+  const q = (state.cyberSearch || '').toLowerCase().trim();
+  const matchQ = (arr, fields) => arr.filter(r => !q || fields.map(f => r[f] || '').join(' ').toLowerCase().includes(q));
+
+  const blue = (hat === 'All' || hat === 'Blue') ? matchQ(blueAll, ['name', 'ticker', 'hq', 'capabilities', 'revenue', 'metrics', 'defenseExposure']) : [];
+  const red = (hat === 'All' || hat === 'Red') ? matchQ(redAll, ['name', 'type', 'region', 'mandate', 'oversight']) : [];
+  const white = (hat === 'All' || hat === 'White') ? matchQ(whiteAll, ['name', 'type', 'hq', 'scope', 'program']) : [];
+  const black = (hat === 'All' || hat === 'Black') ? matchQ(blackAll, ['name', 'category', 'origin', 'targets', 'crossLink', 'attributionSource', 'status']) : [];
+
+  const hatBtn = (k, lbl, col) => `<button type="button" data-cy-hat="${k}" class="cy-hat-btn px-2.5 py-1 border font-mono text-[10px] uppercase ${hat === k ? `border-[${col}] bg-[#121216] text-[#E8E8EC]` : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>`;
+
+  const blueHtml = blue.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#5D7F9E] border-b border-[#1E1E24] pb-1">Blue Hat — Commercial Defenders &amp; Verified Earnings (${blue.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Vendor</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Ticker / Own.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">HQ</th>
+            <th class="px-2.5 py-2 min-w-[180px]">Capabilities</th>
+            <th class="px-2.5 py-2 min-w-[150px]">Verified Revenue</th>
+            <th class="px-2.5 py-2 min-w-[160px]">ARR / Growth / Margin</th>
+            <th class="px-2.5 py-2 min-w-[160px]">Defense / M&amp;A</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+          </tr></thead>
+          <tbody>${blue.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="cy-blue-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] whitespace-nowrap">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(r.ticker)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.hq)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.capabilities)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#E8E8EC] tabular-nums">${esc(r.revenue || 'Private / Not disclosed')}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.metrics || 'Not disclosed')}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.defenseExposure)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                ${r.lat !== null && r.lon !== null ? `<button type="button" data-cy-map="blue" data-cy-id="${esc(r.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#5D7F9E]">MAP →</button>` : ''}
+                ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+              </td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  const redHtml = red.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#9E3A41] border-b border-[#1E1E24] pb-1">Red Hat — Sovereign Cyber Commands &amp; Authorized Red Teams (${red.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Entity / Command</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Type</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Country / Region</th>
+            <th class="px-2.5 py-2 min-w-[220px]">Public Mandate / Capabilities</th>
+            <th class="px-2.5 py-2 min-w-[140px]">Parent / Oversight</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+          </tr></thead>
+          <tbody>${red.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="cy-red-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E3A41] whitespace-nowrap">${esc(r.type)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.region)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.mandate)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.oversight)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                ${r.lat !== null && r.lon !== null ? `<button type="button" data-cy-map="red" data-cy-id="${esc(r.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#9E3A41]">MAP →</button>` : ''}
+                ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+              </td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  const whiteHtml = white.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#2F7D57] border-b border-[#1E1E24] pb-1">White Hat — CERTs, Governance, Bug-Bounty &amp; Cyber Insurers (${white.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Organization</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Type</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">HQ</th>
+            <th class="px-2.5 py-2 min-w-[220px]">Scope / Role</th>
+            <th class="px-2.5 py-2 min-w-[150px]">Program / Metrics</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+          </tr></thead>
+          <tbody>${white.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="cy-white-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(r.type)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.hq)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.scope)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.program || '—')}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                ${r.lat !== null && r.lon !== null ? `<button type="button" data-cy-map="white" data-cy-id="${esc(r.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#2F7D57]">MAP →</button>` : ''}
+                ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+              </td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  const blackHtml = black.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#9E7A38] border-b border-[#1E1E24] pb-1">Black Hat — Publicly Attributed APTs &amp; RaaS Groups (${black.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Actor / Group</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Category</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Attributed Origin</th>
+            <th class="px-2.5 py-2 min-w-[190px]">Target Sectors / Theaters</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">APT Cross-Link</th>
+            <th class="px-2.5 py-2 min-w-[140px]">Attribution Source</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Conf.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Status</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Src</th>
+          </tr></thead>
+          <tbody>${black.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="cy-black-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] whitespace-nowrap">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.category)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.origin)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.targets)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.crossLink)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.attributionSource)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(r.confidence)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#E8E8EC] whitespace-nowrap">${esc(r.status)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : '—'}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  el.innerHTML = `
+    <div class="space-y-3">
+      <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Cyber Operations &amp; Threat Ecosystem — Tab 23</h2>
+          <p class="text-[10px] font-mono text-[#8E8E98]">Blue Hat Commercial Defenders, Red Hat Commands, White Hat CERTs/Insurers &amp; Black Hat Attributed Actors (No Synthetic Attack Arcs)</p>
+        </div>
+        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${blue.length+red.length+white.length+black.length} / ${total} SHOWN</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 font-mono">
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Total</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${total}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Blue Hat</div><div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${blueAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Red Hat</div><div class="text-base font-semibold text-[#9E3A41] tabular-nums">${redAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">White Hat</div><div class="text-base font-semibold text-[#2F7D57] tabular-nums">${whiteAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Black Hat</div><div class="text-base font-semibold text-[#9E7A38] tabular-nums">${blackAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Geo-Mapped</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${geoTotal}</div></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+        <div class="flex flex-wrap items-center gap-1">
+          ${hatBtn('All', 'All', '#E8E8EC')}
+          ${hatBtn('Blue', 'Blue', '#5D7F9E')}
+          ${hatBtn('Red', 'Red', '#9E3A41')}
+          ${hatBtn('White', 'White', '#2F7D57')}
+          ${hatBtn('Black', 'Black', '#9E7A38')}
+        </div>
+        <input id="cy-search" type="text" value="${esc(state.cyberSearch || '')}" placeholder="Filter vendor, command, CERT, APT, ticker…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+      </div>
+      ${blueHtml}${redHtml}${whiteHtml}${blackHtml}
+    </div>
+  `;
+
+  el.querySelectorAll('.cy-hat-btn').forEach(btn => btn.addEventListener('click', () => {
+    state.cyberHat = btn.dataset.cyHat;
+    renderCyber();
+  }));
+  el.querySelector('#cy-search')?.addEventListener('input', e => {
+    state.cyberSearch = e.target.value;
+    renderCyber();
+    const inp = el.querySelector('#cy-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
+  el.querySelectorAll('[data-cy-map]').forEach(btn => btn.addEventListener('click', () => {
+    if (window.__gtraxFocusCyberOnMap) window.__gtraxFocusCyberOnMap(btn.dataset.cyMap, btn.dataset.cyId);
+  }));
 }
