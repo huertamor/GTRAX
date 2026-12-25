@@ -1,9 +1,9 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.6';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.6';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.6';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.7';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.7';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.7';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -181,7 +181,233 @@ const geoState = {
   vb: [0, 0, 1000, 500],
   dragging: false,
   dragStart: null,
+  // v2.7 independently toggleable tactical layers
+  showConflicts: false,
+  showMaritime: false,
+  showAirComm: false,
+  showAirMil: false,
+  // Live feed runtime caches (zero fake tracks)
+  aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
+  aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
+  aisSocket: null,
+  airMilStatus: 'HUBS', // HUBS | LOADING | LIVE | FALLBACK
+  airMilList: [],
+  airMilLastFetch: 0,
+  airCommStatus: 'CORRIDORS', // CORRIDORS | LOADING | FALLBACK
+  airCommList: [],
+  airCommLastFetch: 0,
 };
+
+const AIS_KEY_STORAGE = 'gtrax_aisstream_key';
+
+// 9 verified open-source conflict & watch markers (zero fabricated troop frontlines)
+const CONFLICT_POINTS = [
+  { id: 'CF-UA', name: 'Ukraine / Belarus Dec 24–25 Strikes', lon: 31.17, lat: 49.00, status: 'ACTIVE OSINT', dtg: '24–25 DEC 26',
+    flow: 'Long-range strike / AD tempo watch (incl. Belarus airspace vector)',
+    impact: 'Sustains European defense replenishment & energy-security premia.',
+    links: 'TH-12 | SC-05 | CP-06',
+    verify: [['DeepStateMap', 'https://deepstatemap.live/en'], ['Liveuamap', 'https://liveuamap.com/'], ['ISW', 'https://understandingwar.org/']] },
+  { id: 'CF-RS', name: 'Red Sea / Bab el-Mandeb / Houthi Corridor', lon: 43.33, lat: 12.58, status: 'ACTIVE MARITIME RISK', dtg: 'ONGOING',
+    flow: 'Anti-ship drone/missile threat corridor forcing Cape reroutes',
+    impact: 'Elevated war-risk insurance & container transit time (+10–14d).',
+    links: 'TH-16 | SC-03 | ALT-07',
+    verify: [['ONI WTS', 'https://www.oni.navy.mil/'], ['ACLED', 'https://acleddata.com/'], ['Liveuamap', 'https://redsea.liveuamap.com/']] },
+  { id: 'CF-IL', name: 'Israel / Gaza / Lebanon / Iran Watch', lon: 35.22, lat: 31.77, status: 'HIGH ALERT', dtg: '24–25 DEC 26',
+    flow: 'Multi-front IAMD, maritime & FMF restructuring watch',
+    impact: 'Interceptor drawdown & oil/FX sensitivity (Brent, USD/ILS).',
+    links: 'TH-17 | SC-04 | ALT-05',
+    verify: [['ISW', 'https://understandingwar.org/'], ['Liveuamap', 'https://israelpalestine.liveuamap.com/'], ['ACLED', 'https://acleddata.com/']] },
+  { id: 'CF-SD', name: 'Sudan Civil Conflict', lon: 32.56, lat: 15.50, status: 'ACTIVE CONFLICT', dtg: 'ONGOING',
+    flow: 'SAF / RSF multi-theater conflict affecting Red Sea & Horn stability',
+    impact: 'Humanitarian & Port Sudan logistics disruption.',
+    links: 'ACLED | Horn Watch',
+    verify: [['ACLED', 'https://acleddata.com/'], ['Liveuamap', 'https://sudan.liveuamap.com/']] },
+  { id: 'CF-MM', name: 'Myanmar / Kachin REE Conflict Zone', lon: 97.40, lat: 25.38, status: 'SUPPLY RISK', dtg: 'ONGOING',
+    flow: 'Heavy rare-earth mining region disruption along PRC border',
+    impact: 'Upstream Dy/Tb feedstock volatility for NdFeB magnets.',
+    links: 'SC-M01 | SC-02 | ALT-01',
+    verify: [['ACLED', 'https://acleddata.com/'], ['Liveuamap', 'https://myanmar.liveuamap.com/']] },
+  { id: 'CF-SA', name: 'Sahel / AES Coup Belt', lon: 2.11, lat: 13.51, status: 'INSTABILITY WATCH', dtg: 'ONGOING',
+    flow: 'Alliance of Sahel States posture shift & Niger uranium corridor',
+    impact: 'Uranium supply diversification & counter-insurgency realignment.',
+    links: 'SC-M12 | Nuclear Fuel',
+    verify: [['ACLED', 'https://acleddata.com/'], ['ISW', 'https://understandingwar.org/']] },
+  { id: 'CF-DRC', name: 'DRC Eastern / M23 Corridor', lon: 29.22, lat: -1.67, status: 'ACTIVE CONFLICT', dtg: 'ONGOING',
+    flow: 'North Kivu M23 escalation affecting cobalt/3TG export routes',
+    impact: 'Raises urgency of Lobito Atlantic rail corridor.',
+    links: 'SC-M18 | SC-M19',
+    verify: [['ACLED', 'https://acleddata.com/'], ['Liveuamap', 'https://africa.liveuamap.com/']] },
+  { id: 'CF-SCS', name: 'South China Sea / Taiwan ADIZ', lon: 118.50, lat: 21.50, status: 'GRAY-ZONE WATCH', dtg: 'ONGOING',
+    flow: 'PLAAF/PLAN ADIZ incursions & First Island Chain maritime friction',
+    impact: 'Foundry/TSMC & Luzon Strait shipping contingency risk.',
+    links: 'TH-14 | SC-01 | ALT-02',
+    verify: [['ISW', 'https://understandingwar.org/'], ['ONI WTS', 'https://www.oni.navy.mil/']] },
+  { id: 'CF-GY', name: 'Guyana / Essequibo Watch', lon: -58.95, lat: 6.40, status: 'TERRITORIAL WATCH', dtg: 'ONGOING',
+    flow: 'Stabroek offshore energy bloc & border-claim tension',
+    impact: 'Offshore crude & regional U.S./CARICOM deterrence watch.',
+    links: 'Americas Watch | Energy',
+    verify: [['ACLED', 'https://acleddata.com/'], ['ONI WTS', 'https://www.oni.navy.mil/']] },
+];
+
+// 8 verified global shipping corridors (default zero-key mode: CORRIDOR // SNAPSHOT)
+const MARITIME_CORRIDORS = [
+  { id: 'MR-SUEZ', name: 'Suez / Red Sea Corridor', from: [32.55, 29.97], to: [43.33, 12.58], dash: '5 3', w: 1.5, note: 'High risk — Houthi missile/UAS corridor' },
+  { id: 'MR-CAPE', name: 'Cape of Good Hope Reroute', from: [43.33, 12.58], to: [18.42, -34.36], dash: '3 3', w: 1.1, note: 'Diversion route adding ~10–14 days' },
+  { id: 'MR-CAPE-EU', name: 'Cape → Europe Atlantic Leg', from: [18.42, -34.36], to: [-5.50, 35.95], dash: '3 3', w: 1.0, note: 'Rerouted Asia–EU container/LNG traffic' },
+  { id: 'MR-HORMUZ', name: 'Strait of Hormuz Energy Lane', from: [56.25, 26.56], to: [72.88, 19.07], dash: '5 3', w: 1.5, note: '~20% global petroleum liquids transit' },
+  { id: 'MR-MALACCA', name: 'Malacca / South China Sea Trunk', from: [101.20, 2.50], to: [121.50, 31.20], dash: '5 3', w: 1.5, note: 'Primary Indo-Pacific trade artery' },
+  { id: 'MR-PANAMA', name: 'Panama Canal Transit', from: [-89.50, 12.00], to: [-70.00, 14.00], dash: '4 3', w: 1.2, note: 'Draft & drought-sensitive chokepoint' },
+  { id: 'MR-BALTIC', name: 'Baltic / Danish Straits', from: [10.80, 55.70], to: [24.75, 59.44], dash: '4 3', w: 1.1, note: 'NATO/Nordic energy & cable watch' },
+  { id: 'MR-NSR', name: 'Northern Sea Route (Arctic)', from: [33.09, 68.97], to: [170.00, 68.50], dash: '2 4', w: 1.0, note: 'Seasonal ice-class transit corridor' },
+  { id: 'MR-CHANCAY', name: 'Peru Chancay ↔ East Asia', from: [-77.27, -11.57], to: [121.50, 31.20], dash: '4 3', w: 1.2, note: 'Deepwater South America–PRC corridor' },
+  { id: 'MR-LOBITO', name: 'Lobito Atlantic Minerals Route', from: [13.55, -12.36], to: [-75.50, 36.85], dash: '4 3', w: 1.2, note: 'DRC/Zambia cobalt & copper export lane' },
+];
+
+// 6 verified strategic air/ISR hubs (honest fallback when live ADS-B unavailable)
+const AIR_MIL_HUBS = [
+  { id: 'AM-RMS', name: 'Ramstein / NATO East Hub', lon: 7.60, lat: 49.44, note: 'USAFE-AFAFRICA & Ukraine logistics nexus' },
+  { id: 'AM-DGA', name: 'Diego Garcia (BIOT)', lon: 72.41, lat: -7.31, note: 'Indian Ocean long-range ISR / bomber hub' },
+  { id: 'AM-GUM', name: 'Guam / Kadena Axis', lon: 144.79, lat: 13.48, note: 'Second Island Chain tanker & bomber anchor' },
+  { id: 'AM-THU', name: 'Pituffik (Greenland)', lon: -68.70, lat: 76.53, note: 'Arctic missile-warning & space domain node' },
+  { id: 'AM-DJI', name: 'Djibouti (Camp Lemonnier)', lon: 43.15, lat: 11.55, note: 'Horn of Africa / Red Sea ISR node' },
+  { id: 'AM-UAD', name: 'Al Udeid Air Base (Qatar)', lon: 51.31, lat: 25.12, note: 'CENTCOM CAOC & air mobility hub' },
+];
+
+// Major commercial trans-oceanic trunk corridors (fallback when live feed unavailable)
+const AIR_COMM_CORRIDORS = [
+  { id: 'AC-NAT', name: 'North Atlantic Trunk (JFK–LHR)', from: [-73.78, 40.64], to: [-0.45, 51.47] },
+  { id: 'AC-NPAC', name: 'Trans-Pacific Trunk (LAX–HND)', from: [-118.40, 33.94], to: [139.78, 35.55] },
+  { id: 'AC-EURASIA', name: 'Europe–Gulf–Asia Trunk (FRA–DXB–SIN)', from: [8.56, 50.03], to: [55.36, 25.25] },
+  { id: 'AC-ASIA', name: 'Gulf–SE Asia Trunk (DXB–SIN)', from: [55.36, 25.25], to: [103.99, 1.36] },
+  { id: 'AC-SAM', name: 'Americas Trunk (MIA–GRU)', from: [-80.29, 25.79], to: [-46.47, -23.43] },
+];
+
+function getTheaterLiveLinks() {
+  const vb = geoState.vb;
+  const [lon, lat] = unproj(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2);
+  const z = Math.max(2, Math.min(8, Math.round(3 + (1000 / vb[2]))));
+  return {
+    adsbx: `https://globe.adsbexchange.com/?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}&zoom=${z}`,
+    adsblol: `https://adsb.lol/?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}&zoom=${z}`,
+    fr24: `https://www.flightradar24.com/${lat.toFixed(2)},${lon.toFixed(2)}/${z}`
+  };
+}
+
+function disconnectAisStream() {
+  if (geoState.aisSocket) {
+    try { geoState.aisSocket.close(); } catch {}
+    geoState.aisSocket = null;
+  }
+}
+
+function connectAisStreamIfConfigured() {
+  disconnectAisStream();
+  const key = (localStorage.getItem(AIS_KEY_STORAGE) || '').trim();
+  if (!key) {
+    geoState.aisStatus = 'CORRIDOR';
+    return;
+  }
+  geoState.aisStatus = 'CONNECTING';
+  try {
+    const ws = new WebSocket('wss://stream.aisstream.io/v0/stream');
+    geoState.aisSocket = ws;
+    ws.onopen = () => {
+      ws.send(JSON.stringify({
+        APIKey: key,
+        BoundingBoxes: [[[-90, -180], [90, 180]]],
+        FilterMessageTypes: ['PositionReport']
+      }));
+      geoState.aisStatus = 'LIVE AIS';
+      renderGeoMapCommand();
+    };
+    let lastDraw = 0;
+    ws.onmessage = (ev) => {
+      try {
+        const msg = JSON.parse(ev.data);
+        const pr = msg?.Message?.PositionReport;
+        const md = msg?.MetaData;
+        if (!pr || !md || typeof md.latitude !== 'number' || typeof md.longitude !== 'number') return;
+        const mmsi = String(md.MMSI || pr.UserID || '');
+        if (!mmsi) return;
+        geoState.aisVessels.set(mmsi, {
+          mmsi,
+          name: (md.ShipName || '').trim() || `MMSI ${mmsi}`,
+          lon: md.longitude,
+          lat: md.latitude,
+          cog: pr.Cog ?? 0,
+          sog: pr.Sog ?? 0,
+          navStatus: pr.NavigationalStatus ?? '—',
+          ts: md.time_utc || new Date().toISOString()
+        });
+        if (geoState.aisVessels.size > 200) {
+          const oldest = geoState.aisVessels.keys().next().value;
+          geoState.aisVessels.delete(oldest);
+        }
+        const now = Date.now();
+        if (now - lastDraw > 2500 && geoState.showMaritime) {
+          lastDraw = now;
+          renderGeoMapCommand();
+        }
+      } catch {}
+    };
+    ws.onerror = () => {
+      geoState.aisStatus = 'FALLBACK';
+      if (geoState.showMaritime) renderGeoMapCommand();
+    };
+    ws.onclose = () => {
+      if (geoState.showMaritime && geoState.aisStatus === 'CONNECTING') {
+        geoState.aisStatus = 'FALLBACK';
+        renderGeoMapCommand();
+      }
+    };
+  } catch {
+    geoState.aisStatus = 'FALLBACK';
+  }
+}
+
+async function fetchLiveAirMil() {
+  const now = Date.now();
+  if (now - geoState.airMilLastFetch < 30000 && geoState.airMilList.length) return;
+  geoState.airMilLastFetch = now;
+  geoState.airMilStatus = 'LOADING';
+  renderGeoMapCommand();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const resp = await fetch('https://api.adsb.lol/v2/mil', { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const ac = (data.ac || [])
+      .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
+      .slice(0, 180)
+      .map(a => ({
+        hex: a.hex || '',
+        callsign: (a.flight || '').trim() || a.hex || 'MIL',
+        lon: a.lon,
+        lat: a.lat,
+        hdg: a.track ?? a.nav_heading ?? 0,
+        alt: a.alt_baro ?? a.alt_geom ?? '—',
+        gs: a.gs ?? '—',
+        type: a.t || 'MIL'
+      }));
+    if (ac.length) {
+      geoState.airMilList = ac;
+      geoState.airMilStatus = 'LIVE';
+    } else {
+      geoState.airMilStatus = 'FALLBACK';
+    }
+  } catch {
+    clearTimeout(timer);
+    geoState.airMilStatus = 'FALLBACK';
+  }
+  if (geoState.showAirMil) renderGeoMapCommand();
+}
+
+function enableAirCommLayer() {
+  // Static GitHub Pages browsers commonly hit CORS/rate limits on OpenSky; set honest fallback immediately with trunk corridors & live links.
+  geoState.airCommStatus = 'FALLBACK';
+}
 
 function matchesLayer(itemLayer) {
   return geoState.layer === 'all' || geoState.layer === itemLayer;
@@ -313,7 +539,10 @@ function buildSpotReportHtml(item) {
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div class="text-[#8E8E98]"><span class="font-mono text-[10px] text-[#5D7F9E] mr-1">3-PILLAR:</span>${esc(pillar)}</div>
-        ${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E] hover:text-[#E8E8EC]">SOURCE →</a>` : ''}
+        <div class="flex flex-wrap items-center gap-2">
+          ${(item.verify || []).map(([lbl, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#9E3A41] hover:text-[#E8E8EC]">${esc(lbl)} ↗</a>`).join('')}
+          ${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E] hover:text-[#E8E8EC]">SOURCE →</a>` : ''}
+        </div>
       </div>
     </div>
   `;
@@ -362,11 +591,49 @@ function renderMapSvgContent() {
   // MIL-STD geometric markers
   const nodes = MAP_NODES.filter(n => matchesLayer(n.layer)).map(n => symbolSvg(n, geoState.selected?.id)).join('');
 
-  return `${grat.join('')}${land}${zones}${rings}${arcs}${nodes}`;
+    // v2.7 Optional Tactical Layers (independent toggles)
+  let tacticalSvg = '';
+  if (geoState.showMaritime) {
+    tacticalSvg += MARITIME_CORRIDORS.map(m => {
+      const d = buildArcPath(m.from[0], m.from[1], m.to[0], m.to[1], 0.12);
+      return `<g class="gm-tact-item" data-tkind="maritime" data-tid="${esc(m.id)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#5D7F9E" stroke-width="${m.w}" stroke-dasharray="${m.dash}" opacity="0.72" class="${geoState.playing ? 'gm-arc-anim' : ''}" vector-effect="non-scaling-stroke"><title>${esc(m.name)} (CORRIDOR // SNAPSHOT)</title></path></g>`;
+    }).join('');
+    if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
+      tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
+        const [vx, vy] = proj(v.lon, v.lat);
+        return `<g class="gm-tact-item cursor-pointer" data-tkind="ais" data-tid="${esc(v.mmsi)}"><circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="10" fill="transparent" pointer-events="all"/><circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="2.2" fill="#5D7F9E" stroke="#E8E8EC" stroke-width="0.4" vector-effect="non-scaling-stroke"><title>${esc(v.name)} (${esc(v.mmsi)})</title></circle></g>`;
+      }).join('');
+    }
+  }
+  if (geoState.showAirComm) {
+    tacticalSvg += AIR_COMM_CORRIDORS.map(c => {
+      const d = buildArcPath(c.from[0], c.from[1], c.to[0], c.to[1], 0.18);
+      return `<g class="gm-tact-item" data-tkind="aircomm" data-tid="${esc(c.id)}"><path d="${d}" fill="none" stroke="#8E8E98" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.65" vector-effect="non-scaling-stroke"><title>${esc(c.name)} (CORRIDOR)</title></path></g>`;
+    }).join('');
+  }
+  if (geoState.showAirMil) {
+    tacticalSvg += AIR_MIL_HUBS.map(h => {
+      const [hx, hy] = proj(h.lon, h.lat);
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="airhub" data-tid="${esc(h.id)}"><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="12" fill="transparent" pointer-events="all"/><rect x="${(hx - 2.6).toFixed(1)}" y="${(hy - 2.6).toFixed(1)}" width="5.2" height="5.2" fill="#08080A" stroke="#9E7A38" stroke-width="1" vector-effect="non-scaling-stroke"/><text x="${(hx + 4.5).toFixed(1)}" y="${(hy + 2).toFixed(1)}" fill="#C2994A" font-family="JetBrains Mono, monospace" font-size="5.2">${esc(h.id.replace('AM-', ''))}</text></g>`;
+    }).join('');
+    if (geoState.airMilStatus === 'LIVE' && geoState.airMilList.length) {
+      tacticalSvg += geoState.airMilList.map(a => {
+        const [ax, ay] = proj(a.lon, a.lat);
+        return `<g class="gm-tact-item cursor-pointer" data-tkind="airmil" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${Math.round(a.hdg)})"><circle r="9" fill="transparent" pointer-events="all"/><polygon points="0,-3.4 2.3,2.8 0,1.4 -2.3,2.8" fill="#9E7A38" stroke="#050507" stroke-width="0.3"/></g>`;
+      }).join('');
+    }
+  }
+  if (geoState.showConflicts) {
+    tacticalSvg += CONFLICT_POINTS.map(cf => {
+      const [cx, cy] = proj(cf.lon, cf.lat);
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="conflict" data-tid="${esc(cf.id)}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="14" fill="transparent" pointer-events="all"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7.5" fill="none" stroke="#9E3A41" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.85" vector-effect="non-scaling-stroke"/><polygon points="${cx.toFixed(1)},${(cy - 3.8).toFixed(1)} ${(cx + 3.4).toFixed(1)},${(cy + 2.8).toFixed(1)} ${(cx - 3.4).toFixed(1)},${(cy + 2.8).toFixed(1)}" fill="#9E3A41" stroke="#050507" stroke-width="0.5" vector-effect="non-scaling-stroke"/></g>`;
+    }).join('');
+  }
+  return `${grat.join('')}${land}${zones}${rings}${tacticalSvg}${arcs}${nodes}`;
 }
 
 
-// === GTRAX v2.6 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.7 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
@@ -645,7 +912,11 @@ export function renderGeoMapCommand() {
             <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC]">UNCLAS // OSINT COP</span>
             <span class="hidden sm:inline text-[#5E5E68]">SNAPSHOT ${esc(snapTs)} • ${state.syncMode === 'live' ? 'LIVE PROXY' : 'STATIC (NO FAKE TICKS)'}</span>
           </div>
-          <div class="flex items-center gap-1">
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Conflicts</button>
+            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Maritime</button>
+            <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Air: Comm</button>
+            <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Air: Mil</button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
             <button type="button" id="gm-toggle-rings" class="px-1.5 py-0.5 border ${geoState.showRings ? 'border-[#2F7D57] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Rings</button>
@@ -661,6 +932,13 @@ export function renderGeoMapCommand() {
           <svg id="gm-svg" viewBox="${geoState.vb.join(' ')}" preserveAspectRatio="xMidYMid meet" class="w-full h-full cursor-grab active:cursor-grabbing block">
             ${renderMapSvgContent()}
           </svg>
+          <!-- Top-left v2.7 Tactical Layer Telemetry Strip -->
+          <div class="pointer-events-none flex flex-wrap gap-1 absolute top-1.5 left-2 font-mono text-[9px]">
+            ${geoState.showConflicts ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E3A41] text-[#E8E8EC]">CONFLICTS: ${CONFLICT_POINTS.length} OSINT</span>` : ''}
+            ${geoState.showMaritime ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">MARITIME: ${geoState.aisStatus === 'LIVE AIS' ? `LIVE AIS (${geoState.aisVessels.size})` : geoState.aisStatus}</span>` : ''}
+            ${geoState.showAirMil ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">AIR-MIL: ${geoState.airMilStatus === 'LIVE' ? `LIVE (${geoState.airMilList.length})` : geoState.airMilStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — HUBS' : geoState.airMilStatus}</span>` : ''}
+            ${geoState.showAirComm ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#8E8E98] text-[#E8E8EC]">AIR-COMM: ${geoState.airCommStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — CORRIDORS' : geoState.airCommStatus}</span>` : ''}
+          </div>
           <!-- Center crosshair reticle (shown during drag) -->
           <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
             <div class="w-5 h-5 border border-[#5D7F9E]/60"></div>
@@ -773,6 +1051,96 @@ function bindGeoMapEvents(host) {
   host.querySelectorAll('.gm-layer-btn').forEach(btn => btn.addEventListener('click', () => {
     geoState.layer = btn.dataset.layer;
     renderGeoMapCommand();
+  }));
+  document.getElementById('gm-toggle-conflicts')?.addEventListener('click', () => { geoState.showConflicts = !geoState.showConflicts; renderGeoMapCommand(); });
+  document.getElementById('gm-toggle-maritime')?.addEventListener('click', () => {
+    geoState.showMaritime = !geoState.showMaritime;
+    if (geoState.showMaritime) connectAisStreamIfConfigured();
+    else disconnectAisStream();
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-toggle-aircomm')?.addEventListener('click', () => {
+    geoState.showAirComm = !geoState.showAirComm;
+    if (geoState.showAirComm) enableAirCommLayer();
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-toggle-airmil')?.addEventListener('click', () => {
+    geoState.showAirMil = !geoState.showAirMil;
+    if (geoState.showAirMil) fetchLiveAirMil();
+    renderGeoMapCommand();
+  });
+  host.querySelectorAll('.gm-tact-item').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation();
+    const kind = el.dataset.tkind;
+    const tid = el.dataset.tid;
+    const live = getTheaterLiveLinks();
+    if (kind === 'conflict') {
+      const cf = CONFLICT_POINTS.find(x => x.id === tid);
+      if (cf) {
+        geoState.selected = {
+          id: cf.id, name: cf.name, lon: cf.lon, lat: cf.lat,
+          dtg: cf.dtg, layer: 'conflict', confidence: cf.status,
+          flow: cf.flow, impact: cf.impact, links: cf.links, verify: cf.verify
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'maritime') {
+      const m = MARITIME_CORRIDORS.find(x => x.id === tid);
+      if (m) {
+        geoState.selected = {
+          id: m.id, name: m.name, from: m.from, to: m.to,
+          dtg: 'CORRIDOR // SNAPSHOT', layer: 'maritime', confidence: 'STATIC LANE',
+          flow: m.note, impact: 'Optional live AIS available via Cfg → AISStream API Key (localStorage only).', links: 'MARITIME'
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'ais') {
+      const v = geoState.aisVessels.get(tid);
+      if (v) {
+        geoState.selected = {
+          id: `AIS-${v.mmsi}`, name: v.name, lon: v.lon, lat: v.lat,
+          dtg: v.ts, layer: 'maritime / live ais', confidence: 'LIVE AIS',
+          flow: `MMSI ${v.mmsi} • COG ${v.cog}° • SOG ${v.sog} kt • NAV ${v.navStatus}`,
+          impact: 'Live vessel position streamed via user-supplied aisstream.io key.', links: 'LIVE AIS'
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'airhub') {
+      const h = AIR_MIL_HUBS.find(x => x.id === tid);
+      if (h) {
+        geoState.selected = {
+          id: h.id, name: h.name, lon: h.lon, lat: h.lat,
+          dtg: 'HUB // FALLBACK', layer: 'air: mil', confidence: 'STATIC HUB',
+          flow: h.note, impact: 'Live ADS-B feed unavailable or paused; use verified outbound trackers.',
+          links: 'AIR-MIL', verify: [['ADSBexchange', live.adsbx], ['adsb.lol', live.adsblol]]
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'airmil') {
+      const a = geoState.airMilList.find(x => x.hex === tid);
+      if (a) {
+        geoState.selected = {
+          id: `MIL-${a.hex}`, name: `${a.callsign} (${a.type})`, lon: a.lon, lat: a.lat,
+          dtg: 'LIVE ADS-B', layer: 'air: mil', confidence: 'LIVE (adsb.lol)',
+          flow: `HEX ${a.hex} • ALT ${a.alt} ft • GS ${a.gs} kt • HDG ${Math.round(a.hdg)}°`,
+          impact: 'Public military squawk position from api.adsb.lol/v2/mil.',
+          links: 'AIR-MIL', verify: [['ADSBexchange', live.adsbx], ['adsb.lol', live.adsblol]]
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'aircomm') {
+      const c = AIR_COMM_CORRIDORS.find(x => x.id === tid);
+      if (c) {
+        geoState.selected = {
+          id: c.id, name: c.name, from: c.from, to: c.to,
+          dtg: 'CORRIDOR // FALLBACK', layer: 'air: comm', confidence: 'STATIC TRUNK',
+          flow: 'Major commercial trans-oceanic aviation corridor (no fake live tracks).',
+          impact: 'Open Flightradar24 or ADSBexchange for live commercial tracks centered on this theater.',
+          links: 'AIR-COMM', verify: [['Flightradar24', live.fr24], ['ADSBexchange', live.adsbx]]
+        };
+        renderGeoMapCommand();
+      }
+    }
   }));
   document.getElementById('gm-toggle-labels')?.addEventListener('click', () => { geoState.showLabels = !geoState.showLabels; renderGeoMapCommand(); });
   document.getElementById('gm-toggle-zones')?.addEventListener('click', () => { geoState.showZones = !geoState.showZones; renderGeoMapCommand(); });

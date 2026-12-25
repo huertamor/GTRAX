@@ -213,7 +213,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 
 /* =========================================================================
- * GTRAX v2.6 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
+ * GTRAX v2.7 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
  * Desktop (>768px) layout remains completely untouched.
  * ========================================================================= */
 #mobile-nav-wrap { display: none; }
@@ -243,6 +243,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   /* Comfortable tap targets for map & HUD controls */
   .gm-theater-btn,
   .gm-layer-btn,
+  .gm-tact-btn,
   .gm-scrub-btn,
   #gm-zoom-in,
   #gm-zoom-out,
@@ -357,3 +358,6 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 @media (pointer: coarse) {
   .gm-node, .gm-arc { cursor: pointer; }
 }
+
+/* GTRAX v2.7 — Tactical Layer Toggle Styling (austere flat obsidian) */
+.gm-tact-btn { font-family: 'JetBrains Mono', ui-monospace, monospace; }

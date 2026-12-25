@@ -3,15 +3,15 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.6';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.6';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.6';
-import { renderCatalysts } from './calendar.js?v=2.6';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive } from './v2views.js?v=2.6';
+} from './utils.js?v=2.7';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.7';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.7';
+import { renderCatalysts } from './calendar.js?v=2.7';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive } from './v2views.js?v=2.7';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.6';
+} from './renderers.js?v=2.7';
 
 function switchTab(tabId) {
   state.activeTab = tabId;
@@ -161,7 +161,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.6', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.7', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -178,7 +178,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.6', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -207,3 +207,20 @@ async function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
+
+// GTRAX v2.7 — Persist optional AISStream WebSocket API key strictly in localStorage
+(function wireAisKeyStorage() {
+  const KEY = 'gtrax_aisstream_key';
+  const load = () => {
+    const inp = document.getElementById('aisstream-key-input');
+    if (inp) inp.value = localStorage.getItem(KEY) || '';
+  };
+  document.getElementById('btn-sync-settings')?.addEventListener('click', load);
+  document.getElementById('btn-save-sync')?.addEventListener('click', () => {
+    const inp = document.getElementById('aisstream-key-input');
+    if (!inp) return;
+    const val = inp.value.trim();
+    if (val) localStorage.setItem(KEY, val);
+    else localStorage.removeItem(KEY);
+  });
+})();
