@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.18';
+import { state, esc, safeUrl } from './utils.js?v=2.20';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.18 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.19 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -481,87 +481,221 @@ export function buildUnifiedHubBannerHtml(d) {
   `;
 }
 
-// 4. NEW TAB: STRATEGIC SCENARIOS (SC-01..SC-09)
+// 4. INTERACTIVE TAB: STRATEGIC SCENARIO WORKBENCH (SC-01..SC-22)
+function _scSevPill(label, sevNum) {
+  const n = Number(sevNum) || 0;
+  const txt = esc(label || (n >= 5 ? 'Critical' : n === 4 ? 'Severe' : n === 3 ? 'High' : 'Elevated'));
+  if (n >= 5) return `<span class="sc-badge sc-sev-crit">${txt}</span>`;
+  if (n === 4) return `<span class="sc-badge sc-sev-sev">${txt}</span>`;
+  if (n === 3) return `<span class="sc-badge sc-sev-high">${txt}</span>`;
+  return `<span class="sc-badge sc-sev-elev">${txt}</span>`;
+}
+
+function _scStatusPill(status) {
+  const st = (status || '').toLowerCase();
+  const cls = st.includes('escalat') ? 'sc-st-esc' : st.includes('active') ? 'sc-st-act' : st.includes('elevat') ? 'sc-st-elev' : 'sc-st-mon';
+  return `<span class="sc-badge ${cls}">${esc(status || 'Monitoring')}</span>`;
+}
+
+function _scLensScore(r, lens) {
+  const l = (lens || 'all').toLowerCase();
+  if (l === 'all') return { rank: 0, match: 'neutral' };
+  const pl = (r.primaryLens || '').toLowerCase();
+  if (pl === l) return { rank: 0, match: 'primary' };
+  if (pl.includes('cross')) return { rank: 1, match: 'cross' };
+  return { rank: 2, match: 'dim' };
+}
+
+function _scTheaterBucket(region) {
+  const r = (region || '').toLowerCase();
+  if (/taiwan|china|indo-pacific|south china|korea|dprk/.test(r)) return 'Indo-Pacific';
+  if (/iran|israel|levant|red sea|hormuz|gulf|lebanon|syria/.test(r)) return 'Middle East / Red Sea';
+  if (/russia|ukraine|nato|europe|baltic|arctic|greenland/.test(r)) return 'Europe / Arctic';
+  if (/india|pakistan|south asia|kashmir/.test(r)) return 'South Asia';
+  if (/panama|latam|americas|central|south america/.test(r)) return 'Americas';
+  if (/orbital|space/.test(r)) return 'Space / Orbital';
+  return 'Global / Cross-Theater';
+}
+
 export function renderScenarios() {
   const el = document.getElementById('tab-scenarios');
   if (!el || !state.data) return;
   const rows = state.data.scenarios || [];
-  const q = (state.v2ScSearch || '').toLowerCase();
-  const minSev = state.v2ScMinSev || 'all';
-  const filtered = rows.filter(r => {
-    if (minSev === 'crit' && Number(r.severity) < 4) return false;
-    if (!q) return true;
-    return [r.id, r.title, r.region, r.linkedVectors, r.tickers, r.triggers].join(' ').toLowerCase().includes(q);
-  });
+  const q = (state.v2ScSearch || '').trim().toLowerCase();
+  const hz = state.v2ScHorizon || 'all';
+  const sev = state.v2ScMinSev || 'all';
+  const theater = state.v2ScTheater || 'all';
+  const activeLens = (state.lens || state.activeLens || 'all').toLowerCase();
+
+  const theaters = [...new Set(rows.map(r => _scTheaterBucket(r.region)))].sort();
+
+  const critSevCount = rows.filter(r => Number(r.severity) >= 4).length;
   const avgProb = rows.length ? rows.reduce((a, b) => a + (Number(b.probability) || 0), 0) / rows.length : 0;
+  const activeWatchCount = rows.filter(r => String(r.status || '').toLowerCase() === 'active watch').length;
+  const hz030 = rows.filter(r => String(r.horizon || '').toUpperCase() === '0-30D').length;
+  const hz16m = rows.filter(r => String(r.horizon || '').toUpperCase() === '1-6M').length;
+  const hz624 = rows.filter(r => String(r.horizon || '').toUpperCase() === '6-24M').length;
+
+  const filtered = rows
+    .filter(r => {
+      if (hz !== 'all' && String(r.horizon || '').toUpperCase() !== hz.toUpperCase()) return false;
+      if (sev === 'crit' && Number(r.severity) < 5) return false;
+      if (sev === 'crit_sev' && Number(r.severity) < 4) return false;
+      if (sev === 'high' && String(r.severityLabel || '').toLowerCase() !== 'high') return false;
+      if (sev === 'elev' && String(r.severityLabel || '').toLowerCase() !== 'elevated') return false;
+      if (theater !== 'all' && _scTheaterBucket(r.region) !== theater) return false;
+      if (!q) return true;
+      return [
+        r.id, r.title, r.region, r.linkedVectors, r.severityLabel,
+        r.status, r.primaryLens, r.tickers, r.deescalation, r.baseline,
+        r.escalation, r.newsTerms, r.hubRefs, r.horizon
+      ].join(' ').toLowerCase().includes(q);
+    })
+    .map(r => ({ r, ls: _scLensScore(r, activeLens) }))
+    .sort((a, b) => {
+      if (a.ls.rank !== b.ls.rank) return a.ls.rank - b.ls.rank;
+      if (Number(b.r.severity) !== Number(a.r.severity)) return Number(b.r.severity) - Number(a.r.severity);
+      return (Number(b.r.probability) || 0) - (Number(a.r.probability) || 0);
+    });
+
+  const lensLabel = activeLens === 'all' ? 'ALL LENSES' : `LENS: ${activeLens.toUpperCase()}`;
 
   el.innerHTML = `
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Total Scenarios</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Severe / Critical (≥4)</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${rows.filter(r => Number(r.severity) >= 4).length}</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Avg Probability</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${pct(avgProb)}</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Active Watch (≥40%)</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${rows.filter(r => Number(r.probability) >= 0.4).length}</div></div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Total</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Critical / Severe</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${critSevCount}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Avg Prob.</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${(avgProb * 100).toFixed(1)}%</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Active Watch</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${activeWatchCount}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">0-30D</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${hz030}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">1-6M</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${hz16m}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">6-24M</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${hz624}</div></div>
     </div>
-    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Scenario Modeling (SC-01–SC-09)</h2>
-        <div class="flex items-center gap-2">
-          <input id="v2-sc-search" type="search" value="${esc(state.v2ScSearch || '')}" placeholder="Filter scenarios, tickers..." class="px-2 py-1 text-xs font-mono w-52" />
-          <select id="v2-sc-sev" class="px-2 py-1 text-xs font-mono">
-            <option value="all" ${minSev === 'all' ? 'selected' : ''}>All Severities</option>
-            <option value="crit" ${minSev === 'crit' ? 'selected' : ''}>Severity ≥ 4</option>
-          </select>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Scenario Workbench (SC-01–SC-22)</h2>
+          <span class="px-1.5 py-0.5 text-[9px] font-mono uppercase border border-[#2A2A34] bg-[#08080A] text-[#8E8E98]">${esc(lensLabel)}</span>
+          <span class="text-[10px] font-mono text-[#5E5E68]">Showing ${filtered.length} / ${rows.length}</span>
         </div>
+        <div class="text-[10px] font-mono text-[#5E5E68]">Unclassified OSINT estimates • Not deterministic forecasts</div>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead>
-            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
-              <th class="py-1.5 pr-2">ID</th>
-              <th class="py-1.5 pr-2">Scenario</th>
-              <th class="py-1.5 pr-2">Region / Bloc</th>
-              <th class="py-1.5 pr-2">Vectors</th>
-              <th class="py-1.5 pr-2 text-right">Prob</th>
-              <th class="py-1.5 pr-2 text-center">Sev</th>
-              <th class="py-1.5 pr-2">Horizon</th>
-              <th class="py-1.5 pr-2">Exposed Tickers</th>
-              <th class="py-1.5">DTG</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${filtered.map((r, i) => `
-              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-sc-row" data-idx="${i}">
-                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
-                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium">${esc(r.title)}</td>
-                <td class="py-1.5 pr-2 text-[#8E8E98] whitespace-nowrap">${esc(r.region)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.linkedVectors)}</td>
-                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#E8E8EC]">${pct(r.probability, 0)}</td>
-                <td class="py-1.5 pr-2 text-center">${sevBadge(r.severity)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.horizon)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] max-w-[180px] truncate">${esc(r.tickers)}</td>
-                <td class="py-1.5 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.lastDtg)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="v2-sc-search" type="search" value="${esc(state.v2ScSearch || '')}" placeholder="Search SC-ID, title, tickers, TH-*, paths..." class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+        <div class="flex items-center gap-1 flex-wrap" id="v2-sc-hz-pills">
+          ${[['all', `All (${rows.length})`], ['0-30D', `0-30D (${hz030})`], ['1-6M', `1-6M (${hz16m})`], ['6-24M', `6-24M (${hz624})`]].map(([val, lbl]) => `
+            <button type="button" class="sc-hz-pill ${hz === val ? 'active' : ''}" data-hz="${val}">${lbl}</button>
+          `).join('')}
+        </div>
+        <select id="v2-sc-sev" class="px-2 py-1.5 text-xs font-mono">
+          <option value="all" ${sev === 'all' ? 'selected' : ''}>All Severities</option>
+          <option value="crit" ${sev === 'crit' ? 'selected' : ''}>Critical Only</option>
+          <option value="crit_sev" ${sev === 'crit_sev' ? 'selected' : ''}>Critical / Severe</option>
+          <option value="high" ${sev === 'high' ? 'selected' : ''}>High</option>
+          <option value="elev" ${sev === 'elev' ? 'selected' : ''}>Elevated</option>
+        </select>
+        <select id="v2-sc-theater" class="px-2 py-1.5 text-xs font-mono">
+          <option value="all" ${theater === 'all' ? 'selected' : ''}>All Theaters</option>
+          ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
       </div>
+    </div>
+
+    <div class="sc-grid">
+      ${filtered.length ? filtered.map(({ r, ls }) => {
+        const probPct = `${Math.round((Number(r.probability) || 0) * 100)}%`;
+        const lensCls = ls.match === 'primary' ? 'sc-lens-match' : ls.match === 'dim' ? 'sc-lens-dim' : '';
+        const trendCls = r.trend === '↑' ? 'text-[#9E3A41]' : r.trend === '↓' ? 'text-[#3F8060]' : 'text-[#8E8E98]';
+        const tickerSplit = String(r.tickers || '').split('|');
+        const tickerPart = (tickerSplit[0] || '').trim();
+        const bottleneckPart = (tickerSplit[1] || '').trim();
+        const hasCoords = typeof r.lat === 'number' && typeof r.lon === 'number';
+        const xHref = safeUrl(r.xUrl);
+        const bskyHref = safeUrl(r.bskyUrl);
+        const newsQuery = (r.newsTerms || r.title || '').split(',')[0].trim();
+        const newsHref = safeUrl(`https://news.google.com/search?q=${encodeURIComponent(newsQuery || r.title)}&hl=en-US&gl=US&ceid=US:en`);
+        const hubTags = String(r.hubRefs || '').split(',').map(x => x.trim()).filter(Boolean);
+        return `
+          <article class="sc-card ${lensCls}" data-sc-id="${esc(r.id)}" data-lens="${esc(r.primaryLens || 'Cross-Lens')}">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#1E1E24]">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="font-mono text-[11px] font-semibold text-[#5D7F9E]">${esc(r.id)}</span>
+                  ${_scSevPill(r.severityLabel, r.severity)}
+                  ${_scStatusPill(r.status)}
+                  <span class="sc-badge sc-meta-tag">${esc(r.horizon || '—')}</span>
+                  <span class="sc-badge sc-meta-tag">ADM ${esc(r.confidence || '—')}</span>
+                  <span class="sc-badge sc-lens-tag">${esc(r.primaryLens || 'Cross-Lens')}</span>
+                </div>
+                <h3 class="text-[13px] font-semibold text-[#E8E8EC] leading-snug">${esc(r.title)}</h3>
+                <div class="text-[10px] font-mono text-[#8E8E98] mt-0.5">${esc(r.region)}</div>
+              </div>
+            </div>
+
+            <div class="sc-prob-strip">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[9px] font-mono uppercase text-[#8E8E98]">GTRAX Prob</span>
+                <span class="font-mono tabular-nums text-sm font-semibold text-[#E8E8EC]">${probPct}</span>
+                <span class="font-mono text-xs ${trendCls}" title="Trend">${esc(r.trend || '→')}</span>
+              </div>
+              <div class="text-[10px] font-mono text-[#8E8E98] truncate">
+                Odds Anchor: <span class="text-[#9E7A38]">${esc(r.marketOdds || 'No liquid market / Unverified')}</span>
+              </div>
+            </div>
+
+            <div class="sc-branches">
+              <div class="sc-branch-band sc-branch-deesc">
+                <span class="sc-branch-lbl">De-escalation</span>
+                <span class="sc-branch-txt">${esc(r.deescalation || '—')}</span>
+              </div>
+              <div class="sc-branch-band sc-branch-base">
+                <span class="sc-branch-lbl">Baseline</span>
+                <span class="sc-branch-txt">${esc(r.baseline || '—')}</span>
+              </div>
+              <div class="sc-branch-band sc-branch-esc">
+                <span class="sc-branch-lbl">Escalation</span>
+                <span class="sc-branch-txt">${esc(r.escalation || '—')}</span>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-2 border-t border-[#1E1E24]">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[10px] font-mono">
+                <span class="text-[#8E8E98]">Tickers: <span class="text-[#E8E8EC]">${esc(tickerPart || '—')}</span></span>
+                ${bottleneckPart ? `<span class="text-[#8E8E98]">Bottlenecks: <span class="text-[#9E7A38]">${esc(bottleneckPart)}</span></span>` : ''}
+              </div>
+              <div class="text-[10px] font-mono text-[#5E5E68]">
+                Threats: <span class="text-[#8E8E98]">${esc(r.linkedVectors || '—')}</span>
+                ${hasCoords ? ` • <span class="tabular-nums">${r.lat.toFixed(2)}, ${r.lon.toFixed(2)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1E1E24]">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${hasCoords ? `<button type="button" class="sc-action-btn sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : ''}
+                ${xHref ? `<a href="${esc(xHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">X.COM ↗</a>` : ''}
+                ${bskyHref ? `<a href="${esc(bskyHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">BLUESKY ↗</a>` : ''}
+                ${newsHref ? `<a href="${esc(newsHref)}" target="_blank" rel="noopener noreferrer" class="sc-action-btn">NEWS ↗</a>` : ''}
+              </div>
+              <div class="flex items-center gap-1 flex-wrap">
+                ${hubTags.map(tag => `<span class="sc-hub-tag">${esc(tag)}</span>`).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') : `<div class="bg-[#0D0D10] border border-[#1E1E24] p-6 text-center text-xs font-mono text-[#8E8E98]">No scenarios match the current filters.</div>`}
     </div>
   `;
+
   document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-sev')?.addEventListener('change', e => { state.v2ScMinSev = e.target.value; renderScenarios(); });
-  el.querySelectorAll('.v2-sc-row').forEach(tr => tr.addEventListener('click', () => {
-    const r = filtered[Number(tr.dataset.idx)];
-    if (!r) return;
-    showDetail(`${r.id} // ${r.title}`, `${r.region} • ${r.horizon}`, sevBadge(r.severity), [
-      { label: 'Probability & Confidence', value: `${pct(r.probability)} • ${r.confidence} • DTG: ${r.lastDtg}` },
-      { label: 'Trigger Conditions', value: r.triggers },
-      { label: 'Leading Indicators', value: r.leadingIndicators },
-      { label: 'Economic Transmission Mechanism', value: r.transmission },
-      { label: 'Exposed Companies / Tickers', value: r.tickers },
-      { label: 'Affected Industries', value: r.industries },
-      { label: 'Alternative Outcomes', value: r.alternatives },
-      { label: 'De-escalation Conditions', value: r.deescalation },
-    ]);
+  document.getElementById('v2-sc-theater')?.addEventListener('change', e => { state.v2ScTheater = e.target.value; renderScenarios(); });
+  el.querySelectorAll('.sc-hz-pill').forEach(btn => btn.addEventListener('click', () => {
+    state.v2ScHorizon = btn.dataset.hz || 'all';
+    renderScenarios();
+  }));
+  el.querySelectorAll('.sc-map-btn').forEach(btn => btn.addEventListener('click', () => {
+    if (window.__gtraxFocusScenarioOnMap) window.__gtraxFocusScenarioOnMap(btn.dataset.scMap);
   }));
 }
 
@@ -817,15 +951,15 @@ export function renderCountries() {
   const filtered = rows.filter(r => {
     if (theater !== 'all' && r.theater !== theater) return false;
     if (!q) return true;
-    return [r.id, r.country, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities].join(' ').toLowerCase().includes(q);
+    return [r.id, r.country, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities, r.intelAgencies, r.intelLeadership, r.intelHq, r.intelOversight].join(' ').toLowerCase().includes(q);
   });
 
   el.innerHTML = `
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (CP-01–CP-18)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (CP-01–CP-35 // Unclassified IC)</h2>
         <div class="flex items-center gap-2">
-          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, program, alliance..." class="px-2 py-1 text-xs font-mono w-56" />
+          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, agency, leader, HQ..." class="px-2 py-1 text-xs font-mono w-56" />
           <select id="v2-cp-theater" class="px-2 py-1 text-xs font-mono">
             <option value="all">All Theaters</option>
             ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
@@ -841,6 +975,10 @@ export function renderCountries() {
               <th class="py-1.5 pr-2">Theater</th>
               <th class="py-1.5 pr-2">Flagship Capabilities</th>
               <th class="py-1.5 pr-2">Active Flashpoints</th>
+              <th class="py-1.5 pr-2 min-w-[170px]">Primary Intel Agencies</th>
+              <th class="py-1.5 pr-2 min-w-[180px]">Public Leadership</th>
+              <th class="py-1.5 pr-2 min-w-[170px]">Official HQ / Commands</th>
+              <th class="py-1.5 pr-2 min-w-[170px]">Missions &amp; Oversight</th>
               <th class="py-1.5">Conf</th>
             </tr>
           </thead>
@@ -852,6 +990,10 @@ export function renderCountries() {
                 <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.theater)}</td>
                 <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[260px] truncate">${esc(r.capabilities)}</td>
                 <td class="py-1.5 pr-2 text-[#9E7A38] max-w-[220px] truncate">${esc(r.flashpoints)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] max-w-[220px] truncate" title="${esc(r.intelAgencies)}">${esc(r.intelAgencies || 'Unverified')}</td>
+                <td class="py-1.5 pr-2 ${/^unverified$/i.test(r.intelLeadership || 'Unverified') ? 'text-[#5E5E68] font-mono text-[10px]' : 'text-[#9EB8D4]'} max-w-[240px] truncate" title="${esc(r.intelLeadership)}">${esc(r.intelLeadership || 'Unverified')}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[220px] truncate" title="${esc(r.intelHq)}">${esc(r.intelHq || 'Unverified')}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[220px] truncate" title="${esc(r.intelOversight)}">${esc(r.intelOversight || 'Unverified')}</td>
                 <td class="py-1.5 font-mono text-[10px] text-[#2F7D57]">${esc(r.confidence)}</td>
               </tr>
             `).join('')}
@@ -877,6 +1019,10 @@ export function renderCountries() {
       { label: 'Sanctions & Export-Control Exposure', value: r.sanctions },
       { label: 'Active Flashpoints & Threat Vectors', value: r.flashpoints },
       { label: 'Strategic Priorities', value: r.priorities },
+      { label: 'Primary Intelligence Agencies', value: r.intelAgencies || 'Unverified' },
+      { label: 'Publicly Named Agency Leadership', value: r.intelLeadership || 'Unverified' },
+      { label: 'Official HQ / Public Regional Commands', value: r.intelHq || 'Unverified' },
+      { label: 'Statutory Missions & Oversight', value: r.intelOversight || 'Unverified' },
     ]);
   }));
 }
@@ -944,7 +1090,7 @@ export function renderArchive() {
 }
 
 // =============================================================================
-// GTRAX v2.18 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// GTRAX v2.19 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
 // =============================================================================
 export function renderAcademia() {
   const el = document.getElementById('tab-academia');
@@ -1056,7 +1202,7 @@ export function renderAcademia() {
 }
 
 // =============================================================================
-// GTRAX v2.18 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// GTRAX v2.19 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
 // =============================================================================
 export function renderLobbying() {
   const el = document.getElementById('tab-lobbying');
@@ -1169,7 +1315,7 @@ export function renderLobbying() {
 }
 
 // =============================================================================
-// GTRAX v2.18 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
+// GTRAX v2.19 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
 // =============================================================================
 export function renderCyber() {
   const el = document.getElementById('tab-cyber');
@@ -1376,7 +1522,7 @@ export function renderCyber() {
 }
 
 // =============================================================================
-// GTRAX v2.18 — TAB 24: GOV GRANTS, ROBOTICS & ACADEMIC NEXUS (73 rows, 52 geo)
+// GTRAX v2.19 — TAB 24: GOV GRANTS, ROBOTICS & ACADEMIC NEXUS (73 rows, 52 geo)
 // =============================================================================
 export function renderNexus() {
   const el = document.getElementById('tab-nexus');
@@ -1553,7 +1699,7 @@ export function renderNexus() {
 
 
 // =========================================================================
-// GTRAX v2.18 — Tab 25: Executive Brief (PDB) — Living Daily OSINT Edition
+// GTRAX v2.19 — Tab 25: Executive Brief (PDB) — Living Daily OSINT Edition
 // =========================================================================
 function pdbDispBadge(disp) {
   const d = String(disp || '').trim();
@@ -1601,7 +1747,11 @@ export function renderPdb() {
   const delta = state.data.pdbDelta || [];
   const bluf = state.data.pdbBluf || [];
   const domains = state.data.pdbDomains || [];
-  const coas = state.data.pdbCoas || [];
+  const activeLens = (state.lens || 'all').toLowerCase();
+  const coas = (state.data.pdbCoas || []).map(c => ({
+    ...c,
+    _lensMatch: activeLens === 'all' ? 1 : (String(c.stakeholder || '').toLowerCase().includes(activeLens) ? 2 : 0)
+  })).sort((a, b) => b._lensMatch - a._lensMatch);
   const watch = state.data.pdbWatchlist || [];
 
   const edId = pm.editionId || 'PDB-2026-12-25';
@@ -1745,7 +1895,7 @@ export function renderPdb() {
             </thead>
             <tbody class="divide-y divide-[#1E1E24]">
               ${coas.map(c => `
-                <tr>
+                <tr class="${activeLens !== 'all' ? (c._lensMatch > 0 ? 'border-l-2 border-l-[#5D7F9E] bg-[#0F131A]' : 'opacity-55') : ''}">
                   <td class="px-2.5 py-2 align-top">
                     <div class="font-medium text-[#E8E8EC]">${esc(c.issue)}</div>
                     <div class="text-[10px] text-[#8E8E98] mt-1">${esc(c.recommended)}</div>

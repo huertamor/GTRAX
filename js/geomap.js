@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.18';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.18';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.18';
-import { trackEvent } from './analytics.js?v=2.18';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.20';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.20';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.20';
+import { trackEvent } from './analytics.js?v=2.20';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -669,7 +669,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.18 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.19 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
@@ -813,13 +813,24 @@ function saveAlertCfg(cfg) {
 const alertCfg = loadAlertCfg();
 let selectedAlertId = null;
 
+function scoreByLens(text, lens) {
+  if (!lens || lens === 'all') return 1;
+  const t = String(text || '').toLowerCase();
+  if (lens === 'policymaker') return /(fms|sanction|export|policy|treaty|statute|truce|veto|nato|congress|fomc|bod 26-04)/.test(t) ? 2 : 0;
+  if (lens === 'capital') return /(earnings|m&a|%|\$|mineral|rare-earth|remx|mp|lmt|rtx|noc|hii|tsm|nvda|brent|fx|ust|etf|backlog)/.test(t) ? 2 : 0;
+  if (lens === 'military') return /(strike|kinetic|blockade|hormuz|red sea|ukraine|belarus|missile|c-uas|iamd|cyber|artex|bod 26-04|shipyard|srm|f-35)/.test(t) ? 2 : 0;
+  return 1;
+}
+
 function getFilteredAlerts() {
+  const lens = state.lens || 'all';
   return CROSS_MARKET_ALERTS.filter(a => {
     if (alertCfg.sev === 'critical' && a.sev !== 'CRITICAL') return false;
     if (alertCfg.sev === 'high' && !['CRITICAL', 'HIGH'].includes(a.sev)) return false;
     if (alertCfg.asset !== 'all' && !a.assets.includes(alertCfg.asset)) return false;
     return true;
-  });
+  }).map(a => ({ ...a, _lensMatch: scoreByLens(`${a.title} ${a.impact} ${a.tickers} ${a.assets.join(' ')}`, lens) }))
+    .sort((x, y) => y._lensMatch - x._lensMatch);
 }
 
 function buildAlertRailHtml() {
@@ -860,7 +871,7 @@ function buildAlertRailHtml() {
           const rule = a.sev === 'CRITICAL' ? 'border-l-[#9E3A41]' : 'border-l-[#9E7A38]';
           const isSel = selectedAlertId === a.id;
           return `
-            <button type="button" data-alert-id="${a.id}" class="gm-alert-card text-left px-2.5 py-1.5 bg-[#08080A] border border-[#1E1E24] border-l-2 ${rule} ${isSel ? 'ring-1 ring-[#E8E8EC]' : ''} hover:bg-[#121216]">
+            <button type="button" data-alert-id="${a.id}" class="gm-alert-card text-left px-2.5 py-1.5 bg-[#08080A] border border-[#1E1E24] border-l-2 ${rule} ${isSel ? 'ring-1 ring-[#E8E8EC]' : ''} ${(state.lens && state.lens !== 'all' && a._lensMatch === 0) ? 'opacity-50' : ''} hover:bg-[#121216]">
               <div class="flex items-center justify-between gap-1 text-[9px] font-mono">
                 <span class="${a.sev === 'CRITICAL' ? 'text-[#9E3A41]' : 'text-[#9E7A38]'} font-semibold">${a.id} • ${a.sev}</span>
                 <span class="text-[#5E5E68] truncate">${esc(a.status)}</span>
@@ -922,7 +933,7 @@ function bindAlertEvents(host) {
 export function renderGeoMapCommand() {
   const host = document.getElementById('geomap-command-root');
   if (!host || !state.data) return;
-  const calItems = getUnifiedCalendarItems(state.data);
+  const calItems = getUnifiedCalendarItems(state.data).map(it => ({ ...it, _lensMatch: scoreByLens(`${it.title} ${it.domain}`, state.lens || 'all') })).sort((a, b) => b._lensMatch - a._lensMatch);
   const snapTs = state.data.meta?.snapshotTimestamp || '2026-12-25T01:26:00Z';
   const zoomScale = (1000 / geoState.vb[2]).toFixed(1);
   const activeLayerCount = geoState.layer === 'all' ? 4 : 1;
@@ -1530,3 +1541,79 @@ window.__gtraxFocusNexusOnMap = function(sub, id) {
   if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
   renderGeoMapCommand();
 };
+
+
+window.__gtraxFocusScenarioOnMap = function(id) {
+  const list = state.data?.scenarios || [];
+  const item = list.find(x => x.id === id);
+  if (item && typeof item.lat === 'number' && typeof item.lon === 'number') {
+    geoState.showConflicts = true;
+    const [cx, cy] = proj(item.lon, item.lat);
+    const vw = 340, vh = 170;
+    geoState.vb = [Math.max(0, Math.min(1000 - vw, cx - vw / 2)), Math.max(0, Math.min(500 - vh, cy - vh / 2)), vw, vh];
+    geoState.selected = {
+      id: item.id,
+      name: `${item.id} — ${item.title}`,
+      lon: item.lon,
+      lat: item.lat,
+      dtg: item.lastDtg || '252135Z DEC 26',
+      layer: `scenario / ${item.horizon || '—'} / ${item.primaryLens || 'Cross-Lens'}`,
+      confidence: `${item.severityLabel || '—'} • ${Math.round((Number(item.probability) || 0) * 100)}% ${item.trend || ''} (Adm ${item.confidence || '—'})`,
+      flow: item.tickers || '—',
+      impact: item.escalation || item.baseline || '—',
+      links: `${item.region || '—'} • ${item.linkedVectors || '—'}`,
+      source: item.xUrl || item.bskyUrl || ''
+    };
+  }
+  if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+  renderGeoMapCommand();
+};
+
+export function applyLensToGeoMap(lens) {
+  const l = (lens || 'all').toLowerCase();
+  if (l === 'policymaker') {
+    geoState.showConflicts = true;
+    geoState.showNuclear = true;
+    geoState.showCyber = true;
+    geoState.showMaritime = false;
+    geoState.showAirMil = false;
+    geoState.showAirComm = false;
+    geoState.showNexus = false;
+  } else if (l === 'capital') {
+    geoState.showMaritime = true;
+    geoState.showNexus = true;
+    geoState.showConflicts = false;
+    geoState.showAirMil = false;
+    geoState.showAirComm = false;
+    geoState.showNuclear = false;
+    geoState.showCyber = false;
+  } else if (l === 'military') {
+    geoState.showConflicts = true;
+    geoState.showAirMil = true;
+    geoState.showMaritime = true;
+    geoState.showNuclear = true;
+    geoState.showAirComm = false;
+    geoState.showCyber = false;
+    geoState.showNexus = false;
+  } else {
+    geoState.showConflicts = false;
+    geoState.showMaritime = false;
+    geoState.showAirMil = false;
+    geoState.showAirComm = false;
+    geoState.showNuclear = false;
+    geoState.showCyber = false;
+    geoState.showNexus = false;
+  }
+}
+
+export function getGeoMapLayerState() {
+  return {
+    showConflicts: geoState.showConflicts,
+    showMaritime: geoState.showMaritime,
+    showAirMil: geoState.showAirMil,
+    showAirComm: geoState.showAirComm,
+    showNuclear: geoState.showNuclear,
+    showCyber: geoState.showCyber,
+    showNexus: geoState.showNexus,
+  };
+}

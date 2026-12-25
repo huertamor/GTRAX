@@ -1,6 +1,6 @@
-# GTRAX v2.18 — Austere Defense & Cross-Market Intelligence Terminal
+# GTRAX v2.20 — Austere Defense & Cross-Market Intelligence Terminal
 
-Modular, static, performance-first GitHub Pages dashboard (`25T // v2.18 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
+Modular, static, performance-first GitHub Pages dashboard (`25T // v2.20 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
 
 ## 20-Tab Consolidated Snapshot (`./data/snapshot.json`)
 - **Global Source Directory:** **246** verified sources (Wave 1 global expansion incl. 18 U.S. IC agencies)
@@ -47,3 +47,7 @@ Deploy via **Settings → Pages → `main` / `/ (root)`**. `.nojekyll` is includ
 - Syncs `Weekday Monitor Feed` (`24` rows, incl. U.S.–NATO Patriot transfer for Ukraine, 0 empty trailing rows).
 - Consolidates APT & RaaS roster into `Cyber` (`74` total: `21` Blue, `12` Red, `15` White, `26` Black Hat incl. APT31, Andariel, NSO Group, Intellexa); `Threat Summaries` displays a consolidation pointer.
 - Deduplicates `Global Source Directory` (`242`) and `Unified Intel & OSINT Hub` (`213`); logs `ARC-021` (`21` archive rows).
+
+## v2.19 — Functional 3-Lens Engine & Tab 19 Unclassified IC Profiles
+- Makes `All | Policymaker | Capital | Military` dynamically persist (`gtrax_lens`), highlight priority nav tabs without hiding any, auto-set GeoMap tactical layers, float matching `PDB` COAs, and re-rank Alerts, Calendar DTGs, and Monitor Feed.
+- Enriches `Countries` (`35` profiles) with 4 unclassified OSINT columns (Agencies, Public Leadership, Official HQ/Commands, Missions & Oversight) and syncs `ARC-022` (`22` archive rows).

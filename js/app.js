@@ -3,16 +3,17 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.18';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.18';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.18';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.18';
-import { renderCatalysts } from './calendar.js?v=2.18';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.18';
+} from './utils.js?v=2.20';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.20';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.20';
+import { applyLensToGeoMap } from './geomap.js?v=2.20';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.20';
+import { renderCatalysts } from './calendar.js?v=2.20';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.20';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.18';
+} from './renderers.js?v=2.20';
 
 function switchTab(tabId) {
   state.activeTab = tabId;
@@ -60,23 +61,47 @@ document.getElementById('mobile-nav-select')?.addEventListener('change', e => sw
 registerSyncCallback(renderActiveTab);
 
 
+const LENS_PRIORITY_TABS = {
+  all: [],
+  policymaker: ['pdb', 'lobbying', 'academia', 'nuclear', 'countries', 'budgets', 'scenarios'],
+  capital: ['markets', 'players', 'supply', 'nexus', 'overview'],
+  military: ['overview', 'pdb', 'monitor', 'threats', 'cyber', 'nuclear'],
+};
+
 function applyLensUI() {
   const active = state.lens || 'all';
+  if (document.body) document.body.dataset ? (document.body.dataset.lens = active) : null;
   document.querySelectorAll('.lens-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lens === active);
+  });
+  const badge = document.getElementById('lens-active-badge');
+  if (badge) {
+    badge.textContent = `LENS: ${active.toUpperCase()}`;
+    badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 border text-[9px] font-mono uppercase tracking-wider ' + (
+      active === 'policymaker' ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#A9B4DF]' :
+      active === 'capital' ? 'border-[#2F7D57] bg-[#102019] text-[#54A47D]' :
+      active === 'military' ? 'border-[#9E7A38] bg-[#221B10] text-[#C2994A]' :
+      'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'
+    );
+  }
+  const prio = LENS_PRIORITY_TABS[active] || [];
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('lens-priority', prio.includes(btn.dataset.tab));
   });
 }
 
 function setPerspectiveLens(lens) {
-  state.lens = lens || 'all';
+  state.lens = ['all', 'policymaker', 'capital', 'military'].includes(lens) ? lens : 'all';
   trackEvent('lens', state.lens);
   refreshEquityDrawerIfOpen();
   lsSet(STORAGE_KEYS.lens, state.lens);
+  applyLensToGeoMap(state.lens);
   applyLensUI();
   renderActiveTab();
   const labels = { all: 'Unified 3-Pillar View', policymaker: 'Policymaker Lens', capital: 'Capital & Markets Lens', military: 'Military & Geostrategic Lens' };
   showToast(`Switched to ${labels[state.lens] || 'Unified View'}.`, 'info');
 }
+window.__gtraxSetLens = setPerspectiveLens;
 
 function updateClocksAndCountdowns() {
   const now = new Date();
@@ -127,7 +152,9 @@ function closeSyncModal() {
 }
 
 async function init() {
-  // 3-Pillar Perspective Lens Switcher
+  // 3-Pillar Perspective Lens Switcher (restore persisted gtrax_lens)
+  state.lens = lsGet(STORAGE_KEYS.lens, state.lens || 'all') || 'all';
+  applyLensToGeoMap(state.lens);
   applyLensUI();
   document.querySelectorAll('.lens-btn').forEach(btn => {
     btn.addEventListener('click', () => setPerspectiveLens(btn.dataset.lens));
@@ -169,7 +196,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.18', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.20', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -186,7 +213,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.18', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.20', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -216,7 +243,7 @@ async function init() {
 
 window.addEventListener('DOMContentLoaded', init);
 
-// GTRAX v2.18 — Persist optional AISStream WebSocket API key strictly in localStorage
+// GTRAX v2.19 — Persist optional AISStream WebSocket API key strictly in localStorage
 (function wireAisKeyStorage() {
   const KEY = 'gtrax_aisstream_key';
   const load = () => {
@@ -233,7 +260,7 @@ window.addEventListener('DOMContentLoaded', init);
   });
 })();
 
-// GTRAX v2.18 — Initialize cookieless analytics & bind Cfg diagnostics
+// GTRAX v2.19 — Initialize cookieless analytics & bind Cfg diagnostics
 (function wireAnalyticsCfg() {
   const renderStats = () => {
     const out = document.getElementById('gc-local-stats-readout');

@@ -213,7 +213,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 
 /* =========================================================================
- * GTRAX v2.18 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
+ * GTRAX v2.19 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
  * Desktop (>768px) layout remains completely untouched.
  * ========================================================================= */
 #mobile-nav-wrap { display: none; }
@@ -419,10 +419,10 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   .gm-node, .gm-arc, .gm-tact-item { cursor: pointer; }
 }
 
-/* GTRAX v2.18 — Tactical Layer Toggle Styling (austere flat obsidian) */
+/* GTRAX v2.19 — Tactical Layer Toggle Styling (austere flat obsidian) */
 .gm-tact-btn { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-/* GTRAX v2.18 — Ensure all 19 desktop nav tabs fit visibly at 1280px with zero clipping */
+/* GTRAX v2.19 — Ensure all 19 desktop nav tabs fit visibly at 1280px with zero clipping */
 @media (min-width: 769px) {
   nav.mobile-nav-desktop {
     flex-wrap: wrap !important;
@@ -435,4 +435,152 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     font-size: 10px !important;
     letter-spacing: 0.03em !important;
   }
+}
+
+/* GTRAX v2.19 — 3-Lens Priority Tab Indicator (austere hairline dot, never hides tabs) */
+.tab-btn.lens-priority {
+  position: relative;
+  color: var(--fg-primary) !important;
+}
+.tab-btn.lens-priority::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+  background: var(--sig-steel);
+}
+body[data-lens="policymaker"] .tab-btn.lens-priority::after { background: #A9B4DF; }
+body[data-lens="capital"] .tab-btn.lens-priority::after { background: #54A47D; }
+body[data-lens="military"] .tab-btn.lens-priority::after { background: #C2994A; }
+
+/* GTRAX v2.20 — 22-Scenario Workbench (austere dark obsidian, flat, zero glows) */
+.sc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+@media (min-width: 1100px) {
+  .sc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sc-card {
+  background: #0D0D10;
+  border: 1px solid #1E1E24;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+.sc-card.sc-lens-match {
+  border-color: #3D556E;
+  border-left: 2px solid #5D7F9E;
+}
+body[data-lens="policymaker"] .sc-card.sc-lens-match { border-left-color: #A9B4DF; border-color: #3A3F58; }
+body[data-lens="capital"] .sc-card.sc-lens-match { border-left-color: #54A47D; border-color: #264938; }
+body[data-lens="military"] .sc-card.sc-lens-match { border-left-color: #C2994A; border-color: #5A4824; }
+.sc-card.sc-lens-dim { opacity: 0.55; }
+.sc-card.sc-lens-dim:hover { opacity: 0.95; }
+.sc-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid #2A2A34;
+  background: #08080A;
+  color: #8E8E98;
+  white-space: nowrap;
+}
+.sc-sev-crit { color: #D96C75; border-color: #5E2328; background: #160A0B; }
+.sc-sev-sev { color: #D49A4E; border-color: #593E1B; background: #151008; }
+.sc-sev-high { color: #C2994A; border-color: #4A3B1E; background: #120F08; }
+.sc-sev-elev { color: #8BA8C4; border-color: #2B3B4A; background: #0A0E12; }
+.sc-st-esc { color: #D96C75; border-color: #4A1E22; }
+.sc-st-act { color: #7EA5C9; border-color: #283A4A; }
+.sc-st-elev { color: #C2994A; border-color: #44371C; }
+.sc-st-mon { color: #8E8E98; border-color: #2A2A34; }
+.sc-lens-tag { color: #B4B4BE; border-color: #2E2E38; }
+.sc-prob-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #08080A;
+  border: 1px solid #1A1A20;
+  padding: 0.35rem 0.5rem;
+}
+.sc-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sc-branch-band {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.3rem 0.45rem;
+  background: #08080A;
+  border-left: 2px solid #2A2A34;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.sc-branch-deesc { border-left-color: #3F8060; }
+.sc-branch-base { border-left-color: #5D7F9E; }
+.sc-branch-esc { border-left-color: #9E3A41; }
+.sc-branch-lbl {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #8E8E98;
+  padding-top: 1px;
+}
+.sc-branch-txt { color: #D4D4DC; }
+.sc-hz-pill {
+  padding: 0.3rem 0.55rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  background: #08080A;
+  border: 1px solid #26262E;
+  color: #8E8E98;
+  cursor: pointer;
+}
+.sc-hz-pill:hover { color: #E8E8EC; border-color: #3A3A46; }
+.sc-hz-pill.active { color: #E8E8EC; background: #14141A; border-color: #5D7F9E; }
+.sc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  background: #08080A;
+  border: 1px solid #2A2A34;
+  color: #C8C8D2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sc-action-btn:hover { background: #15151C; border-color: #5D7F9E; color: #FFFFFF; }
+.sc-map-btn { color: #7EA5C9; border-color: #2B3F52; }
+.sc-hub-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  color: #8E8E98;
+  background: #08080A;
+  border: 1px solid #1E1E24;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .sc-branch-band { grid-template-columns: 1fr; gap: 0.15rem; }
+  .sc-action-btn, .sc-hz-pill { min-height: 36px; display: inline-flex; align-items: center; }
+  #v2-sc-search, #v2-sc-sev, #v2-sc-theater { font-size: 16px; min-height: 40px; }
 }
