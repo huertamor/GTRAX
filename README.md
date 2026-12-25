@@ -1,6 +1,6 @@
-# GTRAX v2.11 — Austere Defense & Cross-Market Intelligence Terminal
+# GTRAX v2.12 — Austere Defense & Cross-Market Intelligence Terminal
 
-Modular, static, performance-first GitHub Pages dashboard (`22T // v2.11 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
+Modular, static, performance-first GitHub Pages dashboard (`22T // v2.12 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
 
 ## 20-Tab Consolidated Snapshot (`./data/snapshot.json`)
 - **Global Source Directory:** **246** verified sources (Wave 1 global expansion incl. 18 U.S. IC agencies)

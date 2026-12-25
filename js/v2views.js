@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.11';
+import { state, esc, safeUrl } from './utils.js?v=2.12';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.11 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.12 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -944,7 +944,7 @@ export function renderArchive() {
 }
 
 // =============================================================================
-// GTRAX v2.11 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// GTRAX v2.12 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
 // =============================================================================
 export function renderAcademia() {
   const el = document.getElementById('tab-academia');
@@ -1056,7 +1056,7 @@ export function renderAcademia() {
 }
 
 // =============================================================================
-// GTRAX v2.11 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// GTRAX v2.12 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
 // =============================================================================
 export function renderLobbying() {
   const el = document.getElementById('tab-lobbying');

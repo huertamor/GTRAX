@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.11';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.11';
+import { renderGeoMapCommand } from './geomap.js?v=2.12';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.12';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,9 +7,9 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.11';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.11';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.11';
+} from './utils.js?v=2.12';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.12';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.12';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -1829,6 +1829,157 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           openEquityDeepDive(row);
         });
       });
+
+      // GTRAX v2.12 — Append Major Nuclear Sites (32) & Agencies/Regulators (22)
+      const sitesAll = state.data.nuclearSites || [];
+      const agenciesAll = state.data.nuclearAgencies || [];
+      const siteCats = ['All', ...Array.from(new Set(sitesAll.map(s => s.category).filter(Boolean))).sort()];
+      const siteStats = ['All', ...Array.from(new Set(sitesAll.map(s => s.status).filter(Boolean))).sort()];
+      const agTypes = ['All', ...Array.from(new Set(agenciesAll.map(a => a.type).filter(Boolean))).sort()];
+      const sq = (state.nucSiteSearch || '').toLowerCase().trim();
+      const sCat = state.nucSiteCat || 'All';
+      const sStat = state.nucSiteStatus || 'All';
+      const aq = (state.nucAgSearch || '').toLowerCase().trim();
+      const aType = state.nucAgType || 'All';
+
+      const sitesFiltered = sitesAll.filter(s => {
+        if (sCat !== 'All' && s.category !== sCat) return false;
+        if (sStat !== 'All' && s.status !== sStat) return false;
+        if (!sq) return true;
+        return [s.name, s.region, s.category, s.operator, s.status, s.significance].join(' ').toLowerCase().includes(sq);
+      });
+      const agFiltered = agenciesAll.filter(a => {
+        if (aType !== 'All' && a.type !== aType) return false;
+        if (!aq) return true;
+        return [a.name, a.acronym, a.type, a.hq, a.mandate, a.leadership].join(' ').toLowerCase().includes(aq);
+      });
+
+      const cActive = sitesAll.filter(s => /^Active$/i.test(s.status)).length;
+      const cWatch = sitesAll.filter(s => /Conflict/i.test(s.status)).length;
+      const cDecomm = sitesAll.filter(s => /Decomm/i.test(s.status)).length;
+      const cConst = sitesAll.filter(s => /Construction/i.test(s.status)).length;
+      const cHist = sitesAll.filter(s => /Historic/i.test(s.status)).length;
+
+      const geoSectionsHtml = `
+        <div class="mt-4 space-y-3">
+          <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Major Nuclear Sites &amp; Facilities (${sitesAll.length})</h3>
+              <p class="text-[10px] font-mono text-[#8E8E98]">Geolocated Strategic Hubs, Power Plants, Fuel Cycle, Conflict-Zone Watch &amp; Historic Sites</p>
+            </div>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${sitesFiltered.length} / ${sitesAll.length} SHOWN</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Active</div><div class="text-base font-semibold text-[#2F7D57] tabular-nums">${cActive}</div></div>
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Conflict Watch</div><div class="text-base font-semibold text-[#9E7A38] tabular-nums">${cWatch}</div></div>
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Decommissioning</div><div class="text-base font-semibold text-[#8E8E98] tabular-nums">${cDecomm}</div></div>
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Under Const.</div><div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${cConst}</div></div>
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Historic</div><div class="text-base font-semibold text-[#9E3A41] tabular-nums">${cHist}</div></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+            <input id="nuc-site-search" type="text" value="${esc(state.nucSiteSearch || '')}" placeholder="Filter site, country, operator, significance…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+            <select id="nuc-site-cat" class="px-2.5 py-1.5 text-xs font-mono">${siteCats.map(c => `<option value="${esc(c)}" ${sCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+            <select id="nuc-site-status" class="px-2.5 py-1.5 text-xs font-mono">${siteStats.map(st => `<option value="${esc(st)}" ${sStat === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+                  <th class="px-2.5 py-2 whitespace-nowrap">Site / Facility</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Region</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Category</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Status</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Lat / Lon</th>
+                  <th class="px-2.5 py-2 min-w-[140px]">Operator</th>
+                  <th class="px-2.5 py-2 min-w-[200px]">Significance</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sitesFiltered.map(s => {
+                  const stCol = /Conflict/i.test(s.status) ? 'text-[#9E7A38]' : /Historic/i.test(s.status) ? 'text-[#9E3A41]' : /^Active$/i.test(s.status) ? 'text-[#2F7D57]' : 'text-[#5D7F9E]';
+                  const u = safeUrl(s.url);
+                  return `<tr class="nuc-site-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                    <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(s.name)}</td>
+                    <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(s.region)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(s.category)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] ${stCol} whitespace-nowrap">${esc(s.status)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap tabular-nums">${s.lat !== null && s.lon !== null ? `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}` : '—'}</td>
+                    <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(s.operator)}</td>
+                    <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(s.significance)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(s.reliability || '—')}</td>
+                    <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                      <button type="button" data-nuc-map="site" data-nuc-id="${esc(s.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#5D7F9E]">MAP →</button>
+                      ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2 mt-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Nuclear Agencies, Regulators &amp; Associations (${agenciesAll.length})</h3>
+              <p class="text-[10px] font-mono text-[#8E8E98]">Multilateral Treaty Bodies, National Regulators, Nuclear Vendors &amp; Trade Associations</p>
+            </div>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#2F7D57]">${agFiltered.length} / ${agenciesAll.length} SHOWN</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+            <input id="nuc-ag-search" type="text" value="${esc(state.nucAgSearch || '')}" placeholder="Filter agency, acronym, HQ, mandate, leader…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+            <select id="nuc-ag-type" class="px-2.5 py-1.5 text-xs font-mono">${agTypes.map(t => `<option value="${esc(t)}" ${aType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+                  <th class="px-2.5 py-2 whitespace-nowrap">Agency / Body</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Acronym</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Type</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">HQ &amp; Coords</th>
+                  <th class="px-2.5 py-2 min-w-[180px]">Mandate / Scope</th>
+                  <th class="px-2.5 py-2 min-w-[160px]">Key Leadership</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+                  <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${agFiltered.map(a => {
+                  const isUnv = /unverified/i.test(a.leadership || '');
+                  const u = safeUrl(a.url);
+                  return `<tr class="nuc-ag-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                    <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(a.name)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(a.acronym)}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(a.type)}</td>
+                    <td class="px-2.5 py-2 text-[#8E8E98] text-[11px] whitespace-nowrap">${esc(a.hq)}<div class="font-mono text-[9px] text-[#5E5E68] tabular-nums">${a.lat !== null && a.lon !== null ? `${a.lat.toFixed(3)}, ${a.lon.toFixed(3)}` : '—'}</div></td>
+                    <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(a.mandate)}</td>
+                    <td class="px-2.5 py-2 text-[11px] ${isUnv ? 'text-[#9E7A38] font-mono text-[10px]' : 'text-[#E8E8EC]'}">${esc(a.leadership || 'Unverified')}</td>
+                    <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(a.reliability || '—')}</td>
+                    <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                      <button type="button" data-nuc-map="agency" data-nuc-id="${esc(a.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#2F7D57]">MAP →</button>
+                      ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      const nucExtraHost = document.createElement('div');
+      nucExtraHost.innerHTML = geoSectionsHtml;
+      container.appendChild(nucExtraHost);
+      container.querySelector('#nuc-site-search')?.addEventListener('input', e => { state.nucSiteSearch = e.target.value; renderNuclear(); const el = document.getElementById('nuc-site-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      container.querySelector('#nuc-site-cat')?.addEventListener('change', e => { state.nucSiteCat = e.target.value; renderNuclear(); });
+      container.querySelector('#nuc-site-status')?.addEventListener('change', e => { state.nucSiteStatus = e.target.value; renderNuclear(); });
+      container.querySelector('#nuc-ag-search')?.addEventListener('input', e => { state.nucAgSearch = e.target.value; renderNuclear(); const el = document.getElementById('nuc-ag-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      container.querySelector('#nuc-ag-type')?.addEventListener('change', e => { state.nucAgType = e.target.value; renderNuclear(); });
+      container.querySelectorAll('[data-nuc-map]').forEach(btn => btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (window.__gtraxFocusNuclearOnMap) window.__gtraxFocusNuclearOnMap(btn.dataset.nucMap, btn.dataset.nucId);
+      }));
+
     }
 
     // 15. TAB 9: AI, TECH & IC NEXUS

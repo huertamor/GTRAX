@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.11';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.11';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.11';
-import { trackEvent } from './analytics.js?v=2.11';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.12';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.12';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.12';
+import { trackEvent } from './analytics.js?v=2.12';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -187,6 +187,7 @@ const geoState = {
   showMaritime: false,
   showAirComm: false,
   showAirMil: false,
+  showNuclear: false,
   // Live feed runtime caches (zero fake tracks)
   aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
@@ -624,6 +625,21 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
+  if (geoState.showNuclear && state.data) {
+    const nSites = state.data.nuclearSites || [];
+    const nAgs = state.data.nuclearAgencies || [];
+    tacticalSvg += nSites.filter(s => typeof s.lat === 'number' && typeof s.lon === 'number').map(s => {
+      const [nx, ny] = proj(s.lon, s.lat);
+      const isWatch = /Conflict|Fuel/i.test(`${s.status} ${s.category}`);
+      const isHist = /Historic/i.test(s.status);
+      const col = isHist ? '#9E3A41' : isWatch ? '#9E7A38' : '#5D7F9E';
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="nucsite" data-tid="${esc(s.id)}"><circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="12" fill="transparent" pointer-events="all"/><polygon points="${nx.toFixed(1)},${(ny - 3.3).toFixed(1)} ${(nx + 3.1).toFixed(1)},${ny.toFixed(1)} ${nx.toFixed(1)},${(ny + 3.3).toFixed(1)} ${(nx - 3.1).toFixed(1)},${ny.toFixed(1)}" fill="${col}" stroke="#050507" stroke-width="0.5" vector-effect="non-scaling-stroke"><title>${esc(s.name)} (${esc(s.status)})</title></polygon></g>`;
+    }).join('');
+    tacticalSvg += nAgs.filter(a => typeof a.lat === 'number' && typeof a.lon === 'number').map(a => {
+      const [ax, ay] = proj(a.lon, a.lat);
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="nucagency" data-tid="${esc(a.id)}"><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="11" fill="transparent" pointer-events="all"/><rect x="${(ax - 2.4).toFixed(1)}" y="${(ay - 2.4).toFixed(1)}" width="4.8" height="4.8" fill="#08080A" stroke="#2F7D57" stroke-width="0.9" vector-effect="non-scaling-stroke"><title>${esc(a.acronym)} — ${esc(a.name)}</title></rect></g>`;
+    }).join('');
+  }
   if (geoState.showConflicts) {
     tacticalSvg += CONFLICT_POINTS.map(cf => {
       const [cx, cy] = proj(cf.lon, cf.lat);
@@ -634,7 +650,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.11 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.12 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
@@ -915,10 +931,11 @@ export function renderGeoMapCommand() {
             <span class="hidden sm:inline text-[#5E5E68]">SNAPSHOT ${esc(snapTs)} • ${state.syncMode === 'live' ? 'LIVE PROXY' : 'STATIC (NO FAKE TICKS)'}</span>
           </div>
           <div class="flex flex-wrap items-center gap-1">
-            <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Conflicts</button>
-            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Maritime</button>
-            <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Air: Comm</button>
-            <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-1.5 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#8E8E98]'}">Air: Mil</button>
+            <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-2 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Conflicts <span class="ml-1 text-[9px] text-[#9E3A41]">9 OSINT</span></button>
+            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (localStorage.getItem(AIS_KEY_STORAGE) ? 'CORRIDORS' : 'KEY NEEDED')}</span></button>
+            <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
+            <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
+            <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
             <button type="button" id="gm-toggle-rings" class="px-1.5 py-0.5 border ${geoState.showRings ? 'border-[#2F7D57] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Rings</button>
@@ -940,6 +957,8 @@ export function renderGeoMapCommand() {
             ${geoState.showMaritime ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">MARITIME: ${geoState.aisStatus === 'LIVE AIS' ? `LIVE AIS (${geoState.aisVessels.size})` : geoState.aisStatus}</span>` : ''}
             ${geoState.showAirMil ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">AIR-MIL: ${geoState.airMilStatus === 'LIVE' ? `LIVE (${geoState.airMilList.length})` : geoState.airMilStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — HUBS' : geoState.airMilStatus}</span>` : ''}
             ${geoState.showAirComm ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#8E8E98] text-[#E8E8EC]">AIR-COMM: ${geoState.airCommStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — CORRIDORS' : geoState.airCommStatus}</span>` : ''}
+            ${geoState.showNuclear ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2F7D57] text-[#E8E8EC]">NUCLEAR: ${(state.data?.nuclearSites||[]).length} SITES · ${(state.data?.nuclearAgencies||[]).length} HQs</span>` : ''}
+            ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
           </div>
           <!-- Center crosshair reticle (shown during drag) -->
           <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -1070,6 +1089,14 @@ function bindGeoMapEvents(host) {
     if (geoState.showAirComm) enableAirCommLayer();
     renderGeoMapCommand();
   });
+  document.getElementById('gm-toggle-nuclear')?.addEventListener('click', () => {
+    geoState.showNuclear = !geoState.showNuclear;
+    trackEvent('layer', `nuclear:${geoState.showNuclear ? 'on' : 'off'}`);
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-ais-cfg-jump')?.addEventListener('click', () => {
+    document.getElementById('btn-sync-settings')?.click();
+  });
   document.getElementById('gm-toggle-airmil')?.addEventListener('click', () => {
     geoState.showAirMil = !geoState.showAirMil;
     trackEvent('layer', `air_mil:${geoState.showAirMil ? 'on' : 'off'}`);
@@ -1132,6 +1159,28 @@ function bindGeoMapEvents(host) {
           flow: `HEX ${a.hex} • ALT ${a.alt} ft • GS ${a.gs} kt • HDG ${Math.round(a.hdg)}°`,
           impact: 'Public military squawk position from api.adsb.lol/v2/mil.',
           links: 'AIR-MIL', verify: [['ADSBexchange', live.adsbx], ['adsb.lol', live.adsblol]]
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'nucsite') {
+      const s = (state.data?.nuclearSites || []).find(x => x.id === tid);
+      if (s) {
+        geoState.selected = {
+          id: s.id, name: s.name, lon: s.lon, lat: s.lat,
+          dtg: s.verifiedDate || '2026-12-25', layer: `nuclear / ${s.category}`,
+          confidence: `${s.status} (${s.reliability})`,
+          flow: s.operator, impact: s.significance, links: s.region, source: s.url
+        };
+        renderGeoMapCommand();
+      }
+    } else if (kind === 'nucagency') {
+      const a = (state.data?.nuclearAgencies || []).find(x => x.id === tid);
+      if (a) {
+        geoState.selected = {
+          id: a.id, name: `${a.acronym} — ${a.name}`, lon: a.lon, lat: a.lat,
+          dtg: a.verifiedDate || '2026-12-25', layer: `nuclear / ${a.type}`,
+          confidence: `HQ (${a.reliability})`,
+          flow: `Leadership: ${a.leadership}`, impact: a.mandate, links: a.hq, source: a.url
         };
         renderGeoMapCommand();
       }
@@ -1336,3 +1385,19 @@ export function getGeoMapCounts() {
     timelineStops: TIMELINE_STOPS.length,
   };
 }
+
+window.__gtraxFocusNuclearOnMap = function(kind, id) {
+  geoState.showNuclear = true;
+  const list = kind === 'agency' ? (state.data?.nuclearAgencies || []) : (state.data?.nuclearSites || []);
+  const item = list.find(x => x.id === id);
+  if (item && typeof item.lat === 'number' && typeof item.lon === 'number') {
+    const [cx, cy] = proj(item.lon, item.lat);
+    const vw = 300, vh = 150;
+    geoState.vb = [Math.max(0, Math.min(1000 - vw, cx - vw / 2)), Math.max(0, Math.min(500 - vh, cy - vh / 2)), vw, vh];
+    geoState.selected = kind === 'agency'
+      ? { id: item.id, name: `${item.acronym} — ${item.name}`, lon: item.lon, lat: item.lat, dtg: item.verifiedDate || '2026-12-25', layer: `nuclear / ${item.type}`, confidence: `HQ (${item.reliability})`, flow: `Leadership: ${item.leadership}`, impact: item.mandate, links: item.hq, source: item.url }
+      : { id: item.id, name: item.name, lon: item.lon, lat: item.lat, dtg: item.verifiedDate || '2026-12-25', layer: `nuclear / ${item.category}`, confidence: `${item.status} (${item.reliability})`, flow: item.operator, impact: item.significance, links: item.region, source: item.url };
+  }
+  if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+  renderGeoMapCommand();
+};
