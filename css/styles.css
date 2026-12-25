@@ -646,3 +646,7 @@ body[data-lens="military"] .sc-card.sc-lens-match { border-left-color: #C2994A; 
   .sc-sources-panel { max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .sc-src-link { min-height: 36px; padding: 0.3rem 0.6rem; }
 }
+
+/* GTRAX v2.24 — Conflict Tier & Evidence Grade Taxonomy Badges */
+.tx-ct { color: #D49A4E; border-color: #4A391E; background: #141008; }
+.tx-eg { color: #7EA5C9; border-color: #283A4A; background: #0A0F14; }

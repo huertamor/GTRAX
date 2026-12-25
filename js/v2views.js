@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.23';
+import { state, esc, safeUrl } from './utils.js?v=2.24';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -525,6 +525,10 @@ export function renderScenarios() {
   const hz = state.v2ScHorizon || 'all';
   const sev = state.v2ScMinSev || 'all';
   const theater = state.v2ScTheater || 'all';
+  const cTier = state.v2ScCTier || 'all';
+  const eGrade = state.v2ScEGrade || 'all';
+  const cTiers = [...new Set(rows.map(r => r.conflictTier).filter(Boolean))].sort();
+  const eGrades = [...new Set(rows.map(r => r.evidenceGrade).filter(Boolean))].sort();
   const activeLens = (state.lens || state.activeLens || 'all').toLowerCase();
 
   const theaters = [...new Set(rows.map(r => _scTheaterBucket(r.region)))].sort();
@@ -544,6 +548,8 @@ export function renderScenarios() {
       if (sev === 'high' && String(r.severityLabel || '').toLowerCase() !== 'high') return false;
       if (sev === 'elev' && String(r.severityLabel || '').toLowerCase() !== 'elevated') return false;
       if (theater !== 'all' && _scTheaterBucket(r.region) !== theater) return false;
+      if (cTier !== 'all' && (r.conflictTier || '') !== cTier) return false;
+      if (eGrade !== 'all' && (r.evidenceGrade || '') !== eGrade) return false;
       if (!q) return true;
       return [
         r.id, r.title, r.region, r.linkedVectors, r.severityLabel,
@@ -599,6 +605,14 @@ export function renderScenarios() {
           <option value="all" ${theater === 'all' ? 'selected' : ''}>All Theaters</option>
           ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
         </select>
+        <select id="v2-sc-ctier" class="px-2 py-1.5 text-xs font-mono">
+          <option value="all" ${cTier === 'all' ? 'selected' : ''}>All Conflict Tiers</option>
+          ${cTiers.map(t => `<option value="${esc(t)}" ${cTier === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
+        <select id="v2-sc-egrade" class="px-2 py-1.5 text-xs font-mono">
+          <option value="all" ${eGrade === 'all' ? 'selected' : ''}>All Evidence Grades</option>
+          ${eGrades.map(g => `<option value="${esc(g)}" ${eGrade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+        </select>
       </div>
     </div>
 
@@ -635,6 +649,8 @@ export function renderScenarios() {
                   <span class="sc-badge sc-meta-tag">${esc(r.horizon || '—')}</span>
                   <span class="sc-badge sc-meta-tag">ADM ${esc(r.confidence || '—')}</span>
                   <span class="sc-badge sc-lens-tag">${esc(r.primaryLens || 'Cross-Lens')}</span>
+                  ${r.conflictTier ? `<span class="sc-badge tx-ct">${esc(r.conflictTier)}</span>` : ''}
+                  ${r.evidenceGrade ? `<span class="sc-badge tx-eg">${esc(r.evidenceGrade)}</span>` : ''}
                 </div>
                 <h3 class="text-[13px] font-semibold text-[#E8E8EC] leading-snug">${esc(r.title)}</h3>
                 <div class="text-[10px] font-mono text-[#8E8E98] mt-0.5">${esc(r.region)}</div>
@@ -724,6 +740,8 @@ export function renderScenarios() {
   document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-sev')?.addEventListener('change', e => { state.v2ScMinSev = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-theater')?.addEventListener('change', e => { state.v2ScTheater = e.target.value; renderScenarios(); });
+  document.getElementById('v2-sc-ctier')?.addEventListener('change', e => { state.v2ScCTier = e.target.value; renderScenarios(); });
+  document.getElementById('v2-sc-egrade')?.addEventListener('change', e => { state.v2ScEGrade = e.target.value; renderScenarios(); });
   el.querySelectorAll('.sc-hz-pill').forEach(btn => btn.addEventListener('click', () => {
     state.v2ScHorizon = btn.dataset.hz || 'all';
     renderScenarios();
@@ -1406,6 +1424,10 @@ export function renderCyber() {
   const redAll = state.data.cyberRed || [];
   const whiteAll = state.data.cyberWhite || [];
   const blackAll = state.data.cyberBlack || [];
+  const incAll = state.data.cyberIncidents || [];
+  const feedsAll = state.data.cyberFeeds || [];
+  const advAll = state.data.cyberAdvisories || [];
+  const linkAll = state.data.cyberLinkedVectors || [];
   const total = blueAll.length + redAll.length + whiteAll.length + blackAll.length;
   const geoTotal = [...blueAll, ...redAll, ...whiteAll].filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').length;
 
@@ -1585,6 +1607,78 @@ export function renderCyber() {
         <input id="cy-search" type="text" value="${esc(state.cyberSearch || '')}" placeholder="Filter vendor, command, CERT, APT, ticker…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
       </div>
       ${blueHtml}${redHtml}${whiteHtml}${blackHtml}
+      ${incAll.length ? `
+        <div class="space-y-1.5 pt-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-[#9E3A41] border-b border-[#1E1E24] pb-1">Section 5 — 2026 Critical Infrastructure &amp; Government Cyber Incidents (${incAll.length})</div>
+          <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+            <table class="w-full text-left text-xs">
+              <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+                <th class="px-2.5 py-2 whitespace-nowrap">Incident</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Date</th>
+                <th class="px-2.5 py-2 min-w-[210px]">Title &amp; Impact</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Sector(s)</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Attributed Actor</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Conflict Tier</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Evidence Grade</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Src</th>
+              </tr></thead>
+              <tbody>${incAll.map(inc => {
+                const u = safeUrl(inc.url);
+                return `<tr class="cy-inc-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E3A41] whitespace-nowrap">${esc(inc.id)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(inc.date)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(inc.title)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(inc.sectors)}</td>
+                  <td class="px-2.5 py-2 text-[#9E7A38] text-[11px]">${esc(inc.actor)}</td>
+                  <td class="px-2.5 py-2 whitespace-nowrap"><span class="sc-badge tx-ct">${esc(inc.conflictTier || '—')}</span></td>
+                  <td class="px-2.5 py-2 whitespace-nowrap"><span class="sc-badge tx-eg">${esc(inc.evidenceGrade || '—')}</span></td>
+                  <td class="px-2.5 py-2 whitespace-nowrap">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : '—'}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>
+        </div>` : ''}
+      ${(feedsAll.length || advAll.length) ? `
+        <div class="space-y-2 pt-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-[#5D7F9E] border-b border-[#1E1E24] pb-1">Section 6 — Consolidated CISA / CVE / ICSA Advisories &amp; Live Portals (${feedsAll.length + advAll.length})</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            ${feedsAll.map(f => {
+              const u = safeUrl(f.url);
+              return `<a href="${esc(u || '#')}" target="_blank" rel="noopener noreferrer" class="border border-[#1E1E24] bg-[#0D0D10] hover:border-[#5D7F9E] p-2.5 block">
+                <div class="font-mono text-[9px] uppercase text-[#2F7D57]">${esc(f.format)}</div>
+                <div class="text-xs font-medium text-[#E8E8EC] mt-0.5">${esc(f.name)}</div>
+                <div class="text-[10px] text-[#8E8E98] mt-1 leading-snug">${esc(f.tracks)}</div>
+              </a>`;
+            }).join('')}
+          </div>
+          <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+            <table class="w-full text-left text-xs">
+              <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+                <th class="px-2.5 py-2 whitespace-nowrap">Date</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Advisory / CVE</th>
+                <th class="px-2.5 py-2 min-w-[200px]">Title / Target System</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Attribution</th>
+                <th class="px-2.5 py-2 min-w-[150px]">Sector Relevance</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">Link</th>
+              </tr></thead>
+              <tbody>${advAll.map(a => {
+                const u = safeUrl(a.url);
+                return `<tr class="cy-adv-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(a.date)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(a.id)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(a.title)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(a.attribution)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(a.relevance)}</td>
+                  <td class="px-2.5 py-2 whitespace-nowrap">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">OPEN ↗</a>` : '—'}</td>
+                </tr>`;
+              }).join('')}</tbody>
+            </table>
+          </div>
+          ${linkAll.length ? `<div class="border border-[#1E1E24] bg-[#08080A] p-2 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
+            <span class="text-[#8E8E98] uppercase mr-1">Linked Threat Vectors:</span>
+            ${linkAll.map(v => `<span class="sc-badge sc-meta-tag">${esc(v.id)} · ${esc(v.conflictTier)} · ${esc(v.evidenceGrade)}</span>`).join('')}
+          </div>` : ''}
+        </div>` : ''}
     </div>
   `;
 

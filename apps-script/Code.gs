@@ -61,3 +61,4 @@ function doGet(e) {
   });
   return jsonResponse({ updatedAt: new Date().toISOString(), tabCount: Object.keys(sheets).length, sheets: sheets });
 }
+// v2.24 schema note: preserve Conflict Tier / Evidence Grade cols on Tab 11 (Threat Summaries Y:Z) & Tab 15 (Scenarios V:W), and Tab 23 Sections 5–6 (INC-2026-01..08, CISA feeds/advisories/linked vectors).

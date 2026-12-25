@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.23';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.23';
+import { renderGeoMapCommand } from './geomap.js?v=2.24';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.24';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,9 +7,9 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.23';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.23';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.23';
+} from './utils.js?v=2.24';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.24';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.24';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -930,7 +930,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         ['vectors', `Threat Vectors (${d.threats.length})`],
         ['apts', `APT & RaaS Roster (Consolidated → Cyber: ${(d.cyberBlack||[]).length})`],
         ['precedents', `Historical Precedents (${d.precedents.length})`],
-        ['cisa', `CISA Feeds & Advisories (${d.cisaAdvisories.length})`]
+        ['cisa', 'CISA Feeds & Advisories (→ Cyber Hub)']
       ];
 
       let body = '';
@@ -944,6 +944,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
             if (state.filters.threatSeverity !== 'All' && t.severity !== state.filters.threatSeverity) return false;
             if (state.filters.threatHorizon !== 'All' && t.horizon !== state.filters.threatHorizon) return false;
             if (state.filters.threatStatus !== 'All' && t.status !== state.filters.threatStatus) return false;
+            if ((state.filters.threatCTier || 'All') !== 'All' && t.conflictTier !== state.filters.threatCTier) return false;
+            if ((state.filters.threatEGrade || 'All') !== 'All' && t.evidenceGrade !== state.filters.threatEGrade) return false;
             return matchSearch(t, state.search);
           }),
           state.sort.threats
@@ -969,6 +971,14 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
               <option value="All">All Statuses</option>
               ${statuses.map(s => `<option value="${esc(s)}" ${state.filters.threatStatus===s?'selected':''}>${esc(s)}</option>`).join('')}
             </select>
+            <select id="f-th-ctier" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
+              <option value="All">All Conflict Tiers</option>
+              ${uniqueVals(d.threats, 'conflictTier').map(c => `<option value="${esc(c)}" ${(state.filters.threatCTier||'All')===c?'selected':''}>${esc(c)}</option>`).join('')}
+            </select>
+            <select id="f-th-egrade" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
+              <option value="All">All Evidence Grades</option>
+              ${uniqueVals(d.threats, 'evidenceGrade').map(g => `<option value="${esc(g)}" ${(state.filters.threatEGrade||'All')===g?'selected':''}>${esc(g)}</option>`).join('')}
+            </select>
             <span class="text-slate-400 ml-auto">${rows.length} vectors • Click any row for mitigations &amp; upside</span>
           </div>
           <div class="intel-card rounded-xl overflow-hidden">
@@ -983,6 +993,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
                     <th class="px-3.5 py-2.5">Probability</th>
                     <th class="px-3.5 py-2.5 sortable" data-sort="threats:horizon">Horizon${sortArrow('threats','horizon')}</th>
                     <th class="px-3.5 py-2.5 sortable" data-sort="threats:status">Status${sortArrow('threats','status')}</th>
+                    <th class="px-3.5 py-2.5">Conflict Tier</th>
+                    <th class="px-3.5 py-2.5">Evidence Grade</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800/70">
@@ -995,6 +1007,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
                       <td class="px-3.5 py-2.5 font-mono text-slate-300 whitespace-nowrap">${esc(t.probability)}</td>
                       <td class="px-3.5 py-2.5 text-slate-300 whitespace-nowrap">${esc(t.horizon)}</td>
                       <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="rounded border border-slate-700 bg-navy-800 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(t.status)}</span></td>
+                      <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="sc-badge tx-ct">${esc(t.conflictTier || '—')}</span></td>
+                      <td class="px-3.5 py-2.5 whitespace-nowrap"><span class="sc-badge tx-eg">${esc(t.evidenceGrade || '—')}</span></td>
                     </tr>`).join('')}
                 </tbody>
               </table>
@@ -1006,6 +1020,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         document.getElementById('f-th-sev').addEventListener('change', e => { state.filters.threatSeverity = e.target.value; renderThreats(); });
         document.getElementById('f-th-hor').addEventListener('change', e => { state.filters.threatHorizon = e.target.value; renderThreats(); });
         document.getElementById('f-th-st').addEventListener('change', e => { state.filters.threatStatus = e.target.value; renderThreats(); });
+        document.getElementById('f-th-ctier')?.addEventListener('change', e => { state.filters.threatCTier = e.target.value; renderThreats(); });
+        document.getElementById('f-th-egrade')?.addEventListener('change', e => { state.filters.threatEGrade = e.target.value; renderThreats(); });
         bindRowClicks(el, rows, t => openDrawer({
           title: `${t.id}: ${t.vector}`,
           subtitle: `${t.sector} • ${t.horizon}`,
@@ -1067,80 +1083,22 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           ]
         }));
       } else {
-        const advisories = d.cisaAdvisories.filter(a => matchSearch(a, state.search));
         body = `
-          <div class="intel-card rounded-xl p-4 border-l-2 border-l-sky-400">
+          <div class="border border-[#1E1E24] bg-[#0D0D10] p-4 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-semibold text-slate-100">2026 DoW Cyber Strategy (Unclassified Summary — Dec 24, 2026)</h3>
-                <p class="text-xs text-slate-300 mt-0.5">Explicit warning on adversary frontier SI/AI cyber capabilities, CYBERCOM 2.0 standup, Salt Typhoon carrier defense, and PQC timelines.</p>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-[#9E7A38]">CONSOLIDATED — TAB 11 ROW A98</div>
+                <h3 class="text-sm font-semibold text-[#E8E8EC] mt-0.5">CISA Live Feeds, KEV / ICS Advisories &amp; 2026 Cyber Incidents Moved to Canonical Cyber Hub</h3>
+                <p class="text-xs text-[#8E8E98] mt-1">All 4 CISA portals, 6 CVE/ICSA advisories, 6 linked threat vectors (TH-01–TH-04, TH-19, TH-23), and 8 critical-infrastructure incidents (INC-2026-01–INC-2026-08) now live in <strong>Tab 23 — Cyber Operations &amp; Threat Ecosystem</strong>.</p>
               </div>
-              <a href="https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/25">Open PDF ↗</a>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-            ${d.cisaFeeds.map(f => `
-              <a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer" class="intel-card intel-card-hover rounded-xl p-3.5 block transition">
-                <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">${esc(f.format)}</div>
-                <div class="mt-1 text-xs font-semibold text-slate-100">${esc(f.name)}</div>
-                <p class="mt-1 text-[11px] text-slate-400 leading-snug">${esc(f.tracks)}</p>
-              </a>`).join('')}
-          </div>
-
-          <div class="intel-card rounded-xl overflow-hidden">
-            <div class="border-b border-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200">Recent CISA Advisories, KEVs &amp; Sharing Guidance (Dec 2026)</div>
-            <div class="overflow-x-auto thin-scroll">
-              <table class="w-full text-left text-xs">
-                <thead class="border-b border-slate-800 bg-navy-950/70 text-[10px] uppercase tracking-wider text-slate-400">
-                  <tr>
-                    <th class="px-3.5 py-2.5">Date</th>
-                    <th class="px-3.5 py-2.5">Advisory / CVE ID</th>
-                    <th class="px-3.5 py-2.5">Title / Target System</th>
-                    <th class="px-3.5 py-2.5">Attribution</th>
-                    <th class="px-3.5 py-2.5">Link</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800/70">
-                  ${advisories.map((a, i) => `
-                    <tr class="hover:bg-slate-800/40 cursor-pointer transition" data-idx="${i}">
-                      <td class="px-3.5 py-2.5 font-mono text-slate-400 whitespace-nowrap">${esc(a.date)}</td>
-                      <td class="px-3.5 py-2.5 font-mono text-amber-300 max-w-xs">${esc(a.advisoryId)}</td>
-                      <td class="px-3.5 py-2.5 text-slate-100 max-w-md">${esc(a.title)}</td>
-                      <td class="px-3.5 py-2.5 text-slate-300 max-w-xs">${esc(a.attribution)}</td>
-                      <td class="px-3.5 py-2.5 whitespace-nowrap" data-stop-prop="1">
-                        ${safeUrl(a.url) ? `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300">Open ↗</a>` : '—'}
-                      </td>
-                    </tr>`).join('')}
-                </tbody>
-              </table>
+              <button type="button" id="th-jump-cyber-hub" class="sc-action-btn sc-map-btn">OPEN CYBER HUB →</button>
             </div>
           </div>`;
         el.innerHTML = buildThreatsShell(subTabs, body);
-        el.querySelectorAll('[data-stop-prop] a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
-        bindRowClicks(el, advisories, a => openDrawer({
-          title: a.advisoryId,
-          subtitle: `CISA Communication • ${a.date}`,
-          sections: [
-            { label: 'Title / Target System', value: a.title },
-            { label: 'Related APT / Attribution', value: a.attribution },
-            { label: 'Market / Sector Relevance', value: a.relevance },
-            { type: 'link', label: 'Open Official CISA URL', url: a.url }
-          ]
-        }));
-      }
-
-      el.querySelectorAll('[data-tsub]').forEach(btn => btn.addEventListener('click', () => {
-        state.threatsSub = btn.dataset.tsub;
-        renderThreats();
-      }));
-      bindSortHeaders(el, renderThreats);
-    
-      const _thRoot = document.getElementById('tab-threats');
-      if (_thRoot && state.data) {
-        _thRoot.insertAdjacentHTML('beforeend', buildThreatV2Html(state.data));
-        bindThreatV2Events(_thRoot, state.data);
-      }
+        document.getElementById('th-jump-cyber-hub')?.addEventListener('click', () => {
+          if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('cyber');
+        });
+            }
     }
 
     function buildThreatsShell(subTabs, body) {

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "GTRAX v2.23 — Global Defense & Cross-Market Intelligence Tracker",
+    "title": "GTRAX v2.24 — Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-25T22:05:00Z",
+    "snapshotTimestamp": "2026-12-25T22:25:00Z",
     "tabsRead": 25,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -15,16 +15,16 @@
       "globalTech": 33,
       "adjacentLayers": 14,
       "contracts": 14,
-      "powerPlayersUnique": 210,
+      "powerPlayersUnique": 212,
       "catalysts": 14,
-      "monitorFeed": 24,
+      "monitorFeed": 28,
       "sourcesUnique": 248,
       "threats": 23,
       "apts": 20,
       "precedents": 34,
       "cisaFeeds": 4,
       "cisaAdvisories": 6,
-      "unifiedHub": 236,
+      "unifiedHub": 237,
       "blueprintUnique": 56,
       "telegramUnique": 121,
       "nuclearEntities": 34,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 35,
-      "archive": 25,
+      "archive": 28,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -62,9 +62,12 @@
       "pdbWatchlist": 10,
       "cyberTotal": 74,
       "sources": 248,
-      "osintHub": 236
+      "osintHub": 237,
+      "cyberIncidents": 8,
+      "cyberFeeds": 4,
+      "cyberAdvisories": 6
     },
-    "modelVersion": "v2.23",
+    "modelVersion": "v2.24",
     "sheetTabs": [
       "Start Here",
       "Dashboard",
@@ -102,17 +105,17 @@
     "admiraltyCF": 143,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "25T // v2.23 // COP",
-    "lastSyncedDtg": "252205Z DEC 26",
+    "versionBadge": "25T // v2.24 // COP",
+    "lastSyncedDtg": "252225Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 35,
     "defenseBudgetsCount": 30,
-    "archiveCount": 25,
+    "archiveCount": 28,
     "tabCount": 25,
-    "dtg": "252205Z DEC 26",
+    "dtg": "252225Z DEC 26",
     "scenariosCount": 22,
-    "osintHubCount": 236,
-    "powerPlayersCount": 210,
+    "osintHubCount": 237,
+    "powerPlayersCount": 212,
     "sourcesCount": 248
   },
   "corePrimes": [
@@ -5372,6 +5375,42 @@
       "backlog": "",
       "opMargin": "",
       "mergedFrom": []
+    },
+    {
+      "company": "IronGate Capital Advisors",
+      "ticker": "Private VC (U.S.)",
+      "region": "U.S.",
+      "alignment": "U.S.",
+      "tier": "Defense-Tech/AI",
+      "defRev": "",
+      "irUrl": "(private VC; no public IR)",
+      "newsUrl": "https://www.thecipherbrief.com/experts/hamlet-yousef",
+      "alertNotes": "Co-Founder & MP Hamlet Yousef; dual-use national security & defense innovation VC (est. 2018); Cipher Brief State Secrets Dec 23, 2026",
+      "subscribed": false,
+      "livePrice": "",
+      "dailyChg": "",
+      "pe": "",
+      "backlog": "",
+      "opMargin": "",
+      "mergedFrom": []
+    },
+    {
+      "company": "CORBU (Corbu LLC)",
+      "ticker": "Private Research (U.S.)",
+      "region": "U.S.",
+      "alignment": "U.S.",
+      "tier": "Services/IT",
+      "defRev": "",
+      "irUrl": "(private advisory; no public IR)",
+      "newsUrl": "https://muckrack.com/rene-javier-aninao",
+      "alertNotes": "MP René Javier Aninao; global macro, geopolitics, national security & market intelligence research; Cipher Brief State Secrets Dec 23, 2026",
+      "subscribed": false,
+      "livePrice": "",
+      "dailyChg": "",
+      "pe": "",
+      "backlog": "",
+      "opMargin": "",
+      "mergedFrom": []
     }
   ],
   "catalysts": [
@@ -5556,7 +5595,7 @@
       "keyFigures": "LMT $620.56 (+0.98%); RTX $209.39 (+1.24%); NOC $578.61 (+0.21%); GD $379.17 (+0.23%); LHX $274.41 (-0.17%)",
       "source": "GOOGLEFINANCE / Core Primes & ETFs tab",
       "takeaway": "Baseline established for ongoing weekday monitoring across 151 tracked entities, 47 directory/OSINT sources, and 12 upcoming catalysts (key near-term date: Jan 1, 2027 Pentagon Chinese NdFeB/SmCo magnet ban; first U.S. trading session Jan 4, 2027).",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5569,7 +5608,7 @@
       "keyFigures": "Concept-to-pilot <7 mo; 40+ surfaces; HII +1.76% intraday Dec 24 ($322.90)",
       "source": "https://hii.com/news/hii-and-graymatter-robotics-deploy-first-physical-ai-capability-at-ingalls-shipbuilding",
       "takeaway": "First validated CAD-free robotic surface prep at a U.S. Tier-1 shipyard; throughput gains unproven yet, but de-risks shipbuilding labor bottlenecks.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5582,7 +5621,7 @@
       "keyFigures": "$13.84M FFP (~0.02% of ~$88.6B FY25 total rev)",
       "source": "https://www.war.gov/News/Contracts/Contract/Article/4685694/contracts-for-dec-23-2026/",
       "takeaway": "Routine sustainment flow under BOA SPE4A1-26-G-0002; reinforces steady aftermarket propulsion cash flow.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5595,7 +5634,7 @@
       "keyFigures": "$100.0M FFP IDIQ; 76 bids; thru Dec 22, 2029",
       "source": "https://www.war.gov/News/Contracts/Contract/Article/4685694/contracts-for-dec-23-2026/",
       "takeaway": "Third Army C-UAS IDIQ in two weeks (after D-Fend $200M Dec 11 & Dzyne $500M Dec 17). Rapid commercial-first C-UAS spend; consider adding CX2 to private tracker.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5608,7 +5647,7 @@
       "keyFigures": "$87.61M base / $95.25M ceiling; 5-yr base + 6-mo opt",
       "source": "https://www.war.gov/News/Contracts/Contract/Article/4685694/contracts-for-dec-23-2026/",
       "takeaway": "Highlights resilient precision-timing (PNT) & rad-hard electronics demand underpinning GPS-denied defense infrastructure.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5621,7 +5660,7 @@
       "keyFigures": "Untethered first flight Feb-Mar 2027; EOC target 2029",
       "source": "https://defense-update.com/20261223_top-5-news.html",
       "takeaway": "Major autonomous airpower propulsion milestone despite schedule slip; reinforces private challenger competition vs. legacy tactical primes. Consider tracking.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5634,7 +5673,7 @@
       "keyFigures": "KRW 165.3B (~$124M; ~4.5% of 2025 rev); thru Dec 2029",
       "source": "https://defense-update.com/20261223_top-5-news.html",
       "takeaway": "Operationalizes directed-energy C-UAS at scale; pairs with Dec 9 Leonardo export MOU targeting European/allied air defense.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5647,7 +5686,7 @@
       "keyFigures": "$3.8B/yr FMF; ~$6B 2-yr signed & ~$25B 2029+ contracts; ~$7B pending ($3.2B BA JDAM, $2.8B bombs, $1B interceptors)",
       "source": "https://en.globes.co.il/en/article-trumps-insistence-on-end-to-aid-leaves-israel-billions-short-1001568683",
       "takeaway": "Structural funding shift could alter pacing and financing terms on Israel F-35 (LMT), F-15 (BA), and munitions orders if Congress concurs.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5660,7 +5699,7 @@
       "keyFigures": "China = 91% refined magnet RE; MP intraday low -6.68% (recovered -0.92%), REMX -1.79%",
       "source": "https://www.mining.com/web/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say/",
       "takeaway": "Retaliation risk after U.S. Export Controls Modernization Act of 2026 passed Congress; acute input/magnet squeeze risk for defense guidance & rad-hard supply chains.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-23",
@@ -5673,7 +5712,7 @@
       "keyFigures": "4 CVEs; federal due date Dec 26, 2026 (BOD 26-04)",
       "source": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "takeaway": "Accelerated 3-day BOD 26-04 patching + forensic triage clock underscores faster exploit-to-remediation cadence across federal/contractor shared-responsibility stacks.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5686,7 +5725,7 @@
       "keyFigures": "14 killed, 93 injured; grid outages",
       "source": "https://kyivindependent.com/russian-attacks-kill-14-injure-93-across-ukraine-over-past-day-leaving-thousands-without-power-on-christmas-eve/",
       "takeaway": "Continued winter grid-strike tempo sustains urgent European/allied air-defense interceptor, EW, and counter-UAS replenishment demand.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5699,7 +5738,7 @@
       "keyFigures": "ECRA SOL 5→10 yrs; civil penalty $300K→$1.2M (2x→4x tx value); 150-day BIS SME control deadline; 90-day licensing target; ties to 100001Z JAN 27 rare-earth truce expiry",
       "source": "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/",
       "takeaway": "Policymakers: codifies AI/chip export regime & allied alignment. Capital: drives semiconductor/AI compute & rare-earth supply-chain volatility ahead of 100001Z JAN 27 truce expiry. Military: sustains Western compute-gap posture. (Addl: AP News / Steptoe)",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5712,7 +5751,7 @@
       "keyFigures": "Exact aircraft count & value officially undisclosed by Bangladesh MoD (prior Armed Forces Div / media estimates: 20–24 aircraft, ~$2.3B — unconfirmed)",
       "source": "https://www.thehindu.com/news/international/bangladesh-inks-deal-for-purchase-of-chinese-j-10ce-fighter-jets/article71854133.ece",
       "takeaway": "Policymakers: expands Chinese arms diplomacy in Bay of Bengal (joins Pakistan & Uzbekistan as J-10CE operators). Capital: CATIC/AVIC export momentum vs. Indian procurement response. Military: shifts South Asian air-superiority balance, basing & interoperability.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5725,7 +5764,7 @@
       "keyFigures": "10 Strategic Initiatives; CYBERCOM 2.0 Force Gen; CEaaS via OTAs; Linked: TH-23",
       "source": "https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF | https://breakingdefense.com/2026/12/dod-cyber-strategy-seeks-new-normal-for-integration-of-digital-capabilities-in-campaign-plans/",
       "takeaway": "Operationalizes commercial cyber tradecraft under DoW oversight; accelerates OTA spend on cleared cyber/AI vendors while elevating TH-23 frontier-model security.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5738,7 +5777,7 @@
       "keyFigures": "$2.5B alleged Nvidia chip-smuggling probe; hearing Mon Dec 28, 2026 (280100Z DEC 26)",
       "source": "https://www.cnn.com/2026/12/24/business/megaspeed-criminal-charges-singapore-intl | https://www.forbes.com/sites/zacharyfolk/2026/12/24/megaspeed-will-face-criminal-charges-in-singapore/",
       "takeaway": "Landmark Southeast Asian AI-compute transshipment enforcement; reinforces S. 6088 overseas data-center licensing rationale and compliance risk for GPU brokers.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5751,7 +5790,7 @@
       "keyFigures": "USD/CNY offshore 6.6838 (+0.1%); rare-earth curbs flagged; 100001Z JAN 27 expiry",
       "source": "https://primexbt.com/news/china-warns-of-countermeasures-against-new-u-s-chip-export-controls/",
       "takeaway": "Escalates bilateral tech-mineral retaliation risk ahead of Jan 10, 2027 MOFCOM heavy rare-earth suspension expiry; watch ALT-01/ALT-02 and magnet supply chains.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5764,7 +5803,7 @@
       "keyFigures": "+6 mo extension; covers rare earths, gallium, germanium, antimony, graphite",
       "source": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
       "takeaway": "Dispels immediate Jan 10 rare-earth ban risk for defense magnet/guidance supply chains, though chip-bill retaliation remains a live monitor item.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-24",
@@ -5777,7 +5816,7 @@
       "keyFigures": "$12.0B est. FMS; contractor TBD by competition (follows $24.3B 48x F-35A LOA)",
       "source": "https://defence-industry.eu/u-s-state-department-approves-possible-12-billion-sale-of-space-based-missile-warning-system-to-saudi-arabia/",
       "takeaway": "Historic space-architecture export precedent; LMT and NOC are natural contenders as Riyadh layers overhead IR warning onto Patriot/THAAD.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5790,7 +5829,7 @@
       "keyFigures": "1st USAF live-target missile shot from uncrewed drone wingman (Dec 9 event, Eglin AFB)",
       "source": "https://thedefensepost.com/2026/12/25/shield-ai-pilot-software-flew-us-drone-wingmans-first-live-target-missile-shot/",
       "takeaway": "Distinct from X-BAT engine light-off: validates autonomous software on live weapons employment, raising competitive pressure on legacy prime software.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5803,7 +5842,7 @@
       "keyFigures": "2x GE F110-GE-129; 100 domestic + 48 Indonesia orders; first flight 10,000 ft / 230 kts",
       "source": "https://defence-industry.eu/turkeys-kaan-fighter-begins-combat-systems-testing-as-first-near-production-prototype-flies/",
       "takeaway": "Moves Kaan into combat-systems testing (AESA/IRST/EW) while S-400 divestment could reopen U.S. F-35A export path (upside for LMT/GE).",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5816,7 +5855,7 @@
       "keyFigures": "14 unverified vessel claims over 2 days; Gulf of Oman blockade interdiction",
       "source": "https://thedefensepost.com/2026/12/25/us-says-iran-is-lying-about-tankers-hitting-mines-in-strait-of-hormuz/",
       "takeaway": "Elevated war-risk insurance and maritime disinformation hazard in Hormuz; keep close watch on ONI Worldwide Threat to Shipping and msi.nga.mil warnings.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5829,7 +5868,7 @@
       "keyFigures": "2 killed; mutual ceasefire violation allegations",
       "source": "https://www.pbs.org/newshour/world/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-violating-christmas-ceasefire",
       "takeaway": "Fragile holiday ceasefire underscores persistent air-defense and ISR demand heading into Q1 2027.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5842,7 +5881,7 @@
       "keyFigures": "Renewed call for federal safety guardrails after Congress adjourned without AI legislation",
       "source": "https://www.latimes.com/business/story/2026-12-25/openais-altman-warns-ai-has-reached-turning-point-urges-stronger-federal-oversight",
       "takeaway": "Signals growing regulatory framing around frontier SI capabilities as DoW/IC/federal agencies integrate models under NIST/OMB guardrails.",
-      "reviewed": "False"
+      "reviewed": false
     },
     {
       "date": "2026-12-25",
@@ -5855,7 +5894,59 @@
       "keyFigures": "Quantity/value not publicly disclosed",
       "source": "CNN (https://www.cnn.com/2026/12/24/europe/ceasefire-ukraine-russia-hope-intl)",
       "takeaway": "Reinforces European-funded replenishment demand for PAC-3/GEM-T interceptors (RTX, LMT) without expanding direct U.S. appropriations.",
-      "reviewed": "False"
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-25",
+      "dtg": "252215Z DEC 26",
+      "section": "Defense Industrial Supply Chain",
+      "region": "Europe (Serbia / Balkans)",
+      "entity": "Prva Iskra Barič (Serbia) / European Energetics",
+      "signalType": "[Territorial] Sabotage / Supply Chain",
+      "headline": "Serbia TNT/Explosives Plant Explosions (Prva Iskra, Barič) — Dec 12 blast wiped out ~80% of plant (1 of 2 European TNT-grade hubs alongside Poland per Cipher Brief); U.S./allied officials reportedly suspect Russian GRU armed drones (NYT Dec 22), formal cause pending.",
+      "keyFigures": "20 killed; 1,772 injured; 0.9–1.5 kt TNT eq. (ML 2.8 seismic)",
+      "source": "https://en.wikipedia.org/wiki/2026_Bari%C4%8D_explosions",
+      "takeaway": "[Evidence Grade: Corroborated Inference / Unverified Claim for attribution] Severe European munitions/energetics bottleneck compounding propellant supply pressure.",
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-25",
+      "dtg": "252215Z DEC 26",
+      "section": "Maritime & Infrastructure",
+      "region": "Baltic Sea / Northern Europe",
+      "entity": "Russia Shadow Fleet / EU Coast Guards",
+      "signalType": "[Naval] Gray-Zone / Cable Sabotage",
+      "headline": "Baltic Undersea-Cable Sabotage & Shadow-Fleet Crackdown — European/U.S. states stopped 32 Russia-linked vessels in 2 yrs (6 held as of Dec 16); Finland convicted Fitburg crew for aggravated cable sabotage (Nov 5, appealed); Germany barred 21 vessels in 2026. Retaliatory Russian corporate asset seizures remain ongoing risk.",
+      "keyFigures": "32 vessels stopped; 6 held; 21 barred by Germany in 2026",
+      "source": "https://clashreport.com/defense/articles/from-sanctions-to-boardings-europe-s-baltic-crackdown-on-russia-s-shadow-fleet-jthj1yve2cl",
+      "takeaway": "[Evidence Grade: Documented (enforcement) / Corroborated Inference (retaliation risk)] Escalating European maritime-enforcement & legal posture against gray-zone infrastructure threats.",
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-25",
+      "dtg": "252215Z DEC 26",
+      "section": "Adjacent Markets & Macro",
+      "region": "U.S.",
+      "entity": "Federal Reserve / U.S. Banking Sector",
+      "signalType": "[Cyber] AI Financial-Stability Risk",
+      "headline": "Fed Official Remarks on AI Cyber & Financial-Stability Risk — Fed Gov. Michael S. Barr (Nov 16, 2026 speech) warned on AI financial-stability risks; Dec 23 Cipher Brief podcast highlighted macro risk of AI-enabled cyberattacks & defensive capex offsetting AI productivity gains. (Note: exact \"Fed Chair\" attribution in episode pending transcript verification.)",
+      "keyFigures": "Nov 16, 2026 Barr speech; Dec 23, 2026 Cipher Brief",
+      "source": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+      "takeaway": "[Evidence Grade: Documented (Barr speech) / Corroborated Inference (capex drag)] Reinforces structural cyber-defense spend tailwind for PANW, CRWD, NET, ZS.",
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-25",
+      "dtg": "252215Z DEC 26",
+      "section": "Energy & Commodities",
+      "region": "Middle East / Red Sea & Gulf",
+      "entity": "Brent / WTI / Saudi Aramco / Houthis",
+      "signalType": "[Naval] Energy Chokepoint / Price Risk",
+      "headline": "Houthi / Arabian Peninsula Oil-Price Risk ($80–$90/bbl Unstable Equilibrium) — Brent settled at $90.02/bbl (WTI $81.25/bbl, Dec 18, 2026) after Houthi drone strike hit Jeddah gas firm; linked to existing Hormuz/Iran watch items (no duplication).",
+      "keyFigures": "Brent $90.02/bbl; WTI $81.25/bbl (Dec 18, 2026)",
+      "source": "https://globaloilshock.com/en/news/houthi-drone-hits-jeddah-gas-firm-20-december-2026/",
+      "takeaway": "[Evidence Grade: Documented] Sustains energy risk premium & war-risk shipping insurance costs.",
+      "reviewed": false
     }
   ],
   "sources": [
@@ -7212,11 +7303,11 @@
     {
       "region": "U.S. (IC / OSINT)",
       "name": "The Cipher Brief",
-      "type": "IC / NatSec Commentary",
+      "type": "IC / NatSec Commentary, Podcast & Daily OSINT",
       "url": "https://www.thecipherbrief.com",
       "frequency": "Daily / Weekly",
-      "lagRisk": "Former-IC expert network; U.S. lens",
-      "signals": "Senior intelligence-community perspectives on threats, strategy, and defense policy."
+      "lagRisk": "Admiralty B/C (former IC commentary & curated OSINT); U.S. lens",
+      "signals": "Senior intelligence-community perspectives on threats, strategy, and defense policy. Includes State Secrets Podcast (https://www.thecipherbrief.com/podcasts/state-secrets; Dec 23, 2026 \"Cold War 2.0: Money, Markets and National Security\" w/ Dave Pitts, Hamlet Yousef, René Javier Aninao), Gray Zone Group, and Daily Open Source Report (https://www.thecipherbrief.com/report)."
     },
     {
       "region": "Global / Cross-Market",
@@ -9450,7 +9541,9 @@
       "historicalAnchors": "HP-07 (Salt Typhoon 2024)",
       "leadingIndicators": "CYBERCOM 2.0 funding milestones; adversary AI-CVE exploit velocity; DoW SI authority approvals",
       "falsification": "Bipartisan NDAA cyber funding enacted; AI-CVE exploit rate drops >25% QoQ",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-02",
@@ -9476,7 +9569,9 @@
       "historicalAnchors": "HP-07 (Salt Typhoon 2024), HP-02 (Ukraine Grid)",
       "leadingIndicators": "CISA KEV edge-router surges; NSA/NCSC joint CSAs; emergency BODs",
       "falsification": "Telco core zero-trust & PQC rollout >80%; zero new carrier LOTL intrusions over 2 quarters",
-      "pillarExposure": "Security + Supply"
+      "pillarExposure": "Security + Supply",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-03",
@@ -9502,7 +9597,9 @@
       "historicalAnchors": "HP-07 (Salt Typhoon 2024)",
       "leadingIndicators": "Title 10/50 indemnification bills; DoW commercial cyber-op RFPs",
       "falsification": "Congress passes statutory safe-harbor & clear commercial RoE",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-04",
@@ -9528,7 +9625,9 @@
       "historicalAnchors": "HP-03 (NotPetya 2017)",
       "leadingIndicators": "Five Eyes/ANSSI joint attributions; retaliatory wiper/ransomware spikes",
       "falsification": "De-escalatory bilateral cyber norms pact; sustained drop in wiper alerts",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "TH-05",
@@ -9554,7 +9653,9 @@
       "historicalAnchors": "HP-06 (Red Sea Chokepoint 2023–24)",
       "leadingIndicators": "DoD DFARS waiver filings; NdFeB/SmCo lead-time spikes; actuator/guidance line pauses",
       "falsification": "DPA Title III domestic magnet output meets >60% defense demand; formal DoD transition extension",
-      "pillarExposure": "Supply + Market"
+      "pillarExposure": "Supply + Market",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-06",
@@ -9580,7 +9681,9 @@
       "historicalAnchors": "HP-06 (Red Sea 2023–24)",
       "leadingIndicators": "S. 6088 signing (Dec 24 Trump reversal); MOFCOM renewal vs expiry; Dy/Tb spot >+15%",
       "falsification": "Beijing extends commercial export-control suspension past 100001Z JAN 27; bilateral mineral accord",
-      "pillarExposure": "Supply + Market"
+      "pillarExposure": "Supply + Market",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-07",
@@ -9606,7 +9709,9 @@
       "historicalAnchors": "HP-04 (SolarWinds 2020 - Gov/DIB)",
       "leadingIndicators": "10-Q EAC charges; B-21/legacy aerospace loss provisions; FCF guidance cuts",
       "falsification": "Shift to hybrid cost-plus incentive contracts; 2+ consecutive clean 10-Q margin quarters",
-      "pillarExposure": "Market"
+      "pillarExposure": "Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-08",
@@ -9632,7 +9737,9 @@
       "historicalAnchors": "HP-06 (Supply Chain Friction)",
       "leadingIndicators": "Book-to-bill >1.3x with flat deliveries; WIP inventory days rising",
       "falsification": "Delivery cadence accelerates >10% YoY; prime labor attrition normalizes",
-      "pillarExposure": "Supply + Market"
+      "pillarExposure": "Supply + Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-09",
@@ -9658,7 +9765,9 @@
       "historicalAnchors": "HP-07 (2024–26 Fiscal/CR Cycles)",
       "leadingIndicators": "Congressional impasse <14d pre-Mar 19; delayed DoD daily contract awards",
       "falsification": "Full-year FY27 defense appropriations signed before Mar 1, 2027",
-      "pillarExposure": "Market"
+      "pillarExposure": "Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-10",
@@ -9684,7 +9793,9 @@
       "historicalAnchors": "HP-06 (Global Munitions/Logistics)",
       "leadingIndicators": "SRM/energetics lead times >24 mo; missed SM-6/Patriot/155mm delivery targets",
       "falsification": "Second-source SRM/energetics lines reach full rate production; lead times <12 mo",
-      "pillarExposure": "Supply + Security"
+      "pillarExposure": "Supply + Security",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-11",
@@ -9710,7 +9821,9 @@
       "historicalAnchors": "HP-06 (Maritime Logistics)",
       "leadingIndicators": "SSN/SSBN delivery slips; rising dry-dock repair backlogs",
       "falsification": "AUKUS/allied module outsourcing hits schedule; shipyard apprentice retention >85%",
-      "pillarExposure": "Supply + Security"
+      "pillarExposure": "Supply + Security",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-12",
@@ -9736,7 +9849,9 @@
       "historicalAnchors": "HP-08 (Hormuz 2026), HP-06 (Red Sea)",
       "leadingIndicators": "Dec 2026 U.S. naval blockade dynamics; Ghayb Intel/tanker-strike alerts; Brent >+$10/bbl; P&I surges",
       "falsification": "Verified naval de-escalation & reopening of unimpeded commercial transit",
-      "pillarExposure": "Security + Supply + Market"
+      "pillarExposure": "Security + Supply + Market",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "TH-13",
@@ -9762,7 +9877,9 @@
       "historicalAnchors": "HP-06 (Red Sea 2023–24)",
       "leadingIndicators": "Cape of Good Hope rerouting volume; Houthi strike claims; Canal draft restrictions",
       "falsification": "Sustained 60-day halt in Bab el-Mandeb attacks; normal Suez/Panama transit rates",
-      "pillarExposure": "Supply + Market"
+      "pillarExposure": "Supply + Market",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-14",
@@ -9788,7 +9905,9 @@
       "historicalAnchors": "HP-04 (Federal Software Adoption)",
       "leadingIndicators": "OTA-to-POR conversion rate; VC down-rounds; prime M&A blocks",
       "falsification": "DIU/DoW Replicator & MOSA contracts scale >$5B/yr for non-traditional vendors",
-      "pillarExposure": "Market"
+      "pillarExposure": "Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-15",
@@ -9814,7 +9933,9 @@
       "historicalAnchors": "HP-08 (Macro Shock Spillover)",
       "leadingIndicators": "10Y UST >4.75%; hawkish FOMC Jan 27/Mar 17 dot plot; EU deficit-rule pushback",
       "falsification": "Core PCE <2.2% with orderly rate cuts; EU defense-bond exemption enacted",
-      "pillarExposure": "Market"
+      "pillarExposure": "Market",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-16",
@@ -9840,7 +9961,9 @@
       "historicalAnchors": "HP-02 (Ukraine Grid 2015–16)",
       "leadingIndicators": "Dec 24 48h Christmas Eve truce mutual violation claims (AP News); DeepState UA air-raid surges",
       "falsification": "Verified 30-day monitored ceasefire with OSCE/third-party verification & heavy-weapon pullback",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "All-Out War",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-17",
@@ -9866,7 +9989,9 @@
       "historicalAnchors": "HP-08 (Hormuz 2026)",
       "leadingIndicators": "Direct state-on-state strikes; OFAC SDN expansions; emergency DSCA FMS",
       "falsification": "Diplomatic backchannel agreement; OFAC/DSCA tempo returns to baseline",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "TH-18",
@@ -9892,7 +10017,9 @@
       "historicalAnchors": "HP-07 (Information/Cyber Ops)",
       "leadingIndicators": "Uncorroborated viral clips; holiday-tape algo whipsaws; spoofed DTG alerts",
       "falsification": "Platform cryptographic provenance (C2PA) adoption; zero major algo-whipsaw events",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "TH-19",
@@ -9918,7 +10045,9 @@
       "historicalAnchors": "HP-04 (SolarWinds 2020)",
       "leadingIndicators": "NSA CNSA 2.0 compliance audits; G7 PQC mandates; cryptanalytic breakthroughs",
       "falsification": ">90% federal/DIB migration to NIST PQC standards ahead of schedule",
-      "pillarExposure": "Security"
+      "pillarExposure": "Security",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-20",
@@ -9944,7 +10073,9 @@
       "historicalAnchors": "HP-06 (Red Sea Drone Campaign)",
       "leadingIndicators": "Frontline swarm-tactics adoption; >100:1 cost-exchange ratio favoring attackers",
       "falsification": "Layered HEL/HPM/EW & low-cost interceptor fielding cuts cost-exchange ratio <5:1",
-      "pillarExposure": "Security + Supply"
+      "pillarExposure": "Security + Supply",
+      "conflictTier": "All-Out War",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-21",
@@ -9970,7 +10101,9 @@
       "historicalAnchors": "HP-03 (Viasat/Space Cyber)",
       "leadingIndicators": "DIA space-threat warnings; GPS spoofing surges; close-approach conjunctions",
       "falsification": "Proliferated LEO optical-mesh & anti-jam PNT deployed; binding ASAT test moratorium",
-      "pillarExposure": "Security + Supply"
+      "pillarExposure": "Security + Supply",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-22",
@@ -9996,7 +10129,9 @@
       "historicalAnchors": "HP-08 (Maritime Chokepoints), HP-02",
       "leadingIndicators": "Baltic (Eagle S/Estlink 2) & Taiwan (TPE/Matsu Oct 2026) cable breaks; shadow-fleet anchor drags",
       "falsification": "NATO/allied seabed sensor arrays & UUV patrols deter incidents for 12+ months",
-      "pillarExposure": "Security + Supply"
+      "pillarExposure": "Security + Supply",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "TH-23",
@@ -10022,7 +10157,9 @@
       "historicalAnchors": "HP-04 (SolarWinds), HP-07 (Salt Typhoon)",
       "leadingIndicators": "FBI IC3 Nov 13 & Dec 5 2026 automated attack alerts; n-day PoC-to-exploit <24h; BOD 26-04 triage spikes",
       "falsification": "Automated ASM/WAF parity & mandatory BOD 26-04 patching cut n-day exploitation >50%",
-      "pillarExposure": "Security + Market"
+      "pillarExposure": "Security + Market",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     }
   ],
   "apts": [],
@@ -14996,6 +15133,25 @@
       "notes": "Arctic Council, Northern Fleet, Yamal LNG, Svalbard, and NATO Nordic reinforcement tracking (NO/EN; companion: http://barentsobserver.com/). Verified 25 Dec 2026.",
       "reliability": "B",
       "credibility": "2.0"
+    },
+    {
+      "id": "OS-61",
+      "name": "Iran International (ایران اینترنشنال)",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Cross-Domain",
+      "coveredDomains": "Territorial, Cyber, Space",
+      "sphere": "Middle East & MENA",
+      "channelType": "Website",
+      "platform": "Independent Satellite/Web Media",
+      "discipline": "OSINT",
+      "region": "Iran / Middle East",
+      "accessTier": "Free",
+      "verification": "Verified",
+      "biasTier": "Independent Persian/EN Exile Broadcaster — Corroborate",
+      "url": "https://www.iranintl.com/en",
+      "notes": "High-signal Persian/English breaking reporting on Iran domestic security, IRGC, sanctions & regional conflict (London/DC-based; exile editorial perspective — triangulate). Verified 25 Dec 2026.",
+      "reliability": "B",
+      "credibility": "3.0"
     }
   ],
   "intelBlueprint": [
@@ -18260,7 +18416,9 @@
       "bskyUrl": "https://bsky.app/search?q=Taiwan%20Strait%20PLA%20TSMC",
       "newsTerms": "Taiwan Strait PLA quarantine, TSMC CoWoS supply shock, First Island Chain AIS",
       "hubRefs": "BP-09 (Weibo/Douyin), BP-34 (MarineTraffic), TG-34 (SCMP), TG-19 (OSINTtechnical)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-02",
@@ -18287,7 +18445,9 @@
       "bskyUrl": "https://bsky.app/search?q=China%20rare%20earth%20NdFeB%20export",
       "newsTerms": "MOFCOM rare earth licensing, Pentagon NdFeB ban Jan 2027, NdPr oxide spot price",
       "hubRefs": "BP-09 (Weibo/Douyin), BP-23 (Prime IR), TG-34 (SCMP)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-03",
@@ -18314,7 +18474,9 @@
       "bskyUrl": "https://bsky.app/search?q=Strait%20of%20Hormuz%20tanker%20Iran",
       "newsTerms": "UKMTO Hormuz advisory, VLCC war-risk insurance, Iran naval mine claim",
       "hubRefs": "BP-11 (Arabic/Persian Feeds), BP-34 (MarineTraffic), TG-03 (IDF), TG-29 (Israel War Live)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-04",
@@ -18341,7 +18503,9 @@
       "bskyUrl": "https://bsky.app/search?q=Ukraine%20ceasefire%20Russia%20NATO",
       "newsTerms": "Ukraine ceasefire breach Dec 2026, EU 155mm procurement, NATO eastern flank alerts",
       "hubRefs": "TG-04 (Ukraine MoD), TG-06 (MoD Russia), TG-21 (DeepState UA), TG-27 (Rybar ES)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "All-Out War",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-05",
@@ -18368,7 +18532,9 @@
       "bskyUrl": "https://bsky.app/search?q=subsea%20cable%20sabotage%20Baltic",
       "newsTerms": "Baltic Sentry subsea cable, Estlink anchor drag, Taiwan Matsu cable fault",
       "hubRefs": "BP-34 (MarineTraffic), BP-40 (Cloudflare Radar), TG-19 (OSINTtechnical), TG-22 (War Monitor)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-06",
@@ -18395,7 +18561,9 @@
       "bskyUrl": "https://bsky.app/search?q=CISA%20KEV%20AI%20cyber%20DIB",
       "newsTerms": "CISA KEV 2026, FBI IC3 ARTEX alert, DoW 2026 Cyber Strategy CEaaS",
       "hubRefs": "BP-40 (Cloudflare/Shodan), BP-70 (Techmeme), TG-20 (OSINT Industries)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-07",
@@ -18422,7 +18590,9 @@
       "bskyUrl": "https://bsky.app/search?q=New%20START%20nuclear%20modernization",
       "newsTerms": "New START expiration 2026, NNSA FY27 budget, SIPRI FAS warhead estimates",
       "hubRefs": "BP-28 (Janes), BP-44 (Congressional Hearings), TG-06 (MoD Russia)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-08",
@@ -18449,7 +18619,9 @@
       "bskyUrl": "https://bsky.app/search?q=GNSS%20jamming%20LEO%20ASAT",
       "newsTerms": "OPSGROUP GNSS jamming, Space-Track conjunctions, NRO commercial EO tasking",
       "hubRefs": "BP-18 (FCC/ITU), BP-36 (GPSJAM), BP-58 (Space-Track), TG-09 (RSC Energia)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-09",
@@ -18476,7 +18648,9 @@
       "bskyUrl": "https://bsky.app/search?q=Bangladesh%20J-10CE%20China%20defense",
       "newsTerms": "Bangladesh J-10CE G2G deal, Indian Tejas/Rafale counter-procurement, PRC port basing",
       "hubRefs": "BP-52 (India MoD/Australia), BP-48 (Brazil Def), TG-34 (SCMP)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-10",
@@ -18503,7 +18677,9 @@
       "bskyUrl": "https://bsky.app/search?q=DPRK%20missile%20Korean%20Peninsula",
       "newsTerms": "DPRK ballistic launch, NLL artillery exchange, ROK DAPA interceptor procurement",
       "hubRefs": "BP-36 (GPSJAM), BP-39 (NOTAM/MSI), TG-19 (OSINTtechnical), TG-22 (War Monitor)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-11",
@@ -18530,7 +18706,9 @@
       "bskyUrl": "https://bsky.app/search?q=Second%20Thomas%20Shoal%20Philippines",
       "newsTerms": "Second Thomas Shoal resupply, Sabina Shoal CCG AIS, U.S.-Philippines MDT",
       "hubRefs": "BP-34 (MarineTraffic), BP-38 (Copernicus SAR), TG-34 (SCMP), TG-19 (OSINTtechnical)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-12",
@@ -18557,7 +18735,9 @@
       "bskyUrl": "https://bsky.app/search?q=India%20Pakistan%20LoC%20Kashmir",
       "newsTerms": "India Pakistan LoC ceasefire, Indus Waters Treaty dispute, IAF drone procurement",
       "hubRefs": "BP-52 (India MoD), BP-69 (ACLED), TG-22 (War Monitor)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-13",
@@ -18584,7 +18764,9 @@
       "bskyUrl": "https://bsky.app/search?q=Israel%20Lebanon%20Syria%20IDF",
       "newsTerms": "Israel Lebanon border strikes, IAMD interceptor stockpile, Syria corridor interdiction",
       "hubRefs": "BP-11 (Arabic Feeds), TG-03 (IDF), TG-29 (Israel War Live), TG-30 (Israel RealTime)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "All-Out War",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-14",
@@ -18611,7 +18793,9 @@
       "bskyUrl": "https://bsky.app/search?q=Arctic%20Greenland%20GIUK%20icebreaker",
       "newsTerms": "Greenland defense posture, ICE Pact icebreakers, GIUK Gap ASW patrols",
       "hubRefs": "BP-38 (Copernicus SAR), BP-49 (European MoDs), TG-06 (MoD Russia)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-15",
@@ -18638,7 +18822,9 @@
       "bskyUrl": "https://bsky.app/search?q=Panama%20Canal%20Essequibo%20Chancay",
       "newsTerms": "Panama Canal ACP draft limits, Essequibo border buildup, Chancay port COSCO",
       "hubRefs": "BP-12 (Spanish/Portuguese Feeds), BP-34 (MarineTraffic), BP-48 (Brazil Def), TG-31 (Hoje no Mundo Militar)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-16",
@@ -18665,7 +18851,9 @@
       "bskyUrl": "https://bsky.app/search?q=S.6088%20China%20semiconductor%20export",
       "newsTerms": "ECMA S. 6088 enactment, China FM retaliation warning, BIS semiconductor rulemaking",
       "hubRefs": "BP-09 (Weibo/Douyin), BP-23 (Prime IR), BP-44 (Congressional Hearings), TG-34 (SCMP)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-17",
@@ -18692,7 +18880,9 @@
       "bskyUrl": "https://bsky.app/search?q=rare%20earth%20truce%20extension%20China",
       "newsTerms": "US China mineral truce extension, Baotou rare earth quotas, Kachin Dy Tb supply",
       "hubRefs": "BP-09 (Weibo/Douyin), BP-52 (Australia Def), TG-34 (SCMP)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Corroborated Inference"
     },
     {
       "id": "SC-18",
@@ -18719,7 +18909,9 @@
       "bskyUrl": "https://bsky.app/search?q=bond%20yields%20defense%20spending%20fiscal",
       "newsTerms": "FOMC Jan 27 2027 rate path, EU defense fiscal deficit, prime fixed-price charges",
       "hubRefs": "BP-23 (Prime IR), BP-44 (Congressional Hearings), BP-49 (EU MoDs)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-19",
@@ -18746,7 +18938,9 @@
       "bskyUrl": "https://bsky.app/search?q=FY27%20defense%20appropriations%20CR",
       "newsTerms": "U.S. FY27 CR Mar 19 2027, Pentagon new-start freeze, defense-tech valley of death",
       "hubRefs": "BP-44 (Congressional Hearings), BP-65 (DoW Contracts), BP-75 (BIG Newsletter)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-20",
@@ -18773,7 +18967,9 @@
       "bskyUrl": "https://bsky.app/search?q=Red%20Sea%20Houthi%20shipping",
       "newsTerms": "UKMTO Bab el-Mandeb alert, Suez Canal transit volume, Sahel mineral corridor",
       "hubRefs": "BP-11 (Arabic Feeds), BP-34 (MarineTraffic), BP-55 (DefenceWeb Africa), TG-22 (War Monitor)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-21",
@@ -18800,7 +18996,9 @@
       "bskyUrl": "https://bsky.app/search?q=Megaspeed%20Singapore%20Nvidia%20BIS",
       "newsTerms": "Singapore Megaspeed Dec 28 hearing, Nvidia AI chip transshipment, BIS ASEAN rules",
       "hubRefs": "BP-23 (Prime IR), BP-70 (Techmeme), TG-34 (SCMP)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented"
     },
     {
       "id": "SC-22",
@@ -18827,7 +19025,9 @@
       "bskyUrl": "https://bsky.app/search?q=NATO%20Article%205%20cyber%20grid",
       "newsTerms": "NATO CCDCOE cyber Article 5, EU energy grid OT/ICS intrusion, Sandworm TTPs",
       "hubRefs": "BP-40 (Cloudflare/RIPEstat), BP-49 (European MoDs), TG-04 (Ukraine MoD), TG-20 (OSINT Industries)",
-      "lastDtg": "252135Z DEC 26"
+      "lastDtg": "252135Z DEC 26",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference"
     }
   ],
   "supplyChain": [
@@ -19962,7 +20162,7 @@
       "priorities": "Deterrence, AI/compute lead, re-industrialization",
       "confidence": "High",
       "intelAgencies": "ODNI, CIA, DIA, NSA, NRO, NGA, FBI (National Security Branch)",
-      "intelLeadership": "DNI: Tulsi Gabbard; CIA Dir: John Ratcliffe; FBI Dir: Kash Patel; Acting NSA Dir / USCYBERCOM: Lt. Gen. William Hartman; DIA Dir: Lt. Gen. James Adams (Mar 2026 Hearing); NRO/NGA: Unverified",
+      "intelLeadership": "Acting DNI: Bill Pulte (named Jun 3, 2026 eff. Jun 30, 2026; 210-day window thru Jan 26, 2027; replaces Tulsi Gabbard); CIA Dir: John Ratcliffe; FBI Dir: Kash Patel; NSA Dir / USCYBERCOM Cmdr: Gen. Joshua Rudd (Senate-confirmed Mar 10, 2026; replaces Acting William Hartman); DIA Dir: Lt. Gen. James Adams (assumed command Feb 20, 2026); NRO/NGA: Unverified",
       "intelHq": "Washington, DC / McLean, VA (ODNI/CIA); Ft. Meade, MD (NSA); Joint Base Anacostia-Bolling, DC (DIA); Chantilly, VA (NRO); Springfield, VA (NGA)",
       "intelOversight": "Foreign/military/signals/geospatial intelligence, counterintelligence & CT; Oversight: House HPSCI, Senate SSCI, President's Intelligence Advisory Board (PIAB)",
       "lat": 38.9072,
@@ -19986,7 +20186,7 @@
       "priorities": "Rejuvenation, Taiwan unification, tech self-reliance",
       "confidence": "High",
       "intelAgencies": "Ministry of State Security (MSS), PLA Information Support Force (ISF, est. 2024); State-Owned Defense Ecosystem cross-ref: AVIC, NORINCO, CSSC, CETC, CASC, CASIC, AECC, CSGC, CNNC",
-      "intelLeadership": "Unverified",
+      "intelLeadership": "MSS Minister: Chen Yixin (confirmed active Dec 12, 2026); PLA Information Support Force: Unverified",
       "intelHq": "Beijing",
       "intelOversight": "State security, foreign intelligence, counterespionage & strategic information support; Oversight: CCP Central Committee & Central Military Commission (CMC)",
       "lat": 39.9042,
@@ -20058,7 +20258,7 @@
       "priorities": "Multi-front deterrence, air/missile dominance",
       "confidence": "High",
       "intelAgencies": "Mossad, Shin Bet (ISA), Aman (IDF Military Intelligence Directorate)",
-      "intelLeadership": "Shin Bet Dir: David Zini (confirmed Dec 24, 2026); Mossad: Maj. Gen. Roman Gofman (re-approved May 26, 2026 as incoming director, succeeding David Barnea); Aman: Unverified",
+      "intelLeadership": "Shin Bet Dir: David Zini (confirmed sitting Dec 22–23, 2026); Mossad Dir: Maj. Gen. Roman Gofman (sitting director, confirmed Dec 22–23, 2026); Aman: Unverified",
       "intelHq": "Tel Aviv / Glilot / Jerusalem",
       "intelOversight": "Foreign intelligence, domestic security/CT & military intelligence; Oversight: Prime Minister's Office & Knesset Foreign Affairs and Defense Committee (Subcommittee on Intelligence)",
       "lat": 31.7683,
@@ -20082,7 +20282,7 @@
       "priorities": "Regime survival, deterrence, sanctions relief",
       "confidence": "Moderate",
       "intelAgencies": "MOIS (Ministry of Intelligence), IRGC Intelligence Organization (IRGC-IO)",
-      "intelLeadership": "Unverified",
+      "intelLeadership": "MOIS Minister: Vacant / Undeclared (acting) — former Min. Esmaeil Khatib killed Mar 18, 2026; IRGC Intelligence Org: Unverified (post-Mar 2026 status unconfirmed)",
       "intelHq": "Tehran",
       "intelOversight": "Domestic/foreign intelligence, counterespionage & regime security; Oversight: Supreme Leader & President (executive). Linked public monitoring feeds: IRNA, Tasnim (state-biased, Admiralty D–F for unverified claims); defense ecosystem tracked under Power Players.",
       "lat": 35.6892,
@@ -20106,7 +20306,7 @@
       "priorities": "Deter invasion, resilient grid/comms, supply centrality",
       "confidence": "High",
       "intelAgencies": "NSB (National Security Bureau), MIB (Military Intelligence Bureau), MJIB (Ministry of Justice Investigation Bureau)",
-      "intelLeadership": "Unverified",
+      "intelLeadership": "NSB Director-General: Tsai Ming-yen (confirmed active Dec 16, 2026)",
       "intelHq": "Taipei",
       "intelOversight": "Strategic/foreign intelligence, military intelligence & counterespionage; Oversight: National Security Council (NSC) & Legislative Yuan",
       "lat": 25.033,
@@ -20154,7 +20354,7 @@
       "priorities": "Export superpower, peninsula deterrence",
       "confidence": "High",
       "intelAgencies": "NIS (National Intelligence Service), DIA (Defense Intelligence Agency)",
-      "intelLeadership": "Unverified",
+      "intelLeadership": "NIS Director: Kang Kum-sil (appointed Dec 19, 2026)",
       "intelHq": "Seoul",
       "intelOversight": "Foreign/domestic security intelligence, counterespionage & defense intelligence; Oversight: National Assembly Intelligence Committee",
       "lat": 37.5665,
@@ -21036,6 +21236,36 @@
       "after": "210 Power Players (+6: KRET, High-Precision Systems, ZALA Aero, MZKT/Volat Belarus, CSGC, CNNC; Near-Peer 17 → 23); 248 Global Sources (+6 official/regional Russia/China/Belarus feeds w/ state-bias Admiralty D–F tagging); CP-02/CP-03/CP-06 cross-refs enriched; 25 archive revisions; 0 formula errors",
       "reason": "Execute Superpower Parity Audit & Expansion across Power Players & Mailing Lists, Global Source Directory, Country & Regional Intelligence Profiles, Start Here, and Intelligence Archive & Change History.",
       "source": ""
+    },
+    {
+      "id": "ARC-026",
+      "dtg": "252215Z DEC 26",
+      "tab": "Global Source Directory (Tab 7), Power Players & Mailing Lists (Tab 8), Unified Intel & OSINT Hub (Tab 12), Threat Summaries (Tab 11), Strategic Scenario Modeling (Tab 15), Weekday Monitor Feed (Tab 10), Intelligence Archive & Change History (Tab 20), Start Here (Tab 1)",
+      "type": "Tier 1 Cipher Brief Upgrade (Taxonomy & Watch Items)",
+      "before": "248 Global Sources; 210 Power Players; 236 OSINT Hub; Threat Summaries A1:X111 & Scenarios A1:U29 without Conflict Tier/Evidence Grade; 24 Weekday Monitor rows; 25 archive revisions",
+      "after": "The Cipher Brief R152 enriched; +2 Power Players (IronGate Capital Advisors, CORBU → 212); +1 OSINT Hub (OS-61 Iran International → 237; Bellingcat already BP-30); added Conflict Tier & Evidence Grade dropdown columns to Threat Summaries (Y:Z) and Scenarios (V:W); +4 Tier 1 Weekday Monitor rows (R35:R38 → 28); Tab 19 untouched; 26 archive revisions; 0 formula errors",
+      "reason": "Apply Tier 1 intelligence updates from The Cipher Brief State Secrets (Dec 23, 2026) without touching Tab 19 or Start Here!B5:D5.",
+      "source": ""
+    },
+    {
+      "id": "ARC-027",
+      "dtg": "252220Z DEC 26",
+      "tab": "Country & Regional Intelligence Profiles (Tab 19), Intelligence Archive & Change History (Tab 20), Start Here (Tab 1)",
+      "type": "Leadership Audit Remediation (OSINT Verification)",
+      "before": "Tab 19 Col Q had 8 named / 27 Unverified rows; CP-01 listed resigned DNI Tulsi Gabbard & former Acting NSA Dir William Hartman; CP-05 phrased Gofman as \"incoming\"; CP-02/06/07/09 marked Unverified; 26 archive revisions",
+      "after": "Updated 6 verified rows in Tab 19 Col Q (CP-01: Acting DNI Bill Pulte & Gen. Joshua Rudd; CP-02: MSS Min. Chen Yixin; CP-05: sitting Mossad Dir. Roman Gofman; CP-06: MOIS Vacant/Undeclared post-Mar 18, 2026; CP-07: NSB DG Tsai Ming-yen; CP-09: NIS Dir. Kang Kum-sil) — now 12 named / 23 Unverified; 27 archive revisions; 0 formula errors",
+      "reason": "Remediate stale/unverified intelligence agency leadership entries in Tab 19 Column Q using verified OSINT sources and sync archive/charter logs.",
+      "source": "https://www.cbsnews.com/news/bill-pulte-acting-director-national-intelligence-trump/"
+    },
+    {
+      "id": "ARC-028",
+      "dtg": "252225Z DEC 26",
+      "tab": "Cyber Operations & Threat Ecosystem (Tab 23), Threat Summaries (Tab 11), Intelligence Archive & Change History (Tab 20), Start Here (Tab 1)",
+      "type": "Cyber Consolidation & 2026 Incident Audit",
+      "before": "Tab 23 held 74 ecosystem entries (A1:L95); CISA live feeds & 6 KEV/ICSA advisories lived separately in Threat Summaries (R98:R111); no dedicated 2026 critical-infrastructure incident log; 27 archive revisions",
+      "after": "Consolidated CISA feeds & 6 advisories from Threat Summaries R98:R111 into Tab 23 Section 6 (+6 cyber vector cross-refs TH-01/02/03/04/19/23), replaced Threat Summaries R98:R111 with single-row pointer at A98; added Tab 23 Section 5 with 8 verified 2026 critical-infrastructure cyber incidents (INC-2026-01–INC-2026-08, Conflict Tier + Evidence Grade); 28 archive revisions; 0 formula errors",
+      "reason": "Consolidate CISA feeds/advisories into Tab 23 and audit 8 verified 2026 critical-infrastructure cyber incidents.",
+      "source": "https://www.cisa.gov/news-events/cybersecurity-advisories"
     }
   ],
   "academia": [
@@ -24971,5 +25201,207 @@
       "source": "Federal Reserve (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)"
     }
   ],
-  "aptsConsolidationNote": "CONSOLIDATED — Full APT & RaaS Roster (26 actors) maintained in Cyber tab (Tab 23, Section 4 — Black Hat)."
+  "aptsConsolidationNote": "CONSOLIDATED — Full APT & RaaS Roster (26 actors) maintained in Cyber tab (Tab 23, Section 4 — Black Hat).",
+  "cyberIncidents": [
+    {
+      "id": "INC-2026-01",
+      "date": "Jul 27–Aug 6, 2026",
+      "title": "Coordinated U.S. Water Utility Cyberattacks — 30+ MN communities (disabled controls/pressure loss), Clayton County Water Authority GA (boil-water advisory, 300k customers), Columbus Water Works GA, 9 MI systems, plus NJ & SD; linked to CISA AA26-097A PLC targeting",
+      "sectors": "Water / Wastewater (WWS)",
+      "actor": "Iranian-Affiliated (context) / Unattributed (specific state claim pending)",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference",
+      "url": "https://www.tenable.com/blog/coordinated-cyberattack-on-minnesota-water-utilities-what-you-need-to-know"
+    },
+    {
+      "id": "INC-2026-02",
+      "date": "Apr 7 / Rev. Jul 22, 2026",
+      "title": "CISA AA26-097A: Exploitation of Internet-Exposed PLCs (Rockwell Studio 5000, Schneider EcoStruxure, Siemens TIA) causing operational disruption & financial loss",
+      "sectors": "Government Facilities, Water/WWS, Energy",
+      "actor": "Iranian-Affiliated APT Actors",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
+    },
+    {
+      "id": "INC-2026-03",
+      "date": "2026-08-10",
+      "title": "CISA AA26-222A: #StopRansomware — Gunra Ransomware (RaaS expansion targeting gov & critical infrastructure)",
+      "sectors": "Government & Critical Infrastructure",
+      "actor": "Gunra RaaS Affiliates (Cybercrime)",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-222a"
+    },
+    {
+      "id": "INC-2026-04",
+      "date": "2026-08-25",
+      "title": "CISA AA26-237A: \"A Tale of Two SOCs\" — Comparative red-team assessment defensive outcomes",
+      "sectors": "Cross-Sector Defense / SOC",
+      "actor": "N/A (CISA Defensive Assessment)",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/topics/cyber-threats-and-response"
+    },
+    {
+      "id": "INC-2026-05",
+      "date": "2026-09-08",
+      "title": "CISA/NSA/FBI AA26-251A: Industrial-Scale AI Model Distillation Campaigns against U.S. frontier AI APIs via gray-market proxy \"transfer stations\" (e.g., MiniMax rapid retargeting)",
+      "sectors": "AI / Frontier Tech / Cloud",
+      "actor": "China-Based AI Companies",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a"
+    },
+    {
+      "id": "INC-2026-06",
+      "date": "2026-10-08",
+      "title": "CISA/FBI/ACSC AA26-281A: Chinese Gov-Linked Automated + Hands-On Hacking (Integrity Technology Group-enabled MicroScan 1,300+ scripts, EBurst, office-cli, Curlc4.txt targeting O365/Exchange, Struts, WebLogic, Juniper)",
+      "sectors": "Gov Agencies, Enterprise & Critical Infra",
+      "actor": "China-Linked Actors (Integrity Technology Group)",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a"
+    },
+    {
+      "id": "INC-2026-07",
+      "date": "2026-10-20",
+      "title": "CISA AA26-293A: #StopRansomware — SafePay Ransomware advisory (TTPs, IOCs & mitigations)",
+      "sectors": "Critical Infrastructure & Enterprise",
+      "actor": "SafePay Ransomware Affiliates (Cybercrime)",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented",
+      "url": "https://www.cisa.gov/topics/cyber-threats-and-response"
+    },
+    {
+      "id": "INC-2026-08",
+      "date": "2026-12-02",
+      "title": "CISA Warning: AI-Powered Agentic Offensive Frameworks (AOFs) — LLM-driven SI agents automating offensive cyber targeting federal, state/local gov & critical infrastructure",
+      "sectors": "Federal / State-Local Gov & Critical Infra",
+      "actor": "Multiple / Unattributed",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "url": "https://www.hstoday.us/subject-matter-areas/cybersecurity/cisa-warns-ai-powered-cyberattacks-are-targeting-u-s-government-agencies-and-critical-infrastructure/"
+    }
+  ],
+  "cyberFeeds": [
+    {
+      "name": "CISA Cybersecurity Alerts & Advisories",
+      "format": "Web Portal (HTML)",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+      "tracks": "Joint CSAs, Emergency Directives, BODs, and ICS advisories."
+    },
+    {
+      "name": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+      "format": "Web / CSV / JSON / Print View (Schema upd. 09-02-2026)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "tracks": "Actively exploited CVEs, remediation due dates & BOD 26-04 triage flags."
+    },
+    {
+      "name": "CISA Subscribe to Updates (Email & RSS Feeds)",
+      "format": "Email Alerts / RSS",
+      "url": "https://www.cisa.gov/about/contact-us/subscribe-updates-cisa",
+      "tracks": "Automated subscription hub for CISA advisories, alerts & RSS feeds."
+    },
+    {
+      "name": "CISA Non-Federal Sharing Guidance (Dec 2026 Update)",
+      "format": "PDF (Official Guidance)",
+      "url": "https://www.cisa.gov/sites/default/files/2026-12/nonfederal-entity-sharing-guidance-dec-2026-update-final.pdf",
+      "tracks": "Cyber threat indicator sharing framework for private-sector/DIB partners."
+    }
+  ],
+  "cyberAdvisories": [
+    {
+      "date": "2026-12-18",
+      "id": "CVE-2026-152070 / CVE-2026-152079 (KEV)",
+      "title": "Acronis Backup plugin for cPanel & WHM — Improper Auth & OS Command Injection (local privilege escalation; due 2027-01-01)",
+      "attribution": "Active Exploitation (Ransomware: Unknown; no APT publicly named)",
+      "relevance": "Web hosting, cloud backup & MSP infrastructure; supports CIBR / patch-mgmt spend",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-18",
+      "id": "CVE-2026-146859 / CVE-2026-146857 (KEV, BOD 26-04)",
+      "title": "OS Command Injection & SQLi RCE flaws requiring mandatory BOD 26-04 forensic triage (due 2026-12-21)",
+      "attribution": "Active Exploitation (Ransomware: Unknown; no APT publicly named)",
+      "relevance": "Federal civilian agencies & defense-IT integrators (LDOS, CACI, BAH, SAIC)",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "ICSA-26-351-02 (CVE-2026-134911, CVSS 9.8 + 15 CVEs)",
+      "title": "DPS Telecom NetGuardian 832A G5 RTU — EOL, no vendor fix; auth bypass, cleartext creds & shared keys",
+      "attribution": "None publicly exploited (high OT/telecom risk)",
+      "relevance": "Unmanned comms huts, towers & energy substations (drives hardware-refresh capex)",
+      "url": "https://www.redtigersecurity.com/advisory/cisa-ics-december-17-2026-netguardian-tycon-ignition"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "ICSA-26-351-09 (6 CVEs, 4 at CVSS 10.0)",
+      "title": "Tycon Systems TPDIN-SC48-20 V3 solar charge controller / PoE switch — unauthenticated relay control (fix v3.2.0/3.2.1)",
+      "attribution": "None publicly exploited (physical safety risk)",
+      "relevance": "Communications, energy & water/wastewater off-grid sites",
+      "url": "https://www.redtigersecurity.com/advisory/cisa-ics-december-17-2026-netguardian-tycon-ignition"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "ICSA-26-351-03 (CVE-2026-146833, CVSS 6.5)",
+      "title": "Inductive Automation Ignition Gateway 8.3.0–8.3.10 — Legacy Database Access bypass (fix 8.3.11)",
+      "attribution": "None publicly exploited (plant SCADA DB risk)",
+      "relevance": "Critical manufacturing, batch records & industrial setpoints",
+      "url": "https://www.redtigersecurity.com/advisory/cisa-ics-december-17-2026-netguardian-tycon-ignition"
+    },
+    {
+      "date": "2026-12-11",
+      "id": "CISA Sharing Guidance (Dec 2026 Final)",
+      "title": "Guidance to Assist Non-Federal Entities to Share Cyber Threat Indicators (reflecting CISA 2015 CR extension through Dec 11, 2026)",
+      "attribution": "Policy / Governance (applies across all threat actors)",
+      "relevance": "Enables lawful DIB/private-sector sharing alongside Dec 24, 2026 DoW Cyber Strategy",
+      "url": "https://www.cisa.gov/sites/default/files/2026-12/nonfederal-entity-sharing-guidance-dec-2026-update-final.pdf"
+    }
+  ],
+  "cyberLinkedVectors": [
+    {
+      "id": "TH-01",
+      "vector": "Adversary Frontier SI / AI-enabled cyber capabilities eroding U.S. military overmatch (2026 DoW Cyber Strategy explicit delay warning)",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    },
+    {
+      "id": "TH-02",
+      "vector": "Salt Typhoon-scale telecom, cloud & OT/ICS living-off-the-land espionage compromising critical infrastructure",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    },
+    {
+      "id": "TH-03",
+      "vector": "Private-sector offensive cyber liability, RoE & legal governance gaps as DoW harnesses commercial offensive capabilities",
+      "conflictTier": "Competition",
+      "evidenceGrade": "Documented",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    },
+    {
+      "id": "TH-04",
+      "vector": "Proactive offensive cyber escalation & retaliatory blowback against Western defense-industrial & financial targets",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Corroborated Inference",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    },
+    {
+      "id": "TH-19",
+      "vector": "Post-Quantum Cryptography (PQC) — \"Harvest Now, Decrypt Later\" breaking legacy RSA/ECC encryption (2027–2030 Q-Day risk)",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    },
+    {
+      "id": "TH-23",
+      "vector": "Autonomous Multi-Agent AI Exploitation Loops (ARTEX-Class Offensive Tooling)",
+      "conflictTier": "Gray-Zone Warfare",
+      "evidenceGrade": "Documented",
+      "note": "Canonical vector in Threat Summaries; linked here for unified cyber view"
+    }
+  ]
 }
