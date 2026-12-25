@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.8';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.8';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.8';
-import { trackEvent } from './analytics.js?v=2.8';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.9';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.9';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.9';
+import { trackEvent } from './analytics.js?v=2.9';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -103,7 +103,7 @@ export const TENSION_ZONES = [
   },
 ];
 
-// Geolocated Events, Policy Nodes, Industrial/Contract Hubs & Chokepoints (strictly grounded in 20-tab snapshot)
+// Geolocated Events, Policy Nodes, Industrial/Contract Hubs & Chokepoints (strictly grounded in 22-tab snapshot)
 export const MAP_NODES = [
   // KINETIC / FLASHPOINTS (triangle)
   { id: 'EV-UA', label: 'UA / KYIV', name: 'Ukraine–Russia Ceasefire Dispute & Strikes', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 30.52, lat: 50.45, dtg: '242340Z DEC 26', stopKey: '24 DEC 26', theater: 'europe', domain: 'Territorial', confidence: 'B-2 (AP News / OSINT)', flow: 'No direct USD figure — structural NATO/EU replenishment driver', impact: '48-hr Christmas truce dispute sustains ammunition, air-defense & drone supercycle.', links: 'TH-16, TH-10, TH-20 | SC-03 | RHM, SAAB, BAE, RTX', pillars: { policymaker: 'Maintain EU/NATO deterrence supply regardless of tactical truce noise.', capital: 'Stay structurally positioned in EU munitions & IAMD backlogs.', military: 'Track air-raid tempo, UA deep strikes & interceptor burn rates.' }, source: 'https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482' },
@@ -634,7 +634,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.8 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.9 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {

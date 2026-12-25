@@ -207,13 +207,13 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 
 /* GTRAX v2.2 — Compact nav bar so all 15 tabs fit cleanly at 1265px */
 .tab-btn {
-  padding: 0.45rem 0.48rem !important;
+  padding: 0.45rem 0.36rem !important;
   font-size: 10px !important;
   letter-spacing: 0.04em !important;
 }
 
 /* =========================================================================
- * GTRAX v2.8 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
+ * GTRAX v2.9 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
  * Desktop (>768px) layout remains completely untouched.
  * ========================================================================= */
 #mobile-nav-wrap { display: none; }
@@ -359,5 +359,5 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   .gm-node, .gm-arc { cursor: pointer; }
 }
 
-/* GTRAX v2.8 — Tactical Layer Toggle Styling (austere flat obsidian) */
+/* GTRAX v2.9 — Tactical Layer Toggle Styling (austere flat obsidian) */
 .gm-tact-btn { font-family: 'JetBrains Mono', ui-monospace, monospace; }

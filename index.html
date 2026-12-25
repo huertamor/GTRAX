@@ -28,7 +28,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./css/styles.css?v=2.8" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.9" />
 </head>
 <body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
 
@@ -39,7 +39,7 @@
           <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
           <div class="flex items-center gap-2">
             <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC]">GTRAX</h1>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.8 // COP</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">22T // v2.9 // COP</span>
           </div>
         </div>
 
@@ -82,6 +82,8 @@
             <option value="budgets">Budgets</option>
             <option value="countries">Countries</option>
             <option value="archive">Archive</option>
+            <option value="academia">Academia &amp; Think Tanks (30)</option>
+            <option value="lobbying">Lobbying &amp; Influence (32)</option>
           </optgroup>
         </select>
       </div>
@@ -101,6 +103,8 @@
         <button type="button" data-tab="budgets" class="tab-btn whitespace-nowrap">Budgets</button>
         <button type="button" data-tab="countries" class="tab-btn whitespace-nowrap">Countries</button>
         <button type="button" data-tab="archive" class="tab-btn whitespace-nowrap">Archive</button>
+        <button type="button" data-tab="academia" class="tab-btn whitespace-nowrap">Academia</button>
+        <button type="button" data-tab="lobbying" class="tab-btn whitespace-nowrap">Lobbying</button>
       </nav>
     </div>
   </header>
@@ -121,11 +125,13 @@
     <section id="tab-budgets" class="tab-panel hidden space-y-3"></section>
     <section id="tab-countries" class="tab-panel hidden space-y-3"></section>
     <section id="tab-archive" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-academia" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-lobbying" class="tab-panel hidden space-y-3"></section>
   </main>
 
   <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta">GTRAX v2.8 // 20-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
+      <div id="footer-meta">GTRAX v2.9 // 22-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
       <div>NO COOKIES // AGGREGATE TELEMETRY &nbsp;•&nbsp; UNCLASSIFIED PUBLIC OSINT — NOT INVESTMENT ADVICE</div>
     </div>
   </footer>
@@ -202,6 +208,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 z-[60] flex flex-col gap-1.5 pointer-events-none"></div>
 
-  <script type="module" src="./js/app.js?v=2.8"></script>
+  <script type="module" src="./js/app.js?v=2.9"></script>
 </body>
 </html>

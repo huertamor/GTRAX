@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.2 — Read-Only Private Google Apps Script Web App Proxy (20 Tabs)
+ * GTRAX v2.9 — Read-Only Private Google Apps Script Web App Proxy (22 Tabs)
  * Replace PLACEHOLDER values or use Project Settings -> Script Properties.
  */
 const SHEET_ID = '<YOUR_PRIVATE_SHEET_ID>';
@@ -25,7 +25,9 @@ const ALLOWED_TABS = [
   'Forecast Audit & Validation',
   'Global Defense Budgets & Procur',
   'Country & Regional Intelligence',
-  'Intelligence Archive & Change H'
+  'Intelligence Archive & Change H',
+  'Academia & Think Tanks',
+  'Lobbying & Influence Groups'
 ];
 
 function jsonResponse(payload) {

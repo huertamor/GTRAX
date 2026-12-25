@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc } from './utils.js?v=2.8';
+import { state, esc } from './utils.js?v=2.9';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.8 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.9 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -941,4 +941,226 @@ export function renderArchive() {
       { label: 'Supporting Source', value: safeLink(r.url, r.url), isHtml: true },
     ]);
   }));
+}
+
+// =============================================================================
+// GTRAX v2.9 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// =============================================================================
+export function renderAcademia() {
+  const el = document.getElementById('tab-academia');
+  if (!el || !state.data) return;
+  const rowsAll = state.data.academia || [];
+  const types = ['All', ...Array.from(new Set(rowsAll.map(r => r.type).filter(Boolean))).sort()];
+  const q = (state.academiaSearch || '').toLowerCase().trim();
+  const tf = state.academiaType || 'All';
+
+  const rows = rowsAll.filter(r => {
+    if (tf !== 'All' && r.type !== tf) return false;
+    if (!q) return true;
+    return [r.institution, r.type, r.region, r.doctrine, r.datasets, r.scholars, r.funding, r.reliability]
+      .join(' ').toLowerCase().includes(q);
+  });
+
+  const thinkTankCnt = rowsAll.filter(r => /think tank/i.test(r.type)).length;
+  const labCnt = rowsAll.filter(r => /university|ffrdc|college|lab/i.test(r.type)).length;
+  const datasetCnt = rowsAll.filter(r => /dataset/i.test(r.type)).length;
+  const abCnt = rowsAll.filter(r => /^[AB]/i.test(r.reliability || '')).length;
+
+  el.innerHTML = `
+    <div class="space-y-3">
+      <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Academia &amp; Think Tanks — Tab 21</h2>
+          <p class="text-[10px] font-mono text-[#8E8E98]">Defense Policy, Strategic Doctrine, University Labs, FFRDCs &amp; Quantitative Datasets</p>
+        </div>
+        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${rows.length} / ${rowsAll.length} SHOWN</span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 font-mono">
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Total Institutions</div>
+          <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${rowsAll.length}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Think Tanks</div>
+          <div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${thinkTankCnt}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Labs / FFRDC / War Col.</div>
+          <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${labCnt}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Admiralty A–B / Datasets</div>
+          <div class="text-base font-semibold text-[#2F7D57] tabular-nums">${abCnt} / ${datasetCnt}</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+        <input id="acad-search" type="text" value="${esc(state.academiaSearch || '')}" placeholder="Filter institution, region, doctrine, scholar…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+        <select id="acad-type-filter" class="px-2.5 py-1.5 text-xs font-mono">
+          ${types.map(t => `<option value="${esc(t)}" ${tf === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+              <th class="px-2.5 py-2 whitespace-nowrap">Institution Name</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Type</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Region / HQ</th>
+              <th class="px-2.5 py-2 min-w-[220px]">Doctrine / Policy Influence</th>
+              <th class="px-2.5 py-2 min-w-[180px]">Flagship Datasets / Pubs</th>
+              <th class="px-2.5 py-2 min-w-[160px]">Key Scholars / Directors</th>
+              <th class="px-2.5 py-2 min-w-[160px]">Funding Transparency</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Verified</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const isUnv = /unverified|not publicly/i.test(r.scholars || '');
+              const url = safeUrl(r.url);
+              return `
+                <tr class="border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                  <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[190px]">${esc(r.institution)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(r.type)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.region)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.doctrine)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.datasets)}</td>
+                  <td class="px-2.5 py-2 text-[11px] ${isUnv ? 'text-[#9E7A38] font-mono text-[10px]' : 'text-[#E8E8EC]'}">${esc(r.scholars || 'Unverified')}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.funding || 'Not publicly disclosed in this pass')}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(r.reliability || '—')}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.verifiedDate || '—')}</td>
+                  <td class="px-2.5 py-2 whitespace-nowrap">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E] hover:text-[#E8E8EC]">LINK ↗</a>` : '<span class="text-[#5E5E68] font-mono text-[10px]">—</span>'}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  el.querySelector('#acad-search')?.addEventListener('input', e => {
+    state.academiaSearch = e.target.value;
+    renderAcademia();
+    const inp = el.querySelector('#acad-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
+  el.querySelector('#acad-type-filter')?.addEventListener('change', e => {
+    state.academiaType = e.target.value;
+    renderAcademia();
+  });
+}
+
+// =============================================================================
+// GTRAX v2.9 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// =============================================================================
+export function renderLobbying() {
+  const el = document.getElementById('tab-lobbying');
+  if (!el || !state.data) return;
+  const rowsAll = state.data.lobbying || [];
+  const cats = ['All', ...Array.from(new Set(rowsAll.map(r => r.category).filter(Boolean))).sort()];
+  const q = (state.lobbyingSearch || '').toLowerCase().trim();
+  const cf = state.lobbyingCat || 'All';
+
+  const rows = rowsAll.filter(r => {
+    if (cf !== 'All' && r.category !== cf) return false;
+    if (!q) return true;
+    return [r.group, r.category, r.leadership, r.title, r.scope, r.spend, r.registration, r.reliability]
+      .join(' ').toLowerCase().includes(q);
+  });
+
+  const tradeCnt = rowsAll.filter(r => /trade association/i.test(r.category)).length;
+  const kStreetCnt = rowsAll.filter(r => /k-street|lobbying firm/i.test(r.category)).length;
+  const primeGrCnt = rowsAll.filter(r => /prime|in-house/i.test(r.category)).length;
+  const faraPacCnt = rowsAll.filter(r => /fara|pac/i.test(r.category)).length;
+
+  el.innerHTML = `
+    <div class="space-y-3">
+      <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Lobbying &amp; Influence Groups — Tab 22</h2>
+          <p class="text-[10px] font-mono text-[#8E8E98]">Defense Trade Associations, K-Street Firms, Prime In-House GR, PACs, FARA Registrants &amp; Coalitions</p>
+        </div>
+        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#9E7A38]">${rows.length} / ${rowsAll.length} SHOWN</span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 font-mono">
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Total Entities</div>
+          <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${rowsAll.length}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Trade Assoc. / K-Street</div>
+          <div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${tradeCnt} / ${kStreetCnt}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">Prime In-House GR</div>
+          <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${primeGrCnt}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+          <div class="text-[9px] uppercase text-[#5E5E68]">PACs &amp; FARA</div>
+          <div class="text-base font-semibold text-[#9E7A38] tabular-nums">${faraPacCnt}</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+        <input id="lob-search" type="text" value="${esc(state.lobbyingSearch || '')}" placeholder="Filter group, leader, scope, spend, FARA…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+        <select id="lob-cat-filter" class="px-2.5 py-1.5 text-xs font-mono">
+          ${cats.map(c => `<option value="${esc(c)}" ${cf === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+              <th class="px-2.5 py-2 whitespace-nowrap">Group / Organization</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Category</th>
+              <th class="px-2.5 py-2 min-w-[190px]">Key Leadership / Lobbyists</th>
+              <th class="px-2.5 py-2 min-w-[140px]">Title</th>
+              <th class="px-2.5 py-2 min-w-[150px]">Term / Tenure</th>
+              <th class="px-2.5 py-2 min-w-[200px]">Scope &amp; Operations</th>
+              <th class="px-2.5 py-2 min-w-[170px]">Reported Spend / Clients</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Tier / Rel.</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Verified</th>
+              <th class="px-2.5 py-2 whitespace-nowrap">Reg / Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+              const spendUndisc = /not publicly|unverified/i.test(r.spend || '');
+              const url = safeUrl(r.url);
+              return `
+                <tr class="border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+                  <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[190px]">${esc(r.group)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.category)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.leadership || 'Unverified')}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.title || '—')}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98] font-mono text-[10px]">${esc(r.tenure || 'Unverified')}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.scope)}</td>
+                  <td class="px-2.5 py-2 text-[11px] ${spendUndisc ? 'text-[#5E5E68] font-mono text-[10px]' : 'text-[#E8E8EC]'}">${esc(r.spend || 'Not publicly disclosed in this pass')}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability || '—')}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.verifiedDate || '—')}</td>
+                  <td class="px-2.5 py-2 whitespace-nowrap">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E] hover:text-[#E8E8EC]">SOURCE ↗</a>` : '<span class="text-[#5E5E68] font-mono text-[10px]">—</span>'}</td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  el.querySelector('#lob-search')?.addEventListener('input', e => {
+    state.lobbyingSearch = e.target.value;
+    renderLobbying();
+    const inp = el.querySelector('#lob-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
+  el.querySelector('#lob-cat-filter')?.addEventListener('change', e => {
+    state.lobbyingCat = e.target.value;
+    renderLobbying();
+  });
 }
