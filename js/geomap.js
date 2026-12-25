@@ -1,0 +1,632 @@
+// GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
+// Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
+// Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js';
+
+const W = MAP_PROJ.width;
+const H = MAP_PROJ.height;
+
+function proj(lon, lat) {
+  const x = ((lon + 180) / 360) * W;
+  const cl = Math.max(MAP_PROJ.latBot, Math.min(MAP_PROJ.latTop, lat));
+  const y = ((MAP_PROJ.latTop - cl) / (MAP_PROJ.latTop - MAP_PROJ.latBot)) * H;
+  return [x, y];
+}
+
+function unproj(x, y) {
+  const lon = (x / W) * 360 - 180;
+  const lat = MAP_PROJ.latTop - (y / H) * (MAP_PROJ.latTop - MAP_PROJ.latBot);
+  return [lon, lat];
+}
+
+function fmtCoord(lon, lat) {
+  const ns = lat >= 0 ? 'N' : 'S';
+  const ew = lon >= 0 ? 'E' : 'W';
+  return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
+}
+
+// Compute great-circle / quadratic curved arc path in projected space (splitting antimeridian cleanly)
+function buildArcPath(lon1, lat1, lon2, lat2, curveBias = 0.16) {
+  // Handle cross-Pacific shortest path
+  let dLon = lon2 - lon1;
+  if (Math.abs(dLon) > 180) {
+    // Route visually via curved upper arc across map without slash
+    const [x1, y1] = proj(lon1, lat1);
+    const [x2, y2] = proj(lon2, lat2);
+    const mx = (x1 + x2) / 2;
+    const my = Math.max(18, Math.min(y1, y2) - Math.abs(x2 - x1) * 0.14);
+    return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  }
+  const [x1, y1] = proj(lon1, lat1);
+  const [x2, y2] = proj(lon2, lat2);
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const dist = Math.hypot(dx, dy);
+  const mx = (x1 + x2) / 2 - (dy / (dist || 1)) * dist * curveBias;
+  const my = (y1 + y2) / 2 + (dx / (dist || 1)) * dist * curveBias - Math.min(35, dist * 0.08);
+  return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${Math.max(8, Math.min(H - 8, my)).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+}
+
+// Approximate equirectangular tactical radius ring in SVG units (km → deg lat/lon adjusted by cos(lat))
+function buildRingPath(lon, lat, radiusKm, steps = 48) {
+  const latDeg = radiusKm / 111.32;
+  const cosLat = Math.max(0.25, Math.cos((lat * Math.PI) / 180));
+  const lonDeg = radiusKm / (111.32 * cosLat);
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const [x, y] = proj(lon + Math.cos(a) * lonDeg, lat + Math.sin(a) * latDeg);
+    pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join('') + 'Z';
+}
+
+// Theater jump presets (viewBox x, y, w, h)
+const THEATERS = [
+  { id: 'global', label: 'Global', vb: [0, 0, 1000, 500] },
+  { id: 'europe', label: 'E. Europe / Ukraine', vb: [470, 55, 220, 115] },
+  { id: 'mena', label: 'MENA / Hormuz', vb: [545, 130, 195, 105] },
+  { id: 'indopac', label: 'Indo-Pacific / Taiwan', vb: [725, 115, 235, 135] },
+  { id: 'baltic', label: 'Baltic / Arctic', vb: [445, 12, 210, 110] },
+  { id: 'americas', label: 'Americas', vb: [120, 80, 320, 210] },
+];
+
+// Strategic Tension & Watch Corridors (open-source watch corridors — NOT fabricated frontlines)
+export const TENSION_ZONES = [
+  {
+    id: 'ZN-UA', name: 'Ukraine / E. Europe Watch Corridor', color: '#9E3A41',
+    note: 'Open-source theater corridor — NOT live troop frontline',
+    poly: [[22.5, 52.0], [39.5, 52.0], [40.5, 45.0], [30.0, 44.5], [22.5, 47.0]]
+  },
+  {
+    id: 'ZN-HZ', name: 'Strait of Hormuz / Gulf Maritime Corridor', color: '#9E7A38',
+    note: 'Open-source shipping/tanker risk corridor',
+    poly: [[48.0, 30.2], [58.8, 27.6], [60.2, 23.8], [52.0, 24.0], [48.0, 27.5]]
+  },
+  {
+    id: 'ZN-RS', name: 'Red Sea / Bab el-Mandeb Risk Corridor', color: '#9E7A38',
+    note: 'Open-source anti-ship / UAV rerouting corridor',
+    poly: [[36.0, 21.8], [43.8, 13.0], [45.2, 11.4], [41.5, 11.5], [34.8, 20.5]]
+  },
+  {
+    id: 'ZN-TW', name: 'Taiwan Strait / ADIZ Watch Zone', color: '#9E3A41',
+    note: 'Open-source maritime/aviation watch zone',
+    poly: [[116.5, 27.2], [124.2, 27.2], [124.2, 20.2], [116.5, 20.2]]
+  },
+  {
+    id: 'ZN-BS', name: 'Baltic Subsea Cable Corridor', color: '#5D7F9E',
+    note: 'Open-source seabed infrastructure patrol zone',
+    poly: [[12.0, 60.5], [29.5, 60.5], [29.5, 54.0], [12.0, 54.0]]
+  },
+];
+
+// Geolocated Events, Policy Nodes, Industrial/Contract Hubs & Chokepoints (strictly grounded in 20-tab snapshot)
+export const MAP_NODES = [
+  // KINETIC / FLASHPOINTS (triangle)
+  { id: 'EV-UA', label: 'UA / KYIV', name: 'Ukraine–Russia Ceasefire Dispute & Strikes', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 30.52, lat: 50.45, dtg: '242340Z DEC 26', stopKey: '24 DEC 26', theater: 'europe', domain: 'Territorial', confidence: 'B-2 (AP News / OSINT)', flow: 'No direct USD figure — structural NATO/EU replenishment driver', impact: '48-hr Christmas truce dispute sustains ammunition, air-defense & drone supercycle.', links: 'TH-16, TH-10, TH-20 | SC-03 | RHM, SAAB, BAE, RTX', pillars: { policymaker: 'Maintain EU/NATO deterrence supply regardless of tactical truce noise.', capital: 'Stay structurally positioned in EU munitions & IAMD backlogs.', military: 'Track air-raid tempo, UA deep strikes & interceptor burn rates.' }, source: 'https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482' },
+  { id: 'EV-BY', label: 'BY / MINSK', name: 'Belarus Northern Flank Posture', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 27.56, lat: 53.90, dtg: '241200Z DEC 26', stopKey: '24 DEC 26', theater: 'europe', domain: 'Territorial', confidence: 'B-3 (OSINT)', flow: 'Indirect — NATO Eastern Flank readiness capex', impact: 'Northern-flank air/missile warning posture affects Poland & Baltic states.', links: 'TH-16 | CP-04, CP-09 | NATO East', pillars: { policymaker: 'Coordinate Baltic/Polish air-policing & border resilience.', capital: 'Monitor Poland defense-budget disbursements.', military: 'Track SAM/ISR posture along Suwalki corridor.' }, source: 'https://understandingwar.org/' },
+  { id: 'EV-IL', label: 'IL / TEL AVIV', name: 'Israel Multi-Front Posture & FMF Policy Watch', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 34.78, lat: 32.08, dtg: '241500Z DEC 26', stopKey: '24 DEC 26', theater: 'mena', domain: 'Territorial', confidence: 'B-2 (Official / Press)', flow: 'U.S. FMF policy alignment watch (multi-year baseline)', impact: 'Sustains multi-tier IAMD interceptor demand and Israeli defense-tech exports.', links: 'TH-10, TH-17, TH-20 | SC-04 | ESLT, RTX', pillars: { policymaker: 'Watch Congressional FMF authorization & regional escalation limits.', capital: 'Track ESLT / Israeli dual-use defense-tech backlog.', military: 'Assess ballistic/drone salvo saturation vs. interceptor inventories.' }, source: 'https://understandingwar.org/' },
+  { id: 'EV-IR', label: 'IR / TEHRAN', name: 'Iran Escalation & Gulf Maritime Deterrence', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 51.39, lat: 35.69, dtg: '241800Z DEC 26', stopKey: '24 DEC 26', theater: 'mena', domain: 'Naval / Energy', confidence: 'B-2 (CBO / ISW)', flow: 'CBO Sep 2026 est. $43.6B Iran war ops & $87.6B supplemental req', impact: 'Highest-leverage global oil/LNG risk node; direct tanker war-risk premium.', links: 'TH-12, TH-15, TH-17 | SC-05 | BNO, XLE, BWET', pillars: { policymaker: 'Balance blockade deterrence against global energy-price spillover.', capital: 'Monitor Brent/LNG war-risk premia & tanker freight rates.', military: 'Prioritize MCM, escort destroyers & layered C-UAS in Gulf.' }, source: 'https://www.cbo.gov/system/files/2026-09/62756-Iran.pdf' },
+  { id: 'EV-TW', label: 'TW / TAIPEI', name: 'Taiwan Strait Deterrence & Subsea Cable Risk', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 121.56, lat: 25.03, dtg: '100001Z JAN 27', stopKey: '10 JAN 27', theater: 'indopac', domain: 'Cross-Domain', confidence: 'B-2 (Official / Press)', flow: 'Foundry/CoWoS chokepoint — global AI & defense semiconductor supply', impact: 'Blockade or multi-cable cut halts leading-edge logic & CoWoS packaging.', links: 'TH-02, TH-08, TH-14, TH-22 | SC-01 | TSM, ASML, NVDA, LMT', pillars: { policymaker: 'Align allied deterrence & semiconductor contingency planning.', capital: 'Hedge extreme tail risk on TSM/ASML/NVDA supply chains.', military: 'Track PLA NOTAM/NAVAREA closures & outlying-island cable cuts.' }, source: 'https://centrumbalticum.org/bsr-policy-briefing-7-2026' },
+  { id: 'EV-SCS', label: 'SCS', name: 'South China Sea Maritime Friction Zone', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 114.50, lat: 14.50, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Naval', confidence: 'B-2 (AIS / OSINT)', flow: 'Global trade transit corridor — indirect freight/insurance exposure', impact: 'Tests freedom-of-navigation deterrence and regional basing access.', links: 'TH-08, TH-13 | CP-02, CP-10 | HII, LMT', pillars: { policymaker: 'Reinforce U.S.-PH/JP/AU maritime domain awareness.', capital: 'Monitor container freight & marine insurance repricing.', military: 'Maintain persistent ISR, USV & surface patrol presence.' }, source: 'https://www.pacom.mil/' },
+  { id: 'EV-BS', label: 'BALTIC', name: 'Baltic Subsea Cable & Estlink 2 Corridor', layer: 'events', sym: 'tri', color: '#9E7A38', lon: 21.50, lat: 57.50, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'baltic', domain: 'Subsea / Energy', confidence: 'A-2 (EU / NATO)', flow: 'EUR 347M EU cable-security toolbox; NATO Baltic Sentry', impact: 'Shadow-fleet anchor drags test UNCLOS enforcement & subsea resilience.', links: 'TH-22, TH-16 | HP-18 | HII, Fincantieri, XLE', pillars: { policymaker: 'Tighten shadow-fleet sanctions & cable-protection jurisdiction.', capital: 'Subsea sensor, UUV & repair-vessel capex tailwind.', military: 'Deploy acoustic seabed arrays & UUV patrols.' }, source: 'https://centrumbalticum.org/bsr-policy-briefing-7-2026' },
+  { id: 'EV-BD', label: 'BD / DHAKA', name: 'Bangladesh AF / China CATIC J-10CE G2G Deal', layer: 'events', sym: 'tri', color: '#9E7A38', lon: 90.41, lat: 23.81, dtg: '242340Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Territorial', confidence: 'C-3 (Press / Defense)', flow: 'Undisclosed official value (prior est. ~$2.3B qualitative only)', impact: 'Expands PRC fighter-export footprint in Bay of Bengal / Indian Ocean.', links: 'ARC-006 | CP-02, CP-08 | AVIC / CATIC', pillars: { policymaker: 'Monitor PRC arms diplomacy along Indian Ocean littoral.', capital: 'Excluded from contract SUM until official figure confirmed.', military: 'Track regional air-power balance vis-à-vis India.' }, source: 'https://www.sipri.org/' },
+  { id: 'EV-DC', label: 'US / DC', name: 'S. 6088 Export Controls, BOD 26-04 & Rare-Earth Ban', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: -77.04, lat: 38.90, dtg: '262359Z DEC 26', stopKey: '26 DEC 26', theater: 'americas', domain: 'Policy / Cyber', confidence: 'A-1 (Official Gov / CBS)', flow: 'S. 6088 veto reversed; 010500Z JAN 27 magnet ban; 262359Z BOD 26-04', impact: 'Reshapes semiconductor/RE export controls and mandatory federal cyber patching.', links: 'TH-01, TH-05, TH-06, TH-23 | SC-02, SC-06 | FA-01, FA-02', pillars: { policymaker: 'Track S. 6088 signing & BIS rulemaking + 100001Z JAN 27 truce.', capital: 'High dispersion across REMX, MP, PANW, CRWD, LMT, RTX.', military: 'Execute BOD 26-04 triage & DFARS magnet compliance.' }, source: 'https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/' },
+  { id: 'EV-ARC', label: 'ARCTIC', name: 'Arctic / NATO High North Deterrence Posture', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: 18.95, lat: 69.65, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'baltic', domain: 'Space / Naval', confidence: 'B-2 (NATO / Official)', flow: 'Allied polar ISR, icebreaker & GIUK-gap surveillance', impact: 'Subsea/polar radar & SSN bastion monitoring as ice recedes.', links: 'TH-21, TH-22 | CP-01, CP-04 | LMT, NOC, GD', pillars: { policymaker: 'Fund allied Arctic MDA & Greenland/GIUK agreements.', capital: 'Watch shipyard icebreaker & polar-satcom contracts.', military: 'Maintain ASW, SSN & proliferated-LEO polar coverage.' }, source: 'https://www.nato.int/' },
+  { id: 'EV-CSO', label: 'US / CSO', name: 'Army Non-Kinetic C-UAS CSO Deadline (W912CH26S0001)', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: -83.05, lat: 42.49, dtg: '082100Z JAN 27', stopKey: '08 JAN 27', theater: 'americas', domain: 'Territorial / Cyber', confidence: 'A-1 (SAM.gov)', flow: 'Solicitation deadline — award values TBD post-evaluation', impact: 'Accelerates non-kinetic EW / HPM / HEL counter-UAS procurement.', links: 'TH-20 | FA-03 | AVAV, KTOS, LHX, RTX', pillars: { policymaker: 'Speed C-UAS acquisition pathways via OTAs/CSOs.', capital: 'Watch short-listed defense-tech & EW suppliers.', military: 'Close >100:1 cost-exchange gap against attritable swarms.' }, source: 'https://sam.gov/' },
+
+  // INDUSTRIAL / CONTRACT & ASSET HUBS (square)
+  { id: 'IN-HII', label: 'HII INGALLS', name: 'Ingalls Shipbuilding (Pascagoula, MS)', layer: 'money', sym: 'sq', color: '#2F7D57', lon: -88.55, lat: 30.36, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'americas', domain: 'Naval', confidence: 'A-1 (DoW / SEC)', flow: 'U.S. Navy surface combatant & amphibious backlog', impact: 'Core U.S. Tier-1 destroyer/amphibious shipyard capacity constraint.', links: 'CP-01 | SC-M01 | HII', pillars: { policymaker: 'Support skilled-labor & dry-dock throughput funding.', capital: 'Monitor HII margin trajectory & multi-year awards.', military: 'Critical to Pacific surface-fleet hull numbers.' }, source: 'https://www.hii.com/' },
+  { id: 'IN-RTX', label: 'RTX TUCSON', name: 'RTX / Raytheon Missiles (SM-6 / Patriot)', layer: 'money', sym: 'sq', color: '#2F7D57', lon: -110.97, lat: 32.22, dtg: '011026Z OCT 26', stopKey: '01 JAN 27', theater: 'americas', domain: 'Territorial / Naval', confidence: 'A-1 (RTX Official)', flow: '$24.40B SM-6 multi-year ceiling (5 yrs + 2 opt yrs)', impact: 'Landmark interceptor lock-in; SRM & seeker supply-chain bottleneck.', links: 'TH-10 | SC-M01, SC-M02 | RTX, NOC', pillars: { policymaker: 'De-risk second-source SRM & energetics lines.', capital: 'Ceiling ~53% of annual defense rev (unfunded portion tracked).', military: 'Replenishes Navy Aegis & allied Patriot magazines.' }, source: 'https://www.rtx.com/news/news-center/2026/10/01/rtxs-raytheon-awarded-24-4-billion-multi-year-contract-for-sm-6-interceptors' },
+  { id: 'IN-MCHP', label: 'MCHP AZ', name: 'Microchip Tech / Rad-Hard Defense Silicon (AZ)', layer: 'money', sym: 'sq', color: '#2F7D57', lon: -111.84, lat: 33.30, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'americas', domain: 'Cyber / Supply', confidence: 'A-2 (Official / Press)', flow: 'CHIPS / defense microelectronics domestic capacity', impact: 'Reduces offshore dependency for radiation-hardened guidance/space chips.', links: 'TH-05, TH-14 | MCHP, RTX, NOC', pillars: { policymaker: 'Maintain trusted-foundry domestic sourcing.', capital: 'Monitor defense-semi cycle vs. industrial demand.', military: 'Supports resilient avionics & satellite electronics.' }, source: 'https://www.microchip.com/' },
+  { id: 'IN-KR', label: 'KR / HANWHA', name: 'Hanwha Aerospace — Changwon (Cheongwang)', layer: 'money', sym: 'sq', color: '#2F7D57', lon: 128.68, lat: 35.23, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Territorial', confidence: 'B-2 (Official / Press)', flow: 'ROK domestic Cheongwang / armored & artillery ramp', impact: 'Korea emerging as premier fast-delivery NATO/global arms supplier.', links: 'CP-05 | Hanwha, LIG Nex1', pillars: { policymaker: 'Coordinate allied co-production & interoperability.', capital: 'Strong export backlog into Poland, EU & MENA.', military: 'Fast-turn K9/K2/SAM delivery fills Western shortfalls.' }, source: 'https://www.sipri.org/' },
+  { id: 'IN-ASML', label: 'NL / ASML', name: 'ASML EUV Lithography Hub (Veldhoven, NL)', layer: 'supply', sym: 'sq', color: '#9E7A38', lon: 5.40, lat: 51.42, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'europe', domain: 'Supply Chain', confidence: 'A-1 (Official)', flow: 'Single-source global EUV lithography monopoly', impact: 'Controls global leading-edge AI & defense semiconductor roadmap.', links: 'TH-14 | SC-01 | ASML, TSM, NVDA', pillars: { policymaker: 'Maintain U.S.–NL–JP export-control alignment.', capital: 'Monopoly pricing power; high China-revenue rule sensitivity.', military: 'Foundational bottleneck for autonomous & C2 compute.' }, source: 'https://www.asml.com/' },
+  { id: 'IN-CN-RE', label: 'CN / BAOTOU', name: 'PRC Rare-Earth Refining & Magnet Hub', layer: 'supply', sym: 'sq', color: '#9E7A38', lon: 109.84, lat: 40.66, dtg: '010500Z JAN 27', stopKey: '01 JAN 27', theater: 'indopac', domain: 'Critical Minerals', confidence: 'A-2 (USGS / DoD)', flow: 'Dominant global NdFeB/SmCo/Ga/Ge/Sb processing share', impact: 'Primary upstream chokepoint for F-35, PGMs, radars & drones.', links: 'TH-05, TH-06 | SC-02, SC-M01, SC-M02 | MP, LYC, REMX', pillars: { policymaker: 'Prepare for 010500Z JAN 27 ban & 100001Z JAN 27 truce expiry.', capital: 'Structural tailwind for ex-China mine-to-magnet (MP/LYC).', military: 'Protect Tier-2/3 actuator & guidance inventories.' }, source: 'https://www.usgs.gov/' },
+  { id: 'IN-NOC', label: 'NOC Q4/FY26', name: 'Northrop Grumman (Falls Church, VA — Q4 Earnings)', layer: 'money', sym: 'sq', color: '#2F7D57', lon: -77.17, lat: 38.88, dtg: '261430Z JAN 27', stopKey: '26 JAN 27', theater: 'americas', domain: 'Space / Nuclear', confidence: 'A-1 (IR Calendar)', flow: 'B-21, Sentinel & NNSA-linked strategic backlog', impact: 'Bellwether for U.S. FY27 nuclear triad & space-prime margins.', links: 'FA-09 | NOC, LMT, RTX', pillars: { policymaker: 'Sentinel cost/schedule baseline watch.', capital: 'Key FY27 defense-prime earnings & margin guide.', military: 'Tracks strategic bomber & ICBM modernization pace.' }, source: 'https://investor.northropgrumman.com/' },
+
+  // MARITIME & STRATEGIC CHOKEPOINTS (diamond)
+  { id: 'CP-HZ', label: 'HORMUZ', name: 'Strait of Hormuz Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#9E7A38', lon: 56.25, lat: 26.56, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'mena', domain: 'Naval / Energy', confidence: 'A-1 (EIA / UKMTO)', flow: '~20% of global seaborne petroleum liquids transit', impact: 'Mining or partial halt drives immediate Brent/LNG shock.', links: 'TH-12 | SC-05 | BNO, XLE, BWET', pillars: { policymaker: 'Gulf coalition escort & SPR drawdown readiness.', capital: 'Highest-beta crude/tanker shock node.', military: 'MCM, mine-hunting & anti-ship missile defense.' }, source: 'https://www.eia.gov/' },
+  { id: 'CP-BM', label: 'BAB EL-MANDEB', name: 'Bab el-Mandeb / Red Sea Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#9E7A38', lon: 43.33, lat: 12.58, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'mena', domain: 'Naval', confidence: 'A-1 (IMF / UNCTAD)', flow: 'Suez trade -50% YoY (IMF 2024); container tonnage -82%', impact: 'Forces Cape of Good Hope rerouting; drives naval C-UAS spend.', links: 'TH-05, TH-10, TH-20 | HP-06', pillars: { policymaker: 'Coordinate Red Sea maritime security missions.', capital: 'Sustains elevated container freight & war-risk rates.', military: 'High SM-2/SM-6 interceptor burn vs. low-cost UAVs.' }, source: 'https://www.imf.org/en/blogs/articles/2024/03/07/red-sea-attacks-disrupt-global-trade' },
+  { id: 'CP-ML', label: 'MALACCA', name: 'Strait of Malacca Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#9E7A38', lon: 101.20, lat: 2.50, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Naval / Energy', confidence: 'A-1 (EIA)', flow: 'Primary PRC/JP/KR energy & East-West container artery', impact: 'Severe strategic vulnerability for East Asian energy imports.', links: 'TH-08, TH-12 | CP-02, CP-05', pillars: { policymaker: 'Indo-Pacific maritime security partnerships.', capital: 'Bulk/LNG/container rerouting sensitivity.', military: 'Key sea-line-of-communication interdiction/defense node.' }, source: 'https://www.eia.gov/' },
+  { id: 'CP-SZ', label: 'SUEZ', name: 'Suez Canal Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#9E7A38', lon: 32.34, lat: 30.58, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'mena', domain: 'Naval', confidence: 'A-1 (SCA / IMF)', flow: 'Europe–Asia maritime shortcut; Ever Given base rate (HP-15)', impact: 'Single-point failure cascades global logistics within days.', links: 'TH-13 | HP-15', pillars: { policymaker: 'Red Sea security directly gates Egypt FX revenues.', capital: 'Container schedule reliability & retail inventory costs.', military: 'Rapid naval deployment axis MED ↔ CENTCOM.' }, source: 'https://www.imf.org/' },
+  { id: 'CP-PA', label: 'PANAMA', name: 'Panama Canal Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#9E7A38', lon: -79.92, lat: 9.08, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'americas', domain: 'Naval', confidence: 'A-1 (ACP)', flow: 'Atlantic–Pacific U.S. commercial & naval transit', impact: 'Drought/congestion & port-influence geopolitics.', links: 'TH-13 | CP-01', pillars: { policymaker: 'Monitor port-infrastructure ownership & neutrality treaty.', capital: 'LNG & U.S. East Coast freight cost driver.', military: 'Fleet repositioning speed Atlantic ↔ Pacific.' }, source: 'https://pancanal.com/' },
+  { id: 'CP-DK', label: 'DANISH STRAITS', name: 'Baltic / Danish Straits Chokepoint', layer: 'chokepoints', sym: 'dia', color: '#5D7F9E', lon: 11.00, lat: 55.60, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'baltic', domain: 'Naval', confidence: 'A-2 (NATO)', flow: 'Primary Russian Baltic oil/shadow-fleet maritime exit', impact: 'Controls Baltic access & NATO seabed-cable monitoring.', links: 'TH-22, TH-16 | HP-18', pillars: { policymaker: 'Shadow-fleet insurance & flag enforcement.', capital: 'Baltic/EU energy & shipping insurance risk.', military: 'NATO Baltic Sentry bottleneck monitoring.' }, source: 'https://www.nato.int/' },
+];
+
+// Animated Great-Circle Arcs (Money Flows & Supply Chains)
+export const MAP_ARCS = [
+  // MONEY & CONTRACT FLOWS (emerald #2F7D57)
+  { id: 'MF-HII', name: 'U.S. DoW → Ingalls Shipbuilding (HII)', layer: 'money', color: '#2F7D57', width: 1.8, dash: '5 4', from: [-77.04, 38.90], to: [-88.55, 30.36], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'Multi-year Navy backlog (domestic)', disclosed: true, impact: 'Core surface-combatant & amphibious industrial funding.', links: 'HII | CP-01', confidence: 'A-1 (SEC / DoW)' },
+  { id: 'MF-CX2', name: 'U.S. Army → Detroit Arsenal (CX2 / C-UAS)', layer: 'money', color: '#2F7D57', width: 1.3, dash: '4 4', from: [-77.04, 38.90], to: [-83.05, 42.49], dtg: '082100Z JAN 27', stopKey: '08 JAN 27', value: 'CSO W912CH26S0001 (award TBD)', disclosed: false, impact: 'Non-kinetic EW/C-UAS defense-tech demand signal.', links: 'TH-20 | CX2, AVAV, KTOS', confidence: 'A-1 (SAM.gov)' },
+  { id: 'MF-RTX', name: 'U.S. Navy → RTX Tucson (SM-6 Multi-Year)', layer: 'money', color: '#2F7D57', width: 2.8, dash: '6 3', from: [-77.04, 38.90], to: [-110.97, 32.22], dtg: '011026Z OCT 26', stopKey: '01 JAN 27', value: '$24.40B ceiling (5 yrs + 2 opt)', disclosed: true, impact: 'Landmark interceptor replenishment lock-in.', links: 'TH-10 | RTX, NOC', confidence: 'A-1 (RTX Official)' },
+  { id: 'MF-IL', name: 'U.S. → Israel (FMF Policy Watch)', layer: 'money', color: '#2F7D57', width: 1.6, dash: '5 4', from: [-77.04, 38.90], to: [34.78, 32.08], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'Annual FMF baseline (policy watch)', disclosed: true, impact: 'Supports Iron Dome/David’s Sling/Arrow & F-35 posture.', links: 'TH-17, TH-20 | ESLT, RTX', confidence: 'B-2 (Official)' },
+  { id: 'MF-BD', name: 'China (CATIC) → Bangladesh (J-10CE G2G)', layer: 'money', color: '#9E7A38', width: 1.2, dash: '2 4', from: [116.40, 39.90], to: [90.41, 23.81], dtg: '242340Z DEC 26', stopKey: '24 DEC 26', value: 'Undisclosed / est. ~$2.3B prior rpt (qualitative only)', disclosed: false, impact: 'Expands PRC fighter footprint in Indian Ocean region.', links: 'ARC-006 | CP-02', confidence: 'C-3 (Press)' },
+  { id: 'MF-INDO', name: 'U.S. → Japan / Taiwan / Australia (Allied Mod.)', layer: 'money', color: '#2F7D57', width: 2.0, dash: '5 4', from: [-77.04, 38.90], to: [139.69, 35.69], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'FMS / allied defense modernization', disclosed: true, impact: 'Integrates Indo-Pacific IAMD & maritime deterrence.', links: 'TH-08 | LMT, RTX, NOC', confidence: 'A-2 (DSCA / Official)' },
+  { id: 'MF-PL', name: 'U.S. / NATO → Poland & Eastern Flank', layer: 'money', color: '#2F7D57', width: 2.1, dash: '5 4', from: [-77.04, 38.90], to: [21.01, 52.23], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'COMLOG €2.42B (~$2.67B) Patriot + FMS', disclosed: true, impact: 'Transatlantic air-defense joint procurement pooling.', links: 'TH-16 | RTX, LMT, MBDA', confidence: 'A-1 (NATO NSPA)' },
+  { id: 'MF-KR', name: 'ROK Domestic → Hanwha Changwon (Cheongwang)', layer: 'money', color: '#2F7D57', width: 1.4, dash: '4 4', from: [126.97, 37.57], to: [128.68, 35.23], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'Domestic procurement program', disclosed: true, impact: 'Strengthens Korea armor/artillery export capacity.', links: 'CP-05 | Hanwha', confidence: 'B-2 (Official)' },
+
+  // SUPPLY CHAIN DEPENDENCIES (amber #9E7A38 / steel #5D7F9E)
+  { id: 'SC-RE-US', name: 'China → U.S. (NdFeB / SmCo / Ga / Ge / Sb)', layer: 'supply', color: '#9E7A38', width: 1.8, dash: '3 3', from: [109.84, 40.66], to: [-95.0, 39.0], dtg: '010500Z JAN 27', stopKey: '01 JAN 27', value: 'Critical single-source refining dependency', disclosed: true, impact: 'Pentagon ban effective 010500Z JAN 27; truce expiry 100001Z JAN 27.', links: 'TH-05, TH-06 | SC-02, SC-M01, SC-M02', confidence: 'A-1 (DoD / USGS)' },
+  { id: 'SC-RE-EU', name: 'China → EU (Rare-Earth Permanent Magnets)', layer: 'supply', color: '#9E7A38', width: 1.4, dash: '3 3', from: [109.84, 40.66], to: [10.45, 51.16], dtg: '100001Z JAN 27', stopKey: '10 JAN 27', value: 'High concentration / export-license exposure', disclosed: true, impact: 'EV, wind & European defense actuator/motor risk.', links: 'TH-05 | SC-M01 | RHM, BAE', confidence: 'A-2 (EU / USGS)' },
+  { id: 'SC-TW-US', name: 'Taiwan → U.S. (Leading-Edge Logic & CoWoS)', layer: 'supply', color: '#5D7F9E', width: 1.8, dash: '3 3', from: [121.56, 25.03], to: [-122.0, 37.4], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'AI/defense semiconductor fabrication core', disclosed: true, impact: 'Strait blockade halts frontier AI & defense ASICs.', links: 'SC-01 | TSM, NVDA, AMD', confidence: 'A-1 (Public Filings)' },
+  { id: 'SC-KR-US', name: 'ROK → U.S. (HBM High-Bandwidth Memory)', layer: 'supply', color: '#5D7F9E', width: 1.4, dash: '3 3', from: [126.97, 37.57], to: [-122.0, 37.4], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'Leading-edge AI memory bottleneck', disclosed: true, impact: 'Pairs with CoWoS for datacenter & sovereign AI.', links: 'SC-01 | SK Hynix, Samsung', confidence: 'A-2 (Industry)' },
+  { id: 'SC-NL-TW', name: 'Netherlands → Taiwan (ASML EUV Systems)', layer: 'supply', color: '#5D7F9E', width: 1.4, dash: '3 3', from: [5.40, 51.42], to: [121.56, 25.03], dtg: '240000Z DEC 26', stopKey: '24 DEC 26', value: 'Exclusive EUV lithography equipment flow', disclosed: true, impact: 'Export-control lever on sub-7nm compute globally.', links: 'TH-14 | SC-01 | ASML, TSM', confidence: 'A-1 (ASML Official)' },
+];
+
+// DTG Timeline Scrubber Stops (Military Summary feel)
+const TIMELINE_STOPS = [
+  { key: 'ALL', label: 'ALL', sub: 'Full View' },
+  { key: '23 DEC 26', label: '23 DEC', sub: 'Truce Start' },
+  { key: '24 DEC 26', label: '24 DEC', sub: 'S.6088 / J-10CE' },
+  { key: '26 DEC 26', label: '26 DEC', sub: 'BOD 26-04' },
+  { key: '01 JAN 27', label: '01 JAN', sub: 'RE Magnet Ban' },
+  { key: '08 JAN 27', label: '08 JAN', sub: 'C-UAS CSO' },
+  { key: '10 JAN 27', label: '10 JAN', sub: 'RE Truce Exp.' },
+  { key: '26 JAN 27', label: '26 JAN', sub: 'NOC Q4 Earn.' },
+];
+
+// Internal interactive state
+const geoState = {
+  layer: 'all', // all | events | money | supply | chokepoints
+  theater: 'global',
+  showLabels: true,
+  showRings: false,
+  showZones: true,
+  playing: !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+  scrubIdx: 0, // 0 = ALL
+  scrubTimer: null,
+  selected: null, // node or arc object
+  vb: [0, 0, 1000, 500],
+  dragging: false,
+  dragStart: null,
+};
+
+function matchesLayer(itemLayer) {
+  return geoState.layer === 'all' || geoState.layer === itemLayer;
+}
+
+function matchesTimeline(item) {
+  if (geoState.scrubIdx === 0) return true;
+  const stopKey = TIMELINE_STOPS[geoState.scrubIdx]?.key;
+  return item.stopKey === stopKey;
+}
+
+function symbolSvg(n, selectedId) {
+  const [x, y] = proj(n.lon, n.lat);
+  const isSel = selectedId === n.id;
+  const col = n.color;
+  const sw = isSel ? 1.8 : 1.1;
+  let shape = '';
+  if (n.sym === 'dia') {
+    shape = `<polygon points="${x},${y - 4.8} ${x + 4.8},${y} ${x},${y + 4.8} ${x - 4.8},${y}" fill="#050507" stroke="${col}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  } else if (n.sym === 'tri') {
+    shape = `<polygon points="${x},${y - 5} ${x + 4.6},${y + 3.6} ${x - 4.6},${y + 3.6}" fill="#050507" stroke="${col}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  } else if (n.sym === 'sq') {
+    shape = `<rect x="${x - 3.6}" y="${y - 3.6}" width="7.2" height="7.2" fill="#050507" stroke="${col}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  } else {
+    shape = `<polygon points="${x},${y - 4.5} ${x + 4},${y - 2.2} ${x + 4},${y + 2.2} ${x},${y + 4.5} ${x - 4},${y + 2.2} ${x - 4},${y - 2.2}" fill="#050507" stroke="${col}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  }
+  const pulse = (n.layer === 'events' && geoState.playing)
+    ? `<circle cx="${x}" cy="${y}" r="5.5" fill="none" stroke="${col}" stroke-width="0.9" class="gm-pulse" vector-effect="non-scaling-stroke"/>`
+    : '';
+  const selRing = isSel
+    ? `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#E8E8EC" stroke-width="0.9" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`
+    : '';
+  const label = geoState.showLabels
+    ? `<text x="${x + 6}" y="${y + 2.4}" fill="#E8E8EC" font-family="JetBrains Mono, monospace" font-size="6.4" opacity="0.88" class="gm-label">${esc(n.label)}</text>`
+    : '';
+  return `<g class="gm-node cursor-pointer" data-nid="${esc(n.id)}" opacity="${matchesTimeline(n) ? '1' : '0.25'}">${pulse}${selRing}${shape}${label}</g>`;
+}
+
+// Match calendar items to nearest geolocated node for bidirectional jump
+function matchNodeForCalendarItem(item) {
+  const txt = `${item.event || ''} ${item.title || ''} ${item.domain || ''} ${item.dtg || ''} ${item.raw || ''}`.toLowerCase();
+  if (/hormuz|iran|gulf/.test(txt)) return 'EV-IR';
+  if (/red sea|bab el|houthi/.test(txt)) return 'CP-BM';
+  if (/taiwan|tsmc|strait/.test(txt)) return 'EV-TW';
+  if (/ukraine|russia|ceasefire|truce/.test(txt)) return 'EV-UA';
+  if (/bangladesh|j-10|catic/.test(txt)) return 'EV-BD';
+  if (/baltic|cable|estlink/.test(txt)) return 'EV-BS';
+  if (/noc|northrop/.test(txt)) return 'IN-NOC';
+  if (/c-uas|w912ch|army/.test(txt)) return 'EV-CSO';
+  if (/magnet|ndfeb|rare-earth|baotou/.test(txt)) return 'IN-CN-RE';
+  if (/bods|bod 26|s\.\s*6088|cisa|kev|early close|live u\.s\. open|market|fomc/.test(txt)) return 'EV-DC';
+  return 'EV-DC';
+}
+
+function getUnifiedCalendarItems(d) {
+  const items = [];
+  (d.catalysts || []).forEach(c => {
+    items.push({
+      dtg: c.dtg || c.date || '',
+      title: c.catalyst || c.event || c.title || c.description || 'Catalyst Event',
+      domain: c.domain || c.category || 'Cross-Domain',
+      sev: c.severity || c.impact || 'High',
+      nodeId: matchNodeForCalendarItem(c),
+    });
+  });
+  // Ensure key Dec 23–Jan 27 items are always present & sorted
+  const core = [
+    { dtg: '241800Z DEC 26', title: 'U.S. Equities Early Close (Christmas Eve)', domain: 'Markets', sev: 'Moderate', nodeId: 'EV-DC' },
+    { dtg: '242340Z DEC 26', title: 'S. 6088 Veto Reversed / BD J-10CE Deal', domain: 'Policy', sev: 'Critical', nodeId: 'EV-DC' },
+    { dtg: '262359Z DEC 26', title: 'CISA KEV / BOD 26-04 Remediation Due', domain: 'Cyber', sev: 'Critical', nodeId: 'EV-DC' },
+    { dtg: '010500Z JAN 27', title: 'Pentagon Chinese Rare-Earth Magnet Ban', domain: 'Supply', sev: 'Critical', nodeId: 'IN-CN-RE' },
+    { dtg: '041430Z JAN 27', title: 'First Live U.S. Market Open (2027)', domain: 'Markets', sev: 'Moderate', nodeId: 'EV-DC' },
+    { dtg: '082100Z JAN 27', title: 'Army Non-Kinetic C-UAS CSO Deadline', domain: 'Territorial', sev: 'High', nodeId: 'EV-CSO' },
+    { dtg: '100001Z JAN 27', title: 'China Heavy-RE Export Truce Expiry', domain: 'Supply', sev: 'Critical', nodeId: 'EV-TW' },
+    { dtg: '261430Z JAN 27', title: 'NOC Q4 / FY26 Earnings Release', domain: 'Capital', sev: 'High', nodeId: 'IN-NOC' },
+  ];
+  const seen = new Set(items.map(i => (i.dtg || '').trim().toUpperCase()));
+  core.forEach(c => { if (!seen.has(c.dtg)) items.push(c); });
+  return items
+    .map(it => ({ ...it, ts: parseDtgUtc(it.dtg) }))
+    .sort((a, b) => (a.ts || 9e15) - (b.ts || 9e15))
+    .slice(0, 12);
+}
+
+function buildSpotReportHtml(item) {
+  if (!item) {
+    return `<div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 text-[11px] font-mono text-[#5E5E68]">
+      CLICK ANY MAP MARKER, CHOKEPOINT, ARC, OR CALENDAR ITEM TO OPEN OSINT SPOT REPORT
+    </div>`;
+  }
+  const lens = state.lens || 'all';
+  const isNode = item.lon !== undefined;
+  const loc = isNode ? fmtCoord(item.lon, item.lat) : `${fmtCoord(item.from[0], item.from[1])} → ${fmtCoord(item.to[0], item.to[1])}`;
+  const pillar = item.pillars
+    ? (lens === 'all'
+        ? `POL: ${item.pillars.policymaker} | CAP: ${item.pillars.capital} | MIL: ${item.pillars.military}`
+        : `${lens.toUpperCase()}: ${item.pillars[lens] || item.pillars.policymaker}`)
+    : (item.impact || '');
+  return `
+    <div class="border border-[#2A2A32] bg-[#08080A] p-3 text-xs space-y-2">
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+        <div>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 border border-[#2A2A32] text-[#E8E8EC] mr-1.5">${esc(item.id)}</span>
+          <span class="font-semibold text-[#E8E8EC]">${esc(item.name)}</span>
+        </div>
+        <button id="gm-spot-close" type="button" class="text-[10px] font-mono px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC]">CLOSE</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-[11px] font-mono">
+        <div><span class="text-[#5E5E68]">DTG:</span> <span class="text-[#E8E8EC]">${esc(item.dtg || 'N/A')}</span></div>
+        <div><span class="text-[#5E5E68]">LOC:</span> <span class="text-[#8E8E98]">${esc(loc)}</span></div>
+        <div><span class="text-[#5E5E68]">TYPE:</span> <span class="text-[#9E7A38]">${esc((item.layer || 'event').toUpperCase())}</span></div>
+        <div><span class="text-[#5E5E68]">CONF:</span> <span class="text-[#2F7D57]">${esc(item.confidence || 'B-2 (OSINT)')}</span></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">
+          <div class="text-[10px] font-mono uppercase text-[#5E5E68] mb-0.5">Event / Capital Flow</div>
+          <div class="text-[#E8E8EC]">${esc(item.flow || item.value || 'Undisclosed')}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">
+          <div class="text-[10px] font-mono uppercase text-[#5E5E68] mb-0.5">NatSec Impact</div>
+          <div class="text-[#E8E8EC]">${esc(item.impact || '—')}</div>
+        </div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">
+          <div class="text-[10px] font-mono uppercase text-[#5E5E68] mb-0.5">Linked TH / SC / Tickers</div>
+          <div class="font-mono text-[10px] text-[#9E7A38]">${esc(item.links || '—')}</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="text-[#8E8E98]"><span class="font-mono text-[10px] text-[#5D7F9E] mr-1">3-PILLAR:</span>${esc(pillar)}</div>
+        ${item.source ? `<a href="${esc(item.source)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E] hover:text-[#E8E8EC]">SOURCE →</a>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderMapSvgContent() {
+  const land = WORLD_COUNTRY_PATHS.map(d =>
+    `<path d="${d}" fill="#0D0D10" stroke="#24242C" stroke-width="0.6" vector-effect="non-scaling-stroke"/>`
+  ).join('');
+
+  // Subtle hairline graticule every 30° lon / 20° lat
+  const grat = [];
+  for (let lon = -150; lon <= 150; lon += 30) {
+    const [x] = proj(lon, 0);
+    grat.push(`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#141418" stroke-width="0.5" vector-effect="non-scaling-stroke"/>`);
+  }
+  for (let lat = -40; lat <= 80; lat += 20) {
+    const [, y] = proj(0, lat);
+    grat.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#141418" stroke-width="0.5" vector-effect="non-scaling-stroke"/>`);
+  }
+
+  // Strategic tension watch corridors
+  const zones = geoState.showZones ? TENSION_ZONES.map(z => {
+    const pts = z.poly.map(([lo, la]) => proj(lo, la).map(v => v.toFixed(1)).join(',')).join(' ');
+    return `<polygon points="${pts}" fill="${z.color}" fill-opacity="0.10" stroke="${z.color}" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"><title>${esc(z.name)} — ${esc(z.note)}</title></polygon>`;
+  }).join('') : '';
+
+  // Range / proximity rings (500 km / 1,500 km) on selected node
+  let rings = '';
+  if (geoState.showRings && geoState.selected && geoState.selected.lon !== undefined) {
+    const { lon, lat } = geoState.selected;
+    rings = `
+      <path d="${buildRingPath(lon, lat, 500)}" fill="none" stroke="#2A2A32" stroke-width="0.9" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>
+      <path d="${buildRingPath(lon, lat, 1500)}" fill="none" stroke="#2A2A32" stroke-width="0.8" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    `;
+  }
+
+  // Animated great-circle arcs
+  const arcs = MAP_ARCS.filter(a => matchesLayer(a.layer)).map(a => {
+    const d = buildArcPath(a.from[0], a.from[1], a.to[0], a.to[1]);
+    const isSel = geoState.selected?.id === a.id;
+    const op = matchesTimeline(a) ? (isSel ? '1' : '0.82') : '0.18';
+    return `<path d="${d}" fill="none" stroke="${a.color}" stroke-width="${isSel ? a.width + 0.8 : a.width}" stroke-dasharray="${a.dash}" opacity="${op}" class="gm-arc cursor-pointer ${geoState.playing ? 'gm-arc-anim' : ''}" data-aid="${esc(a.id)}" vector-effect="non-scaling-stroke"><title>${esc(a.name)}</title></path>`;
+  }).join('');
+
+  // MIL-STD geometric markers
+  const nodes = MAP_NODES.filter(n => matchesLayer(n.layer)).map(n => symbolSvg(n, geoState.selected?.id)).join('');
+
+  return `${grat.join('')}${land}${zones}${rings}${arcs}${nodes}`;
+}
+
+export function renderGeoMapCommand() {
+  const host = document.getElementById('geomap-command-root');
+  if (!host || !state.data) return;
+  const calItems = getUnifiedCalendarItems(state.data);
+  const snapTs = state.data.meta?.snapshotTimestamp || '2026-12-25T01:26:00Z';
+  const zoomScale = (1000 / geoState.vb[2]).toFixed(1);
+  const activeLayerCount = geoState.layer === 'all' ? 4 : 1;
+
+  host.innerHTML = `
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
+      <!-- LEFT: Animated Geostrategic World Map (~70%) -->
+      <div class="xl:col-span-8 bg-[#050507] border border-[#1E1E24] flex flex-col">
+        <!-- Tactical Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 border-b border-[#1E1E24] bg-[#08080A]">
+          <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Theater presets">
+            ${THEATERS.map(t => `<button type="button" data-theater="${t.id}" class="gm-theater-btn px-1.5 py-0.5 text-[10px] font-mono border ${geoState.theater === t.id ? 'border-[#5D7F9E] bg-[#121A22] text-[#E8E8EC]' : 'border-[#1E1E24] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(t.label)}</button>`).join('')}
+          </div>
+          <div class="flex flex-wrap items-center gap-1">
+            ${[
+              ['all', 'All'], ['events', 'Events'], ['money', 'Money Flows'], ['supply', 'Supply Chains'], ['chokepoints', 'Chokepoints']
+            ].map(([k, lbl]) => `<button type="button" data-layer="${k}" class="gm-layer-btn px-1.5 py-0.5 text-[10px] font-mono border ${geoState.layer === k ? 'border-[#E8E8EC] bg-[#121216] text-[#E8E8EC]' : 'border-[#1E1E24] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Secondary HUD Control Row -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1 border-b border-[#1E1E24] bg-[#08080A] text-[10px] font-mono">
+          <div class="flex items-center gap-2 text-[#8E8E98]">
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC]">UNCLAS // OSINT COP</span>
+            <span class="hidden sm:inline text-[#5E5E68]">SNAPSHOT ${esc(snapTs)} • ${state.syncMode === 'live' ? 'LIVE PROXY' : 'STATIC (NO FAKE TICKS)'}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
+            <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
+            <button type="button" id="gm-toggle-rings" class="px-1.5 py-0.5 border ${geoState.showRings ? 'border-[#2F7D57] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Rings</button>
+            <button type="button" id="gm-toggle-play" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#E8E8EC]">${geoState.playing ? 'Pause' : 'Play'}</button>
+            <button type="button" id="gm-zoom-in" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">+</button>
+            <button type="button" id="gm-zoom-out" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">−</button>
+            <button type="button" id="gm-zoom-reset" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Rst</button>
+          </div>
+        </div>
+
+        <!-- SVG Map Viewport -->
+        <div class="relative w-full aspect-[2/1] bg-[#050507] overflow-hidden select-none">
+          <svg id="gm-svg" viewBox="${geoState.vb.join(' ')}" preserveAspectRatio="xMidYMid meet" class="w-full h-full cursor-grab active:cursor-grabbing block">
+            ${renderMapSvgContent()}
+          </svg>
+          <!-- Center crosshair reticle (shown during drag) -->
+          <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-5 h-5 border border-[#5D7F9E]/60"></div>
+          </div>
+          <!-- Bottom-left ATAK Coordinate HUD -->
+          <div class="pointer-events-none absolute bottom-1.5 left-2 px-2 py-0.5 bg-[#08080A]/90 border border-[#1E1E24] font-mono text-[10px] text-[#8E8E98] tabular-nums">
+            <span id="gm-coord">00.0000°N 000.0000°E</span> &nbsp;|&nbsp; Z:${zoomScale}x &nbsp;|&nbsp; L:${activeLayerCount}/4
+          </div>
+          <!-- Bottom-right Tactical Legend -->
+          <div class="pointer-events-none hidden sm:flex items-center gap-2.5 absolute bottom-1.5 right-2 px-2 py-0.5 bg-[#08080A]/90 border border-[#1E1E24] font-mono text-[9px] text-[#8E8E98]">
+            <span><span class="text-[#9E3A41]">△</span> Flashpoint</span>
+            <span><span class="text-[#2F7D57]">□</span> Contract/Hub</span>
+            <span><span class="text-[#9E7A38]">◇</span> Chokepoint</span>
+            <span><span class="text-[#5D7F9E]">⬡</span> Policy</span>
+          </div>
+        </div>
+
+        <!-- Slim Bottom DTG Timeline Scrubber (Military Summary feel) -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 border-t border-[#1E1E24] bg-[#08080A]">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            ${TIMELINE_STOPS.map((st, idx) => `
+              <button type="button" data-scrub="${idx}" class="gm-scrub-btn px-1.5 py-0.5 text-[10px] font-mono whitespace-nowrap border ${geoState.scrubIdx === idx ? 'border-[#9E7A38] bg-[#16120B] text-[#E8E8EC]' : 'border-[#1E1E24] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}" title="${esc(st.sub)}">${esc(st.label)}</button>
+            `).join('')}
+          </div>
+          <div class="flex items-center gap-1 text-[10px] font-mono">
+            <button type="button" id="gm-scrub-step" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Step</button>
+            <button type="button" id="gm-scrub-reset" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Docked Live Catalyst DTG Calendar Rail (~30%) -->
+      <aside class="xl:col-span-4 bg-[#0D0D10] border border-[#1E1E24] flex flex-col max-h-[540px] xl:max-h-none">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-[#1E1E24] bg-[#08080A]">
+          <div>
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8EC]">Catalyst DTG Calendar</h2>
+            <p class="text-[9px] font-mono text-[#5E5E68]">Click any DTG → Pan Map + Spot Report</p>
+          </div>
+          <button type="button" id="gm-open-full-cal" class="text-[10px] font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline whitespace-nowrap">Full Calendar →</button>
+        </div>
+        <div class="flex-1 overflow-y-auto thin-scroll divide-y divide-[#1E1E24]">
+          ${calItems.map(it => {
+            const cd = formatCountdown(it.ts);
+            const dotCol = /critical/i.test(it.sev) ? 'bg-[#9E3A41]' : (/high/i.test(it.sev) ? 'bg-[#9E7A38]' : 'bg-[#5D7F9E]');
+            return `
+              <button type="button" class="w-full text-left px-3 py-2 hover:bg-[#121216] transition-none gm-cal-item" data-nid="${esc(it.nodeId)}" data-dtg="${esc(it.dtg)}">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-1.5 h-1.5 shrink-0 ${dotCol}"></span>
+                    <span class="font-mono text-[10px] text-[#E8E8EC] tabular-nums truncate">${esc(it.dtg)}</span>
+                  </div>
+                  <span class="font-mono text-[10px] tabular-nums dtg-countdown shrink-0 ${cd.tone}" data-dtg="${esc(it.dtg)}">${esc(cd.label)}</span>
+                </div>
+                <div class="text-[11px] text-[#E8E8EC] mt-0.5 leading-snug">${esc(it.title)}</div>
+                <div class="flex items-center justify-between mt-0.5 font-mono text-[9px] text-[#5E5E68]">
+                  <span>${esc(it.domain)}</span>
+                  <span>NODE: ${esc(it.nodeId)}</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </aside>
+    </div>
+
+    <!-- Spot-Report Inspector Panel -->
+    <div id="gm-spot-report" class="mt-2.5">${buildSpotReportHtml(geoState.selected)}</div>
+
+    <!-- Compact Live Catalyst Stream Bar -->
+    <div class="mt-2 border border-[#1E1E24] bg-[#08080A] px-3 py-1.5 flex items-center gap-3 overflow-x-auto no-scrollbar text-[10px] font-mono">
+      <span class="text-[#9E7A38] shrink-0 font-semibold">STREAM:</span>
+      <span class="text-[#E8E8EC] shrink-0">24 DEC // S. 6088 Veto Reversed</span>
+      <span class="text-[#5E5E68] shrink-0">|</span>
+      <span class="text-[#E8E8EC] shrink-0">24 DEC // BD/CATIC J-10CE (Est. ~$2.3B unconfirmed)</span>
+      <span class="text-[#5E5E68] shrink-0">|</span>
+      <span class="text-[#9E3A41] shrink-0">262359Z // BOD 26-04 Remediation Due</span>
+      <span class="text-[#5E5E68] shrink-0">|</span>
+      <span class="text-[#9E7A38] shrink-0">010500Z JAN 27 // DoW RE Magnet Ban</span>
+      <span class="text-[#5E5E68] shrink-0">|</span>
+      <span class="text-[#9E7A38] shrink-0">100001Z JAN 27 // PRC RE Truce Expiry</span>
+    </div>
+  `;
+
+  bindGeoMapEvents(host);
+}
+
+function focusNode(nodeId) {
+  const n = MAP_NODES.find(x => x.id === nodeId);
+  if (!n) return;
+  geoState.selected = n;
+  const preset = THEATERS.find(t => t.id === n.theater);
+  if (preset) {
+    geoState.theater = preset.id;
+    geoState.vb = [...preset.vb];
+  }
+  const sIdx = TIMELINE_STOPS.findIndex(st => st.key === n.stopKey);
+  if (sIdx > 0) geoState.scrubIdx = sIdx;
+  renderGeoMapCommand();
+}
+
+function bindGeoMapEvents(host) {
+  host.querySelectorAll('.gm-theater-btn').forEach(btn => btn.addEventListener('click', () => {
+    const t = THEATERS.find(x => x.id === btn.dataset.theater);
+    if (!t) return;
+    geoState.theater = t.id;
+    geoState.vb = [...t.vb];
+    renderGeoMapCommand();
+  }));
+  host.querySelectorAll('.gm-layer-btn').forEach(btn => btn.addEventListener('click', () => {
+    geoState.layer = btn.dataset.layer;
+    renderGeoMapCommand();
+  }));
+  document.getElementById('gm-toggle-labels')?.addEventListener('click', () => { geoState.showLabels = !geoState.showLabels; renderGeoMapCommand(); });
+  document.getElementById('gm-toggle-zones')?.addEventListener('click', () => { geoState.showZones = !geoState.showZones; renderGeoMapCommand(); });
+  document.getElementById('gm-toggle-rings')?.addEventListener('click', () => { geoState.showRings = !geoState.showRings; renderGeoMapCommand(); });
+  document.getElementById('gm-toggle-play')?.addEventListener('click', () => { geoState.playing = !geoState.playing; renderGeoMapCommand(); });
+
+  const zoom = factor => {
+    const [x, y, w, h] = geoState.vb;
+    const nw = Math.max(90, Math.min(1000, w * factor));
+    const nh = nw / 2;
+    const nx = Math.max(0, Math.min(1000 - nw, x + (w - nw) / 2));
+    const ny = Math.max(0, Math.min(500 - nh, y + (h - nh) / 2));
+    geoState.vb = [nx, ny, nw, nh];
+    renderGeoMapCommand();
+  };
+  document.getElementById('gm-zoom-in')?.addEventListener('click', () => zoom(0.7));
+  document.getElementById('gm-zoom-out')?.addEventListener('click', () => zoom(1.4));
+  document.getElementById('gm-zoom-reset')?.addEventListener('click', () => { geoState.theater = 'global'; geoState.vb = [0, 0, 1000, 500]; renderGeoMapCommand(); });
+
+  host.querySelectorAll('.gm-scrub-btn').forEach(btn => btn.addEventListener('click', () => {
+    geoState.scrubIdx = Number(btn.dataset.scrub) || 0;
+    renderGeoMapCommand();
+  }));
+  document.getElementById('gm-scrub-step')?.addEventListener('click', () => {
+    geoState.scrubIdx = (geoState.scrubIdx + 1) % TIMELINE_STOPS.length;
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-scrub-reset')?.addEventListener('click', () => {
+    geoState.scrubIdx = 0;
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-spot-close')?.addEventListener('click', () => {
+    geoState.selected = null;
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-open-full-cal')?.addEventListener('click', () => {
+    if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('catalysts');
+  });
+
+  // Node & Arc click handlers
+  host.querySelectorAll('.gm-node').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation();
+    const n = MAP_NODES.find(x => x.id === el.dataset.nid);
+    if (n) { geoState.selected = n; renderGeoMapCommand(); }
+  }));
+  host.querySelectorAll('.gm-arc').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation();
+    const a = MAP_ARCS.find(x => x.id === el.dataset.aid);
+    if (a) { geoState.selected = a; renderGeoMapCommand(); }
+  }));
+
+  // Bidirectional Calendar → Map jump
+  host.querySelectorAll('.gm-cal-item').forEach(el => el.addEventListener('click', () => {
+    focusNode(el.dataset.nid);
+  }));
+
+  // Mouse pan/zoom & live Lat/Lon coordinate HUD
+  const svg = document.getElementById('gm-svg');
+  const coordEl = document.getElementById('gm-coord');
+  const reticle = document.getElementById('gm-reticle');
+  if (svg) {
+    svg.addEventListener('mousemove', e => {
+      const rect = svg.getBoundingClientRect();
+      const [vx, vy, vw, vh] = geoState.vb;
+      const sx = vx + ((e.clientX - rect.left) / rect.width) * vw;
+      const sy = vy + ((e.clientY - rect.top) / rect.height) * vh;
+      const [lon, lat] = unproj(sx, sy);
+      if (coordEl) coordEl.textContent = fmtCoord(lon, lat);
+      if (geoState.dragging && geoState.dragStart) {
+        const dx = ((e.clientX - geoState.dragStart.cx) / rect.width) * vw;
+        const dy = ((e.clientY - geoState.dragStart.cy) / rect.height) * vh;
+        const nx = Math.max(0, Math.min(1000 - vw, geoState.dragStart.vx - dx));
+        const ny = Math.max(0, Math.min(500 - vh, geoState.dragStart.vy - dy));
+        geoState.vb = [nx, ny, vw, vh];
+        svg.setAttribute('viewBox', geoState.vb.join(' '));
+      }
+    });
+    svg.addEventListener('mousedown', e => {
+      geoState.dragging = true;
+      geoState.dragStart = { cx: e.clientX, cy: e.clientY, vx: geoState.vb[0], vy: geoState.vb[1] };
+      reticle?.classList.remove('hidden');
+    });
+    const endDrag = () => {
+      if (geoState.dragging) {
+        geoState.dragging = false;
+        geoState.dragStart = null;
+        reticle?.classList.add('hidden');
+      }
+    };
+    window.addEventListener('mouseup', endDrag);
+    svg.addEventListener('mouseleave', endDrag);
+    svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoom(e.deltaY < 0 ? 0.85 : 1.18);
+    }, { passive: false });
+  }
+}
+
+export function getGeoMapCounts() {
+  return {
+    nodesTotal: MAP_NODES.length,
+    events: MAP_NODES.filter(n => n.layer === 'events').length,
+    moneyNodes: MAP_NODES.filter(n => n.layer === 'money').length,
+    supplyNodes: MAP_NODES.filter(n => n.layer === 'supply').length,
+    chokepoints: MAP_NODES.filter(n => n.layer === 'chokepoints').length,
+    moneyArcs: MAP_ARCS.filter(a => a.layer === 'money').length,
+    supplyArcs: MAP_ARCS.filter(a => a.layer === 'supply').length,
+    tensionZones: TENSION_ZONES.length,
+    timelineStops: TIMELINE_STOPS.length,
+  };
+}

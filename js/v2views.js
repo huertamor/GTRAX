@@ -1,0 +1,944 @@
+// GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
+// Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
+import { state, esc } from './utils.js';
+
+function pct(v, digits = 1) {
+  if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
+  const n = Number(v);
+  return `${(n <= 1.5 ? n * 100 : n).toFixed(digits)}%`;
+}
+
+function moneyB(v) {
+  if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
+  return `$${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B`;
+}
+
+function safeLink(url, label = 'Src') {
+  if (!url || !/^https?:\/\//i.test(url)) return '<span class="text-[#5E5E68]">—</span>';
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="underline text-[#5D7F9E] hover:text-[#E8E8EC] whitespace-nowrap">${esc(label)}</a>`;
+}
+
+function sevBadge(val) {
+  const s = String(val || '');
+  const n = Number(s);
+  if (n >= 5 || /critical|extreme/i.test(s)) return `<span class="px-1.5 py-0.5 border border-[#9E3A41] text-[#9E3A41] bg-[#160B0C] font-mono text-[10px]">${esc(s)}</span>`;
+  if (n >= 4 || /high|severe/i.test(s)) return `<span class="px-1.5 py-0.5 border border-[#9E7A38] text-[#9E7A38] bg-[#16120B] font-mono text-[10px]">${esc(s)}</span>`;
+  if (n >= 3 || /moderate|medium/i.test(s)) return `<span class="px-1.5 py-0.5 border border-[#5D7F9E] text-[#5D7F9E] bg-[#0B1116] font-mono text-[10px]">${esc(s)}</span>`;
+  return `<span class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] bg-[#0D0D10] font-mono text-[10px]">${esc(s || '—')}</span>`;
+}
+
+function heatCellBg(v) {
+  if (v === null || v === undefined || v === '—') return 'bg-[#08080A] text-[#5E5E68]';
+  const n = Number(v);
+  if (n >= 3) return 'bg-[#2B1517] text-[#E8E8EC] border border-[#9E3A41]/60 font-semibold';
+  if (n === 2) return 'bg-[#1D170E] text-[#E8E8EC] border border-[#9E7A38]/40';
+  if (n === 1) return 'bg-[#0F151B] text-[#8E8E98] border border-[#5D7F9E]/30';
+  return 'bg-[#0D0D10] text-[#5E5E68]';
+}
+
+function showDetail(title, subtitle, badges, sections) {
+  const body = sections.filter(s => s && s.value).map(s => `
+    <div class="border border-[#1E1E24] bg-[#08080A] p-2.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#5E5E68] mb-1">${esc(s.label)}</div>
+      <div class="text-xs text-[#E8E8EC] leading-relaxed whitespace-pre-wrap">${s.isHtml ? s.value : esc(s.value)}</div>
+    </div>
+  `).join('');
+  if (false) {
+    
+  } else {
+    const d = document.getElementById('detail-drawer');
+    const b = document.getElementById('drawer-backdrop');
+    if (!d) return;
+    const t = document.getElementById('drawer-title');
+    const st = document.getElementById('drawer-subtitle');
+    const bg = document.getElementById('drawer-badges');
+    const bd = document.getElementById('drawer-body');
+    if (t) t.textContent = title || '';
+    if (st) st.textContent = subtitle || '';
+    if (bg) bg.innerHTML = badges || '';
+    if (bd) bd.innerHTML = body;
+    d.classList.remove('hidden');
+    b?.classList.remove('hidden');
+  }
+}
+
+// 1. EXECUTIVE DECISION SUMMARY (6 PANELS) + "WHAT CHANGED IN THE LAST 24 HOURS?"
+export function buildExecSummaryHtml(d) {
+  const threats = d.threats || [];
+  const critHigh = threats.filter(t => /critical|high/i.test(t.severity || '')).length;
+  const sc = d.scenarios || [];
+  const scSev = sc.filter(x => Number(x.severity) >= 4).length;
+  const sup = d.supplyChain || [];
+  const supCrit = sup.filter(x => Number(x.vulnerability) >= 4).length;
+  const fa = d.forecasts || [];
+  const faPending = fa.filter(x => /pending/i.test(x.outcome || '')).length;
+  const bg = d.defenseBudgets || [];
+  const budgetTotal = d.meta?.budgetTotalB || bg.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
+  const disc = d.meta?.disciplineCounts || { OSINT: 225, 'Commercial Telemetry': 11, SIGINT: 2 };
+  const arc = (d.archive || []).slice().reverse();
+  const tm = d.threatModelMeta || {};
+
+  const panels = [
+    {
+      label: '01 // Global Geopolitical Risk',
+      kpi: `${scSev}/${sc.length} Severe`,
+      sub: `${critHigh}/${threats.length} Crit/High threat vectors • Avg Adj Prob ${pct(tm.avgAdjustedProb || 0.66)}`,
+      tone: 'border-t-[#9E3A41]',
+      jump: 'scenarios'
+    },
+    {
+      label: '02 // Defense-Industrial Activity',
+      kpi: `${(d.contracts || []).length} Catalysts`,
+      sub: `${bg.length} budgets tracked • $${budgetTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B verified total`,
+      tone: 'border-t-[#5D7F9E]',
+      jump: 'budgets'
+    },
+    {
+      label: '03 // Financial Intelligence',
+      kpi: `${(d.corePrimes || []).length + (d.globalTech || []).length} Equities`,
+      sub: `${(d.nuclearEntities || []).length} nuclear/strategic • ${(d.powerPlayers || []).length} power players`,
+      tone: 'border-t-[#2F7D57]',
+      jump: 'markets'
+    },
+    {
+      label: '04 // Supply-Chain Vulnerabilities',
+      kpi: `${supCrit}/${sup.length} Critical`,
+      sub: `7×7 contagion coupling ${d.contagion?.totalCoupling || 85} • Jan 1/10 RE cliffs`,
+      tone: 'border-t-[#9E7A38]',
+      jump: 'supply'
+    },
+    {
+      label: '05 // Cyber & Emerging Tech',
+      kpi: `${(d.aiBots || []).length} Fed/IC AI`,
+      sub: `${(d.apts || []).length} APTs • ${(d.cisaAdvisories || []).length} CISA advisories • TH-23 ARTEX`,
+      tone: 'border-t-[#9E3A41]',
+      jump: 'threats'
+    },
+    {
+      label: '06 // Intelligence Quality',
+      kpi: `${(d.unifiedHub || []).length} Nodes`,
+      sub: `Admiralty A–B: ${d.meta?.admiraltyAB || 95} • C–F: ${d.meta?.admiraltyCF || 143} • ${faPending}/${fa.length} forecasts pending`,
+      tone: 'border-t-[#5D7F9E]',
+      jump: 'forecasts'
+    },
+  ];
+
+  const recentArc = arc.slice(0, 5);
+  return `
+    <div class="space-y-2.5 mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.0 // 6-Panel Executive Decision Summary</span>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
+        </div>
+        <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+        ${panels.map(p => `
+          <div class="bg-[#0D0D10] border border-[#1E1E24] border-t-2 ${p.tone} p-3 hover:bg-[#121216] cursor-pointer v2-jump-card" data-jump="${p.jump}">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[#8E8E98]">${esc(p.label)}</div>
+            <div class="text-lg font-mono font-semibold text-[#E8E8EC] tabular-nums mt-1">${esc(p.kpi)}</div>
+            <div class="text-[11px] text-[#8E8E98] mt-1">${esc(p.sub)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#9E7A38] font-semibold">What Changed in the Last 24 Hours? // ARC-001–ARC-010 &amp; Dec 24 Catalysts</span>
+          <button type="button" class="text-[10px] font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline v2-jump-card" data-jump="archive">Open Full Archive (${(d.archive || []).length})</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px]">
+          <div class="border border-[#1E1E24] bg-[#08080A] px-2.5 py-1.5">
+            <span class="font-mono text-[#9E3A41] mr-1.5">DEC 24</span>
+            <span class="text-[#E8E8EC] font-medium">S. 6088 Export Controls veto-signal reversal</span>
+            <span class="text-[#8E8E98]"> — signing announced; 100001Z JAN 27 heavy-RE truce risk elevated.</span>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] px-2.5 py-1.5">
+            <span class="font-mono text-[#9E7A38] mr-1.5">DEC 24</span>
+            <span class="text-[#E8E8EC] font-medium">Bangladesh AF / China CATIC J-10CE G2G deal</span>
+            <span class="text-[#8E8E98]"> — logged qualitatively to protect contract SUM integrity.</span>
+          </div>
+          ${recentArc.map(a => `
+            <div class="border border-[#1E1E24] bg-[#08080A] px-2.5 py-1.5 truncate" title="${esc(a.updated)}">
+              <span class="font-mono text-[#5D7F9E] mr-1.5">${esc(a.id)}</span>
+              <span class="font-mono text-[#5E5E68] mr-1.5">${esc(a.dtg)}</span>
+              <span class="text-[#E8E8EC]">${esc(a.tabAffected)}:</span>
+              <span class="text-[#8E8E98]"> ${esc(a.reason)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// 2. THREAT MODEL v1.0-extensible + DEEP LADDERS + 34 PRECEDENTS + 7x7 CONTAGION MATRIX
+export function buildThreatV2Html(d) {
+  const threats = d.threats || [];
+  const ladders = d.deepLadders || [];
+  const precs = d.precedents || [];
+  const cg = d.contagion || { headers: [], rows: [], inbound: [], totalCoupling: 85 };
+  const tm = d.threatModelMeta || {};
+
+  return `
+    <div class="space-y-3 mt-3">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Predictive Threat Model Matrix (${threats.length} Vectors • ${esc(tm.modelVersion || 'v1.0-extensible')})</h2>
+            <p class="text-[10px] font-mono text-[#5E5E68]">Bayesian-style calibrated estimates: Prior, Indicator Adj, Adjusted Prob, Delta, Confidence, Stage, Time-to-Impact &amp; Falsification</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono tabular-nums">
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#E8E8EC]">Avg Adj: ${pct(tm.avgAdjustedProb)}</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#9E7A38]">Avg Δ: +${((Number(tm.avgDeltaVsPrior || 0)) * 100).toFixed(1)}pp</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98]">Deep: ${tm.deepCount || 10} / Baseline: ${tm.baselineCount || 13}</span>
+            <span class="px-1.5 py-0.5 border border-[#9E3A41]/60 bg-[#160B0C] text-[#9E3A41]">7×7 Coupling: ${cg.totalCoupling || 85}</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+                <th class="py-1.5 pr-2">ID</th>
+                <th class="py-1.5 pr-2">Threat Vector</th>
+                <th class="py-1.5 pr-2">Depth</th>
+                <th class="py-1.5 pr-2 text-right">Prior</th>
+                <th class="py-1.5 pr-2 text-right">Adj</th>
+                <th class="py-1.5 pr-2 text-right">Adj Prob</th>
+                <th class="py-1.5 pr-2 text-right">Δ pp</th>
+                <th class="py-1.5 pr-2">Conf</th>
+                <th class="py-1.5 pr-2">Escalation Stage</th>
+                <th class="py-1.5 pr-2">TTI</th>
+                <th class="py-1.5 pr-2">Anchors</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${threats.map((t, i) => `
+                <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-threat-row" data-tidx="${i}">
+                  <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(t.id)}</td>
+                  <td class="py-1.5 pr-2 text-[#E8E8EC] max-w-[260px] truncate" title="${esc(t.vector)}">${esc(t.vector)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(t.modelDepth)}</td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#8E8E98]">${pct(t.baselinePrior, 0)}</td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#9E7A38]">${t.indicatorAdj != null ? `+${(t.indicatorAdj * 100).toFixed(0)}pp` : '—'}</td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right font-semibold text-[#E8E8EC]">${pct(t.adjustedProb, 0)}</td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right ${Number(t.deltaVsPrior) > 0 ? 'text-[#9E3A41]' : 'text-[#8E8E98]'}">${t.deltaVsPrior != null ? `+${(t.deltaVsPrior * 100).toFixed(0)}pp` : '—'}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98]">${esc(t.confidence)}</td>
+                  <td class="py-1.5 pr-2 whitespace-nowrap">${sevBadge(t.escalationStage)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(t.timeToImpact)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5E5E68] max-w-[140px] truncate">${esc(t.historicalAnchors)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Section B // Top 10 Deep Escalation Ladders (TH-Deep-01–TH-Deep-10)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+                <th class="py-1.5 pr-2">ID</th>
+                <th class="py-1.5 pr-2">Linked Vector</th>
+                <th class="py-1.5 pr-2">S1 Watch</th>
+                <th class="py-1.5 pr-2">S2 Warning</th>
+                <th class="py-1.5 pr-2">S3 Pre-Kinetic</th>
+                <th class="py-1.5 pr-2">S4 Disruptive</th>
+                <th class="py-1.5 pr-2">S5 Systemic</th>
+                <th class="py-1.5 pr-2">Cadence</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ladders.map((l, i) => `
+                <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-ladder-row" data-lidx="${i}">
+                  <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(l.id)}</td>
+                  <td class="py-1.5 pr-2 text-[#E8E8EC] min-w-[180px]">${esc(l.linkedVector)}</td>
+                  <td class="py-1.5 pr-2 text-[#8E8E98] min-w-[130px]">${esc(l.stage1)}</td>
+                  <td class="py-1.5 pr-2 text-[#8E8E98] min-w-[130px]">${esc(l.stage2)}</td>
+                  <td class="py-1.5 pr-2 text-[#9E7A38] min-w-[130px]">${esc(l.stage3)}</td>
+                  <td class="py-1.5 pr-2 text-[#9E3A41] min-w-[130px]">${esc(l.stage4)}</td>
+                  <td class="py-1.5 pr-2 text-[#E8E8EC] min-w-[130px]">${esc(l.stage5)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(l.cadence)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-3">
+        <div class="xl:col-span-5 bg-[#0D0D10] border border-[#1E1E24] p-3">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Section D // 7×7 Cross-Domain Contagion</h3>
+            <span class="font-mono text-[10px] text-[#9E3A41] tabular-nums">TOTAL COUPLING: ${cg.totalCoupling || 85}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-center text-[10px] font-mono tabular-nums border-collapse">
+              <thead>
+                <tr class="text-[#8E8E98] border-b border-[#1E1E24]">
+                  <th class="text-left py-1 pr-2">Source \ Target</th>
+                  ${(cg.headers || []).map(h => `<th class="px-1 py-1" title="${esc(h)}">${esc(h.split(' ')[0].slice(0, 6))}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${(cg.rows || []).map(r => `
+                  <tr class="border-b border-[#1E1E24]">
+                    <td class="text-left py-1.5 pr-2 text-[#E8E8EC] whitespace-nowrap">${esc(r.domain)}</td>
+                    ${(r.values || []).map((v, idx) => {
+                      const isSum = idx === (r.values.length - 1);
+                      return `<td class="px-1.5 py-1.5 ${isSum ? 'text-[#E8E8EC] bg-[#08080A] font-semibold' : heatCellBg(v)}">${v === null ? '—' : esc(v)}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+                <tr class="bg-[#08080A] font-semibold text-[#E8E8EC]">
+                  <td class="text-left py-1.5 pr-2">Inbound</td>
+                  ${(cg.inbound || []).map(v => `<td class="px-1.5 py-1.5">${esc(v)}</td>`).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="xl:col-span-7 bg-[#0D0D10] border border-[#1E1E24] p-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Section C // Historical Base-Rate Corpus (${precs.length} Precedents • HP-01–HP-34)</h3>
+          <div class="overflow-x-auto max-h-[340px] thin-scroll">
+            <table class="w-full text-left text-[11px]">
+              <thead class="sticky top-0 bg-[#0D0D10]">
+                <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+                  <th class="py-1.5 pr-2">ID</th>
+                  <th class="py-1.5 pr-2">Date</th>
+                  <th class="py-1.5 pr-2">Event</th>
+                  <th class="py-1.5 pr-2">Domain</th>
+                  <th class="py-1.5 pr-2">Vectors</th>
+                  <th class="py-1.5">Src</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${precs.map((p, i) => `
+                  <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-prec-row" data-pidx="${i}">
+                    <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(p.id)}</td>
+                    <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(p.date)}</td>
+                    <td class="py-1.5 pr-2 text-[#E8E8EC]">${esc(p.event)}</td>
+                    <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(p.domain)}</td>
+                    <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(p.linkedVectors)}</td>
+                    <td class="py-1.5">${safeLink(p.url)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function bindThreatV2Events(container, d) {
+  container.querySelectorAll('.v2-threat-row').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = (d.threats || [])[Number(el.dataset.tidx)];
+      if (!t) return;
+      showDetail(`${t.id} // ${t.sector}`, `${t.escalationStage || ''} • ${t.modelDepth || ''}`, sevBadge(t.severity), [
+        { label: 'Threat Vector', value: t.vector },
+        { label: 'Predictive Calibration', value: `Prior: ${pct(t.baselinePrior)} | Indicator Adj: ${t.indicatorAdj != null ? `+${(t.indicatorAdj*100).toFixed(1)}pp` : '—'} | Adjusted Prob: ${pct(t.adjustedProb)} | Delta: ${t.deltaVsPrior != null ? `+${(t.deltaVsPrior*100).toFixed(1)}pp` : '—'} | Confidence: ${t.confidence}` },
+        { label: 'Time-to-Impact & Exposure', value: `${t.timeToImpact} • Pillar: ${t.pillarExposure}` },
+        { label: 'Historical Anchors', value: t.historicalAnchors },
+        { label: 'Measurable Leading Indicators', value: t.leadingIndicators },
+        { label: 'Falsification / De-escalation Criteria', value: t.falsification },
+        { label: 'Mitigation / Intervention', value: t.mitigation },
+        { label: 'Affected Entities / Tickers', value: t.affected },
+      ]);
+    });
+  });
+  container.querySelectorAll('.v2-ladder-row').forEach(el => {
+    el.addEventListener('click', () => {
+      const l = (d.deepLadders || [])[Number(el.dataset.lidx)];
+      if (!l) return;
+      showDetail(`${l.id} // Escalation Ladder`, l.linkedVector, `<span class="font-mono text-[10px] text-[#5D7F9E]">${esc(l.cadence)}</span>`, [
+        { label: 'Stage 1 — Watch', value: l.stage1 },
+        { label: 'Stage 2 — Warning', value: l.stage2 },
+        { label: 'Stage 3 — Pre-Kinetic', value: l.stage3 },
+        { label: 'Stage 4 — Disruptive', value: l.stage4 },
+        { label: 'Stage 5 — Systemic', value: l.stage5 },
+        { label: 'Indicator Weights', value: l.weights },
+        { label: 'Sector / ETF Sensitivity', value: l.sensitivity },
+        { label: 'Defensive / Policy Posture', value: l.posture },
+      ]);
+    });
+  });
+  container.querySelectorAll('.v2-prec-row').forEach(el => {
+    el.addEventListener('click', () => {
+      const p = (d.precedents || [])[Number(el.dataset.pidx)];
+      if (!p) return;
+      showDetail(`${p.id} // ${p.event}`, `${p.date} • ${p.domain}`, `<span class="font-mono text-[10px] text-[#9E7A38]">${esc(p.linkedVectors)}</span>`, [
+        { label: 'Sphere / Bloc', value: p.sphere },
+        { label: 'Duration / Resolution', value: p.duration },
+        { label: 'Observed Economic / Market Impact', value: p.impact },
+        { label: 'Base-Rate Lesson / Pattern', value: p.lesson },
+        { label: 'Primary Source', value: safeLink(p.url, p.url), isHtml: true },
+      ]);
+    });
+  });
+}
+
+// 3. CONTRACT QUALITY & UNIFIED HUB ADMIRALTY SUPPLEMENTS
+export function buildContractQualityHtml(d) {
+  const rows = d.contracts || [];
+  return `
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 mt-3">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Contract &amp; Catalyst Quality Columns (v2.0 • L:R)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-[11px]">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">Date</th>
+              <th class="py-1.5 pr-2">Entity</th>
+              <th class="py-1.5 pr-2">Award Type</th>
+              <th class="py-1.5 pr-2 text-right">Funded ($B)</th>
+              <th class="py-1.5 pr-2 text-right">Obligated ($B)</th>
+              <th class="py-1.5 pr-2 text-right">Ceiling ($B)</th>
+              <th class="py-1.5 pr-2">Duration</th>
+              <th class="py-1.5 pr-2">Awardee Share</th>
+              <th class="py-1.5">Margin / Execution Risk Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(c => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216]">
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(c.date)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] whitespace-nowrap">${esc(c.entity)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(c.awardType || c.type)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#8E8E98]">${moneyB(c.fundedB)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#8E8E98]">${moneyB(c.obligatedB)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#E8E8EC]">${moneyB(c.ceilingB)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(c.duration || '—')}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98]">${esc(c.awardeeShare || '—')}</td>
+                <td class="py-1.5 text-[#8E8E98]">${esc(c.riskNote || '—')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+export function buildUnifiedHubBannerHtml(d) {
+  const hub = d.unifiedHub || [];
+  const disc = d.meta?.disciplineCounts || {};
+  const ab = d.meta?.admiraltyAB ?? 95;
+  const cf = d.meta?.admiraltyCF ?? 143;
+  return `
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Unified Intel &amp; OSINT Hub (${hub.length} = 80 BP + 121 TG + 23 Dec 2026 + 14 GitHub)</h3>
+          <p class="text-[10px] font-mono text-[#5E5E68]">Corrected IC discipline taxonomy &amp; Admiralty A–F / 1–6 reliability/credibility grading</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[10px] font-mono tabular-nums">
+          <span class="px-1.5 py-0.5 border border-[#5D7F9E]/60 bg-[#0B1116] text-[#5D7F9E]">OSINT: ${disc.OSINT || 0}</span>
+          <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#0B1611] text-[#2F7D57]">Comm Telemetry: ${disc['Commercial Telemetry'] || 0}</span>
+          <span class="px-1.5 py-0.5 border border-[#9E7A38]/60 bg-[#16120B] text-[#9E7A38]">SIGINT: ${disc.SIGINT || 0}</span>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98]">HUMINT: ${disc.HUMINT || 0}</span>
+          <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#0B1611] text-[#2F7D57]">Adm A–B: ${ab}</span>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98]">Adm C–F: ${cf}</span>
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-[260px] thin-scroll">
+        <table class="w-full text-left text-[11px]">
+          <thead class="sticky top-0 bg-[#0D0D10]">
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1 pr-2">ID</th>
+              <th class="py-1 pr-2">Source / Channel</th>
+              <th class="py-1 pr-2">Group</th>
+              <th class="py-1 pr-2">Domain</th>
+              <th class="py-1 pr-2">Discipline</th>
+              <th class="py-1 pr-2">Admiralty</th>
+              <th class="py-1 pr-2">Status</th>
+              <th class="py-1">Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${hub.map(h => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216]">
+                <td class="py-1 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(h.id)}</td>
+                <td class="py-1 pr-2 text-[#E8E8EC] max-w-[240px] truncate">${esc(h.name)}</td>
+                <td class="py-1 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(h.sourceGroup)}</td>
+                <td class="py-1 pr-2 text-[#8E8E98] whitespace-nowrap">${esc(h.domain)}</td>
+                <td class="py-1 pr-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(h.discipline)}</td>
+                <td class="py-1 pr-2 font-mono text-[10px] text-[#E8E8EC] whitespace-nowrap">${esc(h.reliability || '—')} / ${esc(h.credibility || '—')}</td>
+                <td class="py-1 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(h.verification)}</td>
+                <td class="py-1">${safeLink(h.url)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// 4. NEW TAB: STRATEGIC SCENARIOS (SC-01..SC-09)
+export function renderScenarios() {
+  const el = document.getElementById('tab-scenarios');
+  if (!el || !state.data) return;
+  const rows = state.data.scenarios || [];
+  const q = (state.v2ScSearch || '').toLowerCase();
+  const minSev = state.v2ScMinSev || 'all';
+  const filtered = rows.filter(r => {
+    if (minSev === 'crit' && Number(r.severity) < 4) return false;
+    if (!q) return true;
+    return [r.id, r.title, r.region, r.linkedVectors, r.tickers, r.triggers].join(' ').toLowerCase().includes(q);
+  });
+  const avgProb = rows.length ? rows.reduce((a, b) => a + (Number(b.probability) || 0), 0) / rows.length : 0;
+
+  el.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Total Scenarios</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Severe / Critical (≥4)</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${rows.filter(r => Number(r.severity) >= 4).length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Avg Probability</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${pct(avgProb)}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Active Watch (≥40%)</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${rows.filter(r => Number(r.probability) >= 0.4).length}</div></div>
+    </div>
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Scenario Modeling (SC-01–SC-09)</h2>
+        <div class="flex items-center gap-2">
+          <input id="v2-sc-search" type="search" value="${esc(state.v2ScSearch || '')}" placeholder="Filter scenarios, tickers..." class="px-2 py-1 text-xs font-mono w-52" />
+          <select id="v2-sc-sev" class="px-2 py-1 text-xs font-mono">
+            <option value="all" ${minSev === 'all' ? 'selected' : ''}>All Severities</option>
+            <option value="crit" ${minSev === 'crit' ? 'selected' : ''}>Severity ≥ 4</option>
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">ID</th>
+              <th class="py-1.5 pr-2">Scenario</th>
+              <th class="py-1.5 pr-2">Region / Bloc</th>
+              <th class="py-1.5 pr-2">Vectors</th>
+              <th class="py-1.5 pr-2 text-right">Prob</th>
+              <th class="py-1.5 pr-2 text-center">Sev</th>
+              <th class="py-1.5 pr-2">Horizon</th>
+              <th class="py-1.5 pr-2">Exposed Tickers</th>
+              <th class="py-1.5">DTG</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-sc-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium">${esc(r.title)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] whitespace-nowrap">${esc(r.region)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.linkedVectors)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#E8E8EC]">${pct(r.probability, 0)}</td>
+                <td class="py-1.5 pr-2 text-center">${sevBadge(r.severity)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.horizon)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] max-w-[180px] truncate">${esc(r.tickers)}</td>
+                <td class="py-1.5 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.lastDtg)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });
+  document.getElementById('v2-sc-sev')?.addEventListener('change', e => { state.v2ScMinSev = e.target.value; renderScenarios(); });
+  el.querySelectorAll('.v2-sc-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = filtered[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(`${r.id} // ${r.title}`, `${r.region} • ${r.horizon}`, sevBadge(r.severity), [
+      { label: 'Probability & Confidence', value: `${pct(r.probability)} • ${r.confidence} • DTG: ${r.lastDtg}` },
+      { label: 'Trigger Conditions', value: r.triggers },
+      { label: 'Leading Indicators', value: r.leadingIndicators },
+      { label: 'Economic Transmission Mechanism', value: r.transmission },
+      { label: 'Exposed Companies / Tickers', value: r.tickers },
+      { label: 'Affected Industries', value: r.industries },
+      { label: 'Alternative Outcomes', value: r.alternatives },
+      { label: 'De-escalation Conditions', value: r.deescalation },
+    ]);
+  }));
+}
+
+// 5. NEW TAB: SUPPLY CHAIN BOTTLENECKS (SC-M01..SC-M20)
+export function renderSupplyChain() {
+  const el = document.getElementById('tab-supply');
+  if (!el || !state.data) return;
+  const rows = state.data.supplyChain || [];
+  const q = (state.v2SupSearch || '').toLowerCase();
+  const cat = state.v2SupCat || 'all';
+  const cats = [...new Set(rows.map(r => r.category).filter(Boolean))];
+  const filtered = rows.filter(r => {
+    if (cat !== 'all' && r.category !== cat) return false;
+    if (!q) return true;
+    return [r.id, r.component, r.countries, r.suppliers, r.programs, r.tickers, r.restrictions].join(' ').toLowerCase().includes(q);
+  });
+
+  el.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Tracked Materials</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Critical Vuln (4–5)</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${rows.filter(r => Number(r.vulnerability) >= 4).length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Export-Restricted</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${rows.filter(r => r.restrictions).length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Industrial Categories</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${cats.length}</div></div>
+    </div>
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Defense Industrial Supply Chain Bottlenecks (SC-M01–SC-M20)</h2>
+        <div class="flex items-center gap-2">
+          <input id="v2-sup-search" type="search" value="${esc(state.v2SupSearch || '')}" placeholder="Search mineral, ticker, program..." class="px-2 py-1 text-xs font-mono w-56" />
+          <select id="v2-sup-cat" class="px-2 py-1 text-xs font-mono">
+            <option value="all">All Categories</option>
+            ${cats.map(c => `<option value="${esc(c)}" ${cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">ID</th>
+              <th class="py-1.5 pr-2">Component / Material</th>
+              <th class="py-1.5 pr-2">Category</th>
+              <th class="py-1.5 pr-2">Primary Countries</th>
+              <th class="py-1.5 pr-2">Concentration</th>
+              <th class="py-1.5 pr-2">Subst.</th>
+              <th class="py-1.5 pr-2">Tickers</th>
+              <th class="py-1.5 text-center">Vuln</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-sup-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium">${esc(r.component)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.category)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[200px] truncate">${esc(r.countries)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[180px] truncate">${esc(r.concentration)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.substitutionDifficulty)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.tickers)}</td>
+                <td class="py-1.5 text-center">${sevBadge(r.vulnerability)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  document.getElementById('v2-sup-search')?.addEventListener('input', e => { state.v2SupSearch = e.target.value; renderSupplyChain(); });
+  document.getElementById('v2-sup-cat')?.addEventListener('change', e => { state.v2SupCat = e.target.value; renderSupplyChain(); });
+  el.querySelectorAll('.v2-sup-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = filtered[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(`${r.id} // ${r.component}`, `${r.category} • Link: ${r.linkType}`, sevBadge(r.vulnerability), [
+      { label: 'Primary Producing Countries', value: r.countries },
+      { label: 'Major Suppliers', value: r.suppliers },
+      { label: 'Concentration / HHI Note', value: r.concentration },
+      { label: 'Alternative Suppliers & Substitution', value: `${r.alternatives} (Difficulty: ${r.substitutionDifficulty})` },
+      { label: 'Export Restrictions / Bans', value: r.restrictions },
+      { label: 'Affected Defense Programs', value: r.programs },
+      { label: 'Associated Companies / Tickers', value: r.tickers },
+    ]);
+  }));
+}
+
+// 6. NEW TAB: FORECAST AUDIT & BRIER SCORE (FA-01..FA-14)
+export function renderForecasts() {
+  const el = document.getElementById('tab-forecasts');
+  if (!el || !state.data) return;
+  const rows = state.data.forecasts || [];
+  const resolved = rows.filter(r => !/pending/i.test(r.outcome || '') && r.brierScore !== null);
+  const meanBrier = resolved.length ? (resolved.reduce((a, b) => a + Number(b.brierScore), 0) / resolved.length).toFixed(4) : 'N/A — Pending';
+
+  el.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Total Forecasts</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Open / Pending</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${rows.length - resolved.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Resolved</div><div class="text-lg font-mono tabular-nums text-[#2F7D57]">${resolved.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Mean Brier Score</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${meanBrier}</div></div>
+    </div>
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Forecast Audit &amp; Validation Ledger (FA-01–FA-14)</h2>
+        <span class="text-[10px] font-mono text-[#5E5E68]">Brier Scale: 0.00 = perfect • 0.25 = coin flip at 50% • lower is better</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">ID</th>
+              <th class="py-1.5 pr-2">Linked</th>
+              <th class="py-1.5 pr-2">Falsifiable Statement</th>
+              <th class="py-1.5 pr-2 text-right">Prob</th>
+              <th class="py-1.5 pr-2">Deadline DTG</th>
+              <th class="py-1.5 pr-2">Outcome</th>
+              <th class="py-1.5 pr-2 text-right">Brier</th>
+              <th class="py-1.5">Src</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-fa-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.linked)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC]">${esc(r.prediction)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#E8E8EC]">${pct(r.probability, 0)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.deadlineDtg)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.outcome)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#5E5E68]">${r.brierScore != null ? Number(r.brierScore).toFixed(4) : '—'}</td>
+                <td class="py-1.5">${safeLink(r.url)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  el.querySelectorAll('.v2-fa-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = rows[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(`${r.id} // ${r.linked}`, `Predicted ${r.predictionDtg} • Due ${r.deadlineDtg}`, `<span class="font-mono text-[10px] text-[#9E7A38]">${esc(r.outcome)}</span>`, [
+      { label: 'Original Prediction', value: r.prediction },
+      { label: 'Probability', value: pct(r.probability) },
+      { label: 'Resolution Criteria', value: r.criteria },
+      { label: 'Brier Score / Error (o - p)', value: `${r.brierScore ?? 'Pending'} / ${r.error ?? 'Pending'}` },
+      { label: 'Post-Mortem', value: r.postMortem || 'Pending resolution' },
+      { label: 'Verification Source', value: safeLink(r.url, r.url), isHtml: true },
+    ]);
+  }));
+}
+
+// 7. NEW TAB: GLOBAL DEFENSE BUDGETS & PROCUREMENT (18 COUNTRIES/BLOCS, $1,207.18B)
+let budgetChartInstance = null;
+export function renderBudgets() {
+  const el = document.getElementById('tab-budgets');
+  if (!el || !state.data) return;
+  const rows = state.data.defenseBudgets || [];
+  const total = state.data.meta?.budgetTotalB || rows.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
+  const verifiedCount = rows.filter(r => r.expenditureB !== null).length;
+
+  el.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Countries / Blocs</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Verified Total ($B USD)</div><div class="text-lg font-mono tabular-nums text-[#2F7D57]">$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Numeric Verified Rows</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${verifiedCount}/${rows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Opaque / Undisclosed</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${rows.length - verifiedCount}</div></div>
+    </div>
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Verified Annual Defense Expenditure ($B USD, excl. U.S. scale outlier toggle or top spenders)</h2>
+      <div class="h-56"><canvas id="chart-v2-budgets"></canvas></div>
+    </div>
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
+      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Global Defense Budgets &amp; Procurement (18 Entities)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">Country / Bloc</th>
+              <th class="py-1.5 pr-2">FY / Status</th>
+              <th class="py-1.5 pr-2 text-right">Exp ($B USD)</th>
+              <th class="py-1.5 pr-2 text-right">% GDP</th>
+              <th class="py-1.5 pr-2">Basis</th>
+              <th class="py-1.5 pr-2">Domestic / Foreign Mix</th>
+              <th class="py-1.5 pr-2">Status</th>
+              <th class="py-1.5">Src</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-bg-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.country)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.fiscalYear)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right ${r.expenditureB != null ? 'text-[#E8E8EC]' : 'text-[#5E5E68]'}">${moneyB(r.expenditureB)}</td>
+                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#8E8E98]">${pct(r.pctGdp, 2)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.basis)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[180px] truncate">${esc(r.mix)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(r.status)}</td>
+                <td class="py-1.5">${safeLink(r.url)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  const chartData = rows.filter(r => r.expenditureB !== null).sort((a, b) => b.expenditureB - a.expenditureB);
+  const canvas = document.getElementById('chart-v2-budgets');
+  if (canvas && window.Chart && chartData.length) {
+    if (budgetChartInstance) budgetChartInstance.destroy();
+    budgetChartInstance = new window.Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: chartData.map(r => r.country),
+        datasets: [{
+          label: 'Annual Exp ($B USD)',
+          data: chartData.map(r => r.expenditureB),
+          backgroundColor: '#5D7F9E',
+          borderRadius: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#8E8E98', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: '#1E1E24' } },
+          y: { ticks: { color: '#8E8E98', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: '#1E1E24' } }
+        }
+      }
+    });
+  }
+  el.querySelectorAll('.v2-bg-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = rows[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(r.country, `${r.fiscalYear} • ${r.basis}`, `<span class="font-mono text-[10px] text-[#2F7D57]">${moneyB(r.expenditureB)}</span>`, [
+      { label: 'Local Currency / Budget Note', value: r.localNote },
+      { label: 'Key Modernization Programs', value: r.programs },
+      { label: 'Procurement / Equipment Share', value: r.procShare },
+      { label: 'Domestic vs. Foreign Mix', value: r.mix },
+      { label: 'Fiscal / Analytical Note', value: r.note },
+      { label: 'Primary Source', value: safeLink(r.url, r.url), isHtml: true },
+    ]);
+  }));
+}
+
+// 8. NEW TAB: COUNTRY & REGIONAL PROFILES (CP-01..CP-18)
+export function renderCountries() {
+  const el = document.getElementById('tab-countries');
+  if (!el || !state.data) return;
+  const rows = state.data.countryProfiles || [];
+  const q = (state.v2CpSearch || '').toLowerCase();
+  const theater = state.v2CpTheater || 'all';
+  const theaters = [...new Set(rows.map(r => r.theater).filter(Boolean))];
+  const filtered = rows.filter(r => {
+    if (theater !== 'all' && r.theater !== theater) return false;
+    if (!q) return true;
+    return [r.id, r.country, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities].join(' ').toLowerCase().includes(q);
+  });
+
+  el.innerHTML = `
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (CP-01–CP-18)</h2>
+        <div class="flex items-center gap-2">
+          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, program, alliance..." class="px-2 py-1 text-xs font-mono w-56" />
+          <select id="v2-cp-theater" class="px-2 py-1 text-xs font-mono">
+            <option value="all">All Theaters</option>
+            ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">ID</th>
+              <th class="py-1.5 pr-2">Country / Region</th>
+              <th class="py-1.5 pr-2">Theater</th>
+              <th class="py-1.5 pr-2">Flagship Capabilities</th>
+              <th class="py-1.5 pr-2">Active Flashpoints</th>
+              <th class="py-1.5">Conf</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-cp-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.country)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.theater)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[260px] truncate">${esc(r.capabilities)}</td>
+                <td class="py-1.5 pr-2 text-[#9E7A38] max-w-[220px] truncate">${esc(r.flashpoints)}</td>
+                <td class="py-1.5 font-mono text-[10px] text-[#2F7D57]">${esc(r.confidence)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  document.getElementById('v2-cp-search')?.addEventListener('input', e => { state.v2CpSearch = e.target.value; renderCountries(); });
+  document.getElementById('v2-cp-theater')?.addEventListener('change', e => { state.v2CpTheater = e.target.value; renderCountries(); });
+  el.querySelectorAll('.v2-cp-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = filtered[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(`${r.id} // ${r.country}`, r.theater, `<span class="font-mono text-[10px] text-[#2F7D57]">Confidence: ${esc(r.confidence)}</span>`, [
+      { label: 'Political / Regime Stability', value: r.stability },
+      { label: 'Defense-Industrial Base', value: r.dib },
+      { label: 'Flagship Capabilities & Programs', value: r.capabilities },
+      { label: 'Key Alliances & Partnerships', value: r.alliances },
+      { label: 'Arms Trade Posture', value: r.armsTrade },
+      { label: 'Critical Supply Chain & Minerals', value: r.supplyChain },
+      { label: 'Cyber & Space Posture', value: r.cyberSpace },
+      { label: 'Energy & Grid Security', value: r.energy },
+      { label: 'Sanctions & Export-Control Exposure', value: r.sanctions },
+      { label: 'Active Flashpoints & Threat Vectors', value: r.flashpoints },
+      { label: 'Strategic Priorities', value: r.priorities },
+    ]);
+  }));
+}
+
+// 9. NEW TAB: INTELLIGENCE ARCHIVE & CHANGE HISTORY (ARC-001..ARC-010)
+export function renderArchive() {
+  const el = document.getElementById('tab-archive');
+  if (!el || !state.data) return;
+  const rows = (state.data.archive || []).slice().reverse();
+  const ctype = state.v2ArcType || 'all';
+  const types = [...new Set(rows.map(r => r.changeType).filter(Boolean))];
+  const filtered = rows.filter(r => ctype === 'all' || r.changeType === ctype);
+
+  el.innerHTML = `
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Intelligence Archive &amp; Change History (ARC-001–ARC-010)</h2>
+        <select id="v2-arc-type" class="px-2 py-1 text-xs font-mono">
+          <option value="all">All Change Types</option>
+          ${types.map(t => `<option value="${esc(t)}" ${ctype === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2">ID</th>
+              <th class="py-1.5 pr-2">DTG</th>
+              <th class="py-1.5 pr-2">Tab / Entity Affected</th>
+              <th class="py-1.5 pr-2">Type</th>
+              <th class="py-1.5 pr-2">Reason for Modification</th>
+              <th class="py-1.5">Src</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r, i) => `
+              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-arc-row" data-idx="${i}">
+                <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.dtg)}</td>
+                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.tabAffected)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.changeType)}</td>
+                <td class="py-1.5 pr-2 text-[#8E8E98]">${esc(r.reason)}</td>
+                <td class="py-1.5">${safeLink(r.url)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  document.getElementById('v2-arc-type')?.addEventListener('change', e => { state.v2ArcType = e.target.value; renderArchive(); });
+  el.querySelectorAll('.v2-arc-row').forEach(tr => tr.addEventListener('click', () => {
+    const r = filtered[Number(tr.dataset.idx)];
+    if (!r) return;
+    showDetail(`${r.id} // ${r.tabAffected}`, `${r.dtg} • ${r.changeType}`, `<span class="font-mono text-[10px] text-[#5D7F9E]">${esc(r.changeType)}</span>`, [
+      { label: 'Original Value / State', value: r.original },
+      { label: 'Updated Value / State', value: r.updated },
+      { label: 'Reason for Modification', value: r.reason },
+      { label: 'Previous Assessment', value: r.prevAssessment },
+      { label: 'Updated Assessment', value: r.updatedAssessment },
+      { label: 'Analyst Notes', value: r.notes },
+      { label: 'Supporting Source', value: safeLink(r.url, r.url), isHtml: true },
+    ]);
+  }));
+}

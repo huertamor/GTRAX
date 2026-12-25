@@ -1,3 +1,5 @@
+import { renderGeoMapCommand } from './geomap.js';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -61,8 +63,8 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
         delete state.charts[id];
       }
     }
-    const CHART_GRID = 'rgba(148, 163, 184, 0.1)';
-    const CHART_TICK = '#94a3b8';
+    const CHART_GRID = '#1E1E24';
+    const CHART_TICK = '#5E5E68';
 
     // =========================================================================
     // 8. TAB 1: OVERVIEW
@@ -261,6 +263,17 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
       if (typeof Chart !== 'undefined') {
         renderOverviewCharts();
       }
+    
+      const _ovRoot = document.getElementById('tab-overview');
+      if (_ovRoot && state.data) {
+        _ovRoot.insertAdjacentHTML('afterbegin', `<div id="geomap-command-root" class="mb-3"></div>` + buildExecSummaryHtml(state.data));
+        renderGeoMapCommand();
+        _ovRoot.querySelectorAll('.v2-jump-card').forEach(c => {
+          c.addEventListener('click', () => {
+            if (window.__gtraxSwitchTab && c.dataset.jump) window.__gtraxSwitchTab(c.dataset.jump);
+          });
+        });
+      }
     }
 
     function kpiCard(label, value, sub, tone) {
@@ -290,8 +303,8 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
         data: {
           labels: primes.map(p => p.ticker),
           datasets: [
-            { label: 'Defense Rev ($B)', data: primes.map(p => p.defRev || 0), backgroundColor: 'rgba(56, 189, 248, 0.85)', borderRadius: 4 },
-            { label: 'Backlog ($B)', data: primes.map(p => p.backlog || 0), backgroundColor: 'rgba(16, 185, 129, 0.65)', borderRadius: 4 }
+            { label: 'Defense Rev ($B)', data: primes.map(p => p.defRev || 0), backgroundColor: 'rgba(56, 189, 248, 0.85)', borderRadius: 0 },
+            { label: 'Backlog ($B)', data: primes.map(p => p.backlog || 0), backgroundColor: 'rgba(16, 185, 129, 0.65)', borderRadius: 0 }
           ]
         },
         options: {
@@ -368,13 +381,13 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
               label: 'Verified (Blue Check)',
               data: cats.map(c => d.telegram.filter(t => t.category === c && /verified/i.test(t.verified) && !/unverified/i.test(t.verified)).length),
               backgroundColor: 'rgba(16, 185, 129, 0.85)',
-              borderRadius: 4
+              borderRadius: 0
             },
             {
               label: 'Unverified / Triangulate',
               data: cats.map(c => d.telegram.filter(t => t.category === c && (!/verified/i.test(t.verified) || /unverified/i.test(t.verified))).length),
               backgroundColor: 'rgba(245, 158, 11, 0.65)',
-              borderRadius: 4
+              borderRadius: 0
             }
           ]
         },
@@ -631,6 +644,11 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
       const fr = document.getElementById('f-mkt-region');
       if (fr) fr.addEventListener('change', e => { state.filters.marketsRegion = e.target.value; renderMarkets(); });
       bindSortHeaders(el, renderMarkets);
+    
+      const _mkRoot = document.getElementById('tab-markets');
+      if (_mkRoot && state.data) {
+        _mkRoot.insertAdjacentHTML('beforeend', buildContractQualityHtml(state.data));
+      }
     }
 
     function openContractDrawer(r) {
@@ -1116,6 +1134,12 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
         renderThreats();
       }));
       bindSortHeaders(el, renderThreats);
+    
+      const _thRoot = document.getElementById('tab-threats');
+      if (_thRoot && state.data) {
+        _thRoot.insertAdjacentHTML('beforeend', buildThreatV2Html(state.data));
+        bindThreatV2Events(_thRoot, state.data);
+      }
     }
 
     function buildThreatsShell(subTabs, body) {
@@ -1384,8 +1408,8 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
               datasets: [{
                 label: 'Primary Domain Nodes',
                 data: dLabels.map(l => bp.filter(x => x.domain === l).length),
-                backgroundColor: ['#a855f7', '#3b82f6', '#10b981', '#f43f5e', '#64748b'],
-                borderRadius: 4
+                backgroundColor: ['#5D7F9E', '#2F7D57', '#9E7A38', '#9E3A41', '#5E5E68'],
+                borderRadius: 0
               }]
             },
             options: {
@@ -1407,8 +1431,8 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
               datasets: [{
                 label: 'Nodes',
                 data: sLabels.map(s => bp.filter(x => x.sphere === s).length),
-                backgroundColor: 'rgba(56, 189, 248, 0.8)',
-                borderRadius: 3
+                backgroundColor: '#5D7F9E',
+                borderRadius: 0
               }]
             },
             options: {
@@ -1583,6 +1607,11 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
         renderSources();
       }));
       bindSortHeaders(el, renderSources);
+    
+      const _srRoot = document.getElementById('tab-sources');
+      if (_srRoot && state.data) {
+        _srRoot.insertAdjacentHTML('afterbegin', buildUnifiedHubBannerHtml(state.data));
+      }
     }
 
     function buildSourcesShell(d, body) {
@@ -1996,6 +2025,44 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
         </div>
       `;
 
+      container.insertAdjacentHTML('beforeend', `
+        <div class="intel-card p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Federal, Military &amp; IC AI Programs &amp; Bots (${(state.data.aiBots||[]).length})</h2>
+              <p class="text-[10px] font-mono text-[#5E5E68]">Unclassified public portals &amp; operational LLM stacks (incl. America.gov, GenAI.mil)</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr>
+                  <th class="py-1.5 pr-3">Program / Bot</th>
+                  <th class="py-1.5 pr-3">Agency / Sponsor</th>
+                  <th class="py-1.5 pr-3">Access</th>
+                  <th class="py-1.5 pr-3">Models / Vendor</th>
+                  <th class="py-1.5 pr-3">Status</th>
+                  <th class="py-1.5 pr-3">Scale / Notes</th>
+                  <th class="py-1.5">Src</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(state.data.aiBots||[]).map(b => `
+                  <tr>
+                    <td class="py-1.5 pr-3 font-medium text-[#E8E8EC] whitespace-nowrap">${esc(b.program || '')}</td>
+                    <td class="py-1.5 pr-3 text-[#8E8E98]">${esc(b.agency || '')}</td>
+                    <td class="py-1.5 pr-3 font-mono text-[10px] text-[#8E8E98]">${esc(b.classification || '')}</td>
+                    <td class="py-1.5 pr-3 text-[#E8E8EC]">${esc(b.models || '')}</td>
+                    <td class="py-1.5 pr-3 font-mono text-[10px] text-[#5D7F9E]">${esc(b.status || '')}</td>
+                    <td class="py-1.5 pr-3 text-[#8E8E98]">${esc(b.scale || '')}</td>
+                    <td class="py-1.5 whitespace-nowrap">${b.sourceUrl && /^https?:\/\//i.test(b.sourceUrl) ? `<a href="${esc(b.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-[#5D7F9E]">Link</a>` : '<span class="text-[#5E5E68]">—</span>'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `);
       const srch = document.getElementById('ai-search');
       if (srch) srch.addEventListener('input', e => { state.aiSearch = e.target.value; renderAiIc(); const el = document.getElementById('ai-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
       const sel = document.getElementById('ai-cat');
