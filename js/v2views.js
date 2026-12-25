@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.13';
+import { state, esc, safeUrl } from './utils.js?v=2.17';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.13 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.17 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -944,7 +944,7 @@ export function renderArchive() {
 }
 
 // =============================================================================
-// GTRAX v2.13 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// GTRAX v2.17 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
 // =============================================================================
 export function renderAcademia() {
   const el = document.getElementById('tab-academia');
@@ -1056,7 +1056,7 @@ export function renderAcademia() {
 }
 
 // =============================================================================
-// GTRAX v2.13 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// GTRAX v2.17 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
 // =============================================================================
 export function renderLobbying() {
   const el = document.getElementById('tab-lobbying');
@@ -1169,7 +1169,7 @@ export function renderLobbying() {
 }
 
 // =============================================================================
-// GTRAX v2.13 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
+// GTRAX v2.17 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
 // =============================================================================
 export function renderCyber() {
   const el = document.getElementById('tab-cyber');
@@ -1373,4 +1373,432 @@ export function renderCyber() {
   el.querySelectorAll('[data-cy-map]').forEach(btn => btn.addEventListener('click', () => {
     if (window.__gtraxFocusCyberOnMap) window.__gtraxFocusCyberOnMap(btn.dataset.cyMap, btn.dataset.cyId);
   }));
+}
+
+// =============================================================================
+// GTRAX v2.17 — TAB 24: GOV GRANTS, ROBOTICS & ACADEMIC NEXUS (73 rows, 52 geo)
+// =============================================================================
+export function renderNexus() {
+  const el = document.getElementById('tab-nexus');
+  if (!el || !state.data) return;
+  const gAll = state.data.grants || [];
+  const rAll = state.data.robotics || [];
+  const pAll = state.data.researchPartners || [];
+  const total = gAll.length + rAll.length + pAll.length;
+  const geoTotal = [...rAll, ...pAll].filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').length;
+
+  const sec = state.nexusSec || 'All';
+  const q = (state.nexusSearch || '').toLowerCase().trim();
+  const matchQ = (arr, fields) => arr.filter(r => !q || fields.map(f => r[f] || '').join(' ').toLowerCase().includes(q));
+
+  const gr = (sec === 'All' || sec === 'Grants') ? matchQ(gAll, ['name', 'agency', 'mechanism', 'domains', 'awardRange', 'status', 'eligibility']) : [];
+  const rb = (sec === 'All' || sec === 'Robotics') ? matchQ(rAll, ['name', 'hq', 'ticker', 'domain', 'agency', 'contract', 'status']) : [];
+  const rp = (sec === 'All' || sec === 'Academic') ? matchQ(pAll, ['name', 'classification', 'region', 'agency', 'programs', 'funding', 'domains', 'crossLink']) : [];
+
+  const secBtn = (k, lbl, col) => `<button type="button" data-nx-sec="${k}" class="nx-sec-btn px-2.5 py-1 border font-mono text-[10px] uppercase ${sec === k ? `border-[${col}] bg-[#121216] text-[#E8E8EC]` : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>`;
+
+  const grHtml = gr.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#2F7D57] border-b border-[#1E1E24] pb-1">Gov Grants, SBIR/STTR, BAA/CSO-OTA &amp; Live Portals (${gr.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Program / Portal</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Agency / Country</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Mechanism</th>
+            <th class="px-2.5 py-2 min-w-[180px]">Focus Domains</th>
+            <th class="px-2.5 py-2 min-w-[180px]">Award Range / Budget</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Status / Window</th>
+            <th class="px-2.5 py-2 min-w-[150px]">Eligibility</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Portal</th>
+          </tr></thead>
+          <tbody>${gr.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="nx-grant-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.agency)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(r.mechanism)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.domains)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.awardRange || 'See live portal')}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#E8E8EC] whitespace-nowrap">${esc(r.status)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.eligibility)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">OPEN ↗</a>` : '—'}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  const rbHtml = rb.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#9E7A38] border-b border-[#1E1E24] pb-1">Tech &amp; Robotics Companies w/ Active NatSec Contracts (${rb.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Company</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">HQ &amp; Region</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Ticker / Own.</th>
+            <th class="px-2.5 py-2 min-w-[160px]">Domain / Capability</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Sponsor</th>
+            <th class="px-2.5 py-2 min-w-[200px]">Active Contract / OTA</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Status</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+          </tr></thead>
+          <tbody>${rb.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="nx-rob-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] whitespace-nowrap">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.hq)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.ticker || 'Private / Not disclosed')}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.domain)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px] whitespace-nowrap">${esc(r.agency)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.contract)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57] whitespace-nowrap">${esc(r.status)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                ${r.lat !== null && r.lon !== null ? `<button type="button" data-nx-map="robotics" data-nx-id="${esc(r.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#9E7A38]">MAP →</button>` : ''}
+                ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+              </td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  const rpHtml = rp.length ? `
+    <div class="space-y-1.5">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-[#5D7F9E] border-b border-[#1E1E24] pb-1">FFRDCs, UARCs, IC CAE &amp; Allied Defense Research Hubs (${rp.length})</div>
+      <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
+        <table class="w-full text-left text-xs">
+          <thead><tr class="font-mono uppercase text-[10px] text-[#8E8E98]">
+            <th class="px-2.5 py-2 whitespace-nowrap">Institution / Lab</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Class</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Location</th>
+            <th class="px-2.5 py-2 min-w-[140px]">Sponsor(s)</th>
+            <th class="px-2.5 py-2 min-w-[150px]">Programs</th>
+            <th class="px-2.5 py-2 min-w-[150px]">Funding / Scale</th>
+            <th class="px-2.5 py-2 min-w-[170px]">Research Domains</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Tab 21 Link</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
+          </tr></thead>
+          <tbody>${rp.map(r => {
+            const u = safeUrl(r.url);
+            return `<tr class="nx-res-row border-t border-[#1E1E24] hover:bg-[#121216] align-top">
+              <td class="px-2.5 py-2 font-medium text-[#E8E8EC] min-w-[180px]">${esc(r.name)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(r.classification)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] whitespace-nowrap">${esc(r.region)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.agency)}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.programs)}</td>
+              <td class="px-2.5 py-2 text-[#8E8E98] text-[11px]">${esc(r.funding || 'See live portal')}</td>
+              <td class="px-2.5 py-2 text-[#E8E8EC] text-[11px]">${esc(r.domains)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#5E5E68] whitespace-nowrap">${esc(r.crossLink)}</td>
+              <td class="px-2.5 py-2 font-mono text-[10px] text-[#2F7D57]">${esc(r.reliability)}</td>
+              <td class="px-2.5 py-2 whitespace-nowrap space-x-1.5">
+                ${r.lat !== null && r.lon !== null ? `<button type="button" data-nx-map="academic" data-nx-id="${esc(r.id)}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[9px] text-[#E8E8EC] hover:border-[#5D7F9E]">MAP →</button>` : ''}
+                ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D7F9E]">SRC ↗</a>` : ''}
+              </td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+    </div>` : '';
+
+  el.innerHTML = `
+    <div class="space-y-3">
+      <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Gov Grants, Robotics &amp; Academic Nexus — Tab 24</h2>
+          <p class="text-[10px] font-mono text-[#8E8E98]">SBIR/STTR &amp; BAA/OTA Portals, Active NatSec Robotics/Tech Contractors, FFRDCs, UARCs, IC CAE &amp; Allied Labs</p>
+        </div>
+        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#9E7A38]">${gr.length+rb.length+rp.length} / ${total} SHOWN</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Total</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${total}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Grants &amp; Portals</div><div class="text-base font-semibold text-[#2F7D57] tabular-nums">${gAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Robotics &amp; Tech</div><div class="text-base font-semibold text-[#9E7A38] tabular-nums">${rAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Academic / Labs</div><div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${pAll.length}</div></div>
+        <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Geo-Mapped</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${geoTotal}</div></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 border border-[#1E1E24] bg-[#08080A] px-2.5 py-2">
+        <div class="flex flex-wrap items-center gap-1">
+          ${secBtn('All', 'All', '#E8E8EC')}
+          ${secBtn('Grants', 'Grants', '#2F7D57')}
+          ${secBtn('Robotics', 'Robotics', '#9E7A38')}
+          ${secBtn('Academic', 'Academic', '#5D7F9E')}
+        </div>
+        <input id="nx-search" type="text" value="${esc(state.nexusSearch || '')}" placeholder="Filter grant, portal, robotics vendor, FFRDC, UARC…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+      </div>
+      ${grHtml}${rbHtml}${rpHtml}
+    </div>
+  `;
+
+  el.querySelectorAll('.nx-sec-btn').forEach(btn => btn.addEventListener('click', () => {
+    state.nexusSec = btn.dataset.nxSec;
+    renderNexus();
+  }));
+  el.querySelector('#nx-search')?.addEventListener('input', e => {
+    state.nexusSearch = e.target.value;
+    renderNexus();
+    const inp = el.querySelector('#nx-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
+  el.querySelectorAll('[data-nx-map]').forEach(btn => btn.addEventListener('click', () => {
+    if (window.__gtraxFocusNexusOnMap) window.__gtraxFocusNexusOnMap(btn.dataset.nxMap, btn.dataset.nxId);
+  }));
+}
+
+
+// =========================================================================
+// GTRAX v2.17 — Tab 25: Executive Brief (PDB) — Living Daily OSINT Edition
+// =========================================================================
+function pdbDispBadge(disp) {
+  const d = String(disp || '').trim();
+  let cls = 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]';
+  if (/carried over/i.test(d)) cls = 'border-[#5D7F9E] bg-[#0E161E] text-[#9EB8D4]';
+  else if (/adjusted/i.test(d)) cls = 'border-[#9E7A38] bg-[#1A150B] text-[#C2994A]';
+  else if (/corrected/i.test(d)) cls = 'border-[#5D7F9E] bg-[#121822] text-[#E8E8EC]';
+  else if (/escalated/i.test(d)) cls = 'border-[#9E3A41] bg-[#1A0D0E] text-[#E08A90]';
+  else if (/closed|superseded/i.test(d)) cls = 'border-[#2A2A32] bg-[#08080A] text-[#5E5E68]';
+  return `<span class="inline-block px-1.5 py-0.5 border font-mono text-[9px] uppercase tracking-wider whitespace-nowrap ${cls}">${esc(d || 'Baseline')}</span>`;
+}
+
+function pdbPriorityBadge(pri) {
+  const p = String(pri || '').trim();
+  const isCrit = /critical/i.test(p);
+  const cls = isCrit
+    ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E08A90]'
+    : 'border-[#9E7A38] bg-[#1A150B] text-[#C2994A]';
+  return `<span class="inline-block px-1.5 py-0.5 border font-mono text-[10px] font-semibold uppercase whitespace-nowrap ${cls}">${esc(p)}</span>`;
+}
+
+function pdbFormatSources(raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return '<span class="text-[#5E5E68]">—</span>';
+  const urls = txt.match(/https?:\/\/[^\s|)]+/g) || [];
+  if (!urls.length) return `<span class="text-[#8E8E98]">${esc(txt)}</span>`;
+  const links = urls.map((u, idx) => {
+    const cleanUrl = safeUrl(u.replace(/[.,;]+$/, ''));
+    if (!cleanUrl) return '';
+    let label = `SRC ${idx + 1} ↗`;
+    try {
+      const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
+      label = `${host} ↗`;
+    } catch {}
+    return `<a href="${esc(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-[#5D7F9E] hover:text-[#E8E8EC] font-mono text-[10px] whitespace-nowrap">${esc(label)}</a>`;
+  }).filter(Boolean).join(' <span class="text-[#5E5E68]">·</span> ');
+  return links || `<span class="text-[#8E8E98]">${esc(txt)}</span>`;
+}
+
+export function renderPdb() {
+  const el = document.getElementById('tab-pdb');
+  if (!el || !state.data) return;
+
+  const pm = state.data.pdbMeta || {};
+  const delta = state.data.pdbDelta || [];
+  const bluf = state.data.pdbBluf || [];
+  const domains = state.data.pdbDomains || [];
+  const coas = state.data.pdbCoas || [];
+  const watch = state.data.pdbWatchlist || [];
+
+  const edId = pm.editionId || 'PDB-2026-12-25';
+  const dtg = pm.dtg || '251848Z DEC 26';
+  const priLvl = pm.priorityLevel || 'ELEVATED';
+  const critCount = pm.openCriticalCatalysts ?? 12;
+  const openFc = pm.openForecasts ?? 14;
+
+  el.innerHTML = `
+    <div class="space-y-3">
+      <!-- Top Unclassified OSINT Disclaimer & Living-Edition Banner -->
+      <div class="border border-[#9E7A38] bg-[#141008] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="font-mono text-[10px] tracking-[0.06em] uppercase text-[#C2994A] font-semibold">
+          UNCLASSIFIED // OSINT ONLY — NOT OFFICIAL INTELLIGENCE
+        </div>
+        <span class="px-2 py-0.5 border border-[#5D7F9E] bg-[#0E161E] font-mono text-[9px] uppercase tracking-[0.08em] text-[#E8E8EC]">
+          WIPED &amp; RECONCILED DAILY
+        </span>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+        <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5E5E68]">Edition ID</div>
+          <div class="text-xs font-mono font-semibold text-[#E8E8EC] mt-0.5 tabular-nums">${esc(edId)}</div>
+        </div>
+        <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5E5E68]">DTG (UTC)</div>
+          <div class="text-xs font-mono font-semibold text-[#E8E8EC] mt-0.5 tabular-nums">${esc(dtg)}</div>
+        </div>
+        <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5E5E68]">Priority Level</div>
+          <div class="text-xs font-mono font-semibold text-[#C2994A] mt-0.5">${esc(priLvl)}</div>
+        </div>
+        <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5E5E68]">Open Critical Catalysts</div>
+          <div class="text-sm font-mono font-semibold text-[#E08A90] mt-0.5 tabular-nums">${esc(String(critCount))}</div>
+        </div>
+        <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5E5E68]">Open Forecasts</div>
+          <div class="text-sm font-mono font-semibold text-[#5D7F9E] mt-0.5 tabular-nums">${esc(String(openFc))}</div>
+        </div>
+      </div>
+
+      <!-- Prior Edition Delta -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Prior Edition Delta — Corrections, Adjustments &amp; Carryovers</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">${delta.length} ${delta.length === 1 ? 'RECORD' : 'RECORDS'}</span>
+        </div>
+        <div class="overflow-x-auto thin-scroll">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="uppercase font-mono text-[10px]">
+                <th class="px-2.5 py-2 min-w-[140px]">Item / Signal</th>
+                <th class="px-2.5 py-2">Disposition</th>
+                <th class="px-2.5 py-2 min-w-[160px]">Prior Assessment</th>
+                <th class="px-2.5 py-2 min-w-[200px]">Updated Operational Picture</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Reason / Ref</th>
+                <th class="px-2.5 py-2 whitespace-nowrap">DTG</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1E1E24]">
+              ${delta.map(d => `
+                <tr>
+                  <td class="px-2.5 py-2 font-medium text-[#E8E8EC]">${esc(d.item)}<div class="text-[9px] font-mono text-[#5E5E68] mt-0.5">${esc(d.priorRef)}</div></td>
+                  <td class="px-2.5 py-2">${pdbDispBadge(d.disposition)}</td>
+                  <td class="px-2.5 py-2 text-[#8E8E98]">${esc(d.priorAssessment)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC]">${esc(d.updatedPicture)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98]">${esc(d.reason)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap tabular-nums">${esc(d.dtgUpdated)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 1: BLUF (Top 4 Strategic Priorities) -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 1 — BLUF (Top ${bluf.length} Strategic Priorities)</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">VERIFIED AS OF ${esc(dtg)}</span>
+        </div>
+        <div class="divide-y divide-[#1E1E24]">
+          ${bluf.map(b => `
+            <div class="p-3 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${pdbPriorityBadge(b.priority)}
+                  <span class="font-mono text-[10px] text-[#5D7F9E] uppercase">${esc(b.domain)}</span>
+                </div>
+                <span class="font-mono text-[10px] text-[#5E5E68] tabular-nums">${esc(b.dtg)}</span>
+              </div>
+              <div class="text-xs font-medium text-[#E8E8EC] leading-snug">${esc(b.headline)}</div>
+              <div class="text-[11px] text-[#8E8E98] leading-snug">${esc(b.impact)}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono pt-0.5">
+                <span class="text-[#54A47D]">CONF: ${esc(b.confidence)}</span>
+                <span class="text-[#5E5E68]">${esc(b.sourceRef)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Section 2: Domain Briefs (6) -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 2 — Domain Briefs (${domains.length})</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">OPERATIONAL &amp; MARKET POSTURE</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1E1E24]">
+          ${domains.map(dm => `
+            <div class="bg-[#0D0D10] p-3 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wide text-[#E8E8EC] border-b border-[#1E1E24] pb-1">${esc(dm.domain)}</div>
+              <div class="text-[11px] text-[#E8E8EC] leading-snug">${esc(dm.posture)}</div>
+              <div class="text-[10px] font-mono text-[#8E8E98] leading-snug"><span class="text-[#5D7F9E]">METRICS:</span> ${esc(dm.metrics)}</div>
+              <div class="text-[10px] text-[#C2994A] leading-snug"><span class="font-mono text-[#9E7A38]">TRIGGER:</span> ${esc(dm.trigger)}</div>
+              <div class="text-[9px] font-mono text-[#5E5E68] pt-0.5">${esc(dm.sourceTab)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Section 3: Executive Decision Matrix & COAs (5) -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 3 — Decision Matrix &amp; COAs (${coas.length})</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">OPTIONS A / B / C</span>
+        </div>
+        <div class="overflow-x-auto thin-scroll">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="uppercase font-mono text-[10px]">
+                <th class="px-2.5 py-2 min-w-[150px]">Issue / Priority</th>
+                <th class="px-2.5 py-2 min-w-[170px]">Option A (Monitor)</th>
+                <th class="px-2.5 py-2 min-w-[170px]">Option B (Mitigate)</th>
+                <th class="px-2.5 py-2 min-w-[170px]">Option C (Accelerate)</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Window / Stakeholder</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1E1E24]">
+              ${coas.map(c => `
+                <tr>
+                  <td class="px-2.5 py-2 align-top">
+                    <div class="font-medium text-[#E8E8EC]">${esc(c.issue)}</div>
+                    <div class="text-[10px] text-[#8E8E98] mt-1">${esc(c.recommended)}</div>
+                  </td>
+                  <td class="px-2.5 py-2 align-top text-[#8E8E98]">${esc(c.optionA)}</td>
+                  <td class="px-2.5 py-2 align-top text-[#E8E8EC]">${esc(c.optionB)}</td>
+                  <td class="px-2.5 py-2 align-top text-[#C2994A]">${esc(c.optionC)}</td>
+                  <td class="px-2.5 py-2 align-top font-mono text-[10px]">
+                    <div class="text-[#E8E8EC]">${esc(c.deadline)}</div>
+                    <div class="text-[#5D7F9E] mt-1">${esc(c.stakeholder)}</div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 4: 24–72H & Near-Term DTG Watchlist (10) -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 4 — 24–72H &amp; Near-Term DTG Watchlist (${watch.length})</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">SYNCED WITH CATALYST CALENDAR</span>
+        </div>
+        <div class="overflow-x-auto thin-scroll">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="uppercase font-mono text-[10px]">
+                <th class="px-2.5 py-2 whitespace-nowrap">DTG (UTC)</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Local (PT)</th>
+                <th class="px-2.5 py-2 min-w-[220px]">Event / Catalyst</th>
+                <th class="px-2.5 py-2 min-w-[160px]">Layers / Tickers</th>
+                <th class="px-2.5 py-2">Signal Type</th>
+                <th class="px-2.5 py-2">Status</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Source</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1E1E24]">
+              ${watch.map(w => `
+                <tr>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#E8E8EC] whitespace-nowrap tabular-nums">${esc(w.dtg)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98]">${esc(w.localTime)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC]">${esc(w.event)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#C2994A]">${esc(w.tickers)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#8E8E98]">${esc(w.signalType)}</td>
+                  <td class="px-2.5 py-2"><span class="px-1.5 py-0.5 border font-mono text-[9px] uppercase whitespace-nowrap ${/superseded/i.test(w.status) ? 'border-[#9E7A38] bg-[#1A150B] text-[#C2994A]' : 'border-[#2F7D57] bg-[#0B1610] text-[#54A47D]'}">${esc(w.status)}</span></td>
+                  <td class="px-2.5 py-2">${pdbFormatSources(w.source)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
 }

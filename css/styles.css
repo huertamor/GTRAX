@@ -213,7 +213,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 
 /* =========================================================================
- * GTRAX v2.13 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
+ * GTRAX v2.17 — Mobile & Touch Optimization Pass (<=768px & pointer: coarse)
  * Desktop (>768px) layout remains completely untouched.
  * ========================================================================= */
 #mobile-nav-wrap { display: none; }
@@ -221,26 +221,57 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 
 @media (max-width: 768px) {
   html, body {
-    overflow-x: hidden;
-    max-width: 100vw;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
-  /* Swap 15-tab horizontal bar for sleek mobile <select> view-picker */
+  /* Swap horizontal tab bar for sleek mobile <select> view-picker */
   .mobile-nav-desktop { display: none !important; }
   #mobile-nav-wrap { display: block !important; }
+
+  /* Compact header controls with comfortable touch targets */
+  header #btn-sync,
+  header #btn-sync-settings {
+    min-height: 34px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  header .lens-btn {
+    min-height: 30px;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
 
   /* Prevent iOS Safari auto-zoom on all inputs & selects */
   input[type="text"],
   input[type="url"],
   input[type="password"],
   input[type="search"],
+  input[type="number"],
+  input[type="email"],
+  input[type="date"],
   select,
   textarea {
     font-size: 16px !important;
     min-height: 40px;
   }
 
-  /* Comfortable tap targets for map & HUD controls */
+  /* Keep map bars as sleek horizontal touch-scrollable strips (no 400px button wall) */
+  .gm-theater-bar,
+  .gm-base-layer-bar,
+  .gm-tact-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+  .gm-theater-bar::-webkit-scrollbar,
+  .gm-base-layer-bar::-webkit-scrollbar,
+  .gm-tact-bar::-webkit-scrollbar { display: none; }
+
   .gm-theater-btn,
   .gm-layer-btn,
   .gm-tact-btn,
@@ -255,7 +286,9 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   #gm-scrub-step,
   #gm-scrub-reset,
   #gm-open-full-cal {
-    min-height: 40px !important;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px !important;
     padding-left: 10px !important;
     padding-right: 10px !important;
     display: inline-flex;
@@ -263,7 +296,24 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     justify-content: center;
   }
 
-  /* Horizontal scroll & clean wrapping on map control bars */
+  /* Telemetry strip sits cleanly below the SVG map on narrow phones */
+  #gm-telemetry-strip {
+    position: static !important;
+    background: var(--bg-frame);
+    border-top: 1px solid var(--rule);
+    padding: 4px 8px;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #gm-telemetry-strip::-webkit-scrollbar { display: none; }
+  #gm-telemetry-strip > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Comfortable tap target for calendar list items */
   .gm-cal-item {
     min-height: 44px;
     padding-top: 8px !important;
@@ -283,6 +333,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     border-left: none !important;
     border-top: 1px solid var(--rule-strong) !important;
     padding-bottom: env(safe-area-inset-bottom) !important;
+    overscroll-behavior: contain;
   }
   #detail-drawer > div:first-child {
     position: sticky;
@@ -291,7 +342,8 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     background: var(--bg-frame) !important;
     border-bottom: 1px solid var(--rule-strong) !important;
   }
-  #drawer-close {
+  #drawer-close,
+  #modal-close {
     min-width: 44px !important;
     min-height: 44px !important;
     font-size: 20px !important;
@@ -315,6 +367,7 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     max-height: 75dvh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     background: var(--bg-frame);
     border-top: 1px solid var(--rule-strong);
     padding: 8px 10px calc(10px + env(safe-area-inset-bottom)) 10px;
@@ -328,12 +381,17 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     justify-content: center;
   }
 
-  /* Chart.js safe resizing inside 375px / 430px viewports */
+  /* Safe-area spacing for toast alerts on mobile */
+  #toast-container {
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Chart.js safe resizing inside 375px / 390px viewports */
   canvas {
     max-width: 100% !important;
   }
 
-  /* Sticky first column + smooth touch horizontal scrolling on wide tables */
+  /* Sticky first column (capped width) + smooth touch horizontal scrolling */
   main .overflow-x-auto {
     -webkit-overflow-scrolling: touch;
     max-width: 100%;
@@ -343,6 +401,8 @@ th.sortable:hover { color: var(--fg-primary) !important; }
     position: sticky;
     left: 0;
     z-index: 2;
+    max-width: 145px;
+    overflow-wrap: anywhere;
     background: var(--bg-surface) !important;
     border-right: 1px solid var(--rule) !important;
   }
@@ -356,13 +416,13 @@ th.sortable:hover { color: var(--fg-primary) !important; }
 }
 
 @media (pointer: coarse) {
-  .gm-node, .gm-arc { cursor: pointer; }
+  .gm-node, .gm-arc, .gm-tact-item { cursor: pointer; }
 }
 
-/* GTRAX v2.13 — Tactical Layer Toggle Styling (austere flat obsidian) */
+/* GTRAX v2.17 — Tactical Layer Toggle Styling (austere flat obsidian) */
 .gm-tact-btn { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-/* GTRAX v2.13 — Ensure all 17 desktop nav tabs fit visibly at 1280px with zero clipping */
+/* GTRAX v2.17 — Ensure all 19 desktop nav tabs fit visibly at 1280px with zero clipping */
 @media (min-width: 769px) {
   nav.mobile-nav-desktop {
     flex-wrap: wrap !important;

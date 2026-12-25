@@ -1,6 +1,6 @@
-# GTRAX v2.13 — Austere Defense & Cross-Market Intelligence Terminal
+# GTRAX v2.17 — Austere Defense & Cross-Market Intelligence Terminal
 
-Modular, static, performance-first GitHub Pages dashboard (`23T // v2.13 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
+Modular, static, performance-first GitHub Pages dashboard (`25T // v2.17 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
 
 ## 20-Tab Consolidated Snapshot (`./data/snapshot.json`)
 - **Global Source Directory:** **246** verified sources (Wave 1 global expansion incl. 18 U.S. IC agencies)
@@ -34,3 +34,11 @@ Deploy via **Settings → Pages → `main` / `/ (root)`**. `.nojekyll` is includ
 2. Paste it into **Cfg → GoatCounter Endpoint** (stored locally in `localStorage`) or set `<meta name="gtrax-goatcounter" content="https://YOURCODE.goatcounter.com/count" />` in `index.html`.
 3. Leave it blank for zero external requests / zero 404s; local anonymous event counts remain viewable in **Cfg → Local Stats** (`gtrax_usage_local_v1`).
 4. Respects `navigator.doNotTrack === '1'` and `navigator.globalPrivacyControl === true` automatically (`NO COOKIES // AGGREGATE TELEMETRY`).
+
+## v2.16 — Executive Brief (PDB)
+- Syncs Tab 25 (`Executive Brief (PDB)`): Living daily edition metadata, Prior Edition Delta, BLUF (4 priorities), 6 Domain Briefs, 5 COA Decision Matrix rows, and 10 Near-Term DTG Catalysts plus `ARC-019`.
+- Preserves all `v2.15` mobile & touch optimizations.
+
+## v2.17 — PDB Midday Turnover (M1)
+- Syncs `PDB-2026-12-25-M1` (`251959Z DEC 26`): 4 Delta rows, 4 BLUF, 6 Domains, 5 COAs, 10 Watchlist rows (`100001Z JAN 27` marked `Superseded / Horizon Watch (extended +6 mos)`).
+- Adds 7 new `Weekday Monitor Feed` rows (`23` total) and `ARC-020` (`20` archive rows).
