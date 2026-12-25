@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc } from './utils.js?v=2.9';
+import { state, esc } from './utils.js?v=2.10';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.9 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.10 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -146,7 +146,7 @@ export function buildExecSummaryHtml(d) {
 
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#9E7A38] font-semibold">What Changed in the Last 24 Hours? // ARC-001–ARC-010 &amp; Dec 24 Catalysts</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#9E7A38] font-semibold">What Changed in the Last 24 Hours? // ARC-001–ARC-014 &amp; Dec 24 Catalysts</span>
           <button type="button" class="text-[10px] font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline v2-jump-card" data-jump="archive">Open Full Archive (${(d.archive || []).length})</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[11px]">
@@ -893,7 +893,7 @@ export function renderArchive() {
   el.innerHTML = `
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Intelligence Archive &amp; Change History (ARC-001–ARC-010)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Intelligence Archive &amp; Change History (ARC-001–ARC-014)</h2>
         <select id="v2-arc-type" class="px-2 py-1 text-xs font-mono">
           <option value="all">All Change Types</option>
           ${types.map(t => `<option value="${esc(t)}" ${ctype === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
@@ -944,7 +944,7 @@ export function renderArchive() {
 }
 
 // =============================================================================
-// GTRAX v2.9 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
+// GTRAX v2.10 — TAB 21: ACADEMIA & THINK TANKS (30 rows)
 // =============================================================================
 export function renderAcademia() {
   const el = document.getElementById('tab-academia');
@@ -964,6 +964,7 @@ export function renderAcademia() {
   const thinkTankCnt = rowsAll.filter(r => /think tank/i.test(r.type)).length;
   const labCnt = rowsAll.filter(r => /university|ffrdc|college|lab/i.test(r.type)).length;
   const datasetCnt = rowsAll.filter(r => /dataset/i.test(r.type)).length;
+  const nonUsCnt = rowsAll.filter(r => !/^U\.S\./i.test((r.region || '').trim())).length;
   const abCnt = rowsAll.filter(r => /^[AB]/i.test(r.reliability || '')).length;
 
   el.innerHTML = `
@@ -990,8 +991,8 @@ export function renderAcademia() {
           <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${labCnt}</div>
         </div>
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
-          <div class="text-[9px] uppercase text-[#5E5E68]">Admiralty A–B / Datasets</div>
-          <div class="text-base font-semibold text-[#2F7D57] tabular-nums">${abCnt} / ${datasetCnt}</div>
+          <div class="text-[9px] uppercase text-[#5E5E68]">Non-U.S. Centers</div>
+          <div class="text-base font-semibold text-[#2F7D57] tabular-nums">${nonUsCnt} <span class="text-[10px] text-[#5E5E68] font-normal">(A–B: ${abCnt} | DS: ${datasetCnt})</span></div>
         </div>
       </div>
 
@@ -1055,7 +1056,7 @@ export function renderAcademia() {
 }
 
 // =============================================================================
-// GTRAX v2.9 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
+// GTRAX v2.10 — TAB 22: LOBBYING & INFLUENCE GROUPS (32 rows)
 // =============================================================================
 export function renderLobbying() {
   const el = document.getElementById('tab-lobbying');
@@ -1075,7 +1076,9 @@ export function renderLobbying() {
   const tradeCnt = rowsAll.filter(r => /trade association/i.test(r.category)).length;
   const kStreetCnt = rowsAll.filter(r => /k-street|lobbying firm/i.test(r.category)).length;
   const primeGrCnt = rowsAll.filter(r => /prime|in-house/i.test(r.category)).length;
-  const faraPacCnt = rowsAll.filter(r => /fara|pac/i.test(r.category)).length;
+  const pacCnt = rowsAll.filter(r => /^pac$/i.test((r.category || '').trim())).length;
+  const faraCnt = rowsAll.filter(r => /fara/i.test(r.category)).length;
+  const coalCnt = rowsAll.filter(r => /coalition/i.test(r.category)).length;
 
   el.innerHTML = `
     <div class="space-y-3">
@@ -1101,8 +1104,8 @@ export function renderLobbying() {
           <div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${primeGrCnt}</div>
         </div>
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
-          <div class="text-[9px] uppercase text-[#5E5E68]">PACs &amp; FARA</div>
-          <div class="text-base font-semibold text-[#9E7A38] tabular-nums">${faraPacCnt}</div>
+          <div class="text-[9px] uppercase text-[#5E5E68]">PACs / FARA / Coalition</div>
+          <div class="text-base font-semibold text-[#9E7A38] tabular-nums">${pacCnt} / ${faraCnt} / ${coalCnt}</div>
         </div>
       </div>
 

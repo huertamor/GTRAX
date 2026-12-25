@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.9';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.9';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.9';
-import { trackEvent } from './analytics.js?v=2.9';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.10';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.10';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.10';
+import { trackEvent } from './analytics.js?v=2.10';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -634,7 +634,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.9 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.10 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
