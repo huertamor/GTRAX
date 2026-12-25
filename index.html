@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTRAX // Global Defense &amp; Cross-Market Intelligence</title>
+  <meta name="description" content="Austere multipolar defense, nuclear deterrence, AI/IC nexus, OSINT/SIGINT/HUMINT hub, and catalyst calendar terminal." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: '#121216', 850: '#0D0D10', 900: '#08080A', 950: '#050507' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
+
+  <header class="sticky top-0 z-30 border-b border-[#1E1E24] bg-[#08080A]">
+    <div class="max-w-[1640px] mx-auto px-3 lg:px-5 pt-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
+          <div class="flex items-center gap-2">
+            <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC]">GTRAX</h1>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.0 // UNCLAS</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="lens-switcher" class="inline-flex items-center p-0.5 text-[10px]" role="group" aria-label="Perspective lens">
+            <button type="button" data-lens="all" class="lens-btn px-2 py-0.5 font-medium">All</button>
+            <button type="button" data-lens="policymaker" class="lens-btn px-2 py-0.5 font-medium">Policymaker</button>
+            <button type="button" data-lens="capital" class="lens-btn px-2 py-0.5 font-medium">Capital</button>
+            <button type="button" data-lens="military" class="lens-btn px-2 py-0.5 font-medium">Military</button>
+          </div>
+          <div id="header-clock" class="hidden md:block font-mono text-[10px] text-[#8E8E98] bg-[#0D0D10] border border-[#1E1E24] px-2 py-1 tabular-nums">UTC --:--:--Z • PT --:--:--</div>
+          <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0D0D10] border border-[#1E1E24] text-[10px] font-mono text-[#8E8E98]">
+            <span id="sync-dot" class="w-1.5 h-1.5 bg-[#9E7A38]"></span>
+            <span id="sync-label">Snapshot</span>
+          </div>
+          <button id="btn-sync" type="button" class="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider">Sync</button>
+          <button id="btn-sync-settings" type="button" class="px-2 py-1 border border-[#1E1E24] bg-[#0D0D10] hover:bg-[#121216] text-[#8E8E98] hover:text-[#E8E8EC] text-[10px] font-mono uppercase tracking-wider">Cfg</button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 overflow-x-auto overflow-y-hidden no-scrollbar border-t border-[#1E1E24]" aria-label="Dashboard sections">
+        <button type="button" data-tab="overview" class="tab-btn whitespace-nowrap active">Overview</button>
+        <button type="button" data-tab="markets" class="tab-btn whitespace-nowrap">Markets</button>
+        <button type="button" data-tab="catalysts" class="tab-btn whitespace-nowrap">DTG Calendar</button>
+        <button type="button" data-tab="monitor" class="tab-btn whitespace-nowrap">Weekday Feed</button>
+        <button type="button" data-tab="players" class="tab-btn whitespace-nowrap">Power Players</button>
+        <button type="button" data-tab="threats" class="tab-btn whitespace-nowrap">Threats / CISA</button>
+        <button type="button" data-tab="sources" class="tab-btn whitespace-nowrap">Unified Hub</button>
+        <button type="button" data-tab="nuclear" class="tab-btn whitespace-nowrap">Nuclear</button>
+        <button type="button" data-tab="ai_ic" class="tab-btn whitespace-nowrap">AI / IC</button>
+        <button type="button" data-tab="scenarios" class="tab-btn whitespace-nowrap">Scenarios</button>
+        <button type="button" data-tab="supply" class="tab-btn whitespace-nowrap">Supply Chain</button>
+        <button type="button" data-tab="forecasts" class="tab-btn whitespace-nowrap">Forecast Audit</button>
+        <button type="button" data-tab="budgets" class="tab-btn whitespace-nowrap">Budgets</button>
+        <button type="button" data-tab="countries" class="tab-btn whitespace-nowrap">Countries</button>
+        <button type="button" data-tab="archive" class="tab-btn whitespace-nowrap">Archive</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1640px] w-full mx-auto px-3 lg:px-5 py-3">
+    <section id="tab-overview" class="tab-panel space-y-3"></section>
+    <section id="tab-markets" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-catalysts" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-monitor" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-players" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-threats" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-sources" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-nuclear" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-ai_ic" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-scenarios" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-supply" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-forecasts" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-budgets" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-countries" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-archive" class="tab-panel hidden space-y-3"></section>
+  </main>
+
+  <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
+    <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="footer-meta">GTRAX v2.0 // 20-tab consolidated snapshot (read-only) • ./data/snapshot.json</div>
+      <div>UNCLASSIFIED PUBLIC OSINT / RESEARCH ONLY — NOT INVESTMENT ADVICE</div>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-40"></div>
+  <aside id="detail-drawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-xl flex flex-col">
+    <div class="flex items-start justify-between gap-3 px-4 py-3 border-b border-[#1E1E24]">
+      <div class="min-w-0">
+        <h2 id="drawer-title" class="text-xs font-semibold uppercase tracking-wide text-[#E8E8EC]"></h2>
+        <p id="drawer-subtitle" class="text-[11px] font-mono text-[#8E8E98] mt-0.5"></p>
+        <div id="drawer-badges" class="flex flex-wrap gap-1.5 mt-2"></div>
+      </div>
+      <button id="drawer-close" type="button" class="text-[#8E8E98] hover:text-[#E8E8EC] text-base leading-none px-2 py-0.5 border border-[#1E1E24]">&times;</button>
+    </div>
+    <div id="drawer-body" class="flex-1 overflow-y-auto thin-scroll px-4 py-3 space-y-3 text-xs"></div>
+  </aside>
+
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-[#0D0D10] border border-[#2A2A32]">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1E1E24]">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Private Sync Config</h2>
+          <p class="text-[10px] font-mono text-[#5E5E68]">Stored strictly in browser localStorage</p>
+        </div>
+        <button id="modal-close" type="button" class="text-[#8E8E98] hover:text-[#E8E8EC] px-2 py-0.5 border border-[#1E1E24]">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div>
+          <label for="apps-script-url" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Apps Script Web App URL</label>
+          <input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+        </div>
+        <div>
+          <label for="apps-script-key" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Access Key (?key=)</label>
+          <input id="apps-script-key" type="password" placeholder="localStorage only" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+        </div>
+        <div>
+          <label for="sheet-id-input" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Sheet ID (GViz Fallback)</label>
+          <input id="sheet-id-input" type="text" placeholder="Optional if using Apps Script proxy" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+        </div>
+        <div>
+          <label for="auto-refresh-select" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Auto-Refresh</label>
+          <select id="auto-refresh-select" class="w-full px-2.5 py-1.5 text-xs font-mono">
+            <option value="0">Manual only</option>
+            <option value="300">Every 5m</option>
+            <option value="900">Every 15m</option>
+            <option value="1800">Every 30m</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-[#1E1E24]">
+          <button id="btn-reset-snapshot" type="button" class="px-3 py-1.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98] text-[10px] font-mono uppercase">Reset Snapshot</button>
+          <button id="btn-save-sync" type="button" class="px-4 py-1.5 border border-[#5D7F9E] bg-[#1A232C] text-[#E8E8EC] text-[10px] font-mono uppercase">Save Locally</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-3 right-3 z-[60] flex flex-col gap-1.5 pointer-events-none"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
