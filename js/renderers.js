@@ -13,9 +13,17 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
     function openDrawer({ title, subtitle = '', badges = [], sections = [] }) {
       document.getElementById('drawer-title').textContent = title;
       document.getElementById('drawer-subtitle').textContent = subtitle;
-      document.getElementById('drawer-badge-row').innerHTML = badges.join('');
+      const badgeRow = document.getElementById('drawer-badges') || document.getElementById('drawer-badge-row');
+      if (badgeRow) badgeRow.innerHTML = badges.join('');
       const body = document.getElementById('drawer-body');
-      body.innerHTML = sections.map(sec => {
+      const lensMeta = {
+        policymaker: { label: 'Policy Angle', cls: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-200', note: 'Evaluate statutory deadlines (S. 6088, H.R. 1042), treaty gaps, CISA BOD compliance, and PR-01–PR-12 levers.' },
+        capital: { label: 'Capital Angle', cls: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200', note: 'Weigh backlog/revenue durability, contract-to-revenue scale, fuel-cycle/SMR scarcity, and earnings/FOMC timing.' },
+        military: { label: 'Geostrategic Angle', cls: 'border-amber-500/40 bg-amber-500/10 text-amber-200', note: 'Triangulate theater posture, operational domain exposure, chokepoint/APT risk, and UTC DTG verification windows.' }
+      };
+      const lm = lensMeta[state.lens];
+      const lensBanner = lm ? `<div class="rounded-lg border ${lm.cls} px-3 py-2 text-[11px] leading-relaxed"><span class="font-semibold uppercase tracking-wider text-[10px] mr-1.5">${lm.label}:</span>${esc(lm.note)}</div>` : '';
+      body.innerHTML = lensBanner + sections.map(sec => {
         if (sec.type === 'kv') {
           return `<div class="grid grid-cols-2 gap-2.5">${sec.items.map(([k, v]) => `
             <div class="rounded-lg border border-slate-800 bg-navy-950/70 p-2.5">
@@ -36,10 +44,12 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
           <div class="text-xs text-slate-200 leading-relaxed">${esc(sec.value || '—')}</div>
         </div>`;
       }).join('');
-      document.getElementById('detail-drawer').classList.remove('hidden');
+      document.getElementById('drawer-backdrop')?.classList.remove('hidden');
+      document.getElementById('detail-drawer')?.classList.remove('hidden');
     }
     function closeDrawer() {
-      document.getElementById('detail-drawer').classList.add('hidden');
+      document.getElementById('drawer-backdrop')?.classList.add('hidden');
+      document.getElementById('detail-drawer')?.classList.add('hidden');
     }
 
     // =========================================================================
@@ -73,7 +83,48 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
       const nextCats = d.catalysts.slice(0, 4);
       const recentContracts = [...d.contracts].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
 
+
+      const LENS_CFG = {
+        all: {
+          title: 'Unified 3-Pillar View',
+          desc: 'Balanced synthesis across policymakers, finance/capital power players, and military professionals.',
+          accent: 'border-cyan-500/35 bg-cyan-500/10 text-cyan-200',
+          jumps: [['markets', 'Market & Equities'], ['threats', 'Threats & CISA'], ['sources', 'Intel Blueprint']]
+        },
+        policymaker: {
+          title: 'Policymaker Lens',
+          desc: `Priority: PR-01–PR-12 (${(d.aiRecommendations||[]).filter(r=>/critical/i.test(r.priority)).length} Critical), S. 6088 export rules, ${(d.nuclearPolicies||[]).length} nuclear/treaty catalysts & CISA BOD mandates.`,
+          accent: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-200',
+          jumps: [['ai_ic', 'AI, Tech & IC (PR-01–12)'], ['nuclear', 'Treaties & Policies'], ['threats', 'CISA & DoW Rules']]
+        },
+        capital: {
+          title: 'Capital & Markets Lens',
+          desc: `Priority: contract-to-revenue scale, primes & challengers, ${(d.nuclearEntities||[]).length} nuclear/SMR/AI-power entities, rare-earth choke points & earnings/FOMC DTGs.`,
+          accent: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200',
+          jumps: [['markets', 'Primes & Contracts'], ['nuclear', 'Nuclear & AI Power'], ['catalysts', 'Earnings & FOMC DTGs']]
+        },
+        military: {
+          title: 'Military & Geostrategic Lens',
+          desc: `Priority: Space/Naval/Territorial/Cyber posture, ${d.threats.length} threat vectors (TH-01–TH-23), ${d.apts.length} APTs, ${(d.intelBlueprint||[]).length} OSINT/SIGINT/HUMINT nodes & UTC DTGs.`,
+          accent: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
+          jumps: [['threats', 'Threats & APTs'], ['sources', 'Intel Blueprint'], ['catalysts', 'UTC DTG Calendar']]
+        }
+      };
+      const curLens = LENS_CFG[state.lens] || LENS_CFG.all;
+      const lensStripHtml = `
+        <div class="rounded-xl border ${curLens.accent} px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded bg-slate-950/60 border border-white/10 font-mono text-[10px] uppercase tracking-wider shrink-0">${esc(curLens.title)}</span>
+            <span class="text-slate-200 leading-snug">${esc(curLens.desc)}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${curLens.jumps.map(([tab, lbl]) => `<button type="button" data-jump="${tab}" class="rounded-md border border-white/15 bg-slate-950/50 hover:bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-100 transition">${esc(lbl)} →</button>`).join('')}
+          </div>
+        </div>
+      `;
+
       el.innerHTML = `
+        ${lensStripHtml}
         <!-- KPI Strip -->
         <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
           ${kpiCard('Tracked Entities', d.powerPlayers.length, `${ds.corePrimesMerged || 8} primes + ${ds.globalTechMerged || 14} global merged`, 'sky')}
@@ -124,7 +175,7 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h2 class="text-sm font-semibold text-slate-100">Threat Vector Distribution by Sector &amp; Severity</h2>
-                <p class="text-[11px] text-slate-400">22 cross-market threat vectors • 2026 DoW Cyber Strategy &amp; rare-earth risk</p>
+                <p class="text-[11px] text-slate-400">${d.threats.length} cross-market threat vectors • 2026 DoW Cyber Strategy &amp; rare-earth risk</p>
               </div>
               <button type="button" data-jump="threats" class="text-[11px] text-sky-400 hover:text-sky-300">View Threats →</button>
             </div>
@@ -725,13 +776,15 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
           const hasIr = /^https?:\/\//i.test(p.irUrl);
           if (state.filters.playerAlert === 'IR' && !hasIr) return false;
           if (state.filters.playerAlert === 'Enriched' && !p.mergedFrom) return false;
-          return matchSearch(p, state.search);
+          const pq = (state.playerSearch || '').trim() || state.search;
+          return matchSearch(p, pq);
         }),
         state.sort.players
       );
 
       el.innerHTML = `
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="f-pp-search" type="text" value="${esc(state.playerSearch || '')}" placeholder="Search company, ticker, tier…" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-56" />
           <select id="f-pp-align" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
             <option value="All">All Alignments</option>
             ${aligns.map(a => `<option value="${esc(a)}" ${state.filters.playerAlign===a?'selected':''}>${esc(a)}</option>`).join('')}
@@ -815,6 +868,8 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
           { type: 'link', label: 'Official Newsroom / Press Releases', url: p.newsUrl }
         ]
       }));
+      const pps = document.getElementById('f-pp-search');
+      if (pps) pps.addEventListener('input', e => { state.playerSearch = e.target.value; renderPlayers(); const nf = document.getElementById('f-pp-search'); if (nf) { nf.focus(); nf.setSelectionRange(nf.value.length, nf.value.length); } });
       bindSortHeaders(el, renderPlayers);
     }
 
@@ -1295,6 +1350,13 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
           btn.addEventListener('click', e => {
             e.stopPropagation();
             copyText(btn.dataset.copyQ);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('border-emerald-500/60', 'text-emerald-300');
+            setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove('border-emerald-500/60', 'text-emerald-300');
+            }, 1400);
           });
         });
         el.querySelectorAll('[data-stop-prop]').forEach(box => box.addEventListener('click', e => e.stopPropagation()));
@@ -1943,6 +2005,31 @@ import { buildConsolidatedCalendarEvents } from './calendar.js';
       });
     }
 
+
+
+    // SHARED BINDERS (Restored from monolith split)
+    function bindRowClicks(container, rows, onOpen) {
+      container.querySelectorAll('[data-idx]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = rows[Number(el.dataset.idx)];
+          if (item) onOpen(item);
+        });
+      });
+    }
+    function bindSortHeaders(container, rerender) {
+      container.querySelectorAll('[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const [tbl, key] = th.dataset.sort.split(':');
+          const cur = state.sort[tbl];
+          if (cur && cur.key === key) {
+            cur.dir = cur.dir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sort[tbl] = { key, dir: 'asc' };
+          }
+          rerender();
+        });
+      });
+    }
 
 export {
   openDrawer, closeDrawer, destroyChart,

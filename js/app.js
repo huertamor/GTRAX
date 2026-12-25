@@ -41,6 +41,23 @@ function renderActiveTab() {
 window.__gtraxSwitchTab = switchTab;
 registerSyncCallback(renderActiveTab);
 
+
+function applyLensUI() {
+  const active = state.lens || 'all';
+  document.querySelectorAll('.lens-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lens === active);
+  });
+}
+
+function setPerspectiveLens(lens) {
+  state.lens = lens || 'all';
+  lsSet(STORAGE_KEYS.lens, state.lens);
+  applyLensUI();
+  renderActiveTab();
+  const labels = { all: 'Unified 3-Pillar View', policymaker: 'Policymaker Lens', capital: 'Capital & Markets Lens', military: 'Military & Geostrategic Lens' };
+  showToast(`Switched to ${labels[state.lens] || 'Unified View'}.`, 'info');
+}
+
 function updateClocksAndCountdowns() {
   const now = new Date();
   const utc = now.toISOString().slice(11, 19) + 'Z';
@@ -90,6 +107,12 @@ function closeSyncModal() {
 }
 
 async function init() {
+  // 3-Pillar Perspective Lens Switcher
+  applyLensUI();
+  document.querySelectorAll('.lens-btn').forEach(btn => {
+    btn.addEventListener('click', () => setPerspectiveLens(btn.dataset.lens));
+  });
+
   // Tab navigation
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));

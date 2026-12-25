@@ -25,7 +25,8 @@ const SPREADSHEET_URL = getSpreadsheetUrl();
       gasKey: 'gdci_apps_script_key_v1',
       reviewedCatalysts: 'gdci_reviewed_catalysts_v1',
       reviewedFeed: 'gdci_reviewed_feed_v1',
-      autoRefresh: 'gdci_auto_refresh_v1'
+      autoRefresh: 'gdci_auto_refresh_v1',
+      lens: 'gdci_perspective_lens_v1'
     };
 
     const MONTHS = { JAN:0, FEB:1, MAR:2, APR:3, MAY:4, JUN:5, JUL:6, AUG:7, SEP:8, OCT:9, NOV:10, DEC:11 };
@@ -49,6 +50,8 @@ const SPREADSHEET_URL = getSpreadsheetUrl();
       data: null,
   nuclearSearch: '', nuclearCat: 'All',
   aiSearch: '', aiCat: 'All', aiPriority: 'All',
+      playerSearch: '',
+      lens: lsGet('gdci_perspective_lens_v1', 'all'),
       syncMode: 'snapshot', // 'snapshot' | 'live-gviz' | 'live-gas'
       lastSyncTs: null,
       lastSyncNote: 'Verified snapshot loaded',

@@ -1,7 +1,7 @@
 // GTRAX — Visual Catalyst Calendar (Month / Agenda / List Views + .ICS Export)
 import {
   state, esc, safeUrl, normalizeKey, extractFirstUrl,
-  parseDtgUtc, formatCountdown, showToast
+  matchSearch, parseDtgUtc, formatCountdown, showToast
 } from './utils.js';
 import { openDrawer } from './renderers.js';
 
