@@ -1,15 +1,18 @@
-# GTRAX v3 — Austere Defense & Cross-Market Intelligence Terminal
+# GTRAX v2.6 — Austere Defense & Cross-Market Intelligence Terminal
 
-Modular, static, performance-first GitHub Pages dashboard designed for high-density institutional analysis with zero decorative bloat.
+Modular, static, performance-first GitHub Pages dashboard (`20T // v2.6 // COP`) with zero decorative bloat, zero-CDN Natural Earth 110m Geostrategic World Map, docked Catalyst DTG Calendar rail, and Cross-Market Impact Alert System (`ALT-01`–`ALT-09`).
 
-## 14-Tab Consolidated Snapshot (`./data/snapshot.json`)
-- **Unified Intel & OSINT Hub:** **238** entries (`80` Blueprint + `121` Telegram + `37` New Dec 2026 incl. 14 GitHub/NSA repos)
-- **Global Source Directory:** **217** verified sources (incl. 18 U.S. IC agencies)
-- **Threat Summaries:** **23** threat vectors (incl. `TH-23` ARTEX-class), **20** APTs, **8** precedents, **4** CISA feeds, **6** CISA advisories
-- **AI, Tech & IC Nexus:** **28** entities, **9** DoW/IC programs/rules, **7** state/bloc profiles, **12** policy recs (`PR-01`–`PR-12`), **8** Federal/Military/IC AI Programs & Bots (incl. `America.gov` & `GenAI.mil`)
+## 20-Tab Consolidated Snapshot (`./data/snapshot.json`)
+- **Global Source Directory:** **246** verified sources (Wave 1 global expansion incl. 18 U.S. IC agencies)
+- **Defense Industrial Supply Chain:** **28** bottlenecks (`SC-M01`–`SC-M28`, incl. Panama Canal & Peru Chancay)
+- **Country & Regional Intelligence Profiles:** **35** profiles (`CP-01`–`CP-35`)
+- **Global Defense Budgets & Procurement:** **30** countries/blocs (`$1,307.91B` verified numeric total)
+- **Unified Intel & OSINT Hub:** **238** entries (`80` Blueprint + `121` Telegram + `37` New Dec 2026)
+- **Threat Summaries:** **23** threat vectors (`TH-01`–`TH-23`), **20** APTs, **34** precedents (`HP-07 = 2024`), **4** CISA feeds, **6** CISA advisories
+- **AI, Tech & IC Nexus:** **28** entities, **9** DoW/IC programs, **7** state/bloc profiles, **12** policy recs, **8** Federal/Military/IC AI Bots
 - **Nuclear & Strategic Capital:** **34** entities, **10** state deterrence profiles, **12** policy/treaty catalysts
-- **Weekday Monitor Feed:** **13** rows (incl. Dec 24 `S. 6088` veto-signal reversal & Bangladesh Air Force / China CATIC J-10CE deal)
-- **Power Players:** **169** entities | **Core Primes & ETFs:** **12** | **Global & Defense-Tech:** **33** | **Contracts:** **12** | **Adjacent Macro:** **14** | **Catalyst DTGs:** **12**
+- **Power Players:** **169** | **Core Primes & ETFs:** **12** | **Global & Defense-Tech:** **33** | **Contracts:** **12** (`$846.70B` rollup) | **Adjacent Macro:** **14**
+- **Weekday Monitor Feed:** **13** | **Catalyst DTG Calendar:** **12** | **Archive Revisions:** **11** (`ARC-001`–`ARC-011`)
 
 ## Local Testing & GitHub Pages
 ```bash
@@ -19,5 +22,9 @@ python3 -m http.server 8000
 ```
 Deploy via **Settings → Pages → `main` / `/ (root)`**. `.nojekyll` is included.
 
-## Private Live Sync (Zero Secrets Committed)
-Configure your Apps Script Web App URL (`./apps-script/Code.gs`), optional `?key=` secret, or Sheet ID inside **Cfg** (stored strictly in browser `localStorage`).
+## Hands-Free Daily Sync (`.github/workflows/sync-snapshot.yml`)
+1. Deploy `apps-script/Code.gs` inside your private Sheet (`Execute as: Me`, `Who has access: Anyone`) and copy the Web App URL + your random `PROXY_KEY`.
+2. In GitHub → **Settings → Secrets and variables → Actions**, add two repository secrets: `GTRAX_PROXY_URL` and `GTRAX_PROXY_KEY`.
+3. In **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
+4. The workflow runs automatically weekdays at `02:00 UTC` (~6 PM PT Mon–Fri), validates JSON keys and non-zero rows before overwriting `data/snapshot.json`, and commits only when changed.
+5. Run it anytime with 1 click under **Actions → Sync GTRAX Snapshot → Run workflow**.

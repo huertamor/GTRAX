@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.3';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.3';
+import { renderGeoMapCommand } from './geomap.js?v=2.6';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.6';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,12 +7,14 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.3';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
+} from './utils.js?v=2.6';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.6';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.6';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
     function openDrawer({ title, subtitle = '', badges = [], sections = [] }) {
+      resetEquityDrawerWidth();
       document.getElementById('drawer-title').textContent = title;
       document.getElementById('drawer-subtitle').textContent = subtitle;
       const badgeRow = document.getElementById('drawer-badges') || document.getElementById('drawer-badge-row');
@@ -50,6 +52,7 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
       document.getElementById('detail-drawer')?.classList.remove('hidden');
     }
     function closeDrawer() {
+      resetEquityDrawerWidth();
       document.getElementById('drawer-backdrop')?.classList.add('hidden');
       document.getElementById('detail-drawer')?.classList.add('hidden');
     }
@@ -471,7 +474,9 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
             </div>
           </div>`;
         el.innerHTML = buildMarketsShell(subTabs, content);
-        bindRowClicks(el, rows, r => openDrawer({
+        bindEquityQuickSelect(el);
+        bindRowClicks(el, rows, r => openEquityDeepDive(r));
+        if (false) bindRowClicks(el, rows, r => openDrawer({
           title: r.name,
           subtitle: `${r.ticker} • ${r.type} • ${r.sourceTab}`,
           badges: [severityBadge(r.type)],
@@ -538,7 +543,9 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
             </div>
           </div>`;
         el.innerHTML = buildMarketsShell(subTabs, content);
-        bindRowClicks(el, rows, r => openDrawer({
+        bindEquityQuickSelect(el);
+        bindRowClicks(el, rows, r => openEquityDeepDive(r));
+        if (false) bindRowClicks(el, rows, r => openDrawer({
           title: r.name,
           subtitle: `${r.ticker} • ${r.region} • ${r.segment}`,
           sections: [
@@ -585,7 +592,9 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
             </div>
           </div>`;
         el.innerHTML = buildMarketsShell(subTabs, content);
-        bindRowClicks(el, rows, r => openDrawer({
+        bindEquityQuickSelect(el);
+        bindRowClicks(el, rows, r => openEquityDeepDive(r));
+        if (false) bindRowClicks(el, rows, r => openDrawer({
           title: r.subsector,
           subtitle: `${r.layer} • ${r.ticker}`,
           sections: [
@@ -631,6 +640,7 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
             </div>
           </div>`;
         el.innerHTML = buildMarketsShell(subTabs, content);
+        bindEquityQuickSelect(el);
         bindRowClicks(el, rows, openContractDrawer);
       }
 
@@ -670,6 +680,7 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
 
     function buildMarketsShell(subTabs, content) {
       return `
+        ${buildEquityQuickSelectHtml()}
         <div class="flex flex-wrap items-center gap-2">
           ${subTabs.map(([k, lbl]) => `
             <button type="button" data-sub="${k}" class="rounded-lg border px-3 py-1.5 text-xs font-medium transition ${state.marketsSub===k ? 'border-sky-500/50 bg-sky-500/15 text-sky-200' : 'border-slate-800 bg-navy-850 text-slate-400 hover:text-slate-200'}">${esc(lbl)}</button>
@@ -1808,6 +1819,16 @@ import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.3';
       if (srch) srch.addEventListener('input', e => { state.nuclearSearch = e.target.value; renderNuclear(); const el = document.getElementById('nuclear-search'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
       const sel = document.getElementById('nuclear-cat');
       if (sel) sel.addEventListener('change', e => { state.nuclearCat = e.target.value; renderNuclear(); });
+      container.querySelectorAll('tbody tr').forEach((tr, idx) => {
+        const row = filtered[idx];
+        if (!row) return;
+        tr.classList.add('cursor-pointer');
+        tr.title = 'Click for Equity Deep-Dive & Scenario Profile';
+        tr.addEventListener('click', (ev) => {
+          if (ev.target.closest('a')) return;
+          openEquityDeepDive(row);
+        });
+      });
     }
 
     // 15. TAB 9: AI, TECH & IC NEXUS

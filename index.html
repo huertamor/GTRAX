@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GTRAX // Global Defense &amp; Cross-Market Intelligence</title>
   <meta name="description" content="Austere multipolar defense, nuclear deterrence, AI/IC nexus, OSINT/SIGINT/HUMINT hub, and catalyst calendar terminal." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -27,7 +27,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./css/styles.css?v=2.3" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.6" />
 </head>
 <body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
 
@@ -38,7 +38,7 @@
           <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
           <div class="flex items-center gap-2">
             <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC]">GTRAX</h1>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.3 // COP</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.6 // COP</span>
           </div>
         </div>
 
@@ -59,7 +59,32 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-1 overflow-x-auto overflow-y-hidden no-scrollbar border-t border-[#1E1E24]" aria-label="Dashboard sections">
+      <div id="mobile-nav-wrap" class="border-t border-[#1E1E24] py-2">
+        <select id="mobile-nav-select" aria-label="Select dashboard view" class="w-full bg-[#0D0D10] border border-[#2A2A32] px-3 py-2 font-mono text-[#E8E8EC]">
+          <optgroup label="Command &amp; Markets">
+            <option value="overview">Overview — Geostrategic COP Map</option>
+            <option value="markets">Markets &amp; Equity Deep-Dive</option>
+            <option value="catalysts">DTG Calendar</option>
+            <option value="monitor">Weekday Feed</option>
+          </optgroup>
+          <optgroup label="Intelligence &amp; Cyber">
+            <option value="players">Power Players</option>
+            <option value="threats">Threats / CISA</option>
+            <option value="sources">Unified Hub (238)</option>
+            <option value="nuclear">Nuclear</option>
+            <option value="ai_ic">AI / IC</option>
+          </optgroup>
+          <optgroup label="Strategic &amp; Global">
+            <option value="scenarios">Scenarios</option>
+            <option value="supply">Supply Chain</option>
+            <option value="forecasts">Forecast Audit</option>
+            <option value="budgets">Budgets</option>
+            <option value="countries">Countries</option>
+            <option value="archive">Archive</option>
+          </optgroup>
+        </select>
+      </div>
+      <nav class="mobile-nav-desktop flex items-center gap-1 overflow-x-auto overflow-y-hidden no-scrollbar border-t border-[#1E1E24]" aria-label="Dashboard sections">
         <button type="button" data-tab="overview" class="tab-btn whitespace-nowrap active">Overview</button>
         <button type="button" data-tab="markets" class="tab-btn whitespace-nowrap">Markets</button>
         <button type="button" data-tab="catalysts" class="tab-btn whitespace-nowrap">DTG Calendar</button>
@@ -99,7 +124,7 @@
 
   <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta">GTRAX v2.3 // 20-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
+      <div id="footer-meta">GTRAX v2.6 // 20-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
       <div>UNCLASSIFIED PUBLIC OSINT / RESEARCH ONLY — NOT INVESTMENT ADVICE</div>
     </div>
   </footer>
@@ -158,6 +183,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 z-[60] flex flex-col gap-1.5 pointer-events-none"></div>
 
-  <script type="module" src="./js/app.js?v=2.3"></script>
+  <script type="module" src="./js/app.js?v=2.6"></script>
 </body>
 </html>

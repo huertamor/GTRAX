@@ -1,8 +1,9 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.3';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.3';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.6';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.6';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.6';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -216,7 +217,8 @@ function symbolSvg(n, selectedId) {
   const label = geoState.showLabels
     ? `<text x="${x + 6}" y="${y + 2.4}" fill="#E8E8EC" font-family="JetBrains Mono, monospace" font-size="6.4" opacity="0.88" class="gm-label">${esc(n.label)}</text>`
     : '';
-  return `<g class="gm-node cursor-pointer" data-nid="${esc(n.id)}" opacity="${matchesTimeline(n) ? '1' : '0.25'}">${pulse}${selRing}${shape}${label}</g>`;
+  const hitArea = `<circle cx="${x}" cy="${y}" r="16" fill="transparent" stroke="none" pointer-events="all" class="gm-hit-node"/>`;
+  return `<g class="gm-node cursor-pointer" data-nid="${esc(n.id)}" opacity="${matchesTimeline(n) ? '1' : '0.25'}">${hitArea}${pulse}${selRing}${shape}${label}</g>`;
 }
 
 // Match calendar items to nearest geolocated node for bidirectional jump
@@ -306,6 +308,7 @@ function buildSpotReportHtml(item) {
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">
           <div class="text-[10px] font-mono uppercase text-[#5E5E68] mb-0.5">Linked TH / SC / Tickers</div>
           <div class="font-mono text-[10px] text-[#9E7A38]">${esc(item.links || '—')}</div>
+          ${extractTickerChipsHtml(`${item.flow || ''} ${item.links || ''} ${item.value || ''} ${item.name || ''}`)}
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -353,7 +356,7 @@ function renderMapSvgContent() {
     const d = buildArcPath(a.from[0], a.from[1], a.to[0], a.to[1]);
     const isSel = geoState.selected?.id === a.id;
     const op = matchesTimeline(a) ? (isSel ? '1' : '0.82') : '0.18';
-    return `<path d="${d}" fill="none" stroke="${a.color}" stroke-width="${isSel ? a.width + 0.8 : a.width}" stroke-dasharray="${a.dash}" opacity="${op}" class="gm-arc cursor-pointer ${geoState.playing ? 'gm-arc-anim' : ''}" data-aid="${esc(a.id)}" vector-effect="non-scaling-stroke"><title>${esc(a.name)}</title></path>`;
+    return `<g class="gm-arc cursor-pointer" data-aid="${esc(a.id)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="18" pointer-events="stroke" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="${a.color}" stroke-width="${isSel ? a.width + 0.8 : a.width}" stroke-dasharray="${a.dash}" opacity="${op}" class="${geoState.playing ? 'gm-arc-anim' : ''}" vector-effect="non-scaling-stroke"><title>${esc(a.name)}</title></path></g>`;
   }).join('');
 
   // MIL-STD geometric markers
@@ -363,7 +366,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.3 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.6 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
@@ -664,7 +667,7 @@ export function renderGeoMapCommand() {
           </div>
           <!-- Bottom-left ATAK Coordinate HUD -->
           <div class="pointer-events-none absolute bottom-1.5 left-2 px-2 py-0.5 bg-[#08080A]/90 border border-[#1E1E24] font-mono text-[10px] text-[#8E8E98] tabular-nums">
-            <span id="gm-coord">00.0000°N 000.0000°E</span> &nbsp;|&nbsp; Z:${zoomScale}x &nbsp;|&nbsp; L:${activeLayerCount}/4
+            <span id="gm-coord">${geoState.selected && geoState.selected.lon !== undefined ? fmtCoord(geoState.selected.lon, geoState.selected.lat) : (geoState.selected && geoState.selected.from ? fmtCoord(geoState.selected.from[0], geoState.selected.from[1]) : '00.0000°N 000.0000°E')}</span> &nbsp;|&nbsp; Z:${zoomScale}x &nbsp;|&nbsp; L:${activeLayerCount}/4
           </div>
           <!-- Bottom-right Tactical Legend -->
           <div class="pointer-events-none hidden sm:flex items-center gap-2.5 absolute bottom-1.5 right-2 px-2 py-0.5 bg-[#08080A]/90 border border-[#1E1E24] font-mono text-[9px] text-[#8E8E98]">
@@ -724,7 +727,7 @@ export function renderGeoMapCommand() {
     </div>
 
     <!-- Spot-Report Inspector Panel -->
-    <div id="gm-spot-report" class="mt-2.5">${buildSpotReportHtml(geoState.selected)}</div>
+    <div id="gm-spot-report" class="mt-2.5 ${geoState.selected ? 'gm-spot-open' : ''}">${buildSpotReportHtml(geoState.selected)}</div>
 
     <!-- Compact Live Catalyst Stream Bar -->
     <div class="mt-2 border border-[#1E1E24] bg-[#08080A] px-3 py-1.5 flex items-center gap-3 overflow-x-auto no-scrollbar text-[10px] font-mono">
@@ -801,6 +804,9 @@ function bindGeoMapEvents(host) {
     geoState.scrubIdx = 0;
     renderGeoMapCommand();
   });
+  document.querySelectorAll('#gm-spot-report [data-eq-chip]').forEach(btn => {
+    btn.addEventListener('click', () => openEquityDeepDive(btn.dataset.eqChip));
+  });
   document.getElementById('gm-spot-close')?.addEventListener('click', () => {
     geoState.selected = null;
     renderGeoMapCommand();
@@ -865,6 +871,79 @@ function bindGeoMapEvents(host) {
       e.preventDefault();
       zoom(e.deltaY < 0 ? 0.85 : 1.18);
     }, { passive: false });
+
+    // Touch controls: 1-finger drag-pan & 2-finger pinch-to-zoom (clamped 1x–8x)
+    let touchState = null;
+    const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const updateCoarseCoord = () => {
+      if (!isCoarse || !coordEl) return;
+      if (geoState.selected && geoState.selected.lon !== undefined) {
+        coordEl.textContent = fmtCoord(geoState.selected.lon, geoState.selected.lat);
+      } else if (geoState.selected && geoState.selected.from) {
+        coordEl.textContent = fmtCoord(geoState.selected.from[0], geoState.selected.from[1]);
+      }
+    };
+    updateCoarseCoord();
+
+    svg.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        touchState = {
+          mode: 'pan',
+          cx: e.touches[0].clientX,
+          cy: e.touches[0].clientY,
+          vb: [...geoState.vb]
+        };
+        reticle?.classList.remove('hidden');
+      } else if (e.touches.length === 2) {
+        const dx = e.touches[1].clientX - e.touches[0].clientX;
+        const dy = e.touches[1].clientY - e.touches[0].clientY;
+        const dist = Math.hypot(dx, dy) || 1;
+        touchState = {
+          mode: 'pinch',
+          dist,
+          midX: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+          midY: (e.touches[0].clientY + e.touches[1].clientY) / 2,
+          vb: [...geoState.vb]
+        };
+      }
+    }, { passive: true });
+
+    svg.addEventListener('touchmove', e => {
+      if (!touchState) return;
+      e.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      if (touchState.mode === 'pan' && e.touches.length === 1) {
+        const [vx, vy, vw, vh] = touchState.vb;
+        const dx = ((e.touches[0].clientX - touchState.cx) / rect.width) * vw;
+        const dy = ((e.touches[0].clientY - touchState.cy) / rect.height) * vh;
+        const nx = Math.max(0, Math.min(1000 - vw, vx - dx));
+        const ny = Math.max(0, Math.min(500 - vh, vy - dy));
+        geoState.vb = [nx, ny, vw, vh];
+        svg.setAttribute('viewBox', geoState.vb.join(' '));
+      } else if (touchState.mode === 'pinch' && e.touches.length === 2) {
+        const dx = e.touches[1].clientX - e.touches[0].clientX;
+        const dy = e.touches[1].clientY - e.touches[0].clientY;
+        const newDist = Math.hypot(dx, dy) || 1;
+        const scale = touchState.dist / newDist;
+        const [vx, vy, vw, vh] = touchState.vb;
+        const nvw = Math.max(125, Math.min(1000, vw * scale)); // 1x..8x clamp
+        const nvh = nvw * 0.5;
+        const fx = (touchState.midX - rect.left) / rect.width;
+        const fy = (touchState.midY - rect.top) / rect.height;
+        const nx = Math.max(0, Math.min(1000 - nvw, vx + (vw - nvw) * fx));
+        const ny = Math.max(0, Math.min(500 - nvh, vy + (vh - nvh) * fy));
+        geoState.vb = [nx, ny, nvw, nvh];
+        svg.setAttribute('viewBox', geoState.vb.join(' '));
+      }
+    }, { passive: false });
+
+    const endTouch = () => {
+      touchState = null;
+      reticle?.classList.add('hidden');
+      updateCoarseCoord();
+    };
+    svg.addEventListener('touchend', endTouch, { passive: true });
+    svg.addEventListener('touchcancel', endTouch, { passive: true });
   }
 }
 
