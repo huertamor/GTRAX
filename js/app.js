@@ -6,6 +6,7 @@ import {
 } from './utils.js';
 import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js';
 import { renderCatalysts } from './calendar.js';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive } from './v2views.js';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
@@ -35,6 +36,12 @@ function renderActiveTab() {
     case 'sources': renderSources(); break;
     case 'nuclear': renderNuclear(); break;
     case 'ai_ic': renderAiIc(); break;
+    case 'scenarios': renderScenarios(); break;
+    case 'supply': renderSupplyChain(); break;
+    case 'forecasts': renderForecasts(); break;
+    case 'budgets': renderBudgets(); break;
+    case 'countries': renderCountries(); break;
+    case 'archive': renderArchive(); break;
   }
 }
 
@@ -154,11 +161,11 @@ async function init() {
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
       state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
-      state.lastSyncNote = 'Verified 15-tab snapshot loaded';
+      state.lastSyncNote = 'Verified 20-tab snapshot loaded';
       updateSyncIndicator();
       closeSyncModal();
       renderActiveTab();
-      showToast('Restored bundled 15-tab snapshot.json.', 'info');
+      showToast('Restored bundled 20-tab snapshot.json.', 'info');
     } catch (err) {
       showToast('Could not reload ./data/snapshot.json: ' + err.message, 'error');
     }
@@ -172,7 +179,7 @@ async function init() {
     state.data = deduplicateAndNormalize(deepClone(snap));
     state.syncMode = 'snapshot';
     state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
-    state.lastSyncNote = 'Verified 15-tab snapshot loaded';
+    state.lastSyncNote = 'Verified 20-tab snapshot loaded';
   } catch (err) {
     console.error('Failed to load ./data/snapshot.json:', err);
     showToast('Failed to fetch ./data/snapshot.json. Serve over HTTP (e.g. python3 -m http.server) instead of file://.', 'error');

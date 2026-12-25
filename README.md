@@ -1,45 +1,23 @@
-# GTRAX — Global Defense & Cross-Market Intelligence Tracker
+# GTRAX v3 — Austere Defense & Cross-Market Intelligence Terminal
 
-A modular, static, multipolar intelligence dashboard designed for GitHub Pages. GTRAX synthesizes unclassified public OSINT, open-spectrum SIGINT, ethical public HUMINT, capital-markets exposure, nuclear deterrence, and the AI/Tech/IC nexus in one browser-native workspace.
+Modular, static, performance-first GitHub Pages dashboard designed for high-density institutional analysis with zero decorative bloat.
 
-## Three-Pillar Framework
-1. **Policymakers:** Treaty compliance, export controls (`S. 6088`, `H.R. 1042`), NRC/FERC grid reform, and 12 prioritized U.S. policy recommendations (`PR-01`–`PR-12`).
-2. **Finance & Capital Power Players:** 169 tracked primes, defense-tech challengers, sub-tier suppliers, nuclear fuel-cycle/SMR plays, hyperscalers, and cross-market proxies.
-3. **Military Professionals:** Geostrategic theater coverage, 23 threat vectors (`TH-01`–`TH-23`), 20 public APT profiles, 80-entry Multi-Platform Intel Blueprint, 121 Telegram OSINT channels, and military DTG catalyst calendar (`DDHHMMZ MMM YY` UTC / PT).
+## 14-Tab Consolidated Snapshot (`./data/snapshot.json`)
+- **Unified Intel & OSINT Hub:** **238** entries (`80` Blueprint + `121` Telegram + `37` New Dec 2026 incl. 14 GitHub/NSA repos)
+- **Global Source Directory:** **217** verified sources (incl. 18 U.S. IC agencies)
+- **Threat Summaries:** **23** threat vectors (incl. `TH-23` ARTEX-class), **20** APTs, **8** precedents, **4** CISA feeds, **6** CISA advisories
+- **AI, Tech & IC Nexus:** **28** entities, **9** DoW/IC programs/rules, **7** state/bloc profiles, **12** policy recs (`PR-01`–`PR-12`), **8** Federal/Military/IC AI Programs & Bots (incl. `America.gov` & `GenAI.mil`)
+- **Nuclear & Strategic Capital:** **34** entities, **10** state deterrence profiles, **12** policy/treaty catalysts
+- **Weekday Monitor Feed:** **13** rows (incl. Dec 24 `S. 6088` veto-signal reversal & Bangladesh Air Force / China CATIC J-10CE deal)
+- **Power Players:** **169** entities | **Core Primes & ETFs:** **12** | **Global & Defense-Tech:** **33** | **Contracts:** **12** | **Adjacent Macro:** **14** | **Catalyst DTGs:** **12**
 
-## 15-Tab Snapshot Baseline (`./data/snapshot.json`)
-- **Core Primes & ETFs:** 12 (8 primes, 4 ETFs)
-- **Global & Defense-Tech:** 33 companies
-- **Adjacent Layers & Macro:** 14 cross-market proxies
-- **Contract & Catalyst Log:** 10 logged entries
-- **Global Source Directory:** 206 verified sources (+ Legacy Domain Migration notes)
-- **Power Players & Mailing Lists:** 169 deduplicated entities
-- **Catalyst DTG Calendar:** 12 entries (plus cross-tab consolidated Visual Calendar & `.ics` export)
-- **Weekday Monitor Feed:** 11 logged alerts
-- **Telegram OSINT Sources:** 121 channels (Unicode-safe deduplication)
-- **Threat Summaries:** **23** threat vectors (`TH-01`–`TH-23`), 20 APTs, 8 precedents, 4 CISA feeds, 6 CISA advisories
-- **Multi-Platform Intel Blueprint:** 80 entries (`BP-01`–`BP-80`) + 10-language copyable queries
-- **Nuclear & Strategic Capital:** 34 entities, 10 state deterrence profiles, 12 policy/treaty catalysts
-- **AI, Tech & IC Nexus:** 28 entities, 9 DoW/IC programs/rules, 7 state/bloc comparison profiles, 12 policy recs (`PR-01`–`PR-12`)
-
-## Local Testing
-Because ES modules (`type="module"`) and `fetch('./data/snapshot.json')` require HTTP rather than `file://`, serve the `GTRAX/` folder locally over HTTP:
-
+## Local Testing & GitHub Pages
 ```bash
 cd GTRAX
 python3 -m http.server 8000
 # Open http://localhost:8000
 ```
+Deploy via **Settings → Pages → `main` / `/ (root)`**. `.nojekyll` is included.
 
-## GitHub Pages Deployment
-1. Push this repository to GitHub (e.g., `huertamor/GTRAX`).
-2. In **Settings → Pages**, select **Deploy from a branch** → `main` / `/ (root)`.
-3. The included `.nojekyll` file ensures GitHub Pages serves all modules and `./data/snapshot.json` directly under `/GTRAX/`.
-
-## Optional Private Live Google Sheets Sync
-This public repository contains **zero hardcoded secrets, API keys, or private Sheet IDs**. To connect your private Google Sheet:
-1. Open your Google Sheet → **Extensions → Apps Script**, paste `./apps-script/Code.gs`, replace `<YOUR_PRIVATE_SHEET_ID>` and `REPLACE_WITH_LONG_RANDOM_SECRET`, and deploy as a read-only Web App.
-2. In GTRAX, click **Settings** in the top bar and enter your Web App URL and `?key=` secret (stored **only** in your browser's `localStorage`).
-
-## Disclaimer
-All data is compiled from strictly lawful, unclassified public sources (OSINT, open-spectrum SIGINT, and ethical public HUMINT) with transparent bias/reliability tagging across multipolar blocs. Provided for research and informational analysis only—not personalized investment, legal, or operational advice.
+## Private Live Sync (Zero Secrets Committed)
+Configure your Apps Script Web App URL (`./apps-script/Code.gs`), optional `?key=` secret, or Sheet ID inside **Cfg** (stored strictly in browser `localStorage`).

@@ -13,8 +13,7 @@ const SPREADSHEET_URL = getSpreadsheetUrl();
       'Power Players & Mailing Lists',
       'Catalyst DTG Calendar',
       'Weekday Monitor Feed',
-      'Telegram OSINT Sources',
-      'Multi-Platform Intel Blueprint',
+      'Unified Intel & OSINT Hub',
       'Nuclear & Strategic Capital',
       'AI, Tech & IC Nexus',
       'Threat Summaries'

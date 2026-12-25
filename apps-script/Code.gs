@@ -1,17 +1,7 @@
 /**
- * GTRAX — Read-Only Private Google Apps Script Web App Proxy
- *
- * Deployment Instructions:
- * 1. Open your private Google Sheet -> Extensions -> Apps Script.
- * 2. Paste this file into Code.gs.
- * 3. Replace PLACEHOLDER values below with your own Sheet ID and a long random secret.
- *    (Better yet: store both in Project Settings -> Script Properties instead of source code.)
- * 4. Deploy -> New deployment -> Type: Web app
- *    - Execute as: Me
- *    - Who has access: Anyone (requests are gated by the shared secret below)
- * 5. Paste the Web App URL and secret into GTRAX -> Settings (stored ONLY in localStorage).
+ * GTRAX v3 — Read-Only Private Google Apps Script Web App Proxy (14 Tabs)
+ * Replace PLACEHOLDER values or use Project Settings -> Script Properties.
  */
-
 const SHEET_ID = '<YOUR_PRIVATE_SHEET_ID>';
 const SHARED_SECRET = 'REPLACE_WITH_LONG_RANDOM_SECRET';
 
@@ -26,9 +16,8 @@ const ALLOWED_TABS = [
   'Power Players & Mailing Lists',
   'Catalyst DTG Calendar',
   'Weekday Monitor Feed',
-  'Telegram OSINT Sources',
   'Threat Summaries',
-  'Multi-Platform Intel Blueprint',
+  'Unified Intel & OSINT Hub',
   'Nuclear & Strategic Capital',
   'AI, Tech & IC Nexus'
 ];
@@ -41,44 +30,23 @@ function jsonResponse(payload) {
 
 function doGet(e) {
   const params = (e && e.parameter) || {};
-  const providedKey = String(params.key || '');
-
   if (!SHARED_SECRET || SHARED_SECRET === 'REPLACE_WITH_LONG_RANDOM_SECRET') {
     return jsonResponse({ error: 'Configure SHARED_SECRET before deploying.' });
   }
-  if (providedKey !== SHARED_SECRET) {
+  if (String(params.key || '') !== SHARED_SECRET) {
     return jsonResponse({ error: 'Unauthorized' });
   }
-
   const ss = SpreadsheetApp.openById(SHEET_ID);
-  const requestedSheet = params.sheet ? String(params.sheet).trim() : '';
-
-  if (requestedSheet) {
-    if (ALLOWED_TABS.indexOf(requestedSheet) === -1) {
-      return jsonResponse({ error: 'Sheet not allowlisted: ' + requestedSheet });
-    }
-    const ws = ss.getSheetByName(requestedSheet);
-    if (!ws) {
-      return jsonResponse({ error: 'Sheet not found: ' + requestedSheet });
-    }
-    return jsonResponse({
-      sheet: requestedSheet,
-      values: ws.getDataRange().getDisplayValues()
-    });
+  const reqSheet = params.sheet ? String(params.sheet).trim() : '';
+  if (reqSheet) {
+    if (ALLOWED_TABS.indexOf(reqSheet) === -1) return jsonResponse({ error: 'Not allowlisted' });
+    const ws = ss.getSheetByName(reqSheet);
+    return ws ? jsonResponse({ sheet: reqSheet, values: ws.getDataRange().getDisplayValues() }) : jsonResponse({ error: 'Not found' });
   }
-
-  // Batch mode: return all allowlisted tabs in one request
   const sheets = {};
-  ALLOWED_TABS.forEach(function (tabName) {
-    const ws = ss.getSheetByName(tabName);
-    if (ws) {
-      sheets[tabName] = ws.getDataRange().getDisplayValues();
-    }
+  ALLOWED_TABS.forEach(function (t) {
+    const ws = ss.getSheetByName(t);
+    if (ws) sheets[t] = ws.getDataRange().getDisplayValues();
   });
-
-  return jsonResponse({
-    updatedAt: new Date().toISOString(),
-    tabCount: Object.keys(sheets).length,
-    sheets: sheets
-  });
+  return jsonResponse({ updatedAt: new Date().toISOString(), tabCount: Object.keys(sheets).length, sheets: sheets });
 }
