@@ -3,15 +3,16 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.7';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.7';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.7';
-import { renderCatalysts } from './calendar.js?v=2.7';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive } from './v2views.js?v=2.7';
+} from './utils.js?v=2.8';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.8';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.8';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.8';
+import { renderCatalysts } from './calendar.js?v=2.8';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive } from './v2views.js?v=2.8';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.7';
+} from './renderers.js?v=2.8';
 
 function switchTab(tabId) {
   state.activeTab = tabId;
@@ -23,6 +24,7 @@ function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach(panel => {
     panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
   });
+  trackEvent('tab', tabId);
   renderActiveTab();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -62,6 +64,7 @@ function applyLensUI() {
 
 function setPerspectiveLens(lens) {
   state.lens = lens || 'all';
+  trackEvent('lens', state.lens);
   refreshEquityDrawerIfOpen();
   lsSet(STORAGE_KEYS.lens, state.lens);
   applyLensUI();
@@ -161,7 +164,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.7', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.8', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -178,7 +181,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.7', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.8', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -208,7 +211,7 @@ async function init() {
 
 window.addEventListener('DOMContentLoaded', init);
 
-// GTRAX v2.7 — Persist optional AISStream WebSocket API key strictly in localStorage
+// GTRAX v2.8 — Persist optional AISStream WebSocket API key strictly in localStorage
 (function wireAisKeyStorage() {
   const KEY = 'gtrax_aisstream_key';
   const load = () => {
@@ -223,4 +226,31 @@ window.addEventListener('DOMContentLoaded', init);
     if (val) localStorage.setItem(KEY, val);
     else localStorage.removeItem(KEY);
   });
+})();
+
+// GTRAX v2.8 — Initialize cookieless analytics & bind Cfg diagnostics
+(function wireAnalyticsCfg() {
+  const renderStats = () => {
+    const out = document.getElementById('gc-local-stats-readout');
+    const inp = document.getElementById('gc-endpoint-input');
+    const sum = getLocalStatsSummary();
+    if (inp) inp.value = localStorage.getItem('gtrax_gc_url') || '';
+    if (!out) return;
+    const status = sum.dnt
+      ? 'DNT/GPC ACTIVE (remote disabled)'
+      : sum.endpoint ? `REMOTE: ${sum.endpoint}` : 'LOCAL ONLY (no GoatCounter URL set)';
+    const rows = sum.entries.slice(0, 12).map(([k, v]) => `${k}: ${v}`).join(' • ');
+    out.textContent = `${status} | Total: ${sum.total}${rows ? ' — ' + rows : ''}`;
+  };
+  document.getElementById('btn-sync-settings')?.addEventListener('click', renderStats);
+  document.getElementById('btn-save-sync')?.addEventListener('click', () => {
+    const inp = document.getElementById('gc-endpoint-input');
+    if (inp) saveGoatCounterEndpoint(inp.value);
+    renderStats();
+  });
+  document.getElementById('btn-reset-local-stats')?.addEventListener('click', () => {
+    resetLocalStats();
+    renderStats();
+  });
+  initAnalytics();
 })();

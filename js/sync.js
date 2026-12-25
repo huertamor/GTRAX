@@ -4,7 +4,7 @@ import {
   SHEET_TABS, STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, esc, normalizeKey, extractFirstUrl, cleanNum,
   deduplicateAndNormalize, showToast
-} from './utils.js?v=2.7';
+} from './utils.js?v=2.8';
 
 let _onSyncComplete = () => {};
 export function registerSyncCallback(fn) {

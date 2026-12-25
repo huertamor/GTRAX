@@ -2,6 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="gtrax-goatcounter" content="" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GTRAX // Global Defense &amp; Cross-Market Intelligence</title>
   <meta name="description" content="Austere multipolar defense, nuclear deterrence, AI/IC nexus, OSINT/SIGINT/HUMINT hub, and catalyst calendar terminal." />
@@ -27,7 +28,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./css/styles.css?v=2.7" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.8" />
 </head>
 <body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
 
@@ -38,7 +39,7 @@
           <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
           <div class="flex items-center gap-2">
             <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC]">GTRAX</h1>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.7 // COP</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">20T // v2.8 // COP</span>
           </div>
         </div>
 
@@ -124,8 +125,8 @@
 
   <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta">GTRAX v2.7 // 20-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
-      <div>UNCLASSIFIED PUBLIC OSINT / RESEARCH ONLY — NOT INVESTMENT ADVICE</div>
+      <div id="footer-meta">GTRAX v2.8 // 20-tab Geostrategic COP & Cross-Market Alerts (read-only) • ./data/snapshot.json</div>
+      <div>NO COOKIES // AGGREGATE TELEMETRY &nbsp;•&nbsp; UNCLASSIFIED PUBLIC OSINT — NOT INVESTMENT ADVICE</div>
     </div>
   </footer>
 
@@ -178,6 +179,19 @@
             <option value="1800">Every 30m</option>
           </select>
         </div>
+        <div class="pt-2 border-t border-[#1E1E24] space-y-2">
+          <div>
+            <label for="gc-endpoint-input" class="block text-[10px] font-mono uppercase text-[#2F7D57] mb-1">GoatCounter Endpoint (Optional // Cookieless Analytics)</label>
+            <input id="gc-endpoint-input" type="url" placeholder="https://yourcode.goatcounter.com/count" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2 text-[10px] font-mono">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[#8E8E98]">LOCAL STATS (gtrax_usage_local_v1)</span>
+              <button id="btn-reset-local-stats" type="button" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px] uppercase">Reset Local Stats</button>
+            </div>
+            <div id="gc-local-stats-readout" class="text-[#5E5E68] max-h-24 overflow-y-auto thin-scroll">No events recorded yet.</div>
+          </div>
+        </div>
         <div class="flex items-center justify-between pt-2 border-t border-[#1E1E24]">
           <button id="btn-reset-snapshot" type="button" class="px-3 py-1.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98] text-[10px] font-mono uppercase">Reset Snapshot</button>
           <button id="btn-save-sync" type="button" class="px-4 py-1.5 border border-[#5D7F9E] bg-[#1A232C] text-[#E8E8EC] text-[10px] font-mono uppercase">Save Locally</button>
@@ -188,6 +202,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 z-[60] flex flex-col gap-1.5 pointer-events-none"></div>
 
-  <script type="module" src="./js/app.js?v=2.7"></script>
+  <script type="module" src="./js/app.js?v=2.8"></script>
 </body>
 </html>

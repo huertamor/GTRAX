@@ -1,9 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.7';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.7';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.7';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.8';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.8';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.8';
+import { trackEvent } from './analytics.js?v=2.8';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -633,7 +634,7 @@ function renderMapSvgContent() {
 }
 
 
-// === GTRAX v2.7 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
+// === GTRAX v2.8 — CROSS-MARKET IMPACT ALERT SYSTEM (SNAPSHOT ALERTS // PROXY-READY) ===
 // Strictly verified snapshot data — zero fabricated live exchange WebSocket ticks.
 export const CROSS_MARKET_ALERTS = [
   {
@@ -853,6 +854,7 @@ function bindAlertEvents(host) {
     alertCfg.badge = !!e.target.checked; saveAlertCfg(alertCfg); renderGeoMapCommand();
   });
   host.querySelectorAll('.gm-alert-card').forEach(btn => btn.addEventListener('click', () => {
+    trackEvent('alert', btn.dataset.aid || 'item');
     const al = CROSS_MARKET_ALERTS.find(x => x.id === btn.dataset.alertId);
     if (!al) return;
     selectedAlertId = al.id;
@@ -1042,6 +1044,7 @@ function focusNode(nodeId) {
 
 function bindGeoMapEvents(host) {
   host.querySelectorAll('.gm-theater-btn').forEach(btn => btn.addEventListener('click', () => {
+    trackEvent('theater', btn.dataset.theater);
     const t = THEATERS.find(x => x.id === btn.dataset.theater);
     if (!t) return;
     geoState.theater = t.id;
@@ -1049,23 +1052,27 @@ function bindGeoMapEvents(host) {
     renderGeoMapCommand();
   }));
   host.querySelectorAll('.gm-layer-btn').forEach(btn => btn.addEventListener('click', () => {
+    trackEvent('layer', `${btn.dataset.layer}:on`);
     geoState.layer = btn.dataset.layer;
     renderGeoMapCommand();
   }));
-  document.getElementById('gm-toggle-conflicts')?.addEventListener('click', () => { geoState.showConflicts = !geoState.showConflicts; renderGeoMapCommand(); });
+  document.getElementById('gm-toggle-conflicts')?.addEventListener('click', () => { geoState.showConflicts = !geoState.showConflicts; trackEvent('layer', `conflicts:${geoState.showConflicts ? 'on' : 'off'}`); renderGeoMapCommand(); });
   document.getElementById('gm-toggle-maritime')?.addEventListener('click', () => {
     geoState.showMaritime = !geoState.showMaritime;
+    trackEvent('layer', `maritime:${geoState.showMaritime ? 'on' : 'off'}`);
     if (geoState.showMaritime) connectAisStreamIfConfigured();
     else disconnectAisStream();
     renderGeoMapCommand();
   });
   document.getElementById('gm-toggle-aircomm')?.addEventListener('click', () => {
     geoState.showAirComm = !geoState.showAirComm;
+    trackEvent('layer', `air_comm:${geoState.showAirComm ? 'on' : 'off'}`);
     if (geoState.showAirComm) enableAirCommLayer();
     renderGeoMapCommand();
   });
   document.getElementById('gm-toggle-airmil')?.addEventListener('click', () => {
     geoState.showAirMil = !geoState.showAirMil;
+    trackEvent('layer', `air_mil:${geoState.showAirMil ? 'on' : 'off'}`);
     if (geoState.showAirMil) fetchLiveAirMil();
     renderGeoMapCommand();
   });
@@ -1197,6 +1204,7 @@ function bindGeoMapEvents(host) {
 
   // Bidirectional Calendar → Map jump
   host.querySelectorAll('.gm-cal-item').forEach(el => el.addEventListener('click', () => {
+    trackEvent('calendar', el.dataset.nid || 'item');
     focusNode(el.dataset.nid);
   }));
 
