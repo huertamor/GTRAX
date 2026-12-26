@@ -3,17 +3,17 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.32';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.32';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.32';
-import { applyLensToGeoMap } from './geomap.js?v=2.32';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.32';
-import { renderCatalysts } from './calendar.js?v=2.32';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.32';
+} from './utils.js?v=2.33';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.33';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.33';
+import { applyLensToGeoMap } from './geomap.js?v=2.33';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.33';
+import { renderCatalysts } from './calendar.js?v=2.33';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.33';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.32';
+} from './renderers.js?v=2.33';
 
 function switchTab(tabId, subTab) {
   // Backwards-compatible redirects for consolidated Threats & Cyber tab
@@ -205,7 +205,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.32', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.33', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -220,9 +220,17 @@ async function init() {
     }
   });
 
+  // Start UTC/PT clock immediately before network fetch so header never stalls at --:--:--
+  try {
+    updateClocksAndCountdowns();
+    setInterval(updateClocksAndCountdowns, 1000);
+  } catch (clkErr) {
+    console.error('Clock init warning:', clkErr);
+  }
+
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.32', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.33', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -232,23 +240,41 @@ async function init() {
   } catch (err) {
     console.error('Failed to load ./data/snapshot.json:', err);
     showToast('Failed to fetch ./data/snapshot.json. Serve over HTTP (e.g. python3 -m http.server) instead of file://.', 'error');
-    const ov = document.getElementById('tab-overview');
+    const ov = document.getElementById('tab-overview') || document.querySelector('main');
     if (ov) {
-      ov.innerHTML = `<div class="bg-rose-950/40 border border-rose-500/40 rounded-lg p-6 text-sm text-rose-200 space-y-2">
+      ov.classList.remove('hidden');
+      ov.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
         <div class="font-semibold">Unable to load <code>./data/snapshot.json</code></div>
-        <p class="text-xs text-slate-300">ES modules and <code>fetch()</code> require an HTTP server. Run <code>python3 -m http.server 8000</code> inside the <code>GTRAX/</code> folder and open <code>http://localhost:8000</code>.</p>
+        <p class="text-xs text-[#C7C7CF]">${err?.message || 'Fetch error'}. ES modules and <code>fetch()</code> require HTTP. Serve locally or refresh GitHub Pages with hard reload.</p>
       </div>`;
     }
     return;
   }
 
-  updateClocksAndCountdowns();
-  setInterval(updateClocksAndCountdowns, 1000);
-  updateSyncIndicator();
+  try { updateSyncIndicator(); } catch (e) { console.error('updateSyncIndicator error:', e); }
   const savedRefresh = Number(lsGet(STORAGE_KEYS.autoRefresh, 0)) || 0;
-  if (savedRefresh > 0) setupAutoRefresh(savedRefresh);
-  applyHashRoute();
-  renderActiveTab();
+  if (savedRefresh > 0) {
+    try { setupAutoRefresh(savedRefresh); } catch (e) { console.error('setupAutoRefresh error:', e); }
+  }
+  try {
+    applyHashRoute();
+  } catch (e) {
+    console.error('applyHashRoute error:', e);
+  }
+  try {
+    renderActiveTab();
+  } catch (err) {
+    console.error('renderActiveTab error:', err);
+    const mainEl = document.getElementById(`tab-${state.activeTab}`) || document.getElementById('tab-overview') || document.querySelector('main');
+    if (mainEl) {
+      mainEl.classList.remove('hidden');
+      mainEl.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
+        <div class="font-semibold">GTRAX Render Error (Recovered)</div>
+        <p class="text-xs text-[#C7C7CF] font-mono">${String(err?.message || err)}</p>
+        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=2.33</code>.</p>
+      </div>`;
+    }
+  }
 }
 
 function applyHashRoute() {

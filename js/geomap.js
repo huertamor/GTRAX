@@ -1,10 +1,11 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.32';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.32';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.32';
-import { trackEvent } from './analytics.js?v=2.32';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.33';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.33';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.33';
+import { trackEvent } from './analytics.js?v=2.33';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.33';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -203,6 +204,7 @@ const geoState = {
   showCyber: false,
   showNexus: false,
   showRegions: true,
+  showIntelHqs: true,
   // Live feed runtime caches (zero fake tracks)
   aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
@@ -641,7 +643,8 @@ function renderMapSvgContent() {
     }
   }
   if (geoState.showRegions && state.data) {
-    tacticalSvg += (state.data.countryProfiles || []).filter(cp => typeof cp.lat === 'number' && typeof cp.lon === 'number').map(cp => {
+    tacticalSvg += (state.data.countryProfiles || []).filter(cp => Number.isFinite(Number(cp.lat)) && Number.isFinite(Number(cp.lon)) && cp.lat !== '' && cp.lon !== '').map(cp => {
+      cp = { ...cp, lat: Number(cp.lat), lon: Number(cp.lon) };
       const [rx, ry] = proj(cp.lon, cp.lat);
       const code = cp.isoCode || cp.id;
       const isSel = geoState.selected && geoState.selected.id === cp.id;
@@ -649,6 +652,23 @@ function renderMapSvgContent() {
         <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="12" fill="transparent" pointer-events="all"/>
         <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="${isSel ? '5.2' : '4.0'}" fill="#08080A" stroke="${isSel ? '#E8E8EC' : '#5D7F9E'}" stroke-width="${isSel ? '1.3' : '0.9'}" vector-effect="non-scaling-stroke"><title>${esc(cp.id)} — ${esc(cp.country)} (${esc(cp.theater || '')})</title></circle>
         <text x="${rx.toFixed(1)}" y="${(ry - 5.8).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.4" fill="${isSel ? '#FFFFFF' : '#9EB8D4'}" stroke="#050507" stroke-width="1.4" paint-order="stroke">${esc(code)}</text>
+      </g>`;
+    }).join('');
+  }
+  if (geoState.showIntelHqs && typeof INTEL_HQ_NODES !== 'undefined') {
+    const hqColor = (t) => {
+      if (t === 'Intel') return '#C47E2C';
+      if (t === 'Defense Ministry') return '#7A9EC2';
+      if (t === 'Cyber/Signals') return '#2F9E6E';
+      return '#B280D9';
+    };
+    tacticalSvg += INTEL_HQ_NODES.map(hq => {
+      const [hx, hy] = proj(hq.lon, hq.lat);
+      const col = hqColor(hq.type);
+      const isSel = geoState.selected && geoState.selected.id === hq.id;
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="intelhq" data-tid="${esc(hq.id)}">
+        <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="10" fill="transparent" pointer-events="all"/>
+        <rect x="${(hx - (isSel ? 3.2 : 2.2)).toFixed(1)}" y="${(hy - (isSel ? 3.2 : 2.2)).toFixed(1)}" width="${isSel ? '6.4' : '4.4'}" height="${isSel ? '6.4' : '4.4'}" fill="${col}" stroke="#050507" stroke-width="0.6" transform="rotate(45 ${hx.toFixed(1)} ${hy.toFixed(1)})" vector-effect="non-scaling-stroke"><title>${esc(hq.name)} — ${esc(hq.country)} (${esc(hq.cpId)}) | ${esc(hq.type)} | ${esc(hq.city)} | ${esc(hq.source)}</title></rect>
       </g>`;
     }).join('');
   }
@@ -992,7 +1012,8 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">48 HUBS</span></button>
-            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length || 36} IC PROFILES</span></button>
+            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length || 55} IC PROFILES</span></button>
+            <button type="button" id="gm-toggle-intelhqs" class="gm-tact-btn px-2 py-0.5 border ${geoState.showIntelHqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Intel HQs <span class="ml-1 text-[9px] text-[#C47E2C]">${INTEL_HQ_NODES.length} PUBLIC</span></button>
             <button type="button" id="gm-toggle-nexus" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNexus ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nexus <span class="ml-1 text-[9px] text-[#9E7A38]">52 HUBS</span></button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
@@ -1018,6 +1039,7 @@ export function renderGeoMapCommand() {
             ${geoState.showNuclear ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2F7D57] text-[#E8E8EC]">NUCLEAR: ${(state.data?.nuclearSites||[]).length} SITES · ${(state.data?.nuclearAgencies||[]).length} HQs</span>` : ''}
             ${geoState.showCyber ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">CYBER: 48 HUBS (NO FAKE ARCS)</span>` : ''}
             ${geoState.showRegions ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">REGIONS: ${(state.data?.countryProfiles||[]).length} IC PROFILES</span>` : ''}
+            ${geoState.showIntelHqs ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#C47E2C] text-[#E8E8EC]">INTEL HQs: ${INTEL_HQ_NODES.length} PUBLIC OFFICES (UNCLASSIFIED)</span>` : ''}
             ${geoState.showNexus ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">NEXUS: 26 ROBOTICS · 26 LABS</span>` : ''}
             ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
           </div>
@@ -1155,6 +1177,11 @@ function bindGeoMapEvents(host) {
     trackEvent('layer', `regions:${geoState.showRegions ? 'on' : 'off'}`);
     renderGeoMapCommand();
   });
+  document.getElementById('gm-toggle-intelhqs')?.addEventListener('click', () => {
+    geoState.showIntelHqs = !geoState.showIntelHqs;
+    trackEvent('layer', `intel_hqs:${geoState.showIntelHqs ? 'on' : 'off'}`);
+    renderGeoMapCommand();
+  });
   document.getElementById('gm-toggle-nexus')?.addEventListener('click', () => {
     geoState.showNexus = !geoState.showNexus;
     trackEvent('layer', `nexus:${geoState.showNexus ? 'on' : 'off'}`);
@@ -1184,6 +1211,26 @@ function bindGeoMapEvents(host) {
     const kind = el.dataset.tkind;
     const tid = el.dataset.tid;
     const live = getTheaterLiveLinks();
+    if (kind === 'intelhq') {
+      const hq = INTEL_HQ_NODES.find(x => x.id === tid);
+      if (hq) {
+        geoState.selected = {
+          id: hq.id,
+          name: hq.name,
+          theater: `${hq.country} (${hq.cpId})`,
+          kind: `PUBLIC HQ // ${hq.type.toUpperCase()}`,
+          city: hq.city,
+          lat: hq.lat,
+          lon: hq.lon,
+          summary: `${hq.name} — ${hq.type} main office in ${hq.city}, ${hq.country} (${hq.cpId}). Strictly unclassified public office reference.`,
+          source: hq.source,
+          tickers: [],
+        };
+        trackEvent('map_select', `intelhq:${hq.id}`);
+        renderGeoMapCommand();
+      }
+      return;
+    }
     if (kind === 'region') {
       const cp = (state.data?.countryProfiles || []).find(x => x.id === tid);
       if (cp) {
