@@ -531,7 +531,7 @@ function buildSpotReportHtml(item) {
           <span class="font-mono text-[10px] px-1.5 py-0.5 border border-[#2A2A32] text-[#E8E8EC] mr-1.5">${esc(item.id)}</span>
           <span class="font-semibold text-[#E8E8EC]">${esc(item.name)}</span>
         </div>
-        ${sel.countryJumpId ? `<button id="gm-spot-country-jump" type="button" data-cp-id="${esc(sel.countryJumpId)}" data-cp-name="${esc(sel.countryJumpName || sel.countryJumpId)}" class="text-[10px] font-mono px-2 py-0.5 border border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC] hover:bg-[#162433]">COUNTRIES →</button>` : ''}<button id="gm-spot-close" type="button" class="text-[10px] font-mono px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC]">CLOSE</button>
+        ${item.countryJumpId ? `<button id="gm-spot-country-jump" type="button" data-cp-id="${esc(item.countryJumpId)}" data-cp-name="${esc(item.countryJumpName || item.countryJumpId)}" class="text-[10px] font-mono px-2 py-0.5 border border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC] hover:bg-[#162433]">COUNTRIES →</button>` : ''}<button id="gm-spot-close" type="button" class="text-[10px] font-mono px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC]">CLOSE</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-[11px] font-mono">
         <div><span class="text-[#5E5E68]">DTG:</span> <span class="text-[#E8E8EC]">${esc(item.dtg || 'N/A')}</span></div>
