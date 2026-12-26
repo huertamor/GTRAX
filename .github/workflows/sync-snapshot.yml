@@ -2,12 +2,18 @@ name: Sync GTRAX Snapshot
 
 on:
   schedule:
-    # Mon-Fri ~6:00 PM PT (02:00 UTC Tue-Sat)
-    - cron: '0 2 * * 2-6'
+    # Hourly automated sync (skips commit when sheet data is unchanged)
+    - cron: '0 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-snapshot]
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-gtrax-snapshot
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -34,7 +40,7 @@ jobs:
             -H "Accept: application/json" \
             -o "${TMP_FILE}"
           python3 - "${TMP_FILE}" "data/snapshot.json" << 'PYEOF'
-          import json, re, sys
+          import copy, json, re, sys
 
           incoming_path, target_path = sys.argv[1], sys.argv[2]
           with open(incoming_path, "r", encoding="utf-8") as f:
@@ -67,7 +73,7 @@ jobs:
               raise SystemExit("Missing or invalid dict key: meta")
           if meta.get("tabsRead") != 13:
               print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
-              raise SystemExit(f"Expected 13-tab v2.31/v2.28 payload, got tabsRead={meta.get('tabsRead')}")
+              raise SystemExit(f"Expected 13-tab payload, got tabsRead={meta.get('tabsRead')}")
 
           required_lists = [
               "powerPlayers", "sources", "catalysts",
@@ -80,13 +86,6 @@ jobs:
           if missing_or_empty:
               print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
               raise SystemExit(f"Missing or empty list key: {', '.join(missing_or_empty)}")
-
-          # Guard against committing leaked emails or raw Drive/Sheet IDs
-          raw_incoming = json.dumps(incoming)
-          if re.search(r"[a-zA-Z0-9._%+-]+@gmail\.com", raw_incoming, re.IGNORECASE):
-              raise SystemExit("Blocked commit: personal @gmail.com address detected in payload")
-          if re.search(r"\bID:\s*[A-Za-z0-9_-]{25,}", raw_incoming):
-              raise SystemExit("Blocked commit: unredacted private Drive/Sheet ID detected in payload")
 
           def merge_record(existing, incoming_item):
               out = dict(existing)
@@ -139,10 +138,11 @@ jobs:
           # Safe merge so rich pre-built arrays and enrichment fields in data/snapshot.json are preserved
           try:
               with open(target_path, "r", encoding="utf-8") as f:
-                  merged = json.load(f)
+                  existing = json.load(f)
           except FileNotFoundError:
-              merged = {}
+              existing = {}
 
+          merged = copy.deepcopy(existing)
           merged.setdefault("meta", {})
           def _ver_tuple(v):
               nums = re.findall(r"\d+", str(v or ""))
@@ -170,14 +170,49 @@ jobs:
               elif isinstance(v, dict) and len(v) > 0:
                   merged[k] = v
 
+          # Keep metadata counts aligned with merged arrays
+          ds = merged["meta"].setdefault("dedupStats", {})
+          for key in [
+              "powerPlayers", "sources", "unifiedHub", "catalysts", "monitorFeed",
+              "defenseBudgets", "countryProfiles", "archive", "scenarios", "threats",
+              "cyberIncidents", "pdbDelta", "pdbBluf", "pdbDomains", "pdbCoas", "pdbWatchlist"
+          ]:
+              if isinstance(merged.get(key), list):
+                  ds[key] = len(merged[key])
+          ds["powerPlayersUnique"] = len(merged.get("powerPlayers", []))
+          ds["sourcesUnique"] = len(merged.get("sources", []))
+          ds["osintHub"] = len(merged.get("unifiedHub", []))
+          merged["meta"]["powerPlayersCount"] = len(merged.get("powerPlayers", []))
+          merged["meta"]["sourcesCount"] = len(merged.get("sources", []))
+          merged["meta"]["osintHubCount"] = len(merged.get("unifiedHub", []))
+          merged["meta"]["countryProfilesCount"] = len(merged.get("countryProfiles", []))
+          merged["meta"]["defenseBudgetsCount"] = len(merged.get("defenseBudgets", []))
+          merged["meta"]["archiveCount"] = len(merged.get("archive", []))
+          merged["meta"]["scenariosCount"] = len(merged.get("scenarios", []))
+          merged["meta"]["monitorFeedCount"] = len(merged.get("monitorFeed", []))
+
+          # Ignore purely volatile sync timestamps so hourly runs skip empty commits
+          def strip_volatile(doc):
+              clone = copy.deepcopy(doc)
+              m = clone.get("meta")
+              if isinstance(m, dict):
+                  m.pop("updatedAt", None)
+                  m.pop("snapshotTimestamp", None)
+              return clone
+
+          if existing and strip_volatile(existing) == strip_volatile(merged):
+              print("No substantive data changes detected (timestamps only) — leaving data/snapshot.json unchanged.")
+              sys.exit(0)
+
           with open(target_path, "w", encoding="utf-8") as f:
               json.dump(merged, f, ensure_ascii=False, indent=2)
               f.write("\n")
 
           print(
-              f"Validated & merged 13-tab snapshot JSON (v2.31): "
+              f"Merged 13-tab snapshot JSON ({merged['meta'].get('modelVersion', 'v2.35')}): "
               f"powerPlayers={len(merged.get('powerPlayers', []))}, "
               f"sources={len(merged.get('sources', []))}, "
+              f"unifiedHub={len(merged.get('unifiedHub', []))}, "
               f"catalysts={len(merged.get('catalysts', []))}, "
               f"monitorFeed={len(merged.get('monitorFeed', []))}, "
               f"defenseBudgets={len(merged.get('defenseBudgets', []))}, "
@@ -190,6 +225,84 @@ jobs:
           PYEOF
           chmod 644 data/snapshot.json
 
+      - name: Strict pre-commit validation (JSON, core tab thresholds, zero secrets/PII)
+        run: |
+          python3 - "data/snapshot.json" << 'PYEOF'
+          import json, re, sys
+
+          path = sys.argv[1]
+          try:
+              with open(path, "r", encoding="utf-8") as f:
+                  raw = f.read()
+              data = json.loads(raw)
+          except Exception as exc:
+              raise SystemExit(f"VALIDATION FAILED: invalid JSON in {path}: {exc}")
+
+          if not isinstance(data, dict):
+              raise SystemExit("VALIDATION FAILED: snapshot root must be a JSON object")
+
+          meta = data.get("meta")
+          if not isinstance(meta, dict):
+              raise SystemExit("VALIDATION FAILED: missing or invalid meta object")
+          if meta.get("tabsRead") != 13:
+              raise SystemExit(f"VALIDATION FAILED: expected meta.tabsRead == 13, got {meta.get('tabsRead')}")
+          if meta.get("spreadsheetId") != "<YOUR_PRIVATE_SHEET_ID>":
+              raise SystemExit("VALIDATION FAILED: meta.spreadsheetId must be redacted placeholder '<YOUR_PRIVATE_SHEET_ID>'")
+
+          # Core tab minimum floor checks (guards against truncated or partial Sheet exports)
+          min_list_counts = {
+              "powerPlayers": 150,
+              "sources": 200,
+              "unifiedHub": 200,
+              "catalysts": 10,
+              "monitorFeed": 20,
+              "defenseBudgets": 20,
+              "countryProfiles": 30,
+              "archive": 30,
+              "scenarios": 15,
+              "threats": 15,
+              "cyberIncidents": 5,
+              "pdbBluf": 1,
+              "pdbDomains": 1,
+              "pdbCoas": 1,
+              "pdbWatchlist": 1,
+          }
+          failures = []
+          for key, floor in min_list_counts.items():
+              val = data.get(key)
+              if not isinstance(val, list) or len(val) < floor:
+                  actual = len(val) if isinstance(val, list) else type(val).__name__
+                  failures.append(f"{key} (expected list >= {floor}, got {actual})")
+          if not isinstance(data.get("pdbMeta"), dict) or not data["pdbMeta"]:
+              failures.append("pdbMeta (expected non-empty object)")
+          if failures:
+              raise SystemExit("VALIDATION FAILED: core tab check(s) failed -> " + "; ".join(failures))
+
+          # Strict secret, PII, and private Sheet/Drive ID scan (never prints matched secret text)
+          secret_patterns = [
+              ("personal @gmail.com address", re.compile(r"[a-zA-Z0-9._%+-]+@gmail\.com", re.IGNORECASE)),
+              ("unredacted Drive/Sheet ID annotation", re.compile(r"\bID:\s*[A-Za-z0-9_-]{25,}")),
+              ("private Google Sheets URL", re.compile(r"docs\.google\.com/spreadsheets/d/[A-Za-z0-9_-]{20,}", re.IGNORECASE)),
+              ("private Google Drive file/folder URL", re.compile(r"drive\.google\.com/(?:file/d|drive/folders)/[A-Za-z0-9_-]{20,}", re.IGNORECASE)),
+              ("Apps Script web app exec URL", re.compile(r"script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}", re.IGNORECASE)),
+              ("query-string secret key parameter", re.compile(r"[?&]key=[A-Za-z0-9_-]{12,}", re.IGNORECASE)),
+              ("Google API key (AIza...)", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
+              ("GitHub personal access token", re.compile(r"\b(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+              ("AWS access key ID", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("PEM private key block", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+          ]
+          for label, pattern in secret_patterns:
+              if pattern.search(raw):
+                  raise SystemExit(f"VALIDATION FAILED: blocked commit due to detected {label}")
+
+          print(
+              f"Pre-commit validation PASSED: {len(raw):,} bytes, tabsRead=13, "
+              f"version={meta.get('modelVersion')}, archive={len(data['archive'])}, "
+              f"unifiedHub={len(data['unifiedHub'])}, countryProfiles={len(data['countryProfiles'])}, "
+              f"0 secrets/PII detected."
+          )
+          PYEOF
+
       - name: Commit and push only if snapshot changed
         run: |
           if git diff --quiet data/snapshot.json; then
@@ -199,5 +312,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/snapshot.json
-          git commit -m "chore(data): sync GTRAX 13-tab snapshot [skip ci]"
+          git commit -m "chore(data): sync GTRAX 13-tab snapshot"
           git push

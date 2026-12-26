@@ -1944,11 +1944,11 @@ export function renderPdb() {
   })).sort((a, b) => b._lensMatch - a._lensMatch);
   const watch = state.data.pdbWatchlist || [];
 
-  const edId = pm.editionId || 'PDB-2026-12-25';
-  const dtg = pm.dtg || '251848Z DEC 26';
+  const edId = pm.editionId || 'LIVE';
+  const dtg = pm.dtg || state.data.meta?.lastSyncedDtg || state.data.meta?.dtg || '—';
   const priLvl = pm.priorityLevel || 'ELEVATED';
-  const critCount = pm.openCriticalCatalysts ?? 12;
-  const openFc = pm.openForecasts ?? 14;
+  const critCount = (pm.openCriticalCatalysts !== undefined && pm.openCriticalCatalysts !== '') ? pm.openCriticalCatalysts : (state.data.catalysts || []).length;
+  const openFc = (pm.openForecasts !== undefined && pm.openForecasts !== '') ? pm.openForecasts : (state.data.forecasts || []).length;
 
   el.innerHTML = `
     <div class="space-y-3">

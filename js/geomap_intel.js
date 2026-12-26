@@ -180,7 +180,9 @@ export function parseEventSymbols(data) {
     const geo = geocodeText(`${row.region || ''} ${row.headline || ''} ${row.entity || ''}`, row.lat, row.lon);
     const key = `${geo.lon.toFixed(1)},${geo.lat.toFixed(1)}`;
     const [lon, lat] = jitterCoord(geo.lon, geo.lat, idx, key, seen);
-    const domain = classifyEventDomain(`${row.signalType || ''} ${row.headline || ''} ${row.entity || ''}`);
+    const domain = (row.eventDomain && EVENT_DOMAIN_META[row.eventDomain])
+      ? row.eventDomain
+      : classifyEventDomain(`${row.signalType || ''} ${row.headline || ''} ${row.entity || ''}`);
     const url = extractFirstUrl(row.source || row.takeaway);
     events.push({
       id: `MF-R${rowNum}`,
@@ -191,6 +193,8 @@ export function parseEventSymbols(data) {
       dtg: row.dtg || row.date || '—',
       ts: parseEventTimestamp(row.dtg, row.date),
       domain,
+      lon,
+      lat,
       location: row.region || geo.location,
       cpId: geo.cpId,
       takeaway: String(row.takeaway || row.keyFigures || '').replace(/^\[Evidence Grade:[^\]]+\]\s*/i, '').slice(0, 260),
@@ -218,7 +222,9 @@ export function parseEventSymbols(data) {
       headline: inc.title || inc.id,
       dtg: inc.date || '2026',
       ts: parseEventTimestamp('', inc.date),
-      domain: 'Cyber / Financial',
+      domain: (inc.eventDomain && EVENT_DOMAIN_META[inc.eventDomain]) ? inc.eventDomain : 'Cyber / Financial',
+      lon,
+      lat,
       location: inc.sectors || geo.location,
       cpId: geo.cpId,
       takeaway: `Actor: ${inc.actor || 'Unattributed'} · Tier: ${inc.conflictTier || 'Gray-Zone Warfare'} · Sectors: ${inc.sectors || 'Critical Infra'}`,
@@ -394,19 +400,21 @@ export function deriveFlowCompromiseAlerts(data) {
     const ref = `R${11 + idx}`;
     if (coveredRefs.has(ref) || /hormuz|strait of hormuz|red sea|houthi|bab el-mandeb|coinbase|starlink.*ukraine|cuba.*blockade/i.test(row.headline || '')) return;
     const txt = `${row.headline || ''} ${row.signalType || ''}`;
-    let flowType = null;
-    if (/exploit|(?:cyber|data|network|customs|system|security)\s+breach|ransomware|deposit bug|SWIFT|settlement|outage.*bank/i.test(txt)) flowType = 'Capital / Cyber-Financial';
-    else if (/blockade|closure|strait.*(closed|attack)|shipping halt|cable cut/i.test(txt)) flowType = 'Energy / Maritime Chokepoint';
-    else if (/airspace closed|notam.*ban|reroute.*air/i.test(txt)) flowType = 'Aviation / Airspace';
-    else if (/embargo|export ban|sanctions wave|tariff.*shock/i.test(txt)) flowType = 'Trade / Sanctions';
-    else if (/satcom.*(outage|jam|throttl)|subsea cable|internet shutdown/i.test(txt)) flowType = 'Comms / Space Infrastructure';
+    let flowType = (row.flowType && FLOW_TYPE_META[row.flowType]) ? row.flowType : null;
+    if (!flowType) {
+      if (/exploit|(?:cyber|data|network|customs|system|security)\s+breach|ransomware|deposit bug|SWIFT|settlement|outage.*bank/i.test(txt)) flowType = 'Capital / Cyber-Financial';
+      else if (/blockade|closure|strait.*(closed|attack)|shipping halt|cable cut/i.test(txt)) flowType = 'Energy / Maritime Chokepoint';
+      else if (/airspace closed|notam.*ban|reroute.*air/i.test(txt)) flowType = 'Aviation / Airspace';
+      else if (/embargo|export ban|sanctions wave|tariff.*shock/i.test(txt)) flowType = 'Trade / Sanctions';
+      else if (/satcom.*(outage|jam|throttl)|subsea cable|internet shutdown/i.test(txt)) flowType = 'Comms / Space Infrastructure';
+    }
     if (!flowType) return;
     const geo = geocodeText(`${row.region || ''} ${row.headline || ''}`, row.lat, row.lon);
     alerts.push({
       id: `FA-AUTO-${ref}`,
       kind: 'flow_alert',
       flowType,
-      status: /compromised|breach|exploit|halt|closed|throttl/i.test(txt) ? 'Compromised' : 'Elevated Risk',
+      status: row.flowStatus || (/compromised|breach|exploit|halt|closed|throttl/i.test(txt) ? 'Compromised' : 'Elevated Risk'),
       title: (row.headline || 'Flow-Compromise Alert').slice(0, 72),
       from: [geo.lon, geo.lat],
       to: [geo.lon + 8, geo.lat + 3.5],

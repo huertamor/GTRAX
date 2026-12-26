@@ -1,15 +1,25 @@
 /**
- * GTRAX v2.35 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
+ * GTRAX v2.35 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-039)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
  * - Configure Script Properties in Apps Script:
  *     Project Settings -> Script Properties:
- *       1. SHEET_ID       = your private Google Sheet ID (from the Sheet URL)
- *       2. SHARED_SECRET  = long random secret string (match GitHub Secret GTRAX_PROXY_KEY)
- * - Strictly READ-ONLY: only calls getDataRange().getDisplayValues().
+ *       1. SHEET_ID               = your private Google Sheet ID (from the Sheet URL)
+ *       2. SHARED_SECRET          = long random secret string (must match GitHub Secret GTRAX_PROXY_KEY)
+ *       3. GITHUB_DISPATCH_TOKEN  = (optional) fine-grained GitHub PAT scoped to huertamor/GTRAX
+ *                                   with Contents: Read and write (for instant menu-triggered sync)
+ *       4. GITHUB_REPO            = (optional) defaults to "huertamor/GTRAX"
+ * - Strictly READ-ONLY on the spreadsheet: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
  * - Explicit schema versioning: schemaVersion = "2.35.0" (13-tab consolidated architecture).
+ *
+ * ONE-TIME SECRET ROTATION (SHARED_SECRET / GTRAX_PROXY_KEY):
+ *   1. Generate a fresh 32+ char random secret (e.g. `openssl rand -hex 32`).
+ *   2. Save it in Apps Script -> Project Settings -> Script Properties -> `SHARED_SECRET`.
+ *   3. Save the exact same value in GitHub Repo -> Settings -> Secrets and variables -> Actions -> `GTRAX_PROXY_KEY`.
+ *   4. Re-verify `GTRAX_PROXY_URL` matches the deployed Web App `/exec` URL (Deploy -> Manage deployments).
+ *   5. Run the "Sync GTRAX Snapshot" workflow once via Actions -> Run workflow to confirm HTTP 200 & clean merge.
  *
  * DEPLOYMENT SETTINGS (Web App):
  * - Execute as: Me
@@ -20,6 +30,11 @@
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
  * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.35 snapshot payload for GitHub Actions
+ *
+ * OPTIONAL INSTANT GITHUB PUBLISH MENU:
+ * - Open the Sheet -> menu "GTRAX" -> "Publish Snapshot to GitHub (Instant)"
+ * - Fires GitHub `repository_dispatch` (`event_type: "sync-snapshot"`), which triggers
+ *   `.github/workflows/sync-snapshot.yml` -> strict validation -> commit -> GitHub Pages deploy.
  */
 
 const ALLOWED_TABS = [
@@ -57,7 +72,10 @@ function cleanStr_(val) {
 }
 
 function redactPrivateIds_(text) {
-  return String(text || '').replace(/\(ID:\s*[A-Za-z0-9_-]{25,}\)/g, '(ID: [redacted])');
+  return String(text || '')
+    .replace(/\(ID:\s*[A-Za-z0-9_-]{25,}\)/g, '(ID: [redacted])')
+    .replace(/https?:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]{20,}[^\s)"]*/gi, '[redacted-sheet-url]')
+    .replace(/[a-zA-Z0-9._%+-]+@gmail\.com/gi, '[redacted-email]');
 }
 
 function firstUrl_(text) {
@@ -375,7 +393,7 @@ function buildSnapshotPayload_(ss) {
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
-    monitorFeed: monitorFeed,
+    monitorFeed: enrichGeoIntel_(monitorFeed),
     scenarios: scenarios,
     countryProfiles: countryProfiles,
     archive: archive,
@@ -383,7 +401,7 @@ function buildSnapshotPayload_(ss) {
     catalysts: catalysts,
     powerPlayers: powerPlayers,
     threats: threats,
-    cyberIncidents: cyberIncidents,
+    cyberIncidents: enrichGeoIntel_(cyberIncidents),
     sources: sources,
     unifiedHub: unifiedHub,
     pdbMeta: pdbMeta,
@@ -462,4 +480,48 @@ function enrichGeoIntel_(rows) {
     else if (/starlink|satcom|throttl|subsea cable|gps jamming/.test(txt)) { row.flowType = row.flowType || 'Comms / Space Infrastructure'; row.flowStatus = row.flowStatus || 'Compromised'; }
     return row;
   });
+}
+
+// Optional Sheet Menu: instant trigger for `.github/workflows/sync-snapshot.yml` via repository_dispatch.
+// Requires Script Property `GITHUB_DISPATCH_TOKEN` (fine-grained PAT with Contents: Read and write on huertamor/GTRAX).
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('GTRAX')
+      .addItem('Publish Snapshot to GitHub (Instant)', 'triggerGitHubSync')
+      .addToUi();
+  } catch (err) {
+    // Headless / Web App context without UI — ignore safely
+  }
+}
+
+function triggerGitHubSync() {
+  const props = PropertiesService.getScriptProperties();
+  const token = String(props.getProperty('GITHUB_DISPATCH_TOKEN') || '').trim();
+  const repo = String(props.getProperty('GITHUB_REPO') || 'huertamor/GTRAX').trim();
+  if (!token) {
+    throw new Error('Set GITHUB_DISPATCH_TOKEN in Project Settings -> Script Properties first.');
+  }
+  const url = 'https://api.github.com/repos/' + repo + '/dispatches';
+  const resp = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    },
+    payload: JSON.stringify({ event_type: 'sync-snapshot' }),
+    muteHttpExceptions: true
+  });
+  const code = resp.getResponseCode();
+  if (code !== 204) {
+    throw new Error('GitHub repository_dispatch failed (HTTP ' + code + '): ' + resp.getContentText().slice(0, 200));
+  }
+  try {
+    SpreadsheetApp.getUi().alert('GTRAX snapshot sync triggered on GitHub Actions (' + repo + ').');
+  } catch (err) {
+    // Non-UI invocation
+  }
+  return { ok: true, status: code, repo: repo };
 }

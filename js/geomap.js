@@ -1081,7 +1081,11 @@ export function renderGeoMapCommand() {
   const host = document.getElementById('geomap-command-root');
   if (!host || !state.data) return;
   const calItems = getUnifiedCalendarItems(state.data).map(it => ({ ...it, _lensMatch: scoreByLens(`${it.title} ${it.domain}`, state.lens || 'all') })).sort((a, b) => b._lensMatch - a._lensMatch);
-  const snapTs = state.data.meta?.snapshotTimestamp || '2026-12-25T01:26:00Z';
+  const snapTs = state.data.meta?.snapshotTimestamp || '—';
+  const nucPlotted = ((state.data?.nuclearSites || []).filter(s => typeof s.lat === 'number' && typeof s.lon === 'number').length) +
+    ((state.data?.nuclearAgencies || []).filter(a => typeof a.lat === 'number' && typeof a.lon === 'number').length);
+  const cyberPlotted = ['cyberBlue', 'cyberRed', 'cyberWhite'].reduce((n, k) => n + (state.data?.[k] || []).filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').length, 0);
+  const nexusPlotted = ['robotics', 'researchPartners'].reduce((n, k) => n + (state.data?.[k] || []).filter(x => typeof x.lat === 'number' && typeof x.lon === 'number').length, 0);
   const zoomScale = (1000 / geoState.vb[2]).toFixed(1);
   const activeLayerCount = geoState.layer === 'all' ? 4 : 1;
 
@@ -1114,11 +1118,11 @@ export function renderGeoMapCommand() {
             <span class="inline-flex border border-[#2A2A32] bg-[#0D0D10]">${['24H','7D','30D','ALL'].map(r => `<button type="button" data-rec="${r}" class="gm-rec-btn px-1.5 py-0.5 text-[9px] ${geoState.eventRecency === r ? 'bg-[#1D1508] text-[#E09F3E] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">${r}</button>`).join('')}</span>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
             
-            <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
-            <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">48 HUBS</span></button>
-            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length || 55} IC PROFILES</span></button>
+            <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">${nucPlotted} PLOTTED</span></button>
+            <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">${cyberPlotted} HUBS</span></button>
+            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length} IC PROFILES</span></button>
             <button type="button" id="gm-toggle-intelhqs" class="gm-tact-btn px-2 py-0.5 border ${geoState.showIntelHqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Intel HQs <span class="ml-1 text-[9px] text-[#C47E2C]">${INTEL_HQ_NODES.length} PUBLIC</span></button>
-            <button type="button" id="gm-toggle-nexus" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNexus ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nexus <span class="ml-1 text-[9px] text-[#9E7A38]">52 HUBS</span></button>
+            <button type="button" id="gm-toggle-nexus" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNexus ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nexus <span class="ml-1 text-[9px] text-[#9E7A38]">${nexusPlotted} HUBS</span></button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
             <button type="button" id="gm-toggle-rings" class="px-1.5 py-0.5 border ${geoState.showRings ? 'border-[#2F7D57] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Rings</button>
