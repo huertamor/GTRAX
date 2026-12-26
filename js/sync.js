@@ -488,8 +488,6 @@ function renderActiveTab() { _onSyncComplete(); }
       const txt = document.getElementById('sync-label');
       const modalMode = document.getElementById('modal-sync-mode');
       const footer = document.getElementById('footer-meta');
-      const vBadge = document.getElementById('header-version-badge');
-      if (vBadge && state.data?.meta?.versionBadge) vBadge.textContent = state.data.meta.versionBadge;
       const tsStr = state.lastSyncTs ? new Date(state.lastSyncTs).toLocaleString('en-US', {
         month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
       }) : 'Baseline';

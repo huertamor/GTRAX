@@ -27,8 +27,8 @@ const ALLOWED_TABS = [
   'Weekday Monitor Feed',
   'Nuclear & Strategic Capital',
   'Strategic Scenario Modeling',
-  'Country & Regional Intelligence Profiles',
-  'Intelligence Archive & Change History',
+  'Country & Regional Intelligence',
+  'Intelligence Archive & Change H',
   'Executive Brief (PDB)',
   'Markets & Budgets',
   'Catalysts & Forecasts',
@@ -57,7 +57,7 @@ function cleanStr_(val) {
 }
 
 function redactPrivateIds_(text) {
-  return String(text || '').replace(/\bID:\s*[A-Za-z0-9_-]{25,}/g, 'ID: [redacted]');
+  return String(text || '').replace(/\(ID:\s*[A-Za-z0-9_-]{25,}\)/g, '(ID: [redacted])');
 }
 
 function firstUrl_(text) {
@@ -65,26 +65,8 @@ function firstUrl_(text) {
   return m ? m[0].replace(/[.,;]+$/, '') : '';
 }
 
-function findSheet_(ss, tabName) {
-  const exact = ss.getSheetByName(tabName);
-  if (exact) return exact;
-  const norm = function (s) {
-    return String(s || '').replace(/[\u00A0\s]+/g, ' ').trim().toLowerCase();
-  };
-  const target = norm(tabName);
-  const sheets = ss.getSheets();
-  for (let i = 0; i < sheets.length; i++) {
-    if (norm(sheets[i].getName()) === target) return sheets[i];
-  }
-  const prefix = target.slice(0, Math.min(25, target.length));
-  const matches = sheets.filter(function (ws) {
-    return norm(ws.getName()).indexOf(prefix) === 0;
-  });
-  return matches.length === 1 ? matches[0] : null;
-}
-
 function readTabRows_(ss, tabName) {
-  const ws = findSheet_(ss, tabName);
+  const ws = ss.getSheetByName(tabName);
   return ws ? ws.getDataRange().getDisplayValues() : [];
 }
 
@@ -150,7 +132,7 @@ function buildSnapshotPayload_(ss) {
 
   // Tab 5: Country & Regional Intelligence (36 profiles incl. CP-36 Cuba)
   const countryProfiles = [];
-  readTabRows_(ss, 'Country & Regional Intelligence Profiles').forEach(function (r) {
+  readTabRows_(ss, 'Country & Regional Intelligence').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
     if (!/^CP-\d+/i.test(c0)) return;
     countryProfiles.push({
@@ -178,7 +160,7 @@ function buildSnapshotPayload_(ss) {
 
   // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-032+)
   const archive = [];
-  readTabRows_(ss, 'Intelligence Archive & Change History').forEach(function (r) {
+  readTabRows_(ss, 'Intelligence Archive & Change H').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
     if (!/^ARC-\d+/i.test(c0)) return;
     archive.push({
@@ -345,7 +327,6 @@ function buildSnapshotPayload_(ss) {
     meta: {
       title: 'Global Defense & Cross-Market Intelligence Tracker',
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
-      updatedAt: nowIso,
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
       schemaVersion: '2.31.0',

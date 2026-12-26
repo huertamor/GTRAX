@@ -208,7 +208,6 @@ const geoState = {
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
   aisSocket: null,
   airMilStatus: 'HUBS', // HUBS | LOADING | LIVE | FALLBACK
-  airMilSource: 'adsb.lol',
   airMilList: [],
   airMilLastFetch: 0,
   airCommStatus: 'CORRIDORS', // CORRIDORS | LOADING | FALLBACK
@@ -389,44 +388,36 @@ async function fetchLiveAirMil() {
   geoState.airMilLastFetch = now;
   geoState.airMilStatus = 'LOADING';
   renderGeoMapCommand();
-  const endpoints = [
-    ['adsb.lol', 'https://api.adsb.lol/v2/mil'],
-    ['airplanes.live', 'https://api.airplanes.live/v2/mil']
-  ];
-  let loaded = false;
-  for (const [label, url] of endpoints) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6500);
-    try {
-      const resp = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      const ac = (data.ac || [])
-        .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
-        .slice(0, 180)
-        .map(a => ({
-          hex: a.hex || '',
-          callsign: (a.flight || '').trim() || a.hex || 'MIL',
-          lon: a.lon,
-          lat: a.lat,
-          hdg: a.track ?? a.nav_heading ?? 0,
-          alt: a.alt_baro ?? a.alt_geom ?? '—',
-          gs: a.gs ?? '—',
-          type: a.t || 'MIL'
-        }));
-      if (ac.length) {
-        geoState.airMilList = ac;
-        geoState.airMilSource = label;
-        geoState.airMilStatus = 'LIVE';
-        loaded = true;
-        break;
-      }
-    } catch {
-      clearTimeout(timer);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const resp = await fetch('https://api.adsb.lol/v2/mil', { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    const ac = (data.ac || [])
+      .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
+      .slice(0, 180)
+      .map(a => ({
+        hex: a.hex || '',
+        callsign: (a.flight || '').trim() || a.hex || 'MIL',
+        lon: a.lon,
+        lat: a.lat,
+        hdg: a.track ?? a.nav_heading ?? 0,
+        alt: a.alt_baro ?? a.alt_geom ?? '—',
+        gs: a.gs ?? '—',
+        type: a.t || 'MIL'
+      }));
+    if (ac.length) {
+      geoState.airMilList = ac;
+      geoState.airMilStatus = 'LIVE';
+    } else {
+      geoState.airMilStatus = 'FALLBACK';
     }
+  } catch {
+    clearTimeout(timer);
+    geoState.airMilStatus = 'FALLBACK';
   }
-  if (!loaded) geoState.airMilStatus = 'FALLBACK';
   if (geoState.showAirMil) renderGeoMapCommand();
 }
 
@@ -996,7 +987,7 @@ export function renderGeoMapCommand() {
           </div>
           <div class="gm-tact-bar flex flex-wrap items-center gap-1">
             <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-2 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Conflicts <span class="ml-1 text-[9px] text-[#9E3A41]">9 OSINT</span></button>
-            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}" title="8 verified shipping corridors (optional free AISStream key in Settings enables live vessels)">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : (geoState.aisStatus === 'CONNECTING' ? 'text-[#9E7A38]' : 'text-[#5D7F9E]')}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (geoState.aisStatus === 'CONNECTING' ? 'CONNECTING' : 'CORRIDORS')}</span></button>
+            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (localStorage.getItem(AIS_KEY_STORAGE) ? 'CORRIDORS' : 'KEY NEEDED')}</span></button>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
             <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
@@ -1028,7 +1019,7 @@ export function renderGeoMapCommand() {
             ${geoState.showCyber ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">CYBER: 48 HUBS (NO FAKE ARCS)</span>` : ''}
             ${geoState.showRegions ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">REGIONS: ${(state.data?.countryProfiles||[]).length} IC PROFILES</span>` : ''}
             ${geoState.showNexus ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">NEXUS: 26 ROBOTICS · 26 LABS</span>` : ''}
-            ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] hover:border-[#5D7F9E]" title="Optional free AISStream.io key enables live vessel positions">OPT. AIS KEY →</button>` : ''}
+            ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
           </div>
           <!-- Center crosshair reticle (shown during drag) -->
           <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -1259,9 +1250,9 @@ function bindGeoMapEvents(host) {
       if (a) {
         geoState.selected = {
           id: `MIL-${a.hex}`, name: `${a.callsign} (${a.type})`, lon: a.lon, lat: a.lat,
-          dtg: 'LIVE ADS-B', layer: 'air: mil', confidence: `LIVE (${geoState.airMilSource})`,
+          dtg: 'LIVE ADS-B', layer: 'air: mil', confidence: 'LIVE (adsb.lol)',
           flow: `HEX ${a.hex} • ALT ${a.alt} ft • GS ${a.gs} kt • HDG ${Math.round(a.hdg)}°`,
-          impact: `Public military squawk position from api.${geoState.airMilSource}/v2/mil (no API key required).`,
+          impact: 'Public military squawk position from api.adsb.lol/v2/mil.',
           links: 'AIR-MIL', verify: [['ADSBexchange', live.adsbx], ['adsb.lol', live.adsblol]]
         };
         renderGeoMapCommand();
