@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.33 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
+ * GTRAX v2.35 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -9,7 +9,7 @@
  *       2. SHARED_SECRET  = long random secret string (match GitHub Secret GTRAX_PROXY_KEY)
  * - Strictly READ-ONLY: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.33.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.35.0" (13-tab consolidated architecture).
  *
  * DEPLOYMENT SETTINGS (Web App):
  * - Execute as: Me
@@ -19,7 +19,7 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.33 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.35 snapshot payload for GitHub Actions
  */
 
 const ALLOWED_TABS = [
@@ -369,9 +369,9 @@ function buildSnapshotPayload_(ss) {
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
-      schemaVersion: '2.33.0',
-      modelVersion: 'v2.33',
-      versionBadge: '13T // v2.33 // COP',
+      schemaVersion: '2.35.0',
+      modelVersion: 'v2.35',
+      versionBadge: '13T // v2.35 // COP',
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
@@ -433,13 +433,33 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.33.0',
-      modelVersion: 'v2.33',
-      versionBadge: '13T // v2.33 // COP',
+      schemaVersion: '2.35.0',
+      modelVersion: 'v2.35',
+      versionBadge: '13T // v2.35 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });
   } catch (err) {
     return jsonResponse({ error: String((err && err.message) || err || 'Unknown read-only proxy error') });
   }
+}
+
+// GTRAX v2.35 — Deterministic event domain & flow-compromise enrichment on sync
+function enrichGeoIntel_(rows) {
+  return (rows || []).map(function(row) {
+    var txt = [row.signalType || '', row.headline || '', row.entity || '', row.takeaway || '', row.title || '', row.sectors || ''].join(' ').toLowerCase();
+    var domain = 'Policy / Sanctions';
+    if (/coinbase|cyber|ransomware|apt|cve-|breach|hack|exploit|deposit|anacron|malware|phish|ddos|ics|scada|typhoon|customs/.test(txt)) domain = 'Cyber / Financial';
+    else if (/starlink|satellite|space|launch|orbit|gps|jamming|ballistic|icbm|nuclear|sentinel/.test(txt)) domain = 'Space / Strategic';
+    else if (/kh-101|faa|notam|tanker|airspace|reroute|jet|fighter|airlift|c-130|c-17|aviation|flight/.test(txt)) domain = 'Airspace';
+    else if (/hormuz|red sea|maritime|naval|ship|vessel|uss |hershel|blockade|strait|port|subsea|cable|suez|panama/.test(txt)) domain = 'Maritime';
+    else if (/strike|troop|missile|drone|uas|artillery|kinetic|combat|military|mobilization|surge|air defense|raid/.test(txt)) domain = 'Kinetic / Military';
+    row.eventDomain = row.eventDomain || domain;
+    if (/exploit|breach|ransomware|deposit bug|settlement|customs/.test(txt)) { row.flowType = row.flowType || 'Capital / Cyber-Financial'; row.flowStatus = row.flowStatus || 'Compromised'; }
+    else if (/hormuz|red sea|houthi|bab el-mandeb|suez|blockade|shipping halt/.test(txt)) { row.flowType = row.flowType || 'Energy / Maritime Chokepoint'; row.flowStatus = row.flowStatus || 'Elevated Risk'; }
+    else if (/airspace|faa|notam|kh-101|tanker.*florida|reroute/.test(txt)) { row.flowType = row.flowType || 'Aviation / Airspace'; row.flowStatus = row.flowStatus || 'Elevated Risk'; }
+    else if (/embargo|export ban|magnet|rare earth|sanctions wave|mineral truce/.test(txt)) { row.flowType = row.flowType || 'Trade / Sanctions'; row.flowStatus = row.flowStatus || 'Elevated Risk'; }
+    else if (/starlink|satcom|throttl|subsea cable|gps jamming/.test(txt)) { row.flowType = row.flowType || 'Comms / Space Infrastructure'; row.flowStatus = row.flowStatus || 'Compromised'; }
+    return row;
+  });
 }

@@ -1,11 +1,12 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.33';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.33';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.33';
-import { trackEvent } from './analytics.js?v=2.33';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.33';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.35';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.35';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.35';
+import { trackEvent } from './analytics.js?v=2.35';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.35';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.35';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -27,6 +28,81 @@ function fmtCoord(lon, lat) {
   const ns = lat >= 0 ? 'N' : 'S';
   const ew = lon >= 0 ? 'E' : 'W';
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
+}
+
+// GTRAX v2.35 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
+function getAnchorMs() {
+  const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
+  return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
+}
+function isWithinRecency(ts, recency) {
+  if (!recency || recency === 'ALL') return true;
+  const ageMs = Math.max(0, getAnchorMs() - (ts || 0));
+  if (recency === '24H') return ageMs <= 86400000 * 1.2;
+  if (recency === '7D') return ageMs <= 86400000 * 7;
+  if (recency === '30D') return ageMs <= 86400000 * 30;
+  return true;
+}
+function eventShapeSvg(ev, x, y, isSel) {
+  const meta = EVENT_DOMAIN_META[ev.domain] || { shape: 'circle', color: '#9EB8D4', short: 'EVT' };
+  const s = isSel ? 5.2 : 3.9;
+  const sw = isSel ? '1.3' : '0.6';
+  const sc = isSel ? '#FFFFFF' : '#050507';
+  const f = meta.color;
+  if (meta.shape === 'triangle') return `<polygon points="${x.toFixed(1)},${(y - s).toFixed(1)} ${(x + s * 0.92).toFixed(1)},${(y + s * 0.78).toFixed(1)} ${(x - s * 0.92).toFixed(1)},${(y + s * 0.78).toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  if (meta.shape === 'diamond') return `<polygon points="${x.toFixed(1)},${(y - s).toFixed(1)} ${(x + s).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + s).toFixed(1)} ${(x - s).toFixed(1)},${y.toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  if (meta.shape === 'chevron') return `<polygon points="${x.toFixed(1)},${(y - s * 1.05).toFixed(1)} ${(x + s * 0.85).toFixed(1)},${(y + s * 0.9).toFixed(1)} ${x.toFixed(1)},${(y + s * 0.25).toFixed(1)} ${(x - s * 0.85).toFixed(1)},${(y + s * 0.9).toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  if (meta.shape === 'hex') return `<polygon points="${x.toFixed(1)},${(y - s).toFixed(1)} ${(x + s * 0.88).toFixed(1)},${(y - s * 0.45).toFixed(1)} ${(x + s * 0.88).toFixed(1)},${(y + s * 0.45).toFixed(1)} ${x.toFixed(1)},${(y + s).toFixed(1)} ${(x - s * 0.88).toFixed(1)},${(y + s * 0.45).toFixed(1)} ${(x - s * 0.88).toFixed(1)},${(y - s * 0.45).toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  if (meta.shape === 'square') return `<rect x="${(x - s * 0.8).toFixed(1)}" y="${(y - s * 0.8).toFixed(1)}" width="${(s * 1.6).toFixed(1)}" height="${(s * 1.6).toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * 0.82).toFixed(1)}" fill="${f}" stroke="${sc}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+}
+function renderSnapshotPopupHtml() {
+  const it = geoState.popupItem;
+  if (!it) return '';
+  if (it.kind === 'flow_alert') {
+    const fm = FLOW_TYPE_META[it.flowType] || { color: '#C47E2C' };
+    const statusCol = it.status === 'Compromised' ? '#D64550' : '#E09F3E';
+    return `<div id="gm-snapshot-popup" class="md:absolute md:bottom-2 md:left-2 md:w-[370px] z-30 bg-[#0A0A0E]/95 border border-[#2A2A32] p-3 text-[11px] font-mono text-[#E8E8EC] shadow-2xl space-y-1.5 backdrop-blur">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1">
+          <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${fm.color};color:${fm.color}">${esc(it.flowType)}</span>
+          <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${statusCol};color:${statusCol}">${esc(it.status.toUpperCase())}</span>
+        </div>
+        <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">✕</button>
+      </div>
+      <div class="text-[12px] font-semibold text-[#FFFFFF] leading-snug">${esc(it.title)}</div>
+      <div class="text-[10px] text-[#9EB8D4]">DTG: ${esc(it.dtg)} · Trigger: ${esc(it.rowRef || 'LIVE')}</div>
+      <div class="text-[10.5px] text-[#C7C7CF] leading-snug">${esc(it.headline)}</div>
+      <div class="text-[10px] text-[#E09F3E] border-t border-[#1E1E24] pt-1"><span class="text-[#8E8E98]">Market Corollary:</span> ${esc(it.marketCorollary)}</div>
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 text-[9.5px] border-t border-[#1E1E24]">
+        <span class="text-[#8E8E98]">Grade: <span class="text-[#E8E8EC]">${esc(it.evidenceGrade)}</span></span>
+        <div class="flex items-center gap-1.5">
+          ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="px-1.5 py-0.5 border border-[#5D7F9E] text-[#9EB8D4] hover:text-white">${esc(it.sourceLabel || 'Source')} ↗</a>` : ''}
+          <button type="button" id="gm-popup-jump" data-tab="${esc(it.targetTab || 'monitor')}" data-sub="${esc(it.targetSub || '')}" class="px-1.5 py-0.5 border border-[#2F9E6E] text-[#2F9E6E] hover:bg-[#0D1E16]">Open ${esc(it.rowRef || 'Tab')} →</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const em = EVENT_DOMAIN_META[it.domain] || { color: '#9EB8D4' };
+  return `<div id="gm-snapshot-popup" class="md:absolute md:bottom-2 md:left-2 md:w-[370px] z-30 bg-[#0A0A0E]/95 border border-[#2A2A32] p-3 text-[11px] font-mono text-[#E8E8EC] shadow-2xl space-y-1.5 backdrop-blur">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${em.color};color:${em.color}">${esc(it.domain)}</span>
+        <span class="px-1.5 py-0.5 text-[9px] border border-[#2A2A32] text-[#9EB8D4]">${esc(it.rowRef || it.sourceType)}</span>
+      </div>
+      <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">✕</button>
+    </div>
+    <div class="text-[12px] font-semibold text-[#FFFFFF] leading-snug">${esc(it.headline)}</div>
+    <div class="text-[10px] text-[#9EB8D4]">DTG: ${esc(it.dtg)} · ${esc(it.location)}</div>
+    <div class="text-[10.5px] text-[#C7C7CF] leading-snug">${esc(it.takeaway)}</div>
+    <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 text-[9.5px] border-t border-[#1E1E24]">
+      <span class="text-[#8E8E98]">Grade: <span class="text-[#E8E8EC]">${esc(it.evidenceGrade)}</span></span>
+      <div class="flex items-center gap-1.5">
+        ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="px-1.5 py-0.5 border border-[#5D7F9E] text-[#9EB8D4] hover:text-white">${esc(it.sourceLabel || 'Source')} ↗</a>` : ''}
+        <button type="button" id="gm-popup-jump" data-tab="${esc(it.targetTab || 'monitor')}" data-sub="${esc(it.targetSub || '')}" class="px-1.5 py-0.5 border border-[#2F9E6E] text-[#2F9E6E] hover:bg-[#0D1E16]">Jump →</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 // Compute great-circle / quadratic curved arc path in projected space (splitting antimeridian cleanly)
@@ -205,6 +281,10 @@ const geoState = {
   showNexus: false,
   showRegions: true,
   showIntelHqs: true,
+  showFlowAlerts: true,
+  showEvents: true,
+  eventRecency: 'ALL',
+  popupItem: null,
   // Live feed runtime caches (zero fake tracks)
   aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
@@ -608,15 +688,12 @@ function renderMapSvgContent() {
   }).join('');
 
   // MIL-STD geometric markers
-  const nodes = MAP_NODES.filter(n => matchesLayer(n.layer)).map(n => symbolSvg(n, geoState.selected?.id)).join('');
+  const nodes = MAP_NODES.filter(n => matchesLayer(n.layer) && !(geoState.showEvents && n.layer === 'events')).map(n => symbolSvg(n, geoState.selected?.id)).join('');
 
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    tacticalSvg += MARITIME_CORRIDORS.map(m => {
-      const d = buildArcPath(m.from[0], m.from[1], m.to[0], m.to[1], 0.12);
-      return `<g class="gm-tact-item" data-tkind="maritime" data-tid="${esc(m.id)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#5D7F9E" stroke-width="${m.w}" stroke-dasharray="${m.dash}" opacity="0.72" class="${geoState.playing ? 'gm-arc-anim' : ''}" vector-effect="non-scaling-stroke"><title>${esc(m.name)} (CORRIDOR // SNAPSHOT)</title></path></g>`;
-    }).join('');
+    // v2.35: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -624,10 +701,35 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  if (geoState.showAirComm) {
-    tacticalSvg += AIR_COMM_CORRIDORS.map(c => {
-      const d = buildArcPath(c.from[0], c.from[1], c.to[0], c.to[1], 0.18);
-      return `<g class="gm-tact-item" data-tkind="aircomm" data-tid="${esc(c.id)}"><path d="${d}" fill="none" stroke="#8E8E98" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.65" vector-effect="non-scaling-stroke"><title>${esc(c.name)} (CORRIDOR)</title></path></g>`;
+  // v2.35: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
+  const __eventSymbols = parseEventSymbols(state.data);
+  if (geoState.showFlowAlerts) {
+    tacticalSvg += __flowAlerts.map(fa => {
+      const fm = FLOW_TYPE_META[fa.flowType] || { color: '#C47E2C', dash: '5 3', w: 1.8 };
+      const inWin = isWithinRecency(fa.ts, geoState.eventRecency);
+      const isSel = geoState.popupItem && geoState.popupItem.id === fa.id;
+      const d = buildArcPath(fa.from[0], fa.from[1], fa.to[0], fa.to[1], 0.22);
+      const [mx, my] = proj((fa.from[0] + fa.to[0]) / 2, (fa.from[1] + fa.to[1]) / 2);
+      const op = inWin ? (isSel ? '1' : '0.90') : '0.16';
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="flow_alert" data-tid="${esc(fa.id)}">
+        <path d="${d}" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke" vector-effect="non-scaling-stroke"/>
+        <path d="${d}" fill="none" stroke="${fm.color}" stroke-width="${isSel ? fm.w + 1.1 : fm.w}" stroke-dasharray="${fm.dash}" opacity="${op}" class="${geoState.playing && inWin ? 'gm-arc-anim' : ''}" vector-effect="non-scaling-stroke"><title>${esc(fa.title)} [${esc(fa.status)}] — ${esc(fa.flowType)}</title></path>
+        <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${isSel ? '4.8' : '3.2'}" fill="#050507" stroke="${fm.color}" stroke-width="1.2" opacity="${op}" vector-effect="non-scaling-stroke"/>
+      </g>`;
+    }).join('');
+  }
+  if (geoState.showEvents) {
+    tacticalSvg += __eventSymbols.map(ev => {
+      const inWin = isWithinRecency(ev.ts, geoState.eventRecency);
+      if (!inWin && geoState.eventRecency !== 'ALL') return '';
+      const [ex, ey] = proj(ev.lon, ev.lat);
+      const isSel = geoState.popupItem && geoState.popupItem.id === ev.id;
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="event_sym" data-tid="${esc(ev.id)}">
+        <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="10" fill="transparent" pointer-events="all"/>
+        ${eventShapeSvg(ev, ex, ey, isSel)}
+        <title>${esc(ev.rowRef)} — ${esc(ev.headline)} (${esc(ev.domain)} | ${esc(ev.dtg)})</title>
+      </g>`;
     }).join('');
   }
   if (geoState.showAirMil) {
@@ -1007,9 +1109,11 @@ export function renderGeoMapCommand() {
           </div>
           <div class="gm-tact-bar flex flex-wrap items-center gap-1">
             <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-2 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Conflicts <span class="ml-1 text-[9px] text-[#9E3A41]">9 OSINT</span></button>
-            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (localStorage.getItem(AIS_KEY_STORAGE) ? 'CORRIDORS' : 'KEY NEEDED')}</span></button>
+            <button type="button" id="gm-toggle-flowalerts" class="gm-tact-btn px-2 py-0.5 border ${geoState.showFlowAlerts ? 'border-[#D64550] bg-[#1E0C0F] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Flow Alerts <span class="ml-1 text-[9px] text-[#D64550]">${deriveFlowCompromiseAlerts(state.data).length} ACTIVE</span></button>
+            <button type="button" id="gm-toggle-events" class="gm-tact-btn px-2 py-0.5 border ${geoState.showEvents ? 'border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Events <span class="ml-1 text-[9px] text-[#E09F3E]">${parseEventSymbols(state.data).filter(e => isWithinRecency(e.ts, geoState.eventRecency)).length}</span></button>
+            <span class="inline-flex border border-[#2A2A32] bg-[#0D0D10]">${['24H','7D','30D','ALL'].map(r => `<button type="button" data-rec="${r}" class="gm-rec-btn px-1.5 py-0.5 text-[9px] ${geoState.eventRecency === r ? 'bg-[#1D1508] text-[#E09F3E] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">${r}</button>`).join('')}</span>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
-            <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
+            
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">48 HUBS</span></button>
             <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length || 55} IC PROFILES</span></button>
@@ -1041,8 +1145,11 @@ export function renderGeoMapCommand() {
             ${geoState.showRegions ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">REGIONS: ${(state.data?.countryProfiles||[]).length} IC PROFILES</span>` : ''}
             ${geoState.showIntelHqs ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#C47E2C] text-[#E8E8EC]">INTEL HQs: ${INTEL_HQ_NODES.length} PUBLIC OFFICES (UNCLASSIFIED)</span>` : ''}
             ${geoState.showNexus ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">NEXUS: 26 ROBOTICS · 26 LABS</span>` : ''}
+            ${geoState.showFlowAlerts ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#D64550] text-[#E8E8EC]">FLOW ALERTS: ${deriveFlowCompromiseAlerts(state.data).length} COMPROMISED / ELEVATED</span>` : ''}
+            ${geoState.showEvents ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#E09F3E] text-[#E8E8EC]">EVENTS (${geoState.eventRecency}): ${parseEventSymbols(state.data).filter(e => isWithinRecency(e.ts, geoState.eventRecency)).length}</span>` : ''}
             ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
           </div>
+          ${renderSnapshotPopupHtml()}
           <!-- Center crosshair reticle (shown during drag) -->
           <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
             <div class="w-5 h-5 border border-[#5D7F9E]/60"></div>
@@ -1177,6 +1284,31 @@ function bindGeoMapEvents(host) {
     trackEvent('layer', `regions:${geoState.showRegions ? 'on' : 'off'}`);
     renderGeoMapCommand();
   });
+  document.getElementById('gm-toggle-flowalerts')?.addEventListener('click', () => {
+    geoState.showFlowAlerts = !geoState.showFlowAlerts;
+    trackEvent('layer', `flow_alerts:${geoState.showFlowAlerts ? 'on' : 'off'}`);
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-toggle-events')?.addEventListener('click', () => {
+    geoState.showEvents = !geoState.showEvents;
+    trackEvent('layer', `events:${geoState.showEvents ? 'on' : 'off'}`);
+    renderGeoMapCommand();
+  });
+  host.querySelectorAll('.gm-rec-btn').forEach(btn => btn.addEventListener('click', () => {
+    geoState.eventRecency = btn.dataset.rec || 'ALL';
+    trackEvent('map_recency', geoState.eventRecency);
+    renderGeoMapCommand();
+  }));
+  document.getElementById('gm-popup-close')?.addEventListener('click', () => {
+    geoState.popupItem = null;
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-popup-jump')?.addEventListener('click', (ev) => {
+    const tab = ev.currentTarget.dataset.tab || 'monitor';
+    const sub = ev.currentTarget.dataset.sub || '';
+    if (typeof window.__gtraxSwitchTab === 'function') window.__gtraxSwitchTab(tab, sub || undefined);
+    else window.location.hash = sub ? `#${tab}/${sub}` : `#${tab}`;
+  });
   document.getElementById('gm-toggle-intelhqs')?.addEventListener('click', () => {
     geoState.showIntelHqs = !geoState.showIntelHqs;
     trackEvent('layer', `intel_hqs:${geoState.showIntelHqs ? 'on' : 'off'}`);
@@ -1211,6 +1343,24 @@ function bindGeoMapEvents(host) {
     const kind = el.dataset.tkind;
     const tid = el.dataset.tid;
     const live = getTheaterLiveLinks();
+    if (kind === 'flow_alert') {
+      const fa = deriveFlowCompromiseAlerts(state.data).find(x => x.id === tid);
+      if (fa) {
+        geoState.popupItem = fa;
+        trackEvent('map_select', `flow_alert:${fa.id}`);
+        renderGeoMapCommand();
+      }
+      return;
+    }
+    if (kind === 'event_sym') {
+      const evObj = parseEventSymbols(state.data).find(x => x.id === tid);
+      if (evObj) {
+        geoState.popupItem = evObj;
+        trackEvent('map_select', `event:${evObj.id}`);
+        renderGeoMapCommand();
+      }
+      return;
+    }
     if (kind === 'intelhq') {
       const hq = INTEL_HQ_NODES.find(x => x.id === tid);
       if (hq) {
