@@ -1,20 +1,20 @@
-import { initBriefLab } from './brief_lab.js?v=2.36';
+import { initBriefLab } from './brief_lab.js?v=2.37';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.36';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.36';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.36';
-import { applyLensToGeoMap } from './geomap.js?v=2.36';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.36';
-import { renderCatalysts } from './calendar.js?v=2.36';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.36';
+} from './utils.js?v=2.37';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.37';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.37';
+import { applyLensToGeoMap } from './geomap.js?v=2.37';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.37';
+import { renderCatalysts } from './calendar.js?v=2.37';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.37';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.36';
+} from './renderers.js?v=2.37';
 
 function switchTab(tabId, subTab) {
   // Backwards-compatible redirects for consolidated Threats & Cyber tab
@@ -206,7 +206,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.36', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.37', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -232,7 +232,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.36', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.37', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -273,7 +273,7 @@ async function init() {
       mainEl.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
         <div class="font-semibold">GTRAX Render Error (Recovered)</div>
         <p class="text-xs text-[#C7C7CF] font-mono">${String(err?.message || err)}</p>
-        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=2.36</code>.</p>
+        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=2.37</code>.</p>
       </div>`;
     }
   }

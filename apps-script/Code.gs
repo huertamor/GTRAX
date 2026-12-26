@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.36 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-040)
+ * GTRAX v2.37 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-040)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -10,9 +10,11 @@
  *       3. GITHUB_DISPATCH_TOKEN  = (optional) fine-grained GitHub PAT scoped to huertamor/GTRAX
  *                                   with Contents: Read and write (for instant menu-triggered sync)
  *       4. GITHUB_REPO            = (optional) defaults to "huertamor/GTRAX"
+ *       5. SEARCH_API_KEY         = (optional) Google Programmable Search API key for action=searchPublic
+ *       6. SEARCH_ENGINE_ID       = (optional) Google Programmable Search Engine ID (cx) for action=searchPublic
  * - Strictly READ-ONLY on the spreadsheet: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.36.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.37.0" (13-tab consolidated architecture).
  *
  * ONE-TIME SECRET ROTATION (SHARED_SECRET / GTRAX_PROXY_KEY):
  *   1. Generate a fresh 32+ char random secret (e.g. `openssl rand -hex 32`).
@@ -29,7 +31,8 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.36 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.37 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=searchPublic&q=<query> -> optional Programmable Search proxy (disabled by default)
  *
  * OPTIONAL INSTANT GITHUB PUBLISH MENU:
  * - Open the Sheet -> menu "GTRAX" -> "Publish Snapshot to GitHub (Instant)"
@@ -420,9 +423,9 @@ function buildSnapshotPayload_(ss) {
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
-      schemaVersion: '2.36.0',
-      modelVersion: 'v2.36',
-      versionBadge: '13T // v2.36 // COP',
+      schemaVersion: '2.37.0',
+      modelVersion: 'v2.37',
+      versionBadge: '13T // v2.37 // COP',
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
@@ -466,6 +469,10 @@ function doGet(e) {
       return jsonResponse(buildSnapshotPayload_(ss));
     }
 
+    if (action === 'searchpublic') {
+      return jsonResponse(searchPublicWeb_(cleanStr_(params.q || params.query)));
+    }
+
     const reqSheet = cleanStr_(params.sheet);
     if (reqSheet) {
       if (ALLOWED_TABS.indexOf(reqSheet) === -1) {
@@ -484,9 +491,9 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.36.0',
-      modelVersion: 'v2.36',
-      versionBadge: '13T // v2.36 // COP',
+      schemaVersion: '2.37.0',
+      modelVersion: 'v2.37',
+      versionBadge: '13T // v2.37 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });
@@ -557,4 +564,48 @@ function triggerGitHubSync() {
     // Non-UI invocation
   }
   return { ok: true, status: code, repo: repo };
+}
+
+// GTRAX v2.37 — Optional disabled-by-default server-side public search proxy
+// Requires Script Properties: SEARCH_API_KEY and SEARCH_ENGINE_ID
+// (Google Programmable Search JSON API). Zero hardcoded keys.
+function searchPublicWeb_(query) {
+  var q = cleanStr_(query);
+  if (!q) {
+    return { results: [], error: 'Missing query parameter (?q=...).' };
+  }
+  var props = PropertiesService.getScriptProperties();
+  var apiKey = cleanStr_(props.getProperty('SEARCH_API_KEY'));
+  var cx = cleanStr_(props.getProperty('SEARCH_ENGINE_ID'));
+  if (!apiKey || !cx) {
+    return {
+      results: [],
+      configured: false,
+      error: 'Search proxy disabled: set SEARCH_API_KEY and SEARCH_ENGINE_ID in Apps Script Project Settings -> Script Properties.'
+    };
+  }
+  try {
+    var url = 'https://www.googleapis.com/customsearch/v1?key=' +
+      encodeURIComponent(apiKey) +
+      '&cx=' + encodeURIComponent(cx) +
+      '&num=8&q=' + encodeURIComponent(q);
+    var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) {
+      return { results: [], error: 'Upstream search returned HTTP ' + code + '.' };
+    }
+    var payload = JSON.parse(resp.getContentText() || '{}');
+    var items = Array.isArray(payload.items) ? payload.items : [];
+    var results = items.map(function(item) {
+      return {
+        title: cleanStr_(item.title),
+        url: cleanStr_(item.link),
+        snippet: cleanStr_(item.snippet),
+        source: cleanStr_(item.displayLink || 'Programmable Search')
+      };
+    });
+    return { results: results, configured: true };
+  } catch (err) {
+    return { results: [], error: String((err && err.message) || err || 'Search proxy error') };
+  }
 }
