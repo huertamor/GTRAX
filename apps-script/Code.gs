@@ -360,3 +360,9 @@ function doGet(e) {
     return jsonResponse({ error: 'Read-only proxy error. Verify SHEET_ID and spreadsheet access.' });
   }
 }
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
