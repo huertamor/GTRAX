@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-26T20:02:50.317Z",
+    "snapshotTimestamp": "2026-12-26T20:13:09.944Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 14,
-      "monitorFeed": 38,
+      "catalysts": 16,
+      "monitorFeed": 39,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 40,
+      "archive": 41,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -63,7 +63,7 @@
       "cyberTotal": 74,
       "sources": 248,
       "osintHub": 396,
-      "cyberIncidents": 11,
+      "cyberIncidents": 12,
       "cyberFeeds": 4,
       "cyberAdvisories": 6,
       "powerPlayers": 241
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 40,
+    "archiveCount": 41,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 38,
+    "monitorFeedCount": 39,
     "schemaVersion": "2.38.0",
-    "updatedAt": "2026-12-26T20:02:50.317Z"
+    "updatedAt": "2026-12-26T20:13:09.944Z"
   },
   "corePrimes": [
     {
@@ -5924,6 +5924,30 @@
       "sourceUrl": "https://events.weforum.org/en/events/world-economic-forum-annual-meeting-2027/home",
       "status": "Confirmed",
       "reviewed": false
+    },
+    {
+      "dtg": "270600Z DEC 26",
+      "localPT": "Sat Dec 26, 10:00 PM – Sun Dec 27, 11:00 AM PST (7:00 AM–8:00 PM CET)",
+      "date": "2026-12-27",
+      "event": "Serbia Early Presidential Election (8,307 polling stations; 6.45M registered voters) — Follows President Vučić's resignation, Student List parliamentary win, SNS boycott, and deadly Barič munitions-plant blast (20+ killed). Direct watch item for European energetics/munitions supply chains (SC-M05 / SC-M06); companion to Weekday Monitor Feed R35.",
+      "affected": "European Energetics / Munitions (SC-M05, SC-M06, RHM.DE, BA.L, SAF.PA)",
+      "volatility": "High / Geopolitical & Supply Chain",
+      "sourceText": "Clash Report | OSCE/ODIHR",
+      "sourceUrl": "https://clashreport.com/world/articles/how-serbia-reached-sunday-s-vote-vu-i-s-exit-the-student-win-and-bari-t2zo1gzs6k",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "281400Z DEC 26",
+      "localPT": "Mon Dec 28, 6:00 AM PST (15:00 CET)",
+      "date": "2026-12-28",
+      "event": "OSCE/ODIHR, PACE & EP Joint Observer Briefing — Preliminary findings & conclusions on Serbia's Dec 27 early presidential election (Head of Mission Eoghan Murphy). Watch for legitimacy assessment & political-stability signals affecting Balkan defense/energetics supply chains (SC-M05 / SC-M06).",
+      "affected": "European Energetics / Munitions / EUR FX (SC-M05, SC-M06, RHM.DE, EURUSD)",
+      "volatility": "Medium-High / Geopolitical & Policy",
+      "sourceText": "OSCE/ODIHR | OSCE Press Release",
+      "sourceUrl": "https://odihr.osce.org/node/670356",
+      "status": "Confirmed",
+      "reviewed": false
     }
   ],
   "monitorFeed": [
@@ -6490,6 +6514,22 @@
       "takeaway": "[Conflict Tier: Coercion] [Evidence Grade: Documented (Dec 26 Pentagon VOA statement) / Corroborated Inference pending direct WSJ/WaPo verification (UNN Cuba drone/training report)] Illustrates diverging official U.S. framing vs. regional escalation reporting; watch for direct WSJ/WaPo corroboration and Guantánamo force-protection posture.",
       "reviewed": false,
       "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-26",
+      "dtg": "262010Z DEC 26",
+      "section": "Adjacent Markets & Macro",
+      "region": "Global / Europe (UK & Germany)",
+      "entity": "Springer Nature (SPG.DE) / Nature / SpringerLink / Snapp",
+      "signalType": "[Cyber] [Layer 2] Major Research-Infrastructure Outage",
+      "headline": "Springer Nature Cybersecurity Incident Keeps Nature, SpringerLink & Snapp Offline — Confirmed cybersecurity incident beginning Dec 24 (11:05 UTC) with no restoration ETA; Snapp submission/peer-review platform (1,000+ journals) and open-access/DOI links affected. Company says no current evidence of customer data impact; no attacker or ransomware demand named. Cross-referenced as INC-2026-12 in Threats & Cyber.",
+      "keyFigures": "Outage >43 hrs (since Dec 24 11:05 UTC); 1,000+ journals on Snapp; no restoration ETA",
+      "source": "Forbes (https://www.forbes.com/sites/victoriaforster/2026/12/26/large-research-publisher-offline-due-to-major-cyber-attack/) | CASRAI (https://casrai.org/news/springer-nature-cybersecurity-incident-nature-websites-offline-2026)",
+      "takeaway": "[Evidence Grade: Documented] Exposes single-point-of-failure resilience risk in scientific/defense-adjacent R&D publishing infrastructure; monitor for attribution, restoration timeline, and any broader academic/vendor contagion.",
+      "reviewed": false,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
     }
   ],
   "sources": [
@@ -25877,6 +25917,16 @@
       "after": "241 Power Players (39 Cyber/ISR), 24 Threat Vectors (+TH-24), 29 Black Hat (5 Spyware), 43 Supply Bottlenecks (+SC-M40–SC-M43), 396 Unified OSINT (644 Total Sources), 97 Markets & Budgets rows, 40 Archive revisions",
       "reason": "Execute full ARC-042 surveillance tech & dual-use ecosystem integration per approved GTRAX Surveillance Tech & Dual-Use Audit (strictly unclassified public sources; zero duplicates; ARC-029 alignment tags; HawkEye 360 NYSE: HAWK, NSO Group Oct 2025 U.S.-investor sale, Verint Nov 2025 Thoma Bravo close, Capella/IonQ, Maxar→Vantor/Lanteris, and FCC Covered List DA 26-768 refreshes).",
       "source": "https://docs.fcc.gov/public/attachments/DA-26-768A1.pdf | https://www.bis.gov/ | https://spacenexus.us/compare/spire-vs-hawkeye-360 | https://techcrunch.com/2025/10/10/spyware-maker-nso-group-confirms-acquisition-by-us-investors/"
+    },
+    {
+      "id": "ARC-043",
+      "dtg": "262010Z DEC 26",
+      "tab": "Threats & Cyber (INC-2026-12 R215, A202, G3/H3), Weekday Monitor Feed (R49, B5:J7), Catalysts & Forecasts (R50:R51, B3:D3, B30:B34), Start Here (G17, K17, N17)",
+      "type": "Assessment Update",
+      "before": "11 Section 5 Cyber Incidents (INC-2026-01–11; H3=146), 38 Weekday Monitor rows, 14 DTG Calendar events (D3=40), 40 Archive revisions (ARC-042 latest)",
+      "after": "12 Section 5 Cyber Incidents (+INC-2026-12 Springer Nature; H3=147), 39 Weekday Monitor rows (+R49 Springer Nature), 16 DTG Calendar events (+Serbia Dec 27 vote & Dec 28 OSCE/ODIHR briefing; D3=42), 41 Archive revisions; 13 tabs intact; 0 formula errors",
+      "reason": "Log verified Springer Nature cyber outage (active since Dec 24, 11:05 UTC) and Serbia early presidential election / OSCE-ODIHR observer briefing linked to European energetics supply chains (SC-M05/SC-M06)",
+      "source": "https://www.forbes.com/sites/victoriaforster/2026/12/26/large-research-publisher-offline-due-to-major-cyber-attack/ | https://casrai.org/news/springer-nature-cybersecurity-incident-nature-websites-offline-2026 | https://clashreport.com/world/articles/how-serbia-reached-sunday-s-vote-vu-i-s-exit-the-student-win-and-bari-t2zo1gzs6k | https://odihr.osce.org/node/670356 | https://odihr.osce.org/odihr/671169"
     }
   ],
   "academia": [
@@ -29974,6 +30024,19 @@
       "conflictTier": "Coercion",
       "evidenceGrade": "Documented",
       "url": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe",
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "id": "INC-2026-12",
+      "date": "Dec 24, 2026",
+      "title": "Springer Nature Cybersecurity Incident — Confirmed cybersecurity incident keeping Nature, SpringerLink, BMC, and the Snapp manuscript submission platform (1,000+ journals) offline since Dec 24, 2026 (11:05 UTC) with no restoration ETA. Company proactively suspended systems; no current evidence customer data impacted, no attacker named, and no ransomware demand disclosed.",
+      "sectors": "Scientific Research & Digital Publishing Infrastructure",
+      "actor": "Unattributed",
+      "conflictTier": "Coercion",
+      "evidenceGrade": "Documented",
+      "url": "https://www.forbes.com/sites/victoriaforster/2026/12/26/large-research-publisher-offline-due-to-major-cyber-attack/",
       "eventDomain": "Cyber / Financial",
       "flowType": "Capital / Cyber-Financial",
       "flowStatus": "Compromised"
