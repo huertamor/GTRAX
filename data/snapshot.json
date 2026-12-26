@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-26T04:16:26.090Z",
+    "snapshotTimestamp": "2026-12-26T06:13:14.522Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -118,7 +118,7 @@
     },
     "monitorFeedCount": 28,
     "schemaVersion": "2.31.0",
-    "updatedAt": "2026-12-26T04:16:26.090Z"
+    "updatedAt": "2026-12-26T06:13:14.522Z"
   },
   "corePrimes": [
     {
@@ -5987,6 +5987,19 @@
       "keyFigures": "C-130/C-17 cargo arrivals ~3x (3 mo); USS Hershel \"Woody\" Williams 12 km off Playa Covarrubias (Dec 24); ~12% economy contraction (2019–2025 est.)",
       "source": "CNN (https://www.cnn.com/2026/12/17/politics/cuba-military-planning-potential-us-operation) | The Guardian (https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump) | WaPo (https://www.washingtonpost.com/national-security/2026/12/25/trump-has-spent-two-years-weakening-cubas-government-now-what/) | Reuters/Japan Times (https://www.japantimes.co.jp/news/2026/12/26/world/us-warship-cuba-military-strike/) | Straits Times (https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba) | San Diego Red (https://www.sandiegored.com/en/news/russia-joins-china-in-urging-u-s-to-end-threats-against-cuba/)",
       "takeaway": "[Evidence Grade: Documented (deployments, vessel sighting, state statements) / Corroborated Inference (military-option deliberations)] Elevates Western Hemisphere coercive-blockade and naval-interdiction risk; tests U.S. SOUTHCOM bandwidth alongside Middle East/Indo-Pacific commitments and adds secondary-sanctions pressure on PRC defense-electronics suppliers.",
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-26",
+      "dtg": "260602Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Americas / Caribbean (South Florida / Cuba Corridor)",
+      "entity": "USAF / FAA / U.S. State Dept (Marco Rubio) / Cuba / Sherritt (S.TO) / AAL, UAL, CCL, RCL",
+      "signalType": "[Cross-Domain] Aviation Tanker Surge, FAA Reroutes & Diplomatic Backchannel",
+      "headline": "Florida/Cuba Aviation & Diplomatic Posture (distinct from R41) — Up to 19 USAF aerial-refueling tankers logged in public ADS-B data flying to or preparing to fly to Florida (Dec 25–26; DoD/USAF/SOUTHCOM have NOT confirmed mission or linked them to Cuba). FAA rerouted arrivals covering MIA, Homestead ARB, FLL, and Opa-locka through 9:00 PM ET Sat Dec 26 (0200Z Dec 27) citing unspecified \"special operations\" (moderate extension risk). Diplomatically, Trump confirmed Dec 25 that Secretary of State Marco Rubio held talks with Cuban representatives (no details disclosed) while repeating any military-action decision is \"in the coming weeks.\" Noise separation: social-media speculation around a single unidentified Boeing 737-484 Havana–Miami flight is graded Unverified Claim (charter carriers such as Eastern Air Express operate 737-484s in this corridor).",
+      "keyFigures": "Up to 19 USAF tankers (ADS-B); FAA reroute thru 0200Z Dec 27 (9:00 PM ET Sat Dec 26); MIA/Homestead ARB/FLL/Opa-locka affected",
+      "source": "Clash Report (https://clashreport.com/defense/articles/up-to-19-u-s-air-force-tankers-tracked-to-florida-as-cuba-tensions-rise-j3ykvvkt8uk) | Anadolu Agency (https://www.aa.com.tr/en/americas/citing-unspecified-special-operations-us-aviation-regulator-reroutes-south-florida-bound-flights-in-area-near-cuba/4171466) | IBTimes MX (https://mx.ibtimes.com/florida-military-movements-cuba-tensions-9112)",
+      "takeaway": "[Evidence Grade: Documented (ADS-B tanker tracks, FAA advisories, Trump confirmation of talks) / Unverified Claim (linking single 737-484 or confirming a Cuba strike mission)] Market channels: Caribbean maritime war-risk insurance & shipping, nickel/cobalt supply (Sherritt Moa pause), regional aviation/tourism disruptions, secondary-sanctions risk on foreign firms supplying Cuba, and broader crude risk (still dominated by Hormuz/Iran).",
       "reviewed": false
     }
   ],
