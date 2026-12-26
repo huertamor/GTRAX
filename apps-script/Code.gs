@@ -83,9 +83,41 @@ function firstUrl_(text) {
   return m ? m[0].replace(/[.,;]+$/, '') : '';
 }
 
+function findSheet_(ss, tabName) {
+  var exact = ss.getSheetByName(tabName);
+  if (exact) return exact;
+  var want = cleanStr_(tabName).toLowerCase();
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    var nm = cleanStr_(sheets[i].getName()).toLowerCase();
+    if (nm === want || nm.indexOf(want) === 0 || want.indexOf(nm) === 0) return sheets[i];
+  }
+  if (want.indexOf('country') !== -1 && want.indexOf('regional') !== -1) {
+    for (var j = 0; j < sheets.length; j++) {
+      var cn = cleanStr_(sheets[j].getName()).toLowerCase();
+      if (cn.indexOf('country') !== -1 && (cn.indexOf('regional') !== -1 || cn.indexOf('intel') !== -1 || cn.indexOf('profile') !== -1)) return sheets[j];
+    }
+  }
+  if (want.indexOf('archive') !== -1) {
+    for (var k = 0; k < sheets.length; k++) {
+      var an = cleanStr_(sheets[k].getName()).toLowerCase();
+      if (an.indexOf('archive') !== -1 && (an.indexOf('change') !== -1 || an.indexOf('history') !== -1 || an.indexOf('log') !== -1 || an.indexOf('intel') !== -1)) return sheets[k];
+    }
+  }
+  return null;
+}
+
 function readTabRows_(ss, tabName) {
-  const ws = ss.getSheetByName(tabName);
+  const ws = findSheet_(ss, tabName);
   return ws ? ws.getDataRange().getDisplayValues() : [];
+}
+
+function findIdCol_(r, regex, maxCol) {
+  var limit = Math.min(r.length, (maxCol || 2) + 1);
+  for (var i = 0; i < limit; i++) {
+    if (regex.test(cleanStr_(r[i]))) return i;
+  }
+  return -1;
 }
 
 function buildSnapshotPayload_(ss) {
@@ -148,48 +180,48 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 5: Country & Regional Intelligence (36 profiles incl. CP-36 Cuba)
+  // Tab 5: Country & Regional Intelligence (CP-01..CP-55+; resilient to Col A/B offset & >31-char tab names)
   const countryProfiles = [];
   readTabRows_(ss, 'Country & Regional Intelligence').forEach(function (r) {
-    const c0 = cleanStr_(r[0]);
-    if (!/^CP-\d+/i.test(c0)) return;
+    const off = findIdCol_(r, /^CP-\d+/i, 2);
+    if (off === -1) return;
     countryProfiles.push({
-      id: c0,
-      country: cleanStr_(r[1]),
-      theater: cleanStr_(r[2]),
-      stability: cleanStr_(r[3]),
-      dib: cleanStr_(r[4]),
-      capabilities: cleanStr_(r[5]),
-      alliances: cleanStr_(r[6]),
-      armsTrade: cleanStr_(r[7]),
-      supplyChain: cleanStr_(r[8]),
-      cyberSpace: cleanStr_(r[9]),
-      energy: cleanStr_(r[10]),
-      sanctions: cleanStr_(r[11]),
-      flashpoints: cleanStr_(r[12]),
-      priorities: cleanStr_(r[13]),
-      confidence: cleanStr_(r[14]),
-      intelAgencies: cleanStr_(r[15]),
-      intelLeadership: cleanStr_(r[16]),
-      intelHq: cleanStr_(r[17]),
-      intelOversight: cleanStr_(r[18])
+      id: cleanStr_(r[off]),
+      country: cleanStr_(r[off + 1]),
+      theater: cleanStr_(r[off + 2]),
+      stability: cleanStr_(r[off + 3]),
+      dib: cleanStr_(r[off + 4]),
+      capabilities: cleanStr_(r[off + 5]),
+      alliances: cleanStr_(r[off + 6]),
+      armsTrade: cleanStr_(r[off + 7]),
+      supplyChain: cleanStr_(r[off + 8]),
+      cyberSpace: cleanStr_(r[off + 9]),
+      energy: cleanStr_(r[off + 10]),
+      sanctions: cleanStr_(r[off + 11]),
+      flashpoints: cleanStr_(r[off + 12]),
+      priorities: cleanStr_(r[off + 13]),
+      confidence: cleanStr_(r[off + 14]),
+      intelAgencies: cleanStr_(r[off + 15]),
+      intelLeadership: cleanStr_(r[off + 16]),
+      intelHq: cleanStr_(r[off + 17]),
+      intelOversight: cleanStr_(r[off + 18])
     });
   });
 
-  // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-032+)
+  // Tab 6: Intelligence Archive & Change History (ARC-001..ARC-039+; resilient to Col A/B offset & >31-char tab names)
   const archive = [];
   readTabRows_(ss, 'Intelligence Archive & Change H').forEach(function (r) {
-    const c0 = cleanStr_(r[0]);
-    if (!/^ARC-\d+/i.test(c0)) return;
+    const off = findIdCol_(r, /^ARC-\d+/i, 2);
+    if (off === -1) return;
     archive.push({
-      id: c0,
-      dtg: cleanStr_(r[1]),
-      tab: cleanStr_(r[2]),
-      type: cleanStr_(r[3]),
-      before: redactPrivateIds_(cleanStr_(r[4])),
-      after: redactPrivateIds_(cleanStr_(r[5])),
-      reason: redactPrivateIds_(cleanStr_(r[6])),
-      source: redactPrivateIds_(cleanStr_(r[7]))
+      id: cleanStr_(r[off]),
+      dtg: cleanStr_(r[off + 1]),
+      tab: cleanStr_(r[off + 2]),
+      type: cleanStr_(r[off + 3]),
+      before: redactPrivateIds_(cleanStr_(r[off + 4])),
+      after: redactPrivateIds_(cleanStr_(r[off + 5])),
+      reason: redactPrivateIds_(cleanStr_(r[off + 6])),
+      source: redactPrivateIds_(cleanStr_(r[off + 7]))
     });
   });
 
@@ -298,32 +330,33 @@ function buildSnapshotPayload_(ss) {
     }
   });
 
-  // Tab 13: Sources & OSINT Hub (486 total: 248 Global Sources + 238 Unified OSINT incl. OS-62)
+  // Tab 13: Sources & OSINT Hub (Global Sources + Unified OSINT incl. OS-*, BP-*, TG-*)
   const sources = [];
   const unifiedHub = [];
   readTabRows_(ss, 'Sources & OSINT Hub').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
     const c1 = cleanStr_(r[1]);
-    // Unified OSINT entries (OS-*, BP-*, etc.) may sit in col A or col B
-    if (/^(OS|BP)-\d+/i.test(c1)) {
+    // Unified OSINT entries (OS-*, BP-*, TG-*) may sit in col A or col B
+    const hubOff = findIdCol_(r, /^(OS|BP|TG)-\d+/i, 1);
+    if (hubOff !== -1) {
       unifiedHub.push({
-        id: c1,
-        name: cleanStr_(r[2]),
-        sourceGroup: cleanStr_(r[3]),
-        domain: cleanStr_(r[4]),
-        coveredDomains: cleanStr_(r[5]),
-        sphere: cleanStr_(r[6]),
-        channelType: cleanStr_(r[7]),
-        platform: cleanStr_(r[8]),
-        discipline: cleanStr_(r[9]),
-        region: cleanStr_(r[10]),
-        accessTier: cleanStr_(r[11]),
-        verification: cleanStr_(r[12]),
-        biasTier: cleanStr_(r[13]),
-        url: firstUrl_(r[14]) || cleanStr_(r[14]),
-        notes: cleanStr_(r[15]),
-        reliability: cleanStr_(r[16]),
-        credibility: cleanStr_(r[17])
+        id: cleanStr_(r[hubOff]),
+        name: cleanStr_(r[hubOff + 1]),
+        sourceGroup: cleanStr_(r[hubOff + 2]),
+        domain: cleanStr_(r[hubOff + 3]),
+        coveredDomains: cleanStr_(r[hubOff + 4]),
+        sphere: cleanStr_(r[hubOff + 5]),
+        channelType: cleanStr_(r[hubOff + 6]),
+        platform: cleanStr_(r[hubOff + 7]),
+        discipline: cleanStr_(r[hubOff + 8]),
+        region: cleanStr_(r[hubOff + 9]),
+        accessTier: cleanStr_(r[hubOff + 10]),
+        verification: cleanStr_(r[hubOff + 11]),
+        biasTier: cleanStr_(r[hubOff + 12]),
+        url: firstUrl_(r[hubOff + 13]) || cleanStr_(r[hubOff + 13]),
+        notes: cleanStr_(r[hubOff + 14]),
+        reliability: cleanStr_(r[hubOff + 15]),
+        credibility: cleanStr_(r[hubOff + 16])
       });
       return;
     }
@@ -438,7 +471,7 @@ function doGet(e) {
       if (ALLOWED_TABS.indexOf(reqSheet) === -1) {
         return jsonResponse({ error: 'Not allowlisted' });
       }
-      const ws = ss.getSheetByName(reqSheet);
+      const ws = findSheet_(ss, reqSheet);
       return ws
         ? jsonResponse({ sheet: reqSheet, values: ws.getDataRange().getDisplayValues() })
         : jsonResponse({ error: 'Not found' });
@@ -446,7 +479,7 @@ function doGet(e) {
 
     const sheets = {};
     ALLOWED_TABS.forEach(function (tabName) {
-      const ws = ss.getSheetByName(tabName);
+      const ws = findSheet_(ss, tabName);
       if (ws) sheets[tabName] = ws.getDataRange().getDisplayValues();
     });
     return jsonResponse({
