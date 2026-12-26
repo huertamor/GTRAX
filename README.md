@@ -2,8 +2,8 @@
 
 - **Live App:** [https://huertamor.github.io/GTRAX/](https://huertamor.github.io/GTRAX/)
 - **Release:** `v2.38` (`13T // v2.38 // COP`)
-- **Backing Model:** 13-tab unclassified OSINT workbook (`DTG 261844Z DEC 26`)
-- **Archive:** `ARC-001`–`ARC-040`
+- **Backing Model:** 13-tab unclassified OSINT workbook (`DTG 261955Z DEC 26`)
+- **Archive:** `ARC-001`–`ARC-042`
 - **Status:** Active
 
 ## Why I Built GTRAX

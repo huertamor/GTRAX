@@ -1,4 +1,4 @@
-import { initBriefLab } from './brief_lab.js?v=2.38';
+import { initBriefLab } from './brief_lab.js?v=2.38b';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,

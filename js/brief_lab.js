@@ -1,9 +1,11 @@
-// GTRAX v2.38 — Decision-Maker Brief Lab (Option C Upgraded Prototype)
+// GTRAX v2.38 — Decision-Maker Brief Lab (Option C Auto-Populated Matrix)
 // Strictly public figures & official entities only. Ephemeral in-memory session:
 // Zero persistent browser storage, zero cookies, zero network writes.
 //
 // Custom passcode hash: replace GATE_SHA256_HEX with the output of:
 //   echo -n "YOUR_CODE" | shasum -a 256
+import { state } from './utils.js?v=2.38';
+
 const GATE_SHA256_HEX = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
 
 const BLANK_BRIEF_SCHEMA = {
@@ -11,7 +13,7 @@ const BLANK_BRIEF_SCHEMA = {
   name: 'Full Public Name',
   titleRole: 'Official Title / Role',
   jurisdiction: 'Country / Institution',
-  asOfDtg: '261844Z DEC 26',
+  asOfDtg: '261950Z DEC 26',
   careerPublicRoles: [
     'Current role (YYYY–Present)',
     'Prior senior public role (YYYY–YYYY)',
@@ -53,7 +55,7 @@ let labState = {
   lookupQuery: '',
   lookupLoading: false,
   lookupError: '',
-  lookupResults: null, // { wiki, wikidata, structured, gdelt, themes, proxyResults, proxyError, query }
+  lookupResults: null, // { wiki, wikidata, structured, gdelt, gdeltNote, themes, proxyResults, proxyError, gtraxMatches, matrixRows, query }
   proxyUrl: '',
   proxyToken: '',
   briefRawText: '',
@@ -129,7 +131,7 @@ export function getRegistryLinks(query) {
   return [
     {
       label: 'OFAC SDN Search',
-      url: `https://sanctionssearch.ofac.treas.gov/`,
+      url: 'https://sanctionssearch.ofac.treas.gov/',
       note: q ? `Search: "${decodeURIComponent(q)}"` : 'U.S. Treasury sanctions list',
     },
     {
@@ -164,6 +166,29 @@ function parseWdDate(dv) {
   return mo ? `${yr}-${mo}` : yr;
 }
 
+function extractFirstUrl(text) {
+  const m = String(text || '').match(/https?:\/\/[^\s)>,|]+/);
+  return m ? m[0].replace(/[.,;]+$/, '') : '';
+}
+
+function extractEvidenceGrade(text, defaultGrade = 'Reported') {
+  const s = String(text || '');
+  const m = s.match(/Evidence Grade:\s*([^\]|;]+)/i);
+  if (m) return m[1].trim().slice(0, 42);
+  if (/documented/i.test(s)) return 'Documented';
+  if (/corroborated/i.test(s)) return 'Corroborated Inference';
+  return defaultGrade;
+}
+
+function isOfficialUrl(url) {
+  return /\.(gov|mil|eu|int|un\.org)(\/|$)/i.test(String(url || ''));
+}
+
+function formatGdeltDate(seendate) {
+  const m = String(seendate || '').match(/^(\d{4})(\d{2})(\d{2})/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : String(seendate || 'Recent').slice(0, 12);
+}
+
 function extractThemes(articles, query) {
   const qWords = new Set(String(query || '').toLowerCase().split(/\W+/).filter(w => w.length >= 3));
   const counts = new Map();
@@ -184,6 +209,267 @@ function extractThemes(articles, query) {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 10)
     .map(([term, count]) => ({ term, count }));
+}
+
+function buildQueryTokens(query) {
+  const full = String(query || '').trim().toLowerCase();
+  const rawTokens = full.split(/\s+/).filter(t => t.replace(/\./g, '').length >= 2);
+  const last = rawTokens.length >= 2 ? rawTokens[rawTokens.length - 1] : '';
+  return { full, rawTokens, last };
+}
+
+function matchesPerson(haystack, tok) {
+  const h = String(haystack || '').toLowerCase();
+  if (!tok.full || !h) return false;
+  if (h.includes(tok.full)) return true;
+  // Require last name (>=4 chars) + first-name token if multi-word
+  if (tok.rawTokens.length >= 2 && tok.last.length >= 4) {
+    const first = tok.rawTokens[0].replace(/\./g, '');
+    if (h.includes(tok.last) && (first.length >= 2 ? h.includes(first) : true)) return true;
+  }
+  return false;
+}
+
+export function matchGtraxSnapshot(query, dataObj) {
+  const d = dataObj || state?.data || null;
+  if (!d) return { principals: [], monitor: [], actors: [], profiles: [] };
+  const tok = buildQueryTokens(query);
+
+  const principals = (d.adminPrincipals || []).filter(p => {
+    const hay = `${p.principal || ''} ${p.observation || ''} ${p.trajectory || ''}`;
+    if (matchesPerson(hay, tok)) return true;
+    // Also allow matching just surname for named Cabinet/WH principals (>=5 chars)
+    if (tok.last.length >= 5 && String(p.principal || '').toLowerCase().includes(tok.last)) return true;
+    return false;
+  });
+
+  const monitor = (d.monitorFeed || []).filter(m => {
+    const hay = `${m.entity || ''} ${m.headline || ''} ${m.takeaway || ''}`;
+    return matchesPerson(hay, tok);
+  }).slice(0, 6);
+
+  const actors = (d.powerPlayers || []).filter(a => {
+    const hay = `${a.company || ''} ${a.ticker || ''} ${a.name || ''} ${a.entity || ''} ${a.ceo || ''} ${a.alertNotes || ''} ${a.notes || ''} ${a.role || ''}`;
+    return matchesPerson(hay, tok);
+  }).slice(0, 4);
+
+  const profiles = (d.countryProfiles || []).filter(cp => {
+    const hay = `${cp.intelLeadership || ''} ${cp.leaders || ''} ${cp.country || ''} ${cp.intelAgencies || ''} ${cp.priorities || ''} ${cp.summary || ''} ${cp.notes || ''}`;
+    return matchesPerson(hay, tok);
+  }).slice(0, 3);
+
+  return { principals, monitor, actors, profiles };
+}
+
+export function synthesizeDecisionMatrix({ wiki, structured, gdelt, proxyResults, gtraxMatches, brief }) {
+  const rows = [];
+
+  // 1. GTRAX snapshot.json — Administration Principals (highest-signal, instant!)
+  (gtraxMatches?.principals || []).forEach(p => {
+    rows.push({
+      period: String(p.dateCategory || 'Dec 2026').slice(0, 40),
+      signal: `GTRAX PDB // ${p.principal || 'Principal'}`,
+      record: String(p.observation || '').slice(0, 300),
+      note: String(p.trajectory || p.watchNote || 'Tracked principal signal').slice(0, 180),
+      grade: extractEvidenceGrade(`${p.evidenceGrade || ''} ${p.observation || ''}`, 'Documented'),
+      url: extractFirstUrl(p.sources || p.source || p.observation),
+      linkLabel: 'Primary ref',
+    });
+  });
+
+  // 2. GTRAX snapshot.json — Weekday Monitor Feed mentions
+  (gtraxMatches?.monitor || []).forEach(m => {
+    const srcUrl = extractFirstUrl(m.source || m.takeaway);
+    rows.push({
+      period: m.dtg || m.date || 'Dec 2026',
+      signal: `GTRAX Monitor // ${m.signalType || 'Alert'}`.slice(0, 48),
+      record: String(m.headline || '').slice(0, 260),
+      note: String(m.takeaway || m.keyFigures || '').replace(/^\[[^\]]+\]\s*/g, '').slice(0, 160),
+      grade: extractEvidenceGrade(`${m.takeaway || ''} ${m.signalType || ''}`, 'Corroborated Inference'),
+      url: srcUrl,
+      linkLabel: 'Source',
+    });
+  });
+
+  // 3. GTRAX snapshot.json — Power Players / Country Leadership cross-matches
+  (gtraxMatches?.actors || []).forEach(a => {
+    rows.push({
+      period: 'Tracked',
+      signal: 'GTRAX Actor Registry',
+      record: `${a.company || a.name || a.entity || 'Actor'}${a.ticker ? ` (${a.ticker})` : ''} — ${a.role || a.tier || a.category || a.domain || 'Defense/Policy entity'}`,
+      note: String(a.alignment || a.alertNotes || a.notes || 'Cross-matched in GTRAX Power Players').slice(0, 140),
+      grade: 'Documented',
+      url: safeUrl(a.url || a.irUrl || a.newsUrl || a.source),
+      linkLabel: 'Profile',
+    });
+  });
+  (gtraxMatches?.profiles || []).forEach(cp => {
+    rows.push({
+      period: 'Active CP',
+      signal: `GTRAX ${cp.id || 'Country Profile'}`,
+      record: `${cp.country || ''} — Named Leadership: ${cp.intelLeadership || cp.leaders || 'Listed in profile'}`.slice(0, 220),
+      note: String(cp.summary || cp.priorities || cp.posture || cp.intelAgencies || '').slice(0, 140),
+      grade: 'Documented',
+      url: '',
+      linkLabel: '',
+    });
+  });
+
+  // 4. Optional Ephemeral JSON Brief shifts (supplement / override, never required)
+  if (Array.isArray(brief?.rhetoricVsActionShifts)) {
+    brief.rhetoricVsActionShifts.forEach(s => {
+      rows.push({
+        period: brief.asOfDtg || 'Brief JSON',
+        signal: `Brief // ${s.topic || 'Shift'}`,
+        record: `Rhetoric: ${s.rhetoric || '—'} | Action: ${s.observableAction || '—'}`.slice(0, 280),
+        note: 'Loaded from ephemeral JSON brief',
+        grade: s.evidenceGrade || 'Unverified',
+        url: '',
+        linkLabel: '',
+      });
+    });
+  }
+
+  // 5. Wikidata Structured Claims (P39 positions, P108 employers, P102 party, P166 awards)
+  if (structured) {
+    (structured.positions || []).slice(0, 6).forEach(p => {
+      const period = p.start || p.end ? `${p.start || '?'}–${p.end || 'Present'}` : 'Dates unstated';
+      rows.push({
+        period,
+        signal: 'Wikidata P39 (Office)',
+        record: `Held public office: ${p.label}`,
+        note: 'Observable institutional role (no motive inferred)',
+        grade: 'Documented',
+        url: `https://www.wikidata.org/wiki/${structured.id}`,
+        linkLabel: structured.id,
+      });
+    });
+    if (structured.employers?.length) {
+      rows.push({
+        period: 'Prior / Listed',
+        signal: 'Wikidata P108 (Employer)',
+        record: structured.employers.slice(0, 6).join(', '),
+        note: 'Documented organizational tie / career transition context',
+        grade: 'Documented',
+        url: `https://www.wikidata.org/wiki/${structured.id}`,
+        linkLabel: structured.id,
+      });
+    }
+    if (structured.parties?.length) {
+      rows.push({
+        period: 'Affiliation',
+        signal: 'Wikidata P102 (Party)',
+        record: structured.parties.join(', '),
+        note: 'Formal political party affiliation',
+        grade: 'Documented',
+        url: `https://www.wikidata.org/wiki/${structured.id}`,
+        linkLabel: structured.id,
+      });
+    }
+    if (structured.awards?.length) {
+      rows.push({
+        period: 'Recognition',
+        signal: 'Wikidata P166 (Awards)',
+        record: structured.awards.slice(0, 5).join(', '),
+        note: 'Publicly recorded honors/recognition',
+        grade: 'Documented',
+        url: `https://www.wikidata.org/wiki/${structured.id}`,
+        linkLabel: structured.id,
+      });
+    }
+  }
+
+  // 6. Wikipedia REST Extract — up to 2 dated/milestone factual sentences
+  if (wiki?.extract) {
+    const wikiUrl = safeUrl(wiki?.content_urls?.desktop?.page);
+    const sentences = String(wiki.extract).split(/(?<=[.!?])\s+/).filter(Boolean);
+    const dated = sentences.filter(s => /\b(19|20)\d{2}\b/.test(s)).slice(0, 2);
+    const picked = dated.length ? dated : sentences.slice(0, 1);
+    picked.forEach(sent => {
+      const yr = (sent.match(/\b(19|20)\d{2}\b/) || [])[0] || 'Summary';
+      rows.push({
+        period: yr,
+        signal: 'Wikipedia Summary',
+        record: sent.slice(0, 260),
+        note: 'Public biographical record',
+        grade: 'Documented',
+        url: wikiUrl,
+        linkLabel: 'Wikipedia',
+      });
+    });
+  }
+
+  // 7. Optional Search Proxy results (action=searchPublic)
+  (proxyResults || []).slice(0, 5).forEach(r => {
+    const u = safeUrl(r.url);
+    rows.push({
+      period: 'Web Proxy',
+      signal: String(r.source || 'Search Proxy').slice(0, 36),
+      record: `${r.title || 'Result'}${r.snippet ? ' — ' + r.snippet : ''}`.slice(0, 260),
+      note: isOfficialUrl(u) ? 'Official/primary domain hit' : 'Open-web search result',
+      grade: isOfficialUrl(u) ? 'Documented' : 'Reported',
+      url: u,
+      linkLabel: 'Open',
+    });
+  });
+
+  // 8. GDELT DOC 2.0 articles
+  (gdelt || []).slice(0, 6).forEach(a => {
+    const u = safeUrl(a.url);
+    rows.push({
+      period: formatGdeltDate(a.seendate),
+      signal: `GDELT // ${a.domain || 'News'}`.slice(0, 40),
+      record: String(a.title || u || 'News item').slice(0, 240),
+      note: isOfficialUrl(u) ? 'Official statement / record' : 'Recent public media signal',
+      grade: isOfficialUrl(u) ? 'Documented' : 'Corroborated Inference',
+      url: u,
+      linkLabel: 'Article',
+    });
+  });
+
+  return rows;
+}
+
+async function fetchGdeltWithFallback(query) {
+  const cleanQ = String(query || '').replace(/"/g, '').trim();
+  const relaxedQ = cleanQ.replace(/\b[A-Za-z]\.\s*/g, '').replace(/\s+/g, ' ').trim();
+  const candidates = [];
+
+  const makeUrl = (term, timespan) => {
+    const qExpr = term.includes(' ') ? `"${term}"` : term;
+    return `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(qExpr)}%20sourcelang:eng&mode=artlist&maxrecords=12&timespan=${timespan}&format=json`;
+  };
+
+  candidates.push({ url: makeUrl(cleanQ, '3m'), note: `"${cleanQ}" (3m)` });
+  candidates.push({ url: makeUrl(cleanQ, '6m'), note: `"${cleanQ}" (6m fallback)` });
+  if (relaxedQ && relaxedQ !== cleanQ) {
+    candidates.push({ url: makeUrl(relaxedQ, '6m'), note: `"${relaxedQ}" (relaxed 6m)` });
+  }
+
+  let lastNote = '';
+  for (const c of candidates) {
+    try {
+      const resp = await fetch(c.url, { headers: { Accept: 'application/json' } });
+      const text = await resp.text();
+      if (!resp.ok) {
+        lastNote = `GDELT HTTP ${resp.status}`;
+        continue;
+      }
+      if (!text || !text.trim().startsWith('{')) {
+        lastNote = 'GDELT rate-limited or returned non-JSON response';
+        continue;
+      }
+      const parsed = JSON.parse(text);
+      const articles = Array.isArray(parsed.articles) ? parsed.articles : [];
+      if (articles.length > 0) {
+        return { articles, note: `${articles.length} articles via ${c.note}` };
+      }
+      lastNote = `0 articles for ${c.note}`;
+    } catch (_) {
+      lastNote = 'GDELT request blocked (CORS/network timeout)';
+    }
+  }
+  return { articles: [], note: lastNote || '0 articles returned.' };
 }
 
 async function fetchWikidataStructured(entityId) {
@@ -221,7 +507,7 @@ async function fetchWikidataStructured(entityId) {
         });
       }
     } catch (_) {
-      // Graceful partial label resolution
+      // Partial label resolution
     }
   }
 
@@ -284,6 +570,10 @@ function renderInlineAnalysisPanel(res, brief) {
   const st = res?.structured || null;
   const gdelt = Array.isArray(res?.gdelt) ? res.gdelt : [];
   const themes = Array.isArray(res?.themes) ? res.themes : [];
+  const gtraxMatches = res?.gtraxMatches || { principals: [], monitor: [], actors: [], profiles: [] };
+  const matrixRows = Array.isArray(res?.matrixRows) && res.matrixRows.length
+    ? res.matrixRows
+    : (res ? synthesizeDecisionMatrix({ wiki: res.wiki, structured: st, gdelt, proxyResults: res.proxyResults, gtraxMatches, brief }) : []);
 
   // 1. Biographical & Geographic Context
   const bioParts = [];
@@ -316,34 +606,55 @@ function renderInlineAnalysisPanel(res, brief) {
     ? themes.map(t => `<span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#C8C8D2]">${esc(t.term)} (${t.count})</span>`).join(' ')
     : '<span class="text-[11px] font-mono text-[#5E5E68]">No headline terms extracted yet.</span>';
 
-  // 4. Observable Decision-Pattern & Rhetoric-vs.-Action Matrix
-  const shifts = Array.isArray(brief?.rhetoricVsActionShifts) ? brief.rhetoricVsActionShifts : [];
-  const matrixHtml = shifts.length
-    ? `<div class="space-y-1.5">${shifts.map(s => `
-        <div class="border border-[#1E1E24] bg-[#08080A] p-2 space-y-0.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-mono font-semibold text-[#E8E8EC]">${esc(s.topic || 'Issue')}</span>
-            <span class="px-1.5 py-0.5 border text-[9px] font-mono uppercase ${evidenceBadgeClass(s.evidenceGrade)}">${esc(s.evidenceGrade || 'Unverified')}</span>
-          </div>
-          <div class="text-[11px] text-[#9E9EA8]"><strong class="text-[#C8C8D2]">Rhetoric:</strong> ${esc(s.rhetoric || '—')}</div>
-          <div class="text-[11px] text-[#9E9EA8]"><strong class="text-[#C8C8D2]">Observable Action:</strong> ${esc(s.observableAction || '—')}</div>
-        </div>`).join('')}</div>`
-    : `<div class="text-[11px] font-mono text-[#5E5E68]">Load or paste a structured JSON brief in the <strong class="text-[#8E8E98]">Ephemeral Brief Viewer</strong> tab to populate observable rhetoric-vs.-action comparisons.</div>`;
+  // 4. AUTO-POPULATED Observable Decision-Pattern & Rhetoric-vs.-Action Matrix
+  const matrixHtml = matrixRows.length
+    ? `<div class="overflow-x-auto border border-[#1E1E24] bg-[#08080A]">
+        <table id="bl-matrix-table" class="w-full text-left border-collapse text-[10px] font-mono">
+          <thead class="bg-[#0D0D10] border-b border-[#1E1E24] text-[#8E8E98] uppercase">
+            <tr>
+              <th class="px-2 py-1.5 whitespace-nowrap">Period</th>
+              <th class="px-2 py-1.5 whitespace-nowrap">Signal / Source</th>
+              <th class="px-2 py-1.5 min-w-[220px]">Observable Public Record</th>
+              <th class="px-2 py-1.5 min-w-[140px]">Alignment / Note</th>
+              <th class="px-2 py-1.5 whitespace-nowrap">Evidence Grade</th>
+              <th class="px-2 py-1.5 whitespace-nowrap">Link</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#14141A]">
+            ${matrixRows.map(r => `
+              <tr class="align-top hover:bg-[#0E0E14]">
+                <td class="px-2 py-1.5 text-[#8E8E98] whitespace-nowrap">${esc(r.period)}</td>
+                <td class="px-2 py-1.5 text-[#93C5FD] whitespace-nowrap">${esc(r.signal)}</td>
+                <td class="px-2 py-1.5 text-[#E8E8EC] leading-snug">${esc(r.record)}</td>
+                <td class="px-2 py-1.5 text-[#9E9EA8] leading-snug">${esc(r.note)}</td>
+                <td class="px-2 py-1.5 whitespace-nowrap"><span class="px-1.5 py-0.5 border text-[9px] uppercase ${evidenceBadgeClass(r.grade)}">${esc(r.grade)}</span></td>
+                <td class="px-2 py-1.5 whitespace-nowrap">${safeUrl(r.url) ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer" class="text-[#93C5FD] hover:underline">${esc(r.linkLabel || 'Ref')} &nearr;</a>` : '<span class="text-[#5E5E68]">&mdash;</span>'}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`
+    : `<div class="border border-[#1E1E24] bg-[#08080A] px-2.5 py-2 text-[11px] font-mono text-[#8E8E98]">Run a Public Lookup above to automatically synthesize GTRAX snapshot records, Wikipedia/Wikidata institutional milestones, GDELT news signals, and optional Search Proxy hits into this matrix. (Optional JSON briefs in the second tab can supplement it.)</div>`;
 
-  // 5. Evidence Gaps & Verification Needs (auto-computed)
+  // 5. Accurate Evidence Gaps & Verification Needs
   const gaps = [];
-  if (res && !res.wiki) gaps.push('No Wikipedia REST summary matched — verify spelling or use official registry cross-checks.');
-  if (res && !st) gaps.push('No structured Wikidata entity claims loaded — biographical/CV dates require primary verification.');
-  if (st?.positions?.some(p => !p.start)) gaps.push('One or more Wikidata P39 offices are missing start dates (P580).');
-  if (res && gdelt.length === 0) gaps.push('GDELT DOC 2.0 returned 0 articles (check query syntax, CORS, or rate limits).');
-  if (res && gdelt.length > 0 && domains.size <= 1) gaps.push('Single-outlet media coverage only — cross-check with independent sources.');
-  if (!shifts.length) gaps.push('No structured decision-pattern matrix loaded yet (no claims assessed).');
+  if (res) {
+    const gtraxCount = (gtraxMatches.principals?.length || 0) + (gtraxMatches.monitor?.length || 0) + (gtraxMatches.actors?.length || 0) + (gtraxMatches.profiles?.length || 0);
+    if (gtraxCount > 0) gaps.push(`GTRAX snapshot cross-matched ${gtraxCount} tracked record(s) directly into Section 4.`);
+    if (!res.wiki) gaps.push('No Wikipedia REST summary matched — verify spelling or use official registry links.');
+    if (!st) gaps.push('No structured Wikidata entity claims loaded — biographical/CV dates require primary verification.');
+    else if (st.positions?.some(p => !p.start)) gaps.push('One or more Wikidata P39 offices are missing start dates (P580).');
+    if (gdelt.length === 0) gaps.push(`GDELT returned 0 articles${res.gdeltNote ? ` (${res.gdeltNote})` : ''} — try a shorter name or enable the optional Search Proxy.`);
+    else if (domains.size <= 1) gaps.push('Single-outlet GDELT media coverage only — cross-check with independent sources.');
+    if (matrixRows.length === 0) gaps.push('No public-record matrix rows synthesized for this query.');
+  } else {
+    gaps.push('Awaiting lookup query — no gaps assessed yet.');
+  }
 
   return `
     <div id="bl-analysis-panel" class="border border-[#2A2A32] bg-[#0B0B0F] p-3.5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-2">
         <span class="text-[10px] font-mono uppercase tracking-wider text-[#5D7F9E] font-semibold">Inline Objective Analysis Panel // Public Evidence Only</span>
-        <span class="text-[9px] font-mono text-[#5E5E68]">Descriptive &amp; chronological &middot; No diagnostic labels</span>
+        <span class="text-[9px] font-mono text-[#5E5E68]">Auto-populated from GTRAX + Public APIs &middot; No diagnostic labels</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
@@ -354,7 +665,7 @@ function renderInlineAnalysisPanel(res, brief) {
 
         <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1.5">
           <div class="text-[9px] font-mono uppercase tracking-wider text-[#8E8E98]">3. Recent Media Trajectory &amp; Co-Mentioned Themes</div>
-          <div class="text-[10px] font-mono text-[#9E9EA8]">${gdelt.length} recent article(s) across ${domains.size} outlet domain(s)</div>
+          <div class="text-[10px] font-mono text-[#9E9EA8]">${gdelt.length} recent article(s) across ${domains.size} outlet domain(s)${res?.gdeltNote ? ` &middot; ${esc(res.gdeltNote)}` : ''}</div>
           <div class="flex flex-wrap gap-1">${themePills}</div>
         </div>
       </div>
@@ -365,8 +676,11 @@ function renderInlineAnalysisPanel(res, brief) {
         ${ties.length ? `<div class="pt-1.5 border-t border-[#14141A] space-y-0.5 text-[11px] text-[#9E9EA8]">${ties.map(t => `<div>${esc(t)}</div>`).join('')}</div>` : ''}
       </div>
 
-      <div class="space-y-1">
-        <div class="text-[9px] font-mono uppercase tracking-wider text-[#8E8E98]">4. Observable Decision-Pattern &amp; Rhetoric-vs.-Action Matrix</div>
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#8E8E98]">4. Observable Decision-Pattern &amp; Rhetoric-vs.-Action Matrix (${matrixRows.length} rows)</div>
+          <span class="text-[9px] font-mono text-[#5E5E68]">Auto-synthesized &middot; Optional JSON supplements</span>
+        </div>
         ${matrixHtml}
       </div>
 
@@ -385,7 +699,7 @@ function renderLookupTab() {
   let resultsHtml = '';
 
   if (labState.lookupLoading) {
-    resultsHtml = `<div class="border border-[#1E1E24] bg-[#08080A] p-3 text-[11px] font-mono text-[#8E8E98]">Querying public APIs (Wikipedia, Wikidata claims + labels, GDELT DOC 2.0)&hellip;</div>`;
+    resultsHtml = `<div class="border border-[#1E1E24] bg-[#08080A] p-3 text-[11px] font-mono text-[#8E8E98]">Cross-matching GTRAX snapshot &amp; querying public APIs (Wikipedia, Wikidata, GDELT DOC 2.0)&hellip;</div>`;
   } else if (res) {
     const wikiCard = res.wiki
       ? `<div class="border border-[#1E1E24] bg-[#08080A] p-3 space-y-2">
@@ -434,11 +748,11 @@ function renderLookupTab() {
                 ${safeUrl(a.url)
                   ? `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer" class="text-[#E8E8EC] hover:text-[#93C5FD] hover:underline">${esc(a.title || a.url)}</a>`
                   : `<span class="text-[#E8E8EC]">${esc(a.title || 'Untitled article')}</span>`}
-                <div class="text-[9px] font-mono text-[#5E5E68]">${esc(a.domain || 'News')}${a.seendate ? ` &middot; ${esc(a.seendate)}` : ''}</div>
+                <div class="text-[9px] font-mono text-[#5E5E68]">${esc(a.domain || 'News')}${a.seendate ? ` &middot; ${esc(formatGdeltDate(a.seendate))}` : ''}</div>
               </li>`).join('')}
           </ul>
         </div>`
-      : `<div class="border border-[#1E1E24] bg-[#08080A] p-2.5 text-[11px] font-mono text-[#8E8E98]">GDELT DOC 2.0: no recent articles returned (or blocked by browser CORS/rate limit).</div>`;
+      : `<div class="border border-[#1E1E24] bg-[#08080A] p-2.5 text-[11px] font-mono text-[#8E8E98]">GDELT DOC 2.0: ${esc(res.gdeltNote || '0 articles returned.')}</div>`;
 
     const proxyBlock = res.proxyError
       ? `<div class="border border-[#6E2A30] bg-[#1C0B0D] px-2.5 py-1.5 text-[11px] font-mono text-[#FCA5A5]">Search Proxy: ${esc(res.proxyError)}</div>`
@@ -467,10 +781,10 @@ function renderLookupTab() {
     <div class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] font-mono text-[#8E8E98]">
         <span>SCOPE: <strong class="text-[#E8E8EC]">Public Figures &amp; Decision-Makers Only</strong></span>
-        <span>Wikipedia &middot; Wikidata Structured Claims &middot; GDELT 2.0 (12)</span>
+        <span>GTRAX Snapshot &middot; Wikipedia &middot; Wikidata &middot; GDELT 2.0</span>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
-        <input id="bl-lookup-input" type="text" value="${esc(labState.lookupQuery)}" placeholder="Search public figure or official role (e.g., Marco Rubio, Ursula von der Leyen)..." class="flex-1 px-2.5 py-1.5 text-xs font-mono bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC] focus:outline-none focus:border-[#5D7F9E]" />
+        <input id="bl-lookup-input" type="text" value="${esc(labState.lookupQuery)}" placeholder="Search public figure (e.g., Marco Rubio, JD Vance, Pete Hegseth, Scott Bessent)..." class="flex-1 px-2.5 py-1.5 text-xs font-mono bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC] focus:outline-none focus:border-[#5D7F9E]" />
         <button id="bl-lookup-btn" type="button" class="px-3.5 py-1.5 border border-[#5D7F9E] bg-[#141E28] hover:bg-[#1C2A38] text-[#E8E8EC] text-[10px] font-mono uppercase tracking-wider shrink-0">Run Public Lookup</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-2 border border-[#1E1E24] bg-[#08080A] p-2">
@@ -479,8 +793,8 @@ function renderLookupTab() {
       </div>
       ${renderRegistryStrip(labState.lookupQuery)}
       ${labState.lookupError ? `<div class="border border-[#6E2A30] bg-[#1C0B0D] px-2.5 py-1.5 text-[11px] font-mono text-[#FCA5A5]">${esc(labState.lookupError)}</div>` : ''}
-      ${resultsHtml}
       ${renderInlineAnalysisPanel(res, labState.briefData)}
+      ${resultsHtml}
     </div>
   `;
 }
@@ -519,7 +833,7 @@ function renderBriefCard(b) {
     <div id="bl-brief-card" class="border border-[#2A2A32] bg-[#08080A] p-3.5 space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#1E1E24] pb-2.5">
         <div>
-          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5D7F9E]">Ephemeral Public Figure Brief // In-Memory Only</div>
+          <div class="text-[9px] font-mono uppercase tracking-wider text-[#5D7F9E]">Ephemeral Public Figure Brief // Optional Supplement</div>
           <div class="text-base font-semibold text-[#E8E8EC]">${esc(b.name || 'Unnamed Public Figure')}</div>
           <div class="text-[11px] font-mono text-[#9E9EA8]">${esc(b.titleRole || 'Role unspecified')} &middot; ${esc(b.jurisdiction || 'Jurisdiction unspecified')}</div>
         </div>
@@ -557,7 +871,7 @@ function renderViewerTab() {
   return `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#8E8E98]">
-        <span>Paste JSON or load a local <code>.json</code> file via <code>FileReader</code> (in-memory only).</span>
+        <span>Optional supplement: paste JSON or load a local <code>.json</code> file via <code>FileReader</code> (in-memory only).</span>
         <div class="flex flex-wrap items-center gap-2">
           <button id="bl-load-schema-btn" type="button" class="px-2.5 py-1 border border-[#2A2A32] bg-[#0D0D10] hover:border-[#5D7F9E] text-[#C8C8D2] text-[10px] font-mono uppercase">Load Blank Schema</button>
           <label class="px-2.5 py-1 border border-[#2A2A32] bg-[#0D0D10] hover:border-[#5D7F9E] text-[#C8C8D2] text-[10px] font-mono uppercase cursor-pointer">
@@ -566,7 +880,7 @@ function renderViewerTab() {
           </label>
         </div>
       </div>
-      <textarea id="bl-json-input" rows="7" placeholder="Paste structured public-figure brief JSON here..." class="w-full px-2.5 py-2 text-[11px] font-mono bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC] focus:outline-none focus:border-[#5D7F9E]">${esc(labState.briefRawText)}</textarea>
+      <textarea id="bl-json-input" rows="7" placeholder="Optional: paste structured public-figure brief JSON to supplement Section 4..." class="w-full px-2.5 py-2 text-[11px] font-mono bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC] focus:outline-none focus:border-[#5D7F9E]">${esc(labState.briefRawText)}</textarea>
       <div class="flex flex-wrap items-center gap-2">
         <button id="bl-render-brief-btn" type="button" class="px-3.5 py-1.5 border border-[#5D7F9E] bg-[#141E28] hover:bg-[#1C2A38] text-[#E8E8EC] text-[10px] font-mono uppercase tracking-wider">Render Brief</button>
         <button id="bl-clear-brief-btn" type="button" class="px-3 py-1.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC] text-[10px] font-mono uppercase">Clear Viewer</button>
@@ -656,16 +970,12 @@ async function runPublicLookup(query) {
   labState.lookupResults = null;
   mountBriefLab();
 
+  // Instant zero-CORS cross-match against loaded GTRAX snapshot.json
+  const gtraxMatches = matchGtraxSnapshot(q, state?.data);
+
   const encoded = encodeURIComponent(q);
   const wikiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encoded.replace(/%20/g, '_')}`;
   const wdUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=5&search=${encoded}`;
-  const gdeltUrl = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encoded}&mode=artlist&maxrecords=12&format=json`;
-
-  const jobs = [
-    fetch(wikiUrl, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null)),
-    fetch(wdUrl, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null)),
-    fetch(gdeltUrl, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null)),
-  ];
 
   let proxyJob = null;
   let proxyInvalidUrl = false;
@@ -688,14 +998,17 @@ async function runPublicLookup(query) {
     }
   }
 
-  const [wikiRes, wdRes, gdeltRes, proxyRes] = await Promise.allSettled([
-    ...jobs,
+  const [wikiRes, wdRes, gdeltOut, proxyRes] = await Promise.allSettled([
+    fetch(wikiUrl, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null)),
+    fetch(wdUrl, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null)),
+    fetchGdeltWithFallback(q),
     proxyJob || Promise.resolve(null),
   ]);
 
   const wiki = wikiRes.status === 'fulfilled' && wikiRes.value && wikiRes.value.extract ? wikiRes.value : null;
   const wikidata = wdRes.status === 'fulfilled' && wdRes.value && Array.isArray(wdRes.value.search) ? wdRes.value.search : [];
-  const gdelt = gdeltRes.status === 'fulfilled' && gdeltRes.value && Array.isArray(gdeltRes.value.articles) ? gdeltRes.value.articles : [];
+  const gdelt = gdeltOut.status === 'fulfilled' && gdeltOut.value ? gdeltOut.value.articles : [];
+  const gdeltNote = gdeltOut.status === 'fulfilled' && gdeltOut.value ? gdeltOut.value.note : 'GDELT unavailable';
 
   let structured = null;
   if (wikidata.length && wikidata[0].id) {
@@ -724,10 +1037,32 @@ async function runPublicLookup(query) {
   }
 
   const themes = extractThemes(gdelt, q);
+  const matrixRows = synthesizeDecisionMatrix({
+    wiki,
+    structured,
+    gdelt,
+    proxyResults,
+    gtraxMatches,
+    brief: labState.briefData,
+  });
 
   labState.lookupLoading = false;
-  labState.lookupResults = { wiki, wikidata, structured, gdelt, themes, proxyResults, proxyError, proxyRan, query: q };
-  if (!wiki && !wikidata.length && !gdelt.length && !proxyResults.length) {
+  labState.lookupResults = {
+    wiki,
+    wikidata,
+    structured,
+    gdelt,
+    gdeltNote,
+    themes,
+    proxyResults,
+    proxyError,
+    proxyRan,
+    gtraxMatches,
+    matrixRows,
+    query: q,
+  };
+
+  if (!wiki && !wikidata.length && !gdelt.length && !proxyResults.length && !matrixRows.length) {
     labState.lookupError = 'No public results returned (check spelling, CORS policy, or network availability).';
   }
   mountBriefLab();
