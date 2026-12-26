@@ -1,9 +1,9 @@
 # GTRAX — Global Defense & Cross-Market Intelligence Tracker
 
 - **Live App:** [https://huertamor.github.io/GTRAX/](https://huertamor.github.io/GTRAX/)
-- **Release:** `v2.38` (`13T // v2.38 // COP`)
+- **Release:** `v2.40` (`13T // v2.40 // COP`)
 - **Backing Model:** 13-tab unclassified OSINT workbook (`DTG 261955Z DEC 26`)
-- **Archive:** `ARC-001`–`ARC-042`
+- **Archive:** `ARC-001`–`ARC-045`
 - **Status:** Active
 
 ## Why I Built GTRAX
@@ -22,7 +22,9 @@ Global defense and geopolitical intelligence rarely lives in the same place as t
 
 *Connect:* GitHub [@huertamor](https://github.com/huertamor) · Inquiries [gtrax-contact@yourdomain.com](mailto:gtrax-contact@yourdomain.com)
 
-## What's Inside (v2.38)
+## What's Inside (v2.40)
+
+- **Autonomous Systems Leader Matrix & Cross-Cultural Matrix:** 36 verified leaders across Maritime (`16` USV/UUV), Air (`12` CCA/UAS), and Cross-Domain Autonomy Stacks & UGVs (`8`) with Domain/Ownership filters, instant search, linked `SC-M*` bottleneck tags, and explicit `correlation ≠ causation` framing — alongside an 8-pole Cross-Cultural self-reporting comparative matrix and bias-stripping rubric.
 
 - **3-Lens Engine (`All | Policymaker | Capital | Military`):** Persists in `localStorage`, auto-configures GeoMap tactical layers, highlights priority nav tabs, and re-ranks PDB COAs, Overview alerts, Calendar DTG rail, Monitor Feed items, and Scenario cards.
 - **Executive Brief (`PDB-2026-12-25-M1`):** Living daily wipe-and-reconcile cockpit with `4` reconciled delta rows, `4` BLUF priorities, `6` Domain Briefs, `5` Decision Matrix COAs, and `10` Watchlist catalysts.

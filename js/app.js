@@ -1,20 +1,22 @@
-import { initBriefLab } from './brief_lab.js?v=2.38b';
+import { renderAutonomousSystems } from './autonomous_systems.js?v=2.40';
+import { renderCrossCultural } from './cross_cultural.js?v=2.40';
+import { initBriefLab } from './brief_lab.js?v=2.40';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.38';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.38';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.38';
-import { applyLensToGeoMap } from './geomap.js?v=2.38';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.38';
-import { renderCatalysts } from './calendar.js?v=2.38';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.38';
+} from './utils.js?v=2.40';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.40';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.40';
+import { applyLensToGeoMap } from './geomap.js?v=2.40';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.40';
+import { renderCatalysts } from './calendar.js?v=2.40';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.40';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.38';
+} from './renderers.js?v=2.40';
 
 function switchTab(tabId, subTab) {
   // Backwards-compatible redirects for consolidated Threats & Cyber tab
@@ -58,6 +60,8 @@ function renderActiveTab() {
     case 'forecasts': renderForecasts(); break;
     case 'budgets': renderBudgets(); break;
     case 'countries': renderCountries(); break;
+    case 'cross_cultural': renderCrossCultural(); break;
+    case 'autonomous_systems': renderAutonomousSystems(); break;
     case 'archive': renderArchive(); break;
     case 'academia': renderAcademia(); break;
     case 'lobbying': renderLobbying(); break;
@@ -73,9 +77,9 @@ registerSyncCallback(renderActiveTab);
 
 const LENS_PRIORITY_TABS = {
   all: [],
-  policymaker: ['pdb', 'lobbying', 'academia', 'nuclear', 'countries', 'budgets', 'scenarios'],
-  capital: ['markets', 'players', 'supply', 'nexus', 'overview'],
-  military: ['overview', 'pdb', 'monitor', 'threats_cyber', 'nuclear'],
+  policymaker: ['pdb', 'lobbying', 'academia', 'cross_cultural', 'nuclear', 'countries', 'budgets', 'scenarios'],
+  capital: ['markets', 'players', 'autonomous_systems', 'supply', 'nexus', 'overview'],
+  military: ['overview', 'pdb', 'monitor', 'threats_cyber', 'autonomous_systems', 'cross_cultural', 'nuclear'],
 };
 
 function applyLensUI() {
@@ -206,7 +210,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.38', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.40', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -224,7 +228,7 @@ async function init() {
   // Start UTC/PT clock immediately before network fetch so header never stalls at --:--:--
   try {
     updateClocksAndCountdowns();
-    try { initBriefLab(); } catch (e) { console.warn('brief_lab init:', e); }
+  try { initBriefLab(); } catch (e) { console.warn("brief_lab init:", e); }
     setInterval(updateClocksAndCountdowns, 1000);
   } catch (clkErr) {
     console.error('Clock init warning:', clkErr);
@@ -232,7 +236,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.38', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.40', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -273,7 +277,7 @@ async function init() {
       mainEl.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
         <div class="font-semibold">GTRAX Render Error (Recovered)</div>
         <p class="text-xs text-[#C7C7CF] font-mono">${String(err?.message || err)}</p>
-        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=2.38</code>.</p>
+        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=2.40</code>.</p>
       </div>`;
     }
   }
