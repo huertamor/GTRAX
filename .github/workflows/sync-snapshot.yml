@@ -1,0 +1,190 @@
+name: Sync GTRAX Snapshot
+
+on:
+  schedule:
+    # Mon-Fri ~6:00 PM PT (02:00 UTC Tue-Sat)
+    - cron: '0 2 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch, validate, and safely merge 13-tab snapshot JSON from private Apps Script proxy
+        env:
+          GTRAX_PROXY_URL: ${{ secrets.GTRAX_PROXY_URL }}
+          GTRAX_PROXY_KEY: ${{ secrets.GTRAX_PROXY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GTRAX_PROXY_URL}" ] || [ -z "${GTRAX_PROXY_KEY}" ]; then
+            echo "ERROR: GTRAX_PROXY_URL and GTRAX_PROXY_KEY secrets must be set in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          TMP_FILE="$(mktemp)"
+          trap 'rm -f "$TMP_FILE"' EXIT
+          curl -fsSL -G "${GTRAX_PROXY_URL}" \
+            --data-urlencode "key=${GTRAX_PROXY_KEY}" \
+            --data-urlencode "action=snapshot" \
+            -H "Accept: application/json" \
+            -o "${TMP_FILE}"
+          python3 - "${TMP_FILE}" "data/snapshot.json" << 'PYEOF'
+          import json, re, sys
+
+          incoming_path, target_path = sys.argv[1], sys.argv[2]
+          with open(incoming_path, "r", encoding="utf-8") as f:
+              incoming = json.load(f)
+
+          def describe_payload_keys(payload):
+              parts = []
+              for key in sorted(payload.keys()):
+                  val = payload[key]
+                  if isinstance(val, list):
+                      parts.append(f"{key}=list({len(val)})")
+                  elif isinstance(val, dict):
+                      parts.append(f"{key}=dict({len(val)})")
+                  elif isinstance(val, str):
+                      parts.append(f"{key}=str(len={len(val)})")
+                  elif val is None:
+                      parts.append(f"{key}=null")
+                  else:
+                      parts.append(f"{key}={type(val).__name__}")
+              return ", ".join(parts)
+
+          if not isinstance(incoming, dict):
+              raise SystemExit("Snapshot root must be a JSON object")
+          if "error" in incoming:
+              raise SystemExit(f"Proxy returned error: {incoming['error']}")
+
+          meta = incoming.get("meta")
+          if not isinstance(meta, dict):
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
+              raise SystemExit("Missing or invalid dict key: meta")
+          if meta.get("tabsRead") != 13:
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
+              raise SystemExit(f"Expected 13-tab v2.28 payload, got tabsRead={meta.get('tabsRead')}")
+
+          required_lists = [
+              "powerPlayers", "sources", "catalysts",
+              "monitorFeed", "defenseBudgets", "countryProfiles", "archive"
+          ]
+          missing_or_empty = [
+              k for k in required_lists
+              if not isinstance(incoming.get(k), list) or len(incoming.get(k)) == 0
+          ]
+          if missing_or_empty:
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
+              raise SystemExit(f"Missing or empty list key: {', '.join(missing_or_empty)}")
+
+          # Guard against committing leaked emails or raw Drive/Sheet IDs
+          raw_incoming = json.dumps(incoming)
+          if re.search(r"[a-zA-Z0-9._%+-]+@gmail\.com", raw_incoming, re.IGNORECASE):
+              raise SystemExit("Blocked commit: personal @gmail.com address detected in payload")
+          if re.search(r"\bID:\s*[A-Za-z0-9_-]{25,}", raw_incoming):
+              raise SystemExit("Blocked commit: unredacted private Drive/Sheet ID detected in payload")
+
+          def merge_record(existing, incoming_item):
+              out = dict(existing)
+              for fk, fv in incoming_item.items():
+                  if fv is None or fv == "":
+                      continue
+                  if fk in out:
+                      ev = out[fk]
+                      if isinstance(ev, bool) and not isinstance(fv, bool):
+                          continue
+                      if isinstance(ev, (int, float)) and not isinstance(ev, bool) and not isinstance(fv, (int, float)):
+                          continue
+                  out[fk] = fv
+              return out
+
+          def merge_keyed_list(existing_list, incoming_list, key_fn):
+              if not isinstance(existing_list, list) or not existing_list:
+                  return incoming_list
+              existing_by_key = {}
+              for item in existing_list:
+                  if isinstance(item, dict):
+                      rk = key_fn(item)
+                      if rk:
+                          existing_by_key[rk] = item
+              result = []
+              for item in incoming_list:
+                  if not isinstance(item, dict):
+                      continue
+                  rk = key_fn(item)
+                  if rk and rk in existing_by_key:
+                      result.append(merge_record(existing_by_key[rk], item))
+                  else:
+                      result.append(item)
+              return result
+
+          key_extractors = {
+              "countryProfiles": lambda r: str(r.get("id", "")).strip().upper(),
+              "archive": lambda r: str(r.get("id", "")).strip().upper(),
+              "scenarios": lambda r: str(r.get("id", "")).strip().upper(),
+              "threats": lambda r: str(r.get("id", "")).strip().upper(),
+              "cyberIncidents": lambda r: str(r.get("id", "")).strip().upper(),
+              "defenseBudgets": lambda r: str(r.get("country", "")).strip().lower(),
+              "powerPlayers": lambda r: (
+                  f"{str(r.get('company', '')).strip().lower()}|{str(r.get('ticker', '')).strip().lower()}"
+                  if r.get("company") else ""
+              ),
+          }
+
+          # Safe merge so rich pre-built arrays and enrichment fields in data/snapshot.json are preserved
+          try:
+              with open(target_path, "r", encoding="utf-8") as f:
+                  merged = json.load(f)
+          except FileNotFoundError:
+              merged = {}
+
+          merged.setdefault("meta", {})
+          merged["meta"].update(meta)
+          merged["meta"]["spreadsheetId"] = "<YOUR_PRIVATE_SHEET_ID>"
+
+          for k, v in incoming.items():
+              if k == "meta":
+                  continue
+              if isinstance(v, list) and len(v) > 0:
+                  if k in key_extractors:
+                      merged[k] = merge_keyed_list(merged.get(k, []), v, key_extractors[k])
+                  else:
+                      merged[k] = v
+              elif isinstance(v, dict) and len(v) > 0:
+                  merged[k] = v
+
+          with open(target_path, "w", encoding="utf-8") as f:
+              json.dump(merged, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(
+              f"Validated & merged 13-tab snapshot JSON (v2.28): "
+              f"powerPlayers={len(merged.get('powerPlayers', []))}, "
+              f"sources={len(merged.get('sources', []))}, "
+              f"catalysts={len(merged.get('catalysts', []))}, "
+              f"monitorFeed={len(merged.get('monitorFeed', []))}, "
+              f"defenseBudgets={len(merged.get('defenseBudgets', []))}, "
+              f"countryProfiles={len(merged.get('countryProfiles', []))}, "
+              f"archive={len(merged.get('archive', []))}, "
+              f"scenarios={len(merged.get('scenarios', []))}, "
+              f"threats={len(merged.get('threats', []))}, "
+              f"cyberIncidents={len(merged.get('cyberIncidents', []))}"
+          )
+          PYEOF
+          chmod 644 data/snapshot.json
+
+      - name: Commit and push only if snapshot changed
+        run: |
+          if git diff --quiet data/snapshot.json; then
+            echo "No changes in data/snapshot.json — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          git commit -m "chore(data): sync GTRAX 13-tab snapshot [skip ci]"
+          git push

@@ -46,7 +46,7 @@ function getConfig_() {
   };
 }
 
-function jsonResponse_(payload) {
+function jsonResponse(payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
@@ -132,31 +132,45 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 5: Country & Regional Intelligence (35 profiles, 12 named leadership)
+  // Tab 5: Country & Regional Intelligence (CP-01..CP-36+; Row 6 header: Profile ID | Country / Region | Theater / Bloc | ...)
   const countryProfiles = [];
   let inCp = false;
   readTabRows_(ss, 'Country & Regional Intelligence').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (c0 === 'Country' || c0 === 'Country / Region') { inCp = true; return; }
-    if (!inCp || !c0 || /^Note:/i.test(c0)) return;
+    if (/^(Profile ID|Country|Country \/ Region)$/i.test(c0)) { inCp = true; return; }
+    if (!/^CP-\d+/i.test(c0)) return;
+    if (!inCp && !cleanStr_(r[1])) return;
     countryProfiles.push({
-      country: c0,
-      region: cleanStr_(r[1]),
-      alignment: cleanStr_(r[2]),
-      intelLead: cleanStr_(r[3]),
-      agencies: cleanStr_(r[4]),
-      posture: cleanStr_(r[5]),
-      verification: cleanStr_(r[6])
+      id: c0,
+      country: cleanStr_(r[1]),
+      theater: cleanStr_(r[2]),
+      stability: cleanStr_(r[3]),
+      dib: cleanStr_(r[4]),
+      capabilities: cleanStr_(r[5]),
+      alliances: cleanStr_(r[6]),
+      armsTrade: cleanStr_(r[7]),
+      supplyChain: cleanStr_(r[8]),
+      cyberSpace: cleanStr_(r[9]),
+      energy: cleanStr_(r[10]),
+      sanctions: cleanStr_(r[11]),
+      flashpoints: cleanStr_(r[12]),
+      priorities: cleanStr_(r[13]),
+      confidence: cleanStr_(r[14]),
+      intelAgencies: cleanStr_(r[15]),
+      intelLeadership: cleanStr_(r[16]),
+      intelHq: cleanStr_(r[17]),
+      intelOversight: cleanStr_(r[18])
     });
   });
 
-  // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-030+)
+  // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-032+)
   const archive = [];
   let inArc = false;
   readTabRows_(ss, 'Intelligence Archive & Change H').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (c0 === 'Archive ID' || c0 === 'ID') { inArc = true; return; }
-    if (!inArc || !/^ARC-\d+/i.test(c0)) return;
+    if (/^(Archive ID|Entry ID|Change ID|Rev ID|ID)$/i.test(c0)) { inArc = true; return; }
+    if (!/^ARC-\d+/i.test(c0)) return;
+    if (!inArc && !cleanStr_(r[1])) return;
     archive.push({
       id: c0,
       dtg: cleanStr_(r[1]),
@@ -294,6 +308,7 @@ function buildSnapshotPayload_(ss) {
     meta: {
       title: 'Global Defense & Cross-Market Intelligence Tracker',
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
+      updatedAt: nowIso,
       snapshotTimestamp: nowIso,
       tabsRead: ALLOWED_TABS.length,
       schemaVersion: '2.28.0',
