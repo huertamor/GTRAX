@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.25';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.25';
+import { renderGeoMapCommand } from './geomap.js?v=2.26';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.26';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,9 +7,9 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.25';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.25';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.25';
+} from './utils.js?v=2.26';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.26';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.26';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -800,12 +800,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
       const rows = sortRows(
         d.powerPlayers.filter(p => {
           const spPill = state.filters.playerSuperPill || 'All';
-          if (spPill !== 'All') {
-            const pBlob = `${p.company || ''} ${p.ticker || ''} ${p.region || ''} ${p.alignment || ''}`.toLowerCase();
-            if (spPill === 'China' && !/china|prc|csgc|cnnc|norinco|avic|casic|casc|cssc/.test(pBlob)) return false;
-            else if (spPill === 'Russia' && !/russia|rostec|kret|zala|kalashnikov|high-precision|almaz|sukhoi|uac|mzkt|belarus/.test(pBlob)) return false;
-            else if (['U.S.', 'U.S. Ally', 'Near-Peer / State-Owned', 'Non-Aligned/Partner'].includes(spPill) && p.alignment !== spPill) return false;
-          }
+          if (spPill !== 'All' && p.alignment !== spPill) return false;
           if (state.filters.playerAlign !== 'All' && p.alignment !== state.filters.playerAlign) return false;
           if (state.filters.playerRegion !== 'All' && p.region !== state.filters.playerRegion) return false;
           if (state.filters.playerTier !== 'All' && p.tier !== state.filters.playerTier) return false;
@@ -819,10 +814,21 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
       );
 
       const spPill = state.filters.playerSuperPill || 'All';
-      const SP_PILLS = ['All', 'U.S.', 'U.S. Ally', 'China', 'Russia', 'Near-Peer / State-Owned', 'Non-Aligned/Partner'];
+      const alCount = key => key === 'All' ? d.powerPlayers.length : d.powerPlayers.filter(x => x.alignment === key).length;
+      const SP_PILLS = [
+        'All',
+        'U.S.',
+        'U.S. Ally',
+        'Non-Aligned/Partner',
+        'China (PRC State-Owned)',
+        'Russia (State-Owned)',
+        'Belarus (State-Owned)',
+        'Iran (State / IRGC)',
+        'DPRK (State-Owned)'
+      ];
       el.innerHTML = `
         <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1.5 mb-1.5" id="f-pp-super-pills">
-          ${SP_PILLS.map(lbl => `<button type="button" class="sc-hz-pill whitespace-nowrap ${spPill === lbl ? 'active' : ''}" data-pp-pill="${esc(lbl)}">${esc(lbl)}</button>`).join('')}
+          ${SP_PILLS.map(lbl => `<button type="button" class="sc-hz-pill whitespace-nowrap ${spPill === lbl ? 'active' : ''}" data-pp-pill="${esc(lbl)}">${esc(lbl)} <span class="text-[9px] opacity-70">(${alCount(lbl)})</span></button>`).join('')}
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <input id="f-pp-search" type="text" value="${esc(state.playerSearch || '')}" placeholder="Search company, ticker, tier…" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-56" />
