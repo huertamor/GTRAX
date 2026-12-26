@@ -40,6 +40,22 @@ jobs:
           with open(incoming_path, "r", encoding="utf-8") as f:
               incoming = json.load(f)
 
+          def describe_payload_keys(payload):
+              parts = []
+              for key in sorted(payload.keys()):
+                  val = payload[key]
+                  if isinstance(val, list):
+                      parts.append(f"{key}=list({len(val)})")
+                  elif isinstance(val, dict):
+                      parts.append(f"{key}=dict({len(val)})")
+                  elif isinstance(val, str):
+                      parts.append(f"{key}=str(len={len(val)})")
+                  elif val is None:
+                      parts.append(f"{key}=null")
+                  else:
+                      parts.append(f"{key}={type(val).__name__}")
+              return ", ".join(parts)
+
           if not isinstance(incoming, dict):
               raise SystemExit("Snapshot root must be a JSON object")
           if "error" in incoming:
@@ -47,18 +63,23 @@ jobs:
 
           meta = incoming.get("meta")
           if not isinstance(meta, dict):
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
               raise SystemExit("Missing or invalid dict key: meta")
           if meta.get("tabsRead") != 13:
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
               raise SystemExit(f"Expected 13-tab v2.28 payload, got tabsRead={meta.get('tabsRead')}")
 
           required_lists = [
               "powerPlayers", "sources", "catalysts",
               "monitorFeed", "defenseBudgets", "countryProfiles", "archive"
           ]
-          for k in required_lists:
-              val = incoming.get(k)
-              if not isinstance(val, list) or len(val) == 0:
-                  raise SystemExit(f"Missing or empty list key: {k}")
+          missing_or_empty = [
+              k for k in required_lists
+              if not isinstance(incoming.get(k), list) or len(incoming.get(k)) == 0
+          ]
+          if missing_or_empty:
+              print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
+              raise SystemExit(f"Missing or empty list key: {', '.join(missing_or_empty)}")
 
           # Guard against committing leaked emails or raw Drive/Sheet IDs
           raw_incoming = json.dumps(incoming)
@@ -67,7 +88,54 @@ jobs:
           if re.search(r"\bID:\s*[A-Za-z0-9_-]{25,}", raw_incoming):
               raise SystemExit("Blocked commit: unredacted private Drive/Sheet ID detected in payload")
 
-          # Safe merge so rich pre-built arrays in data/snapshot.json are preserved
+          def merge_record(existing, incoming_item):
+              out = dict(existing)
+              for fk, fv in incoming_item.items():
+                  if fv is None or fv == "":
+                      continue
+                  if fk in out:
+                      ev = out[fk]
+                      if isinstance(ev, bool) and not isinstance(fv, bool):
+                          continue
+                      if isinstance(ev, (int, float)) and not isinstance(ev, bool) and not isinstance(fv, (int, float)):
+                          continue
+                  out[fk] = fv
+              return out
+
+          def merge_keyed_list(existing_list, incoming_list, key_fn):
+              if not isinstance(existing_list, list) or not existing_list:
+                  return incoming_list
+              existing_by_key = {}
+              for item in existing_list:
+                  if isinstance(item, dict):
+                      rk = key_fn(item)
+                      if rk:
+                          existing_by_key[rk] = item
+              result = []
+              for item in incoming_list:
+                  if not isinstance(item, dict):
+                      continue
+                  rk = key_fn(item)
+                  if rk and rk in existing_by_key:
+                      result.append(merge_record(existing_by_key[rk], item))
+                  else:
+                      result.append(item)
+              return result
+
+          key_extractors = {
+              "countryProfiles": lambda r: str(r.get("id", "")).strip().upper(),
+              "archive": lambda r: str(r.get("id", "")).strip().upper(),
+              "scenarios": lambda r: str(r.get("id", "")).strip().upper(),
+              "threats": lambda r: str(r.get("id", "")).strip().upper(),
+              "cyberIncidents": lambda r: str(r.get("id", "")).strip().upper(),
+              "defenseBudgets": lambda r: str(r.get("country", "")).strip().lower(),
+              "powerPlayers": lambda r: (
+                  f"{str(r.get('company', '')).strip().lower()}|{str(r.get('ticker', '')).strip().lower()}"
+                  if r.get("company") else ""
+              ),
+          }
+
+          # Safe merge so rich pre-built arrays and enrichment fields in data/snapshot.json are preserved
           try:
               with open(target_path, "r", encoding="utf-8") as f:
                   merged = json.load(f)
@@ -82,7 +150,10 @@ jobs:
               if k == "meta":
                   continue
               if isinstance(v, list) and len(v) > 0:
-                  merged[k] = v
+                  if k in key_extractors:
+                      merged[k] = merge_keyed_list(merged.get(k, []), v, key_extractors[k])
+                  else:
+                      merged[k] = v
               elif isinstance(v, dict) and len(v) > 0:
                   merged[k] = v
 
@@ -94,10 +165,13 @@ jobs:
               f"Validated & merged 13-tab snapshot JSON (v2.28): "
               f"powerPlayers={len(merged.get('powerPlayers', []))}, "
               f"sources={len(merged.get('sources', []))}, "
+              f"catalysts={len(merged.get('catalysts', []))}, "
               f"monitorFeed={len(merged.get('monitorFeed', []))}, "
-              f"threats={len(merged.get('threats', []))}, "
-              f"scenarios={len(merged.get('scenarios', []))}, "
+              f"defenseBudgets={len(merged.get('defenseBudgets', []))}, "
+              f"countryProfiles={len(merged.get('countryProfiles', []))}, "
               f"archive={len(merged.get('archive', []))}, "
+              f"scenarios={len(merged.get('scenarios', []))}, "
+              f"threats={len(merged.get('threats', []))}, "
               f"cyberIncidents={len(merged.get('cyberIncidents', []))}"
           )
           PYEOF
