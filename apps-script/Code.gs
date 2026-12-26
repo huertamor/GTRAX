@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.37 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-040)
+ * GTRAX v2.38 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-040)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -12,9 +12,10 @@
  *       4. GITHUB_REPO            = (optional) defaults to "huertamor/GTRAX"
  *       5. SEARCH_API_KEY         = (optional) Google Programmable Search API key for action=searchPublic
  *       6. SEARCH_ENGINE_ID       = (optional) Google Programmable Search Engine ID (cx) for action=searchPublic
+ *       7. SEARCH_TOKEN           = (optional) dedicated least-privilege token for action=searchPublic only
  * - Strictly READ-ONLY on the spreadsheet: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.37.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.38.0" (13-tab consolidated architecture).
  *
  * ONE-TIME SECRET ROTATION (SHARED_SECRET / GTRAX_PROXY_KEY):
  *   1. Generate a fresh 32+ char random secret (e.g. `openssl rand -hex 32`).
@@ -31,8 +32,8 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.37 snapshot payload for GitHub Actions
- * - GET ?key=<SHARED_SECRET>&action=searchPublic&q=<query> -> optional Programmable Search proxy (disabled by default)
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.38 snapshot payload for GitHub Actions
+ * - GET ?key=<SEARCH_TOKEN_OR_SHARED_SECRET>&action=searchPublic&q=<query> -> optional Programmable Search proxy (disabled by default)
  *
  * OPTIONAL INSTANT GITHUB PUBLISH MENU:
  * - Open the Sheet -> menu "GTRAX" -> "Publish Snapshot to GitHub (Instant)"
@@ -66,7 +67,8 @@ function getConfig_() {
   const props = PropertiesService.getScriptProperties();
   return {
     sheetId: String(props.getProperty('SHEET_ID') || '').trim(),
-    sharedSecret: String(props.getProperty('SHARED_SECRET') || '').trim()
+    sharedSecret: String(props.getProperty('SHARED_SECRET') || '').trim(),
+    searchToken: String(props.getProperty('SEARCH_TOKEN') || '').trim()
   };
 }
 
@@ -423,9 +425,9 @@ function buildSnapshotPayload_(ss) {
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
-      schemaVersion: '2.37.0',
-      modelVersion: 'v2.37',
-      versionBadge: '13T // v2.37 // COP',
+      schemaVersion: '2.38.0',
+      modelVersion: 'v2.38',
+      versionBadge: '13T // v2.38 // COP',
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
@@ -453,24 +455,34 @@ function buildSnapshotPayload_(ss) {
 function doGet(e) {
   const params = (e && e.parameter) || {};
   const cfg = getConfig_();
+  const action = cleanStr_(params.action).toLowerCase();
+  const reqKey = String(params.key || '');
+
+  // Fast-path for action=searchPublic: does not open the private Sheet,
+  // and accepts either dedicated SEARCH_TOKEN (recommended) or SHARED_SECRET.
+  if (action === 'searchpublic') {
+    const validKeys = [cfg.searchToken, cfg.sharedSecret].filter(Boolean);
+    if (!validKeys.length) {
+      return jsonResponse({ results: [], error: 'Set SEARCH_TOKEN (or SHARED_SECRET) in Apps Script Project Settings -> Script Properties.' });
+    }
+    if (validKeys.indexOf(reqKey) === -1) {
+      return jsonResponse({ results: [], error: 'Unauthorized' });
+    }
+    return jsonResponse(searchPublicWeb_(cleanStr_(params.q || params.query)));
+  }
 
   if (!cfg.sheetId || !cfg.sharedSecret) {
     return jsonResponse({ error: 'Set SHEET_ID and SHARED_SECRET in Apps Script Project Settings -> Script Properties.' });
   }
-  if (String(params.key || '') !== cfg.sharedSecret) {
+  if (reqKey !== cfg.sharedSecret) {
     return jsonResponse({ error: 'Unauthorized' });
   }
 
   try {
     const ss = SpreadsheetApp.openById(cfg.sheetId);
-    const action = cleanStr_(params.action).toLowerCase();
 
     if (action === 'snapshot') {
       return jsonResponse(buildSnapshotPayload_(ss));
-    }
-
-    if (action === 'searchpublic') {
-      return jsonResponse(searchPublicWeb_(cleanStr_(params.q || params.query)));
     }
 
     const reqSheet = cleanStr_(params.sheet);
@@ -491,9 +503,9 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.37.0',
-      modelVersion: 'v2.37',
-      versionBadge: '13T // v2.37 // COP',
+      schemaVersion: '2.38.0',
+      modelVersion: 'v2.38',
+      versionBadge: '13T // v2.38 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });
@@ -566,7 +578,7 @@ function triggerGitHubSync() {
   return { ok: true, status: code, repo: repo };
 }
 
-// GTRAX v2.37 — Optional disabled-by-default server-side public search proxy
+// GTRAX v2.38 — Optional disabled-by-default server-side public search proxy
 // Requires Script Properties: SEARCH_API_KEY and SEARCH_ENGINE_ID
 // (Google Programmable Search JSON API). Zero hardcoded keys.
 function searchPublicWeb_(query) {
@@ -591,10 +603,19 @@ function searchPublicWeb_(query) {
       '&num=8&q=' + encodeURIComponent(q);
     var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
     var code = resp.getResponseCode();
-    if (code < 200 || code >= 300) {
-      return { results: [], error: 'Upstream search returned HTTP ' + code + '.' };
+    var bodyText = resp.getContentText() || '{}';
+    var payload = {};
+    try {
+      payload = JSON.parse(bodyText);
+    } catch (_) {
+      payload = {};
     }
-    var payload = JSON.parse(resp.getContentText() || '{}');
+    if (code < 200 || code >= 300) {
+      var detail = payload && payload.error && payload.error.message
+        ? ' — ' + cleanStr_(payload.error.message)
+        : '';
+      return { results: [], configured: true, error: 'Upstream search returned HTTP ' + code + detail };
+    }
     var items = Array.isArray(payload.items) ? payload.items : [];
     var results = items.map(function(item) {
       return {

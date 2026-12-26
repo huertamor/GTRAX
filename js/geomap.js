@@ -1,12 +1,12 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.37';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.37';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.37';
-import { trackEvent } from './analytics.js?v=2.37';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.37';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.37';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.38';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.38';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.38';
+import { trackEvent } from './analytics.js?v=2.38';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.38';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.38';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -30,7 +30,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.37 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
+// GTRAX v2.38 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -693,7 +693,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.37: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.38: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -701,7 +701,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.37: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.38: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {

@@ -1,4 +1,4 @@
-// GTRAX v2.37 — Decision-Maker Brief Lab (Option C Upgraded Prototype)
+// GTRAX v2.38 — Decision-Maker Brief Lab (Option C Upgraded Prototype)
 // Strictly public figures & official entities only. Ephemeral in-memory session:
 // Zero persistent browser storage, zero cookies, zero network writes.
 //
@@ -456,7 +456,9 @@ function renderLookupTab() {
                 </li>`).join('')}
             </ul>
           </div>`
-        : '');
+        : (res.proxyRan
+          ? `<div class="border border-[#1E1E24] bg-[#08080A] p-2.5 text-[11px] font-mono text-[#8E8E98]">Search Proxy: connected, 0 matching web results returned for &ldquo;${esc(res.query)}&rdquo;.</div>`
+          : ''));
 
     resultsHtml = `<div class="space-y-2.5">${wikiCard}${wdCard}${gdeltCard}${proxyBlock}</div>`;
   }
@@ -666,11 +668,24 @@ async function runPublicLookup(query) {
   ];
 
   let proxyJob = null;
-  if (labState.proxyUrl && safeUrl(labState.proxyUrl)) {
-    const sep = labState.proxyUrl.includes('?') ? '&' : '?';
-    const tokPart = labState.proxyToken ? `&key=${encodeURIComponent(labState.proxyToken)}` : '';
-    const fullProxy = `${labState.proxyUrl}${sep}action=searchPublic&q=${encoded}${tokPart}`;
-    proxyJob = fetch(fullProxy, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+  let proxyInvalidUrl = false;
+  if (labState.proxyUrl) {
+    if (safeUrl(labState.proxyUrl)) {
+      const sep = labState.proxyUrl.includes('?') ? '&' : '?';
+      const tokPart = labState.proxyToken ? `&key=${encodeURIComponent(labState.proxyToken)}` : '';
+      const fullProxy = `${labState.proxyUrl}${sep}action=searchPublic&q=${encoded}${tokPart}`;
+      proxyJob = fetch(fullProxy, { headers: { Accept: 'application/json' } }).then(async r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const text = await r.text();
+        try {
+          return JSON.parse(text);
+        } catch (_) {
+          throw new Error('Non-JSON response (verify you pasted the /exec URL and set Web App access to "Anyone").');
+        }
+      });
+    } else {
+      proxyInvalidUrl = true;
+    }
   }
 
   const [wikiRes, wdRes, gdeltRes, proxyRes] = await Promise.allSettled([
@@ -693,19 +708,25 @@ async function runPublicLookup(query) {
 
   let proxyResults = [];
   let proxyError = '';
-  if (proxyJob) {
-    if (proxyRes.status === 'fulfilled' && proxyRes.value) {
+  let proxyRan = false;
+  if (proxyInvalidUrl) {
+    proxyError = 'Invalid Search Proxy URL — must start with https:// (or http://).';
+  } else if (proxyJob) {
+    proxyRan = true;
+    if (proxyRes.status === 'fulfilled' && proxyRes.value && typeof proxyRes.value === 'object') {
+      if (proxyRes.value.error) proxyError = String(proxyRes.value.error);
       if (Array.isArray(proxyRes.value.results)) proxyResults = proxyRes.value.results;
-      else if (proxyRes.value.error) proxyError = String(proxyRes.value.error);
     } else if (proxyRes.status === 'rejected') {
       proxyError = String(proxyRes.reason?.message || 'CORS or network error contacting search proxy.');
+    } else {
+      proxyError = 'Search proxy returned an empty or unexpected response.';
     }
   }
 
   const themes = extractThemes(gdelt, q);
 
   labState.lookupLoading = false;
-  labState.lookupResults = { wiki, wikidata, structured, gdelt, themes, proxyResults, proxyError, query: q };
+  labState.lookupResults = { wiki, wikidata, structured, gdelt, themes, proxyResults, proxyError, proxyRan, query: q };
   if (!wiki && !wikidata.length && !gdelt.length && !proxyResults.length) {
     labState.lookupError = 'No public results returned (check spelling, CORS policy, or network availability).';
   }
