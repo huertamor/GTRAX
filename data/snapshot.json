@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-26T19:02:42.101Z",
+    "snapshotTimestamp": "2026-12-26T19:53:41.078Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 38,
+      "archive": 39,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 38,
+    "archiveCount": 39,
     "tabCount": 25,
     "dtg": "261844Z DEC 26",
     "scenariosCount": 23,
@@ -119,7 +119,7 @@
     },
     "monitorFeedCount": 38,
     "schemaVersion": "2.38.0",
-    "updatedAt": "2026-12-26T19:02:42.101Z"
+    "updatedAt": "2026-12-26T19:53:41.078Z"
   },
   "corePrimes": [
     {
@@ -25146,6 +25146,16 @@
       "after": "38 Weekday Monitor rows (+R45 Russia Soyuz-2.1b/EKS-7, +R46 Iraq embassy alert, +R47 Hormuz Dec 24–26 split evidence, +R48 Cuba VOA routine/drone report), 38 Archive revisions; 13 tabs intact; 0 formula errors",
       "reason": "Log 4 net-new verified Dec 26, 2026 Layer 2 events with split Evidence Grades (Documented vs. Corroborated Inference / Unverified Claim) after duplicate check against R11:R44",
       "source": "https://thedefensepost.com/2026/12/26/russia-launches-military-satellite-on-soyuz-2-1b-rocket-from-plesetsk/ | https://www.cbc.ca/news/world/iraq-hezbollah-threat-us-embassy-9.7475004 | https://www.timesofisrael.com/liveblog_entry/four-tankers-catch-fire-after-hitting-mines-in-hormuz-irans-military-claims/ | https://www.voanews.com/a/pentagon-official-to-voa-military-movements-near-cuba-routine/8240355.html"
+    },
+    {
+      "id": "ARC-041",
+      "dtg": "261950Z DEC 26",
+      "tab": "Tech, AI & Supply Chain (SC-M29–SC-M39 R223:R233, D208, D216, A187, H3), Start Here (I17, N17)",
+      "type": "Structural",
+      "before": "28 Supply Chain Bottlenecks (SC-M01–SC-M28), 38 Archive revisions (ARC-040 latest); SC-M14 & SC-M22 combined mining/refining in Col D",
+      "after": "39 Supply Chain Bottlenecks (+SC-M29–SC-M39), Col J populated with lead-time + qualification notes (zero column shifts), SC-M14 & SC-M22 separated into Mining vs. Refining/Conversion/Enrichment, 39 Archive revisions; 13 tabs intact; 0 formula errors",
+      "reason": "Close Tier-2/Tier-3 industrial, depot MRO, and Indo-Pacific maritime/subsea chokepoint gaps while preserving existing A:N column schema for downstream snapshot.json compatibility",
+      "source": "Internal GTRAX structural upgrade (unclassified defense-industrial taxonomy; no fabricated vendor figures)"
     }
   ],
   "academia": [
