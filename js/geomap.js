@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.31';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.31';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.31';
-import { trackEvent } from './analytics.js?v=2.31';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.32';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.32';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.32';
+import { trackEvent } from './analytics.js?v=2.32';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;

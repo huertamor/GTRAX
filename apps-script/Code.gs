@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.31 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
+ * GTRAX v2.32 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -9,7 +9,7 @@
  *       2. SHARED_SECRET  = long random secret string (match GitHub Secret GTRAX_PROXY_KEY)
  * - Strictly READ-ONLY: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.31.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.32.0" (13-tab consolidated architecture).
  *
  * DEPLOYMENT SETTINGS (Web App):
  * - Execute as: Me
@@ -19,7 +19,7 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.31 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.32 snapshot payload for GitHub Actions
  */
 
 const ALLOWED_TABS = [
@@ -323,15 +323,55 @@ function buildSnapshotPayload_(ss) {
     }
   });
 
+
+  // Tab 7: Executive Brief (PDB) — metadata, delta, BLUF, Administration Principals, domains, COAs, watchlist
+  const pdbRows = readTabRows_(ss, 'Executive Brief (PDB)');
+  const pdbMeta = {};
+  const pdbDelta = [];
+  const pdbBluf = [];
+  const adminPrincipals = [];
+  const pdbDomains = [];
+  const pdbCoas = [];
+  const pdbWatchlist = [];
+  if (pdbRows.length > 6) {
+    pdbMeta.disclaimer = cleanStr_(pdbRows[0][0]);
+    pdbMeta.headline = cleanStr_(pdbRows[1][0]);
+    pdbMeta.livingBanner = cleanStr_(pdbRows[2][0]);
+    pdbMeta.editionId = cleanStr_(pdbRows[6][0]);
+    pdbMeta.dtg = cleanStr_(pdbRows[6][1]);
+    pdbMeta.audience = cleanStr_(pdbRows[6][2]);
+    pdbMeta.priorityLevel = cleanStr_(pdbRows[6][4]);
+    pdbMeta.openCriticalCatalysts = cleanStr_(pdbRows[6][5]);
+    pdbMeta.openForecasts = cleanStr_(pdbRows[6][6]);
+  }
+  let pdbSec = '';
+  pdbRows.forEach(function (r) {
+    const c0 = cleanStr_(r[0]);
+    if (!c0) return;
+    if (c0.indexOf('PRIOR EDITION DELTA') === 0) { pdbSec = 'delta'; return; }
+    if (c0.indexOf('SECTION 1 — BLUF') === 0) { pdbSec = 'bluf'; return; }
+    if (c0.indexOf('SECTION 2 — ADMINISTRATION PRINCIPALS') === 0) { pdbSec = 'principals'; return; }
+    if (c0.indexOf('SECTION 3 — DOMAIN BRIEFS') === 0) { pdbSec = 'domains'; return; }
+    if (c0.indexOf('SECTION 4 — EXECUTIVE DECISION MATRIX') === 0) { pdbSec = 'coas'; return; }
+    if (c0.indexOf('SECTION 5 — 24–72H') === 0) { pdbSec = 'watch'; return; }
+    if (/^(Prior Edition Ref|Priority|Principal \/ Role|Domain|Issue \/ Priority|DTG \(UTC\)|BLUF Summary|Watchlist Summary)$/.test(c0)) return;
+    if (pdbSec === 'delta') pdbDelta.push({ priorRef: c0, item: cleanStr_(r[1]), disposition: cleanStr_(r[2]), priorAssessment: cleanStr_(r[3]), updatedPicture: cleanStr_(r[4]), reason: cleanStr_(r[5]), dtgUpdated: cleanStr_(r[6]) });
+    else if (pdbSec === 'bluf') pdbBluf.push({ priority: c0, headline: cleanStr_(r[1]), domain: cleanStr_(r[2]), impact: cleanStr_(r[3]), confidence: cleanStr_(r[4]), sourceRef: cleanStr_(r[5]), dtg: cleanStr_(r[6]) });
+    else if (pdbSec === 'principals') adminPrincipals.push({ principal: c0, dateCategory: cleanStr_(r[1]), observation: cleanStr_(r[2]), source: cleanStr_(r[4]), evidenceGrade: cleanStr_(r[6]) });
+    else if (pdbSec === 'domains') pdbDomains.push({ domain: c0, posture: cleanStr_(r[1]), metrics: cleanStr_(r[3]), trigger: cleanStr_(r[4]), conflictEvidence: cleanStr_(r[5]), sourceTab: cleanStr_(r[6]) });
+    else if (pdbSec === 'coas') pdbCoas.push({ issue: c0, recommended: cleanStr_(r[1]), optionA: cleanStr_(r[2]), optionB: cleanStr_(r[3]), optionC: cleanStr_(r[4]), deadline: cleanStr_(r[5]), stakeholder: cleanStr_(r[6]) });
+    else if (pdbSec === 'watch') pdbWatchlist.push({ dtg: c0, localTime: cleanStr_(r[1]), event: cleanStr_(r[2]), tickers: cleanStr_(r[3]), signalType: cleanStr_(r[4]), status: cleanStr_(r[5]), source: cleanStr_(r[6]) });
+  });
+
   return {
     meta: {
       title: 'Global Defense & Cross-Market Intelligence Tracker',
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
-      schemaVersion: '2.31.0',
-      modelVersion: 'v2.31',
-      versionBadge: '13T // v2.31 // COP',
+      schemaVersion: '2.32.0',
+      modelVersion: 'v2.32',
+      versionBadge: '13T // v2.32 // COP',
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
@@ -345,7 +385,14 @@ function buildSnapshotPayload_(ss) {
     threats: threats,
     cyberIncidents: cyberIncidents,
     sources: sources,
-    unifiedHub: unifiedHub
+    unifiedHub: unifiedHub,
+    pdbMeta: pdbMeta,
+    pdbDelta: pdbDelta,
+    pdbBluf: pdbBluf,
+    adminPrincipals: adminPrincipals,
+    pdbDomains: pdbDomains,
+    pdbCoas: pdbCoas,
+    pdbWatchlist: pdbWatchlist
   };
 }
 
@@ -386,9 +433,9 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.31.0',
-      modelVersion: 'v2.31',
-      versionBadge: '13T // v2.31 // COP',
+      schemaVersion: '2.32.0',
+      modelVersion: 'v2.32',
+      versionBadge: '13T // v2.32 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });

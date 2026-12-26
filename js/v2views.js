@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.31';
+import { state, esc, safeUrl } from './utils.js?v=2.32';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.31 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.32 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -1935,6 +1935,7 @@ export function renderPdb() {
   const pm = state.data.pdbMeta || {};
   const delta = state.data.pdbDelta || [];
   const bluf = state.data.pdbBluf || [];
+  const principals = state.data.adminPrincipals || [];
   const domains = state.data.pdbDomains || [];
   const activeLens = (state.lens || 'all').toLowerCase();
   const coas = (state.data.pdbCoas || []).map(c => ({
@@ -2046,10 +2047,43 @@ export function renderPdb() {
         </div>
       </div>
 
-      <!-- Section 2: Domain Briefs (6) -->
+      <!-- Section 2: Administration Principals — Moves, Decisions & Policy Signals -->
+      ${principals.length ? `
       <div class="bg-[#0D0D10] border border-[#1E1E24]">
         <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 2 — Domain Briefs (${domains.length})</h2>
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 2 — Administration Principals — Moves, Decisions &amp; Policy Signals (${principals.length})</h2>
+          <span class="font-mono text-[9px] text-[#5E5E68]">NEUTRAL // NON-PARTISAN // NO RATINGS</span>
+        </div>
+        <div class="overflow-x-auto thin-scroll">
+          <table class="w-full text-left text-[11px]">
+            <thead>
+              <tr class="uppercase font-mono text-[10px]">
+                <th class="px-2.5 py-2 min-w-[170px]">Principal / Role</th>
+                <th class="px-2.5 py-2 min-w-[140px]">Date &amp; Category</th>
+                <th class="px-2.5 py-2 min-w-[280px]">Observable Action / Public Statement / Shift</th>
+                <th class="px-2.5 py-2 min-w-[160px]">Primary Public Source</th>
+                <th class="px-2.5 py-2 min-w-[130px]">Evidence Grade</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1E1E24]">
+              ${principals.map(p => `
+                <tr class="align-top hover:bg-[#121216]">
+                  <td class="px-2.5 py-2 font-medium text-[#E8E8EC]">${esc(p.principal)}</td>
+                  <td class="px-2.5 py-2 font-mono text-[10px] text-[#5D7F9E]">${esc(p.dateCategory)}</td>
+                  <td class="px-2.5 py-2 text-[#E8E8EC] leading-snug">${esc(p.observation)}</td>
+                  <td class="px-2.5 py-2 text-[10px]">${pdbFormatSources(p.source)}</td>
+                  <td class="px-2.5 py-2"><span class="sc-badge tx-eg">${esc(p.evidenceGrade || 'Documented')}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      <!-- Section 3: Domain Briefs (6) -->
+      <div class="bg-[#0D0D10] border border-[#1E1E24]">
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 3 — Domain Briefs (${domains.length})</h2>
           <span class="font-mono text-[9px] text-[#5E5E68]">OPERATIONAL &amp; MARKET POSTURE</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#1E1E24]">
@@ -2068,7 +2102,7 @@ export function renderPdb() {
       <!-- Section 3: Executive Decision Matrix & COAs (5) -->
       <div class="bg-[#0D0D10] border border-[#1E1E24]">
         <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 3 — Decision Matrix &amp; COAs (${coas.length})</h2>
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 4 — Decision Matrix &amp; COAs (${coas.length})</h2>
           <span class="font-mono text-[9px] text-[#5E5E68]">OPTIONS A / B / C</span>
         </div>
         <div class="overflow-x-auto thin-scroll">
@@ -2106,7 +2140,7 @@ export function renderPdb() {
       <!-- Section 4: 24–72H & Near-Term DTG Watchlist (10) -->
       <div class="bg-[#0D0D10] border border-[#1E1E24]">
         <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 4 — 24–72H &amp; Near-Term DTG Watchlist (${watch.length})</h2>
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 5 — 24–72H &amp; Near-Term DTG Watchlist (${watch.length})</h2>
           <span class="font-mono text-[9px] text-[#5E5E68]">SYNCED WITH CATALYST CALENDAR</span>
         </div>
         <div class="overflow-x-auto thin-scroll">

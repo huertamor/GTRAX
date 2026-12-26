@@ -3,17 +3,17 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.31';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.31';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.31';
-import { applyLensToGeoMap } from './geomap.js?v=2.31';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.31';
-import { renderCatalysts } from './calendar.js?v=2.31';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.31';
+} from './utils.js?v=2.32';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.32';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.32';
+import { applyLensToGeoMap } from './geomap.js?v=2.32';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.32';
+import { renderCatalysts } from './calendar.js?v=2.32';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.32';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.31';
+} from './renderers.js?v=2.32';
 
 function switchTab(tabId, subTab) {
   // Backwards-compatible redirects for consolidated Threats & Cyber tab
@@ -205,7 +205,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.31', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.32', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -222,7 +222,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.31', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.32', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
