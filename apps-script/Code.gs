@@ -27,8 +27,8 @@ const ALLOWED_TABS = [
   'Weekday Monitor Feed',
   'Nuclear & Strategic Capital',
   'Strategic Scenario Modeling',
-  'Country & Regional Intelligence',
-  'Intelligence Archive & Change H',
+  'Country & Regional Intelligence Profiles',
+  'Intelligence Archive & Change History',
   'Executive Brief (PDB)',
   'Markets & Budgets',
   'Catalysts & Forecasts',
@@ -57,7 +57,7 @@ function cleanStr_(val) {
 }
 
 function redactPrivateIds_(text) {
-  return String(text || '').replace(/\(ID:\s*[A-Za-z0-9_-]{25,}\)/g, '(ID: [redacted])');
+  return String(text || '').replace(/\bID:\s*[A-Za-z0-9_-]{25,}/g, 'ID: [redacted]');
 }
 
 function firstUrl_(text) {
@@ -65,8 +65,26 @@ function firstUrl_(text) {
   return m ? m[0].replace(/[.,;]+$/, '') : '';
 }
 
+function findSheet_(ss, tabName) {
+  const exact = ss.getSheetByName(tabName);
+  if (exact) return exact;
+  const norm = function (s) {
+    return String(s || '').replace(/[\u00A0\s]+/g, ' ').trim().toLowerCase();
+  };
+  const target = norm(tabName);
+  const sheets = ss.getSheets();
+  for (let i = 0; i < sheets.length; i++) {
+    if (norm(sheets[i].getName()) === target) return sheets[i];
+  }
+  const prefix = target.slice(0, Math.min(25, target.length));
+  const matches = sheets.filter(function (ws) {
+    return norm(ws.getName()).indexOf(prefix) === 0;
+  });
+  return matches.length === 1 ? matches[0] : null;
+}
+
 function readTabRows_(ss, tabName) {
-  const ws = ss.getSheetByName(tabName);
+  const ws = findSheet_(ss, tabName);
   return ws ? ws.getDataRange().getDisplayValues() : [];
 }
 
@@ -132,10 +150,10 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 5: Country & Regional Intelligence (CP-01..CP-36+; Row 6 header: Profile ID | Country / Region | Theater / Bloc | ...)
+  // Tab 5: Country & Regional Intelligence Profiles (CP-01..CP-36+; Row 6 header: Profile ID | Country / Region | Theater / Bloc | ...)
   const countryProfiles = [];
   let inCp = false;
-  readTabRows_(ss, 'Country & Regional Intelligence').forEach(function (r) {
+  readTabRows_(ss, 'Country & Regional Intelligence Profiles').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
     if (/^(Profile ID|Country|Country \/ Region)$/i.test(c0)) { inCp = true; return; }
     if (!/^CP-\d+/i.test(c0)) return;
@@ -163,12 +181,12 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-032+)
+  // Tab 6: Intelligence Archive & Change History (ARC-001..ARC-032+; Row 6 header: Record ID | Date Modified (DTG) | ...)
   const archive = [];
   let inArc = false;
-  readTabRows_(ss, 'Intelligence Archive & Change H').forEach(function (r) {
+  readTabRows_(ss, 'Intelligence Archive & Change History').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (/^(Archive ID|Entry ID|Change ID|Rev ID|ID)$/i.test(c0)) { inArc = true; return; }
+    if (/^(Record ID|Archive ID|Entry ID|Change ID|Rev ID|ID)$/i.test(c0)) { inArc = true; return; }
     if (!/^ARC-\d+/i.test(c0)) return;
     if (!inArc && !cleanStr_(r[1])) return;
     archive.push({
@@ -374,10 +392,4 @@ function doGet(e) {
   } catch (err) {
     return jsonResponse({ error: 'Read-only proxy error. Verify SHEET_ID and spreadsheet access.' });
   }
-}
-
-function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
 }
