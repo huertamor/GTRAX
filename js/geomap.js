@@ -1,12 +1,12 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.35';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.35';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.35';
-import { trackEvent } from './analytics.js?v=2.35';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.35';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.35';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.36';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.36';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.36';
+import { trackEvent } from './analytics.js?v=2.36';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.36';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.36';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -30,7 +30,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.35 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
+// GTRAX v2.36 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -68,7 +68,7 @@ function renderSnapshotPopupHtml() {
           <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${fm.color};color:${fm.color}">${esc(it.flowType)}</span>
           <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${statusCol};color:${statusCol}">${esc(it.status.toUpperCase())}</span>
         </div>
-        <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">✕</button>
+        <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">&times;</button>
       </div>
       <div class="text-[12px] font-semibold text-[#FFFFFF] leading-snug">${esc(it.title)}</div>
       <div class="text-[10px] text-[#9EB8D4]">DTG: ${esc(it.dtg)} · Trigger: ${esc(it.rowRef || 'LIVE')}</div>
@@ -90,7 +90,7 @@ function renderSnapshotPopupHtml() {
         <span class="px-1.5 py-0.5 text-[9px] font-semibold border" style="border-color:${em.color};color:${em.color}">${esc(it.domain)}</span>
         <span class="px-1.5 py-0.5 text-[9px] border border-[#2A2A32] text-[#9EB8D4]">${esc(it.rowRef || it.sourceType)}</span>
       </div>
-      <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">✕</button>
+      <button type="button" id="gm-popup-close" class="px-1.5 py-0.5 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px]">&times;</button>
     </div>
     <div class="text-[12px] font-semibold text-[#FFFFFF] leading-snug">${esc(it.headline)}</div>
     <div class="text-[10px] text-[#9EB8D4]">DTG: ${esc(it.dtg)} · ${esc(it.location)}</div>
@@ -693,7 +693,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.35: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.36: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -701,7 +701,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.35: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.36: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {

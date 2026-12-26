@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.35 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-039)
+ * GTRAX v2.36 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-040)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -12,7 +12,7 @@
  *       4. GITHUB_REPO            = (optional) defaults to "huertamor/GTRAX"
  * - Strictly READ-ONLY on the spreadsheet: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.35.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.36.0" (13-tab consolidated architecture).
  *
  * ONE-TIME SECRET ROTATION (SHARED_SECRET / GTRAX_PROXY_KEY):
  *   1. Generate a fresh 32+ char random secret (e.g. `openssl rand -hex 32`).
@@ -29,7 +29,7 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.35 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.36 snapshot payload for GitHub Actions
  *
  * OPTIONAL INSTANT GITHUB PUBLISH MENU:
  * - Open the Sheet -> menu "GTRAX" -> "Publish Snapshot to GitHub (Instant)"
@@ -420,9 +420,9 @@ function buildSnapshotPayload_(ss) {
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
-      schemaVersion: '2.35.0',
-      modelVersion: 'v2.35',
-      versionBadge: '13T // v2.35 // COP',
+      schemaVersion: '2.36.0',
+      modelVersion: 'v2.36',
+      versionBadge: '13T // v2.36 // COP',
       tabsRead: ALLOWED_TABS.length,
       sheetTabs: ALLOWED_TABS
     },
@@ -484,9 +484,9 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.35.0',
-      modelVersion: 'v2.35',
-      versionBadge: '13T // v2.35 // COP',
+      schemaVersion: '2.36.0',
+      modelVersion: 'v2.36',
+      versionBadge: '13T // v2.36 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });
