@@ -3,19 +3,29 @@ import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=2.26';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.26';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=2.26';
-import { applyLensToGeoMap } from './geomap.js?v=2.26';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.26';
-import { renderCatalysts } from './calendar.js?v=2.26';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.26';
+} from './utils.js?v=2.28';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=2.28';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=2.28';
+import { applyLensToGeoMap } from './geomap.js?v=2.28';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=2.28';
+import { renderCatalysts } from './calendar.js?v=2.28';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=2.28';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=2.26';
+} from './renderers.js?v=2.28';
 
-function switchTab(tabId) {
+function switchTab(tabId, subTab) {
+  // Backwards-compatible redirects for consolidated Threats & Cyber tab
+  if (tabId === 'threats') {
+    tabId = 'threats_cyber';
+    state.threatsSub = subTab || state.threatsSub || 'vectors';
+  } else if (tabId === 'cyber') {
+    tabId = 'threats_cyber';
+    state.threatsSub = subTab || 'ecosystem';
+  } else if (tabId === 'threats_cyber' && subTab) {
+    state.threatsSub = subTab;
+  }
   state.activeTab = tabId;
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -38,7 +48,7 @@ function renderActiveTab() {
     case 'catalysts': renderCatalysts(); break;
     case 'monitor': renderMonitorFeed(); break;
     case 'players': renderPlayers(); break;
-    case 'threats': renderThreats(); break;
+    case 'threats_cyber': renderThreats(); break;
     case 'sources': renderSources(); break;
     case 'nuclear': renderNuclear(); break;
     case 'ai_ic': renderAiIc(); break;
@@ -50,7 +60,6 @@ function renderActiveTab() {
     case 'archive': renderArchive(); break;
     case 'academia': renderAcademia(); break;
     case 'lobbying': renderLobbying(); break;
-    case 'cyber': renderCyber(); break;
     case 'nexus': renderNexus(); break;
     case 'pdb': renderPdb(); break;
   }
@@ -65,7 +74,7 @@ const LENS_PRIORITY_TABS = {
   all: [],
   policymaker: ['pdb', 'lobbying', 'academia', 'nuclear', 'countries', 'budgets', 'scenarios'],
   capital: ['markets', 'players', 'supply', 'nexus', 'overview'],
-  military: ['overview', 'pdb', 'monitor', 'threats', 'cyber', 'nuclear'],
+  military: ['overview', 'pdb', 'monitor', 'threats_cyber', 'nuclear'],
 };
 
 function applyLensUI() {
@@ -196,16 +205,16 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=2.26', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=2.28', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
       state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
-      state.lastSyncNote = 'Verified 25-tab snapshot loaded';
+      state.lastSyncNote = 'Verified 13-tab snapshot loaded';
       updateSyncIndicator();
       closeSyncModal();
       renderActiveTab();
-      showToast('Restored bundled 25-tab snapshot.json.', 'info');
+      showToast('Restored bundled 13-tab snapshot.json.', 'info');
     } catch (err) {
       showToast('Could not reload ./data/snapshot.json: ' + err.message, 'error');
     }
@@ -213,13 +222,13 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=2.26', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=2.28', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
     state.syncMode = 'snapshot';
     state.lastSyncTs = snap.meta?.snapshotTimestamp || null;
-    state.lastSyncNote = 'Verified 25-tab snapshot loaded';
+    state.lastSyncNote = 'Verified 13-tab snapshot loaded';
   } catch (err) {
     console.error('Failed to load ./data/snapshot.json:', err);
     showToast('Failed to fetch ./data/snapshot.json. Serve over HTTP (e.g. python3 -m http.server) instead of file://.', 'error');
@@ -238,8 +247,24 @@ async function init() {
   updateSyncIndicator();
   const savedRefresh = Number(lsGet(STORAGE_KEYS.autoRefresh, 0)) || 0;
   if (savedRefresh > 0) setupAutoRefresh(savedRefresh);
+  applyHashRoute();
   renderActiveTab();
 }
+
+function applyHashRoute() {
+  const raw = (window.location.hash || '').replace(/^#/, '').trim();
+  if (!raw) return;
+  const cleaned = raw.replace(/^tab-/, '');
+  const parts = cleaned.split('/');
+  const route = parts[0];
+  const sub = parts[1] || '';
+  if (route === 'cyber') { switchTab('threats_cyber', sub || 'ecosystem'); return; }
+  if (route === 'threats') { switchTab('threats_cyber', sub || 'vectors'); return; }
+  if (route === 'threats_cyber') { switchTab('threats_cyber', sub || undefined); return; }
+  if (document.getElementById(`tab-${route}`)) { switchTab(route, sub || undefined); }
+}
+window.addEventListener('hashchange', applyHashRoute);
+window.__gtraxApplyHashRoute = applyHashRoute;
 
 window.addEventListener('DOMContentLoaded', init);
 

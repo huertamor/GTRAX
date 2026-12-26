@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.26';
+import { state, esc, safeUrl } from './utils.js?v=2.28';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -112,7 +112,7 @@ export function buildExecSummaryHtml(d) {
       kpi: `${(d.aiBots || []).length} Fed/IC AI`,
       sub: `${(d.cyberBlack || []).length} Black Hat • ${(d.cisaAdvisories || []).length} CISA advisories • TH-23 ARTEX`,
       tone: 'border-t-[#9E3A41]',
-      jump: 'threats'
+      jump: 'threats_cyber'
     },
     {
       label: '06 // Intelligence Quality',
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.26 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.28 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -1430,8 +1430,8 @@ export function renderLobbying() {
 // =============================================================================
 // GTRAX v2.19 — TAB 23: CYBER OPERATIONS & THREAT ECOSYSTEM (70 rows, 48 geo)
 // =============================================================================
-export function renderCyber() {
-  const el = document.getElementById('tab-cyber');
+export function renderCyber(targetId = 'tab-threats_cyber', mode = 'all') {
+  const el = document.getElementById(targetId);
   if (!el || !state.data) return;
   const blueAll = state.data.cyberBlue || [];
   const redAll = state.data.cyberRed || [];
@@ -1601,7 +1601,7 @@ export function renderCyber() {
         </div>
         <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${blue.length+red.length+white.length+black.length} / ${total} SHOWN</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 font-mono">
+      ${(mode === 'all' || mode === 'ecosystem') ? `<div class="grid grid-cols-2 sm:grid-cols-6 gap-2 font-mono">
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Total</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${total}</div></div>
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Blue Hat</div><div class="text-base font-semibold text-[#5D7F9E] tabular-nums">${blueAll.length}</div></div>
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Red Hat</div><div class="text-base font-semibold text-[#9E3A41] tabular-nums">${redAll.length}</div></div>
@@ -1618,9 +1618,9 @@ export function renderCyber() {
           ${hatBtn('Black', 'Black', '#9E7A38')}
         </div>
         <input id="cy-search" type="text" value="${esc(state.cyberSearch || '')}" placeholder="Filter vendor, command, CERT, APT, ticker…" class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
-      </div>
-      ${blueHtml}${redHtml}${whiteHtml}${blackHtml}
-      ${incAll.length ? `
+      </div>` : ''}
+      ${(mode === 'all' || mode === 'ecosystem') ? `${blueHtml}${redHtml}${whiteHtml}${blackHtml}` : ''}
+      ${((mode === 'all' || mode === 'incidents') && incAll.length) ? `
         <div class="space-y-1.5 pt-2">
           <div class="text-[10px] font-mono uppercase tracking-wider text-[#9E3A41] border-b border-[#1E1E24] pb-1">Section 5 — 2026 Critical Infrastructure &amp; Government Cyber Incidents (${incAll.length})</div>
           <div class="border border-[#1E1E24] bg-[#0D0D10] overflow-x-auto thin-scroll">
@@ -1651,7 +1651,7 @@ export function renderCyber() {
             </table>
           </div>
         </div>` : ''}
-      ${(feedsAll.length || advAll.length) ? `
+      ${((mode === 'all' || mode === 'cisa') && (feedsAll.length || advAll.length)) ? `
         <div class="space-y-2 pt-2">
           <div class="text-[10px] font-mono uppercase tracking-wider text-[#5D7F9E] border-b border-[#1E1E24] pb-1">Section 6 — Consolidated CISA / CVE / ICSA Advisories &amp; Live Portals (${feedsAll.length + advAll.length})</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -1697,11 +1697,11 @@ export function renderCyber() {
 
   el.querySelectorAll('.cy-hat-btn').forEach(btn => btn.addEventListener('click', () => {
     state.cyberHat = btn.dataset.cyHat;
-    renderCyber();
+    renderCyber(targetId, mode);
   }));
   el.querySelector('#cy-search')?.addEventListener('input', e => {
     state.cyberSearch = e.target.value;
-    renderCyber();
+    renderCyber(targetId, mode);
     const inp = el.querySelector('#cy-search');
     if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });

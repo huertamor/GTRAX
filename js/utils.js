@@ -3,21 +3,20 @@
     const getSpreadsheetUrl = () => (SPREADSHEET_ID ? `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit` : '');
 const SPREADSHEET_URL = getSpreadsheetUrl();
     const SHEET_TABS = [
-      'Start Here',
-      'Dashboard',
-      'Core Primes & ETFs',
-      'Global & Defense-Tech',
-      'Adjacent Layers & Macro',
-      'Contract & Catalyst Log',
-      'Global Source Directory',
-      'Power Players & Mailing Lists',
-      'Catalyst DTG Calendar',
-      'Weekday Monitor Feed',
-      'Unified Intel & OSINT Hub',
-      'Nuclear & Strategic Capital',
-      'AI, Tech & IC Nexus',
-      'Threat Summaries'
-    ];
+  'Start Here',
+  'Weekday Monitor Feed',
+  'Nuclear & Strategic Capital',
+  'Strategic Scenario Modeling',
+  'Country & Regional Intelligence',
+  'Intelligence Archive & Change H',
+  'Executive Brief (PDB)',
+  'Markets & Budgets',
+  'Catalysts & Forecasts',
+  'Actors & Influence',
+  'Threats & Cyber',
+  'Tech, AI & Supply Chain',
+  'Sources & OSINT Hub'
+];
     const STORAGE_KEYS = {
       sheetId: 'gtrax_sheet_id',
       gasUrl: 'gdci_apps_script_url_v1',

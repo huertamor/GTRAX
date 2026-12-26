@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.26';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.26';
+import { renderGeoMapCommand } from './geomap.js?v=2.28';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.28';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,9 +7,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.26';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.26';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.26';
+} from './utils.js?v=2.28';
+import { renderCyber } from './v2views.js?v=2.28';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.28';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.28';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -94,13 +95,13 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           title: 'Unified 3-Pillar View',
           desc: 'Balanced synthesis across policymakers, finance/capital power players, and military professionals.',
           accent: 'border-cyan-500/35 bg-cyan-500/10 text-cyan-200',
-          jumps: [['markets', 'Market & Equities'], ['threats', 'Threats & CISA'], ['sources', 'Intel Blueprint']]
+          jumps: [['markets', 'Market & Equities'], ['threats_cyber', 'Threats & Cyber'], ['sources', 'Intel Blueprint']]
         },
         policymaker: {
           title: 'Policymaker Lens',
           desc: `Priority: PR-01–PR-12 (${(d.aiRecommendations||[]).filter(r=>/critical/i.test(r.priority)).length} Critical), S. 6088 export rules, ${(d.nuclearPolicies||[]).length} nuclear/treaty catalysts & CISA BOD mandates.`,
           accent: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-200',
-          jumps: [['ai_ic', 'AI, Tech & IC (PR-01–12)'], ['nuclear', 'Treaties & Policies'], ['threats', 'CISA & DoW Rules']]
+          jumps: [['ai_ic', 'AI, Tech & IC (PR-01–12)'], ['nuclear', 'Treaties & Policies'], ['threats_cyber', 'CISA & DoW Rules']]
         },
         capital: {
           title: 'Capital & Markets Lens',
@@ -112,7 +113,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           title: 'Military & Geostrategic Lens',
           desc: `Priority: Space/Naval/Territorial/Cyber posture, ${d.threats.length} threat vectors (TH-01–TH-23), ${(d.cyberBlack||[]).length} Black Hat actors, ${(d.intelBlueprint||[]).length} OSINT/SIGINT/HUMINT nodes & UTC DTGs.`,
           accent: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
-          jumps: [['threats', 'Threats & APTs'], ['sources', 'Intel Blueprint'], ['catalysts', 'UTC DTG Calendar']]
+          jumps: [['threats_cyber', 'Threats & Cyber'], ['sources', 'Intel Blueprint'], ['catalysts', 'UTC DTG Calendar']]
         }
       };
       const curLens = LENS_CFG[state.lens] || LENS_CFG.all;
@@ -928,15 +929,25 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
     // 13. TAB 6: THREAT SUMMARIES & CISA / DoW 2026
     // =========================================================================
     function renderThreats() {
-      const el = document.getElementById('tab-threats');
+      const el = document.getElementById('tab-threats_cyber');
+      if (!el || !state.data) return;
       const d = state.data;
-      const sub = state.threatsSub;
+      const validSubs = ['vectors', 'ecosystem', 'incidents', 'cisa', 'precedents'];
+      let sub = state.threatsSub || 'vectors';
+      if (sub === 'apts') sub = 'ecosystem';
+      if (!validSubs.includes(sub)) sub = 'vectors';
+      state.threatsSub = sub;
+
+      const cyberTotal = (d.cyberBlue||[]).length + (d.cyberRed||[]).length + (d.cyberWhite||[]).length + (d.cyberBlack||[]).length;
+      const incCount = (d.cyberIncidents||[]).length;
+      const cisaCount = (d.cyberFeeds||[]).length + (d.cyberAdvisories||[]).length;
 
       const subTabs = [
-        ['vectors', `Threat Vectors (${d.threats.length})`],
-        ['apts', `APT & RaaS Roster (Consolidated → Cyber: ${(d.cyberBlack||[]).length})`],
-        ['precedents', `Historical Precedents (${d.precedents.length})`],
-        ['cisa', 'CISA Feeds & Advisories (→ Cyber Hub)']
+        ['vectors', `Threat Vectors (${(d.threats||[]).length})`],
+        ['ecosystem', `Cyber Ecosystem (${cyberTotal})`],
+        ['incidents', `2026 Incidents (${incCount})`],
+        ['cisa', `CISA & Advisories (${cisaCount})`],
+        ['precedents', `Precedents (${(d.precedents||[]).length})`]
       ];
 
       let body = '';
@@ -987,10 +998,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
             </select>
             <span class="text-slate-400 ml-auto">${rows.length} vectors • Click any row for mitigations &amp; upside</span>
           </div>
-          <div class="border border-[#1E1E24] bg-[#0D0D10] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <span class="font-mono text-[#9E7A38]">A98 CONSOLIDATED // <span class="text-[#8E8E98]">APTs, CISA feeds, CVE/ICSA advisories &amp; 2026 cyber incidents live in Tab 23 — Cyber Hub.</span></span>
-            <button type="button" id="th-vec-jump-cyber" class="sc-action-btn sc-map-btn">OPEN CYBER HUB →</button>
-          </div>
+
           <div class="intel-card rounded-xl overflow-hidden">
             <div class="overflow-x-auto thin-scroll">
               <table class="w-full text-left text-xs">
@@ -1046,27 +1054,9 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
             { type: 'link', label: 'Open Primary Reference', url: t.refUrl }
           ]
         }));
-      } else if (sub === 'apts') {
-        const blkCount = (d.cyberBlack || []).length;
-        body = `
-          <div class="border border-[#5D7F9E] bg-[#0E161E] p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#E8E8EC] font-semibold">
-                CONSOLIDATED — Full APT &amp; RaaS Roster in Cyber tab
-              </div>
-              <span class="px-2 py-0.5 border border-[#9E3A41] bg-[#1A0D0E] font-mono text-[10px] text-[#E08A90] tabular-nums">${blkCount} BLACK HAT ACTORS</span>
-            </div>
-            <p class="text-xs text-[#8E8E98] leading-relaxed">
-              The legacy 20-row APT table previously duplicated here has been consolidated into <strong class="text-[#E8E8EC]">Tab 23 — Cyber Operations &amp; Threat Ecosystem (Section 4: Black Hat)</strong>, including the 4 migrated actors: <span class="font-mono text-[#E8E8EC]">APT31 (Zirconium)</span>, <span class="font-mono text-[#E8E8EC]">Andariel (Silent Chollima)</span>, <span class="font-mono text-[#E8E8EC]">NSO Group (Pegasus)</span>, and <span class="font-mono text-[#E8E8EC]">Intellexa / Predator Alliance</span>.
-            </p>
-            <button type="button" id="btn-jump-cyber-apts" class="px-3 py-1.5 border border-[#5D7F9E] bg-[#121A22] hover:bg-[#1A2633] font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC]">
-              Open Cyber Tab (${blkCount} Black Hat) →
-            </button>
-          </div>`;
-        el.innerHTML = buildThreatsShell(subTabs, body);
-        document.getElementById('btn-jump-cyber-apts')?.addEventListener('click', () => {
-          if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('cyber');
-        });
+      } else if (sub === 'ecosystem' || sub === 'incidents' || sub === 'cisa') {
+        el.innerHTML = buildThreatsShell(subTabs, '<div id="tc-cyber-mount" class="space-y-3"></div>');
+        renderCyber('tc-cyber-mount', sub);
       } else if (sub === 'precedents') {
         const rows = d.precedents.filter(p => matchSearch(p, state.search));
         body = `
@@ -1092,25 +1082,10 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
             { type: 'link', label: 'Open Reference', url: p.sourceUrl }
           ]
         }));
-      } else {
-        body = `
-          <div class="border border-[#1E1E24] bg-[#0D0D10] p-4 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="font-mono text-[10px] uppercase tracking-wider text-[#9E7A38]">CONSOLIDATED — TAB 11 ROW A98</div>
-                <h3 class="text-sm font-semibold text-[#E8E8EC] mt-0.5">CISA Live Feeds, KEV / ICS Advisories &amp; 2026 Cyber Incidents Moved to Canonical Cyber Hub</h3>
-                <p class="text-xs text-[#8E8E98] mt-1">All 4 CISA portals, 6 CVE/ICSA advisories, 6 linked threat vectors (TH-01–TH-04, TH-19, TH-23), and 8 critical-infrastructure incidents (INC-2026-01–INC-2026-08) now live in <strong>Tab 23 — Cyber Operations &amp; Threat Ecosystem</strong>.</p>
-              </div>
-              <button type="button" id="th-jump-cyber-hub" class="sc-action-btn sc-map-btn">OPEN CYBER HUB →</button>
-            </div>
-          </div>`;
-        el.innerHTML = buildThreatsShell(subTabs, body);
-        document.getElementById('th-jump-cyber-hub')?.addEventListener('click', () => {
-          if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('cyber');
-        });
       }
       document.getElementById('th-vec-jump-cyber')?.addEventListener('click', () => {
-        if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('cyber');
+        state.threatsSub = 'ecosystem';
+        renderThreats();
       });
       el.querySelectorAll('[data-tsub]').forEach(btn => btn.addEventListener('click', () => {
         const subKey = btn.dataset.tsub;
@@ -1121,9 +1096,9 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
 
     function buildThreatsShell(subTabs, body) {
       return `
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Threats and Cyber sections">
           ${subTabs.map(([k, lbl]) => `
-            <button type="button" data-tsub="${k}" class="rounded-lg border px-3 py-1.5 text-xs font-medium transition ${state.threatsSub===k ? 'border-rose-500/50 bg-rose-500/15 text-rose-200' : 'border-slate-800 bg-navy-850 text-slate-400 hover:text-slate-200'}">${esc(lbl)}</button>
+            <button type="button" role="tab" aria-selected="${state.threatsSub===k}" data-tsub="${k}" class="whitespace-nowrap shrink-0 rounded-none border px-3 py-1.5 font-mono text-[11px] transition ${state.threatsSub===k ? 'border-[#5D7F9E] bg-[#121A22] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(lbl)}</button>
           `).join('')}
         </div>
         ${body}

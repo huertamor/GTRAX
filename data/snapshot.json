@@ -2,8 +2,8 @@
   "meta": {
     "title": "GTRAX v2.26 — Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-25T22:25:00Z",
-    "tabsRead": 25,
+    "snapshotTimestamp": "2026-12-26T02:15:00Z",
+    "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
       "• US-CERT / ICS-CERT → cisa@messages.cisa.gov (consolidated CISA cybersecurity, KEV, and ICS advisory distribution)."
@@ -67,33 +67,21 @@
       "cyberFeeds": 4,
       "cyberAdvisories": 6
     },
-    "modelVersion": "v2.26",
+    "modelVersion": "v2.28",
     "sheetTabs": [
       "Start Here",
-      "Dashboard",
-      "Core Primes & ETFs",
-      "Global & Defense-Tech",
-      "Adjacent Layers & Macro",
-      "Contract & Catalyst Log",
-      "Global Source Directory",
-      "Power Players & Mailing Lists",
-      "Catalyst DTG Calendar",
       "Weekday Monitor Feed",
-      "Threat Summaries",
-      "Unified Intel & OSINT Hub",
       "Nuclear & Strategic Capital",
-      "AI, Tech & IC Nexus",
       "Strategic Scenario Modeling",
-      "Defense Industrial Supply Chain",
-      "Forecast Audit & Validation",
-      "Global Defense Budgets & Procur",
       "Country & Regional Intelligence",
       "Intelligence Archive & Change H",
-      "Academia & Think Tanks",
-      "Lobbying & Influence Groups",
-      "Cyber Operations & Threat Ecosystem",
-      "Gov Grants, Robotics & Academic Nexus",
-      "Executive Brief (PDB)"
+      "Executive Brief (PDB)",
+      "Markets & Budgets",
+      "Catalysts & Forecasts",
+      "Actors & Influence",
+      "Threats & Cyber",
+      "Tech, AI & Supply Chain",
+      "Sources & OSINT Hub"
     ],
     "budgetTotalB": 1207.18,
     "disciplineCounts": {
@@ -106,7 +94,7 @@
     "admiraltyCF": 144,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "25T // v2.26 // COP",
+    "versionBadge": "13T // v2.28 // COP",
     "lastSyncedDtg": "252245Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 35,
@@ -128,7 +116,8 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 28
+    "monitorFeedCount": 28,
+    "schemaVersion": "2.28.0"
   },
   "corePrimes": [
     {
@@ -5958,6 +5947,19 @@
       "keyFigures": "Brent $90.02/bbl; WTI $81.25/bbl (Dec 18, 2026)",
       "source": "https://globaloilshock.com/en/news/houthi-drone-hits-jeddah-gas-firm-20-december-2026/",
       "takeaway": "[Evidence Grade: Documented] Sustains energy risk premium & war-risk shipping insurance costs.",
+      "reviewed": false
+    },
+    {
+      "date": "2026-12-25",
+      "dtg": "260106Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Northern Europe / NATO Eastern Flank (Finland / Gulf of Finland)",
+      "entity": "Finland / NATO / Russia (RTX, LMT, SAAB-B.ST, KOG.OL)",
+      "signalType": "[Territorial] Airspace Incursion / NATO Escalation",
+      "headline": "Finland Kh-101 Shootdown & NATO Eastern-Flank Escalation — President Alexander Stubb confirmed the Dec 23 object downed near a Finnish ammunition depot was \"highly likely\" a Russian Kh-101 cruise missile carrying explosives; Finland summoned Russia's ambassador, NATO pledged eastern-flank air-defense reinforcements, and Helsinki reported a suspected Russian aircraft airspace incursion over the Gulf of Finland on Dec 25. Secondary open-source commentary (Simplicius) notes a prior St. Petersburg ATC alert & Leningrad-region rocket warning (unverified/corroborated nuance).",
+      "keyFigures": "Dec 23 shootdown; Dec 25 Gulf of Finland incursion; Kh-101 cruise missile (explosives reported)",
+      "source": "The Guardian (https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland) | CNN (https://www.cnn.com/2026/12/25/world/russian-missile-carrying-explosives-shot-down-intl)",
+      "takeaway": "[Evidence Grade: Documented (primary facts) / Unverified Claim (secondary ATC/Leningrad nuance)] Raises NATO Article 4/5 airspace-spillover risk and accelerates Nordic/eastern-flank IAMD demand (Patriot/NASAMS/IRIS-T).",
       "reviewed": false
     }
   ],
@@ -21288,6 +21290,16 @@
       "after": "Confirmed 0 exact duplicates across 212 rows; split 'Near-Peer / State-Owned' (23) into 5 distinct country-specific alignments: China (PRC State-Owned) = 9, Russia (State-Owned) = 10, Belarus (State-Owned) = 2, Iran (State / IRGC) = 1, DPRK (State-Owned) = 1 (exact total = 212); enriched Col I with distinct parent ministries/agencies & strategic roles; 29 archive revisions; 0 formula errors",
       "reason": "Disaggregate Near-Peer / State-Owned alignment into country-specific categories and enrich Col I with distinct parent ministries/agencies and strategic roles.",
       "source": ""
+    },
+    {
+      "id": "ARC-030",
+      "dtg": "260215Z DEC 26",
+      "tab": "All 25 → 13 tabs (Workbook Consolidation)",
+      "type": "Major Structural Consolidation (25 → 13 Tabs)",
+      "before": "25 tabs incl. duplicate Dashboard mirror (1,273 formulas); 29 archive revisions; safety backup copy saved in Drive (ID: [redacted])",
+      "after": "13 tabs (7 standalone + 6 consolidated: Markets & Budgets [89], Catalysts & Forecasts [40], Threats & Cyber [139], Actors & Influence [276], Tech AI & Supply Chain [228 incl. sub-tables], Sources & OSINT Hub [485]); retired Dashboard mirror + merged 17 source tabs; 100% row parity; Start Here & PDB re-pointed; 30 archive revisions; 0 formula errors",
+      "reason": "Execute major structural consolidation ARC-030 (25 → 13 tabs) with 100% row parity, zero data loss, and zero formula errors across all 13 tabs.",
+      "source": "GTRAX Workbook Consolidation (25 -> 13 Tabs)"
     }
   ],
   "academia": [

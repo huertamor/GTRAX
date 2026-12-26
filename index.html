@@ -28,7 +28,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./css/styles.css?v=2.26" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.28" />
 </head>
 <body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
 
@@ -72,7 +72,6 @@
           </optgroup>
           <optgroup label="Intelligence &amp; Cyber">
             <option value="players">Power Players</option>
-            <option value="threats">Threats / CISA</option>
             <option value="sources">Unified Hub (213)</option>
             <option value="nuclear">Nuclear</option>
             <option value="ai_ic">AI / IC</option>
@@ -86,7 +85,7 @@
             <option value="archive">Archive</option>
             <option value="academia">Academia &amp; Think Tanks (30)</option>
             <option value="lobbying">Lobbying &amp; Influence (34)</option>
-            <option value="cyber">Cyber Ecosystem (74)</option>
+            <option value="threats_cyber">Threats &amp; Cyber (23 • 74 • 8)</option>
             <option value="nexus">Grants, Robotics &amp; Labs (73)</option>
           </optgroup>
         </select>
@@ -98,7 +97,7 @@
         <button type="button" data-tab="catalysts" class="tab-btn whitespace-nowrap">DTG Calendar</button>
         <button type="button" data-tab="monitor" class="tab-btn whitespace-nowrap">Weekday Feed</button>
         <button type="button" data-tab="players" class="tab-btn whitespace-nowrap">Power Players</button>
-        <button type="button" data-tab="threats" class="tab-btn whitespace-nowrap">Threats / CISA</button>
+        <button type="button" data-tab="threats_cyber" class="tab-btn whitespace-nowrap">Threats &amp; Cyber</button>
         <button type="button" data-tab="sources" class="tab-btn whitespace-nowrap">Unified Hub</button>
         <button type="button" data-tab="nuclear" class="tab-btn whitespace-nowrap">Nuclear</button>
         <button type="button" data-tab="ai_ic" class="tab-btn whitespace-nowrap">AI / IC</button>
@@ -110,7 +109,6 @@
         <button type="button" data-tab="archive" class="tab-btn whitespace-nowrap">Archive</button>
         <button type="button" data-tab="academia" class="tab-btn whitespace-nowrap">Academia</button>
         <button type="button" data-tab="lobbying" class="tab-btn whitespace-nowrap">Lobbying</button>
-        <button type="button" data-tab="cyber" class="tab-btn whitespace-nowrap">Cyber</button>
         <button type="button" data-tab="nexus" class="tab-btn whitespace-nowrap">Nexus</button>
       </nav>
     </div>
@@ -123,7 +121,7 @@
     <section id="tab-catalysts" class="tab-panel hidden space-y-3"></section>
     <section id="tab-monitor" class="tab-panel hidden space-y-3"></section>
     <section id="tab-players" class="tab-panel hidden space-y-3"></section>
-    <section id="tab-threats" class="tab-panel hidden space-y-3"></section>
+    <section id="tab-threats_cyber" class="tab-panel hidden space-y-3"></section>
     <section id="tab-sources" class="tab-panel hidden space-y-3"></section>
     <section id="tab-nuclear" class="tab-panel hidden space-y-3"></section>
     <section id="tab-ai_ic" class="tab-panel hidden space-y-3"></section>
@@ -135,13 +133,12 @@
     <section id="tab-archive" class="tab-panel hidden space-y-3"></section>
     <section id="tab-academia" class="tab-panel hidden space-y-3"></section>
     <section id="tab-lobbying" class="tab-panel hidden space-y-3"></section>
-    <section id="tab-cyber" class="tab-panel hidden space-y-3"></section>
     <section id="tab-nexus" class="tab-panel hidden space-y-3"></section>
   </main>
 
   <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta">GTRAX v2.26 // Executive Brief (PDB) & Geostrategic COP (25 tabs, read-only) • ./data/snapshot.json</div>
+      <div id="footer-meta">GTRAX v2.28 // Executive Brief (PDB) & Geostrategic COP (13 tabs, read-only) • ./data/snapshot.json</div>
       <div>NO COOKIES // AGGREGATE TELEMETRY &nbsp;•&nbsp; UNCLASSIFIED PUBLIC OSINT — NOT INVESTMENT ADVICE</div>
     </div>
   </footer>
@@ -218,6 +215,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 left-3 sm:left-auto z-[60] flex flex-col gap-1.5 pointer-events-none sm:max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=2.26"></script>
+  <script type="module" src="./js/app.js?v=2.28"></script>
 </body>
 </html>
