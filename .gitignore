@@ -1,0 +1,26 @@
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+client_secret*.json
+secrets.*
+
+# Private data dumps & exports
+*.xlsx
+*.xls
+*.csv
+*.bak
+private/
+local-data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+node_modules/

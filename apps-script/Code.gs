@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.28 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-030)
+ * GTRAX v2.30 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -9,7 +9,7 @@
  *       2. SHARED_SECRET  = long random secret string (match GitHub Secret GTRAX_PROXY_KEY)
  * - Strictly READ-ONLY: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.28.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.30.0" (13-tab consolidated architecture).
  *
  * DEPLOYMENT SETTINGS (Web App):
  * - Execute as: Me
@@ -19,7 +19,7 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.28 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.30 snapshot payload for GitHub Actions
  */
 
 const ALLOWED_TABS = [
@@ -329,9 +329,9 @@ function buildSnapshotPayload_(ss) {
       updatedAt: nowIso,
       snapshotTimestamp: nowIso,
       tabsRead: ALLOWED_TABS.length,
-      schemaVersion: '2.28.0',
-      modelVersion: 'v2.28',
-      versionBadge: '13T // v2.28 // COP',
+      schemaVersion: '2.30.0',
+      modelVersion: 'v2.30',
+      versionBadge: '13T // v2.30 // COP',
       sheetTabs: ALLOWED_TABS
     },
     monitorFeed: monitorFeed,
@@ -384,8 +384,8 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.28.0',
-      modelVersion: 'v2.28',
+      schemaVersion: '2.30.0',
+      modelVersion: 'v2.30',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });

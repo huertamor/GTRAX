@@ -67,7 +67,7 @@ jobs:
               raise SystemExit("Missing or invalid dict key: meta")
           if meta.get("tabsRead") != 13:
               print(f"DIAGNOSTIC returned keys: {describe_payload_keys(incoming)}")
-              raise SystemExit(f"Expected 13-tab v2.28 payload, got tabsRead={meta.get('tabsRead')}")
+              raise SystemExit(f"Expected 13-tab v2.30/v2.28 payload, got tabsRead={meta.get('tabsRead')}")
 
           required_lists = [
               "powerPlayers", "sources", "catalysts",
@@ -143,7 +143,19 @@ jobs:
               merged = {}
 
           merged.setdefault("meta", {})
+          def _ver_tuple(v):
+              nums = re.findall(r"\d+", str(v or ""))
+              return tuple(int(n) for n in nums) if nums else ()
+          prev_sv = merged["meta"].get("schemaVersion")
+          prev_mv = merged["meta"].get("modelVersion")
+          prev_vb = merged["meta"].get("versionBadge")
           merged["meta"].update(meta)
+          if prev_sv and _ver_tuple(meta.get("schemaVersion")) < _ver_tuple(prev_sv):
+              merged["meta"]["schemaVersion"] = prev_sv
+              if prev_mv:
+                  merged["meta"]["modelVersion"] = prev_mv
+              if prev_vb:
+                  merged["meta"]["versionBadge"] = prev_vb
           merged["meta"]["spreadsheetId"] = "<YOUR_PRIVATE_SHEET_ID>"
 
           for k, v in incoming.items():
@@ -162,7 +174,7 @@ jobs:
               f.write("\n")
 
           print(
-              f"Validated & merged 13-tab snapshot JSON (v2.28): "
+              f"Validated & merged 13-tab snapshot JSON (v2.30): "
               f"powerPlayers={len(merged.get('powerPlayers', []))}, "
               f"sources={len(merged.get('sources', []))}, "
               f"catalysts={len(merged.get('catalysts', []))}, "

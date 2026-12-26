@@ -24,7 +24,7 @@
       "precedents": 34,
       "cisaFeeds": 4,
       "cisaAdvisories": 6,
-      "unifiedHub": 237,
+      "unifiedHub": 238,
       "blueprintUnique": 56,
       "telegramUnique": 121,
       "nuclearEntities": 34,
@@ -67,7 +67,7 @@
       "cyberFeeds": 4,
       "cyberAdvisories": 6
     },
-    "modelVersion": "v2.28",
+    "modelVersion": "v2.30",
     "sheetTabs": [
       "Start Here",
       "Weekday Monitor Feed",
@@ -94,7 +94,7 @@
     "admiraltyCF": 144,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "13T // v2.28 // COP",
+    "versionBadge": "13T // v2.30 // COP",
     "lastSyncedDtg": "252245Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 35,
@@ -117,7 +117,7 @@
       "Belarus (State-Owned)": 2
     },
     "monitorFeedCount": 28,
-    "schemaVersion": "2.28.0",
+    "schemaVersion": "2.30.0",
     "updatedAt": "2026-12-26T04:16:26.090Z"
   },
   "corePrimes": [
@@ -15396,6 +15396,25 @@
       "url": "https://www.iranintl.com/en",
       "notes": "High-signal Persian/English breaking reporting on Iran domestic security, IRGC, sanctions & regional conflict (London/DC-based; exile editorial perspective — triangulate). Verified 25 Dec 2026.",
       "reliability": "B",
+      "credibility": "3.0"
+    },
+    {
+      "id": "OS-62",
+      "name": "GEOSINT HQ",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Cross-Domain",
+      "coveredDomains": "Territorial, Naval, Cyber, Energy & Commodities",
+      "sphere": "Global / Multipolar",
+      "channelType": "Website / Instagram / Email Brief",
+      "platform": "Independent Geopolitical & Conflict OSINT Desk",
+      "discipline": "OSINT",
+      "region": "Global (20 Mapped Fronts incl. Iran–US, Russia–Ukraine, Saudi–Houthi, Taiwan Strait, DPRK–China, Mexico–US, Venezuela–US, Africa Desk)",
+      "accessTier": "Free (no paywall, no paid tier, no ads, no sponsors, no outside funding)",
+      "verification": "Verified",
+      "biasTier": "B/C–C — Independent non-institutional OSINT desk; always cross-check claims against primary wires/official registries",
+      "url": "https://geosinthq.com/",
+      "notes": "20 mapped fronts (incl. Iran–US, Russia–Ukraine, Saudi–Houthi, Taiwan Strait, DPRK–China, Mexico–US, Venezuela–US, Africa Desk); confirmation tiers for footage/claims; dated falsifiable calls ledger (13/16 resolved calls held; misses stay up unedited); 3x/week GEOSINT Watch brief (Mon call w/ odds & disproof, Wed movement, Fri Ledger score); FRONTLINE / The Wire on Instagram; Market Signal board (Brent, diesel, SPR, Hormuz AIS transits). Always cross-check claims against primary wires/official registries. Added 25 Dec 2026.",
+      "reliability": "B/C–C",
       "credibility": "3.0"
     }
   ],
