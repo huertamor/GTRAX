@@ -1,5 +1,5 @@
 /**
- * GTRAX v2.30 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
+ * GTRAX v2.31 — Read-Only Private Google Apps Script Web App Proxy (13 Tabs, ARC-032)
  *
  * SECURITY & PROVENANCE:
  * - Zero hardcoded private Sheet IDs, Drive IDs, API keys, tokens, or emails.
@@ -9,7 +9,7 @@
  *       2. SHARED_SECRET  = long random secret string (match GitHub Secret GTRAX_PROXY_KEY)
  * - Strictly READ-ONLY: only calls getDataRange().getDisplayValues().
  * - NEVER writes to any cell and NEVER touches Start Here!B5:D5.
- * - Explicit schema versioning: schemaVersion = "2.30.0" (13-tab consolidated architecture).
+ * - Explicit schema versioning: schemaVersion = "2.31.0" (13-tab consolidated architecture).
  *
  * DEPLOYMENT SETTINGS (Web App):
  * - Execute as: Me
@@ -19,7 +19,7 @@
  * ENDPOINTS:
  * - GET ?key=<SHARED_SECRET>                 -> all 13 allowlisted tabs ({ updatedAt, tabCount, sheets })
  * - GET ?key=<SHARED_SECRET>&sheet=<TabName> -> single tab ({ sheet, values })
- * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.30 snapshot payload for GitHub Actions
+ * - GET ?key=<SHARED_SECRET>&action=snapshot -> structured v2.31 snapshot payload for GitHub Actions
  */
 
 const ALLOWED_TABS = [
@@ -38,18 +38,18 @@ const ALLOWED_TABS = [
   'Sources & OSINT Hub'
 ];
 
+function jsonResponse(payload) {
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function getConfig_() {
   const props = PropertiesService.getScriptProperties();
   return {
     sheetId: String(props.getProperty('SHEET_ID') || '').trim(),
     sharedSecret: String(props.getProperty('SHARED_SECRET') || '').trim()
   };
-}
-
-function jsonResponse(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function cleanStr_(val) {
@@ -91,7 +91,7 @@ function readTabRows_(ss, tabName) {
 function buildSnapshotPayload_(ss) {
   const nowIso = new Date().toISOString();
 
-  // Tab 2: Weekday Monitor Feed (29 alerts incl. Finland Kh-101, exact A:K order)
+  // Tab 2: Weekday Monitor Feed (31 alerts incl. R39 Finland, R40 Hormuz, R41 Cuba)
   const monitorFeed = [];
   let inFeed = false;
   readTabRows_(ss, 'Weekday Monitor Feed').forEach(function (r) {
@@ -116,48 +116,43 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 4: Strategic Scenario Modeling (22 scenarios + Conflict Tier / Evidence Grade)
+  // Tab 4: Strategic Scenario Modeling (23 scenarios incl. SC-23 Cuba)
   const scenarios = [];
-  let inSc = false;
   readTabRows_(ss, 'Strategic Scenario Modeling').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (c0 === 'Scenario ID') { inSc = true; return; }
-    if (!inSc || !/^SC-\d+/i.test(c0)) return;
+    if (!/^SC-\d+/i.test(c0)) return;
     scenarios.push({
       id: c0,
       title: cleanStr_(r[1]),
-      theater: cleanStr_(r[2]),
-      linkedThreats: cleanStr_(r[3]),
-      severity: cleanStr_(r[4]),
+      region: cleanStr_(r[2]),
+      linkedVectors: cleanStr_(r[3]),
+      severityLabel: cleanStr_(r[4]),
       probability: cleanStr_(r[5]),
-      oddsAnchor: cleanStr_(r[6]),
+      marketOdds: cleanStr_(r[6]),
       trend: cleanStr_(r[7]),
       horizon: cleanStr_(r[8]),
-      admiralty: cleanStr_(r[9]),
+      confidence: cleanStr_(r[9]),
       primaryLens: cleanStr_(r[10]),
       status: cleanStr_(r[11]),
       deescalation: cleanStr_(r[12]),
       baseline: cleanStr_(r[13]),
       escalation: cleanStr_(r[14]),
-      impactedTickers: cleanStr_(r[15]),
+      tickers: cleanStr_(r[15]),
       mapTheater: cleanStr_(r[16]),
-      xQueryUrl: cleanStr_(r[17]),
-      bskyQueryUrl: cleanStr_(r[18]),
-      searchTerms: cleanStr_(r[19]),
-      telegramRefs: cleanStr_(r[20]),
+      xUrl: cleanStr_(r[17]),
+      bskyUrl: cleanStr_(r[18]),
+      newsTerms: cleanStr_(r[19]),
+      hubRefs: cleanStr_(r[20]),
       conflictTier: cleanStr_(r[21]),
       evidenceGrade: cleanStr_(r[22])
     });
   });
 
-  // Tab 5: Country & Regional Intelligence Profiles (CP-01..CP-36+; Row 6 header: Profile ID | Country / Region | Theater / Bloc | ...)
+  // Tab 5: Country & Regional Intelligence (36 profiles incl. CP-36 Cuba)
   const countryProfiles = [];
-  let inCp = false;
   readTabRows_(ss, 'Country & Regional Intelligence Profiles').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (/^(Profile ID|Country|Country \/ Region)$/i.test(c0)) { inCp = true; return; }
     if (!/^CP-\d+/i.test(c0)) return;
-    if (!inCp && !cleanStr_(r[1])) return;
     countryProfiles.push({
       id: c0,
       country: cleanStr_(r[1]),
@@ -181,14 +176,11 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 6: Intelligence Archive & Change History (ARC-001..ARC-032+; Row 6 header: Record ID | Date Modified (DTG) | ...)
+  // Tab 6: Intelligence Archive & Change H (ARC-001..ARC-032+)
   const archive = [];
-  let inArc = false;
   readTabRows_(ss, 'Intelligence Archive & Change History').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (/^(Record ID|Archive ID|Entry ID|Change ID|Rev ID|ID)$/i.test(c0)) { inArc = true; return; }
     if (!/^ARC-\d+/i.test(c0)) return;
-    if (!inArc && !cleanStr_(r[1])) return;
     archive.push({
       id: c0,
       dtg: cleanStr_(r[1]),
@@ -201,12 +193,12 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 8: Markets & Budgets (89 rows: 12 Primes + 33 Global/Tech + 14 Adjacent + 30 Budgets)
+  // Tab 8: Markets & Budgets (89 rows incl. 30 Defense Budgets)
   const defenseBudgets = [];
   let inBud = false;
   readTabRows_(ss, 'Markets & Budgets').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (c0 === 'Country / Bloc' || c0 === 'Entity / Country') { inBud = true; return; }
+    if (c0 === 'Country / Bloc' || c0 === 'Entity / Country' || c0 === 'Country') { inBud = true; return; }
     if (!inBud || !c0 || /^Note:|^Total|^SECTION/i.test(c0)) return;
     defenseBudgets.push({
       country: c0,
@@ -219,7 +211,7 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 9: Catalysts & Forecasts (40 items: 12 Contracts + 14 DTG Calendar + 14 Forecasts)
+  // Tab 9: Catalysts & Forecasts (40 items incl. 14 DTG Calendar rows)
   const catalysts = [];
   let inCat = false;
   readTabRows_(ss, 'Catalysts & Forecasts').forEach(function (r) {
@@ -264,14 +256,16 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 11: Threats & Cyber (139 records + 10 CISA items + 6 linked vectors)
+  // Tab 11: Threats & Cyber (141 records incl. 10 2026 Incidents INC-2026-01..10)
   const threats = [];
+  const seenThreats = {};
   const cyberIncidents = [];
   let inTh = false;
   readTabRows_(ss, 'Threats & Cyber').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
     if (c0 === 'Threat ID') { inTh = true; return; }
-    if (inTh && /^TH-\d+/i.test(c0)) {
+    if (inTh && /^TH-\d+/i.test(c0) && !seenThreats[c0.toUpperCase()]) {
+      seenThreats[c0.toUpperCase()] = true;
       const ref = cleanStr_(r[10]).replace(/`/g, '').trim();
       threats.push({
         id: c0,
@@ -295,31 +289,56 @@ function buildSnapshotPayload_(ss) {
         id: c0,
         date: cleanStr_(r[1]),
         title: cleanStr_(r[2]),
-        actor: cleanStr_(r[3]),
-        target: cleanStr_(r[4]),
-        impact: cleanStr_(r[5]),
-        status: cleanStr_(r[6]),
+        sectors: cleanStr_(r[3]),
+        actor: cleanStr_(r[4]),
+        conflictTier: cleanStr_(r[5]),
+        evidenceGrade: cleanStr_(r[6]),
         url: firstUrl_(r[7]) || cleanStr_(r[7])
       });
     }
   });
 
-  // Tab 13: Sources & OSINT Hub (485: 248 Global Sources + 237 Unified OSINT incl. 121 Telegram)
+  // Tab 13: Sources & OSINT Hub (486 total: 248 Global Sources + 238 Unified OSINT incl. OS-62)
   const sources = [];
+  const unifiedHub = [];
   readTabRows_(ss, 'Sources & OSINT Hub').forEach(function (r) {
-    const region = cleanStr_(r[0]);
-    const name = cleanStr_(r[1]);
-    const url = cleanStr_(r[3]);
-    if (!region || !name || region === 'Region / Pole' || !/^https?:/i.test(url)) return;
-    sources.push({
-      region: region,
-      name: name,
-      type: cleanStr_(r[2]),
-      url: url,
-      frequency: cleanStr_(r[4]),
-      lagRisk: cleanStr_(r[5]),
-      signals: cleanStr_(r[6])
-    });
+    const c0 = cleanStr_(r[0]);
+    const c1 = cleanStr_(r[1]);
+    // Unified OSINT entries (OS-*, BP-*, etc.) may sit in col A or col B
+    if (/^(OS|BP)-\d+/i.test(c1)) {
+      unifiedHub.push({
+        id: c1,
+        name: cleanStr_(r[2]),
+        sourceGroup: cleanStr_(r[3]),
+        domain: cleanStr_(r[4]),
+        coveredDomains: cleanStr_(r[5]),
+        sphere: cleanStr_(r[6]),
+        channelType: cleanStr_(r[7]),
+        platform: cleanStr_(r[8]),
+        discipline: cleanStr_(r[9]),
+        region: cleanStr_(r[10]),
+        accessTier: cleanStr_(r[11]),
+        verification: cleanStr_(r[12]),
+        biasTier: cleanStr_(r[13]),
+        url: firstUrl_(r[14]) || cleanStr_(r[14]),
+        notes: cleanStr_(r[15]),
+        reliability: cleanStr_(r[16]),
+        credibility: cleanStr_(r[17])
+      });
+      return;
+    }
+    const url = firstUrl_(r[3]) || cleanStr_(r[3]);
+    if (c0 && c1 && c0 !== 'Region / Pole' && /^https?:/i.test(url)) {
+      sources.push({
+        region: c0,
+        name: c1,
+        type: cleanStr_(r[2]),
+        url: url,
+        frequency: cleanStr_(r[4]),
+        lagRisk: cleanStr_(r[5]),
+        signals: cleanStr_(r[6])
+      });
+    }
   });
 
   return {
@@ -327,11 +346,12 @@ function buildSnapshotPayload_(ss) {
       title: 'Global Defense & Cross-Market Intelligence Tracker',
       spreadsheetId: '<YOUR_PRIVATE_SHEET_ID>',
       updatedAt: nowIso,
+      updatedAt: nowIso,
       snapshotTimestamp: nowIso,
+      schemaVersion: '2.31.0',
+      modelVersion: 'v2.31',
+      versionBadge: '13T // v2.31 // COP',
       tabsRead: ALLOWED_TABS.length,
-      schemaVersion: '2.30.0',
-      modelVersion: 'v2.30',
-      versionBadge: '13T // v2.30 // COP',
       sheetTabs: ALLOWED_TABS
     },
     monitorFeed: monitorFeed,
@@ -343,7 +363,8 @@ function buildSnapshotPayload_(ss) {
     powerPlayers: powerPlayers,
     threats: threats,
     cyberIncidents: cyberIncidents,
-    sources: sources
+    sources: sources,
+    unifiedHub: unifiedHub
   };
 }
 
@@ -384,12 +405,13 @@ function doGet(e) {
     });
     return jsonResponse({
       updatedAt: new Date().toISOString(),
-      schemaVersion: '2.30.0',
-      modelVersion: 'v2.30',
+      schemaVersion: '2.31.0',
+      modelVersion: 'v2.31',
+      versionBadge: '13T // v2.31 // COP',
       tabCount: Object.keys(sheets).length,
       sheets: sheets
     });
   } catch (err) {
-    return jsonResponse({ error: 'Read-only proxy error. Verify SHEET_ID and spreadsheet access.' });
+    return jsonResponse({ error: String((err && err.message) || err || 'Unknown read-only proxy error') });
   }
 }

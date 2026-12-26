@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.30';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.30';
+import { renderGeoMapCommand } from './geomap.js?v=2.31';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.31';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,10 +7,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.30';
-import { renderCyber } from './v2views.js?v=2.30';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.30';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.30';
+} from './utils.js?v=2.31';
+import { renderCyber } from './v2views.js?v=2.31';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.31';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.31';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -955,8 +955,15 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         const sectors = uniqueVals(d.threats, 'sector');
         const horizons = uniqueVals(d.threats, 'horizon');
         const statuses = uniqueVals(d.threats, 'status');
+        const _seenTh = new Set();
+        const uniqueThreats = (d.threats || []).filter(t => {
+          const k = String(t.id || '').toUpperCase();
+          if (!k || _seenTh.has(k) || /canonical vector in section/i.test(String(t.vector || ''))) return false;
+          _seenTh.add(k);
+          return true;
+        });
         const rows = sortRows(
-          d.threats.filter(t => {
+          uniqueThreats.filter(t => {
             if (state.filters.threatSector !== 'All' && t.sector !== state.filters.threatSector) return false;
             if (state.filters.threatSeverity !== 'All' && t.severity !== state.filters.threatSeverity) return false;
             if (state.filters.threatHorizon !== 'All' && t.horizon !== state.filters.threatHorizon) return false;

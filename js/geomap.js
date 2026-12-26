@@ -1,10 +1,10 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.30';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.30';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.30';
-import { trackEvent } from './analytics.js?v=2.30';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.31';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.31';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.31';
+import { trackEvent } from './analytics.js?v=2.31';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -74,6 +74,7 @@ const THEATERS = [
   { id: 'sasia', label: 'S. Asia', vb: [650, 120, 175, 145] },
   { id: 'oceania', label: 'Oceania', vb: [765, 245, 215, 170] },
   { id: 'narctic', label: 'N. America / Arctic', vb: [110, 15, 340, 200] },
+  { id: 'caribbean', label: 'Caribbean / Cuba', vb: [225, 165, 130, 80] },
   { id: 'samerica', label: 'S. America', vb: [220, 215, 220, 240] },
 ];
 
@@ -100,6 +101,11 @@ export const TENSION_ZONES = [
     poly: [[116.5, 27.2], [124.2, 27.2], [124.2, 20.2], [116.5, 20.2]]
   },
   {
+    id: 'ZN-CU', name: 'Cuba / Florida Straits & Windward Passage Watch', color: '#9E3A41',
+    note: 'Open-source maritime/airlift escalation watch (SC-23 / R41)',
+    poly: [[-85.2, 24.4], [-73.5, 22.8], [-73.5, 19.2], [-85.2, 19.8]]
+  },
+  {
     id: 'ZN-BS', name: 'Baltic Subsea Cable Corridor', color: '#5D7F9E',
     note: 'Open-source seabed infrastructure patrol zone',
     poly: [[12.0, 60.5], [29.5, 60.5], [29.5, 54.0], [12.0, 54.0]]
@@ -117,6 +123,9 @@ export const MAP_NODES = [
   { id: 'EV-SCS', label: 'SCS', name: 'South China Sea Maritime Friction Zone', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 114.50, lat: 14.50, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Naval', confidence: 'B-2 (AIS / OSINT)', flow: 'Global trade transit corridor — indirect freight/insurance exposure', impact: 'Tests freedom-of-navigation deterrence and regional basing access.', links: 'TH-08, TH-13 | CP-02, CP-10 | HII, LMT', pillars: { policymaker: 'Reinforce U.S.-PH/JP/AU maritime domain awareness.', capital: 'Monitor container freight & marine insurance repricing.', military: 'Maintain persistent ISR, USV & surface patrol presence.' }, source: 'https://www.pacom.mil/' },
   { id: 'EV-BS', label: 'BALTIC', name: 'Baltic Subsea Cable & Estlink 2 Corridor', layer: 'events', sym: 'tri', color: '#9E7A38', lon: 21.50, lat: 57.50, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'baltic', domain: 'Subsea / Energy', confidence: 'A-2 (EU / NATO)', flow: 'EUR 347M EU cable-security toolbox; NATO Baltic Sentry', impact: 'Shadow-fleet anchor drags test UNCLOS enforcement & subsea resilience.', links: 'TH-22, TH-16 | HP-18 | HII, Fincantieri, XLE', pillars: { policymaker: 'Tighten shadow-fleet sanctions & cable-protection jurisdiction.', capital: 'Subsea sensor, UUV & repair-vessel capex tailwind.', military: 'Deploy acoustic seabed arrays & UUV patrols.' }, source: 'https://centrumbalticum.org/bsr-policy-briefing-7-2026' },
   { id: 'EV-BD', label: 'BD / DHAKA', name: 'Bangladesh AF / China CATIC J-10CE G2G Deal', layer: 'events', sym: 'tri', color: '#9E7A38', lon: 90.41, lat: 23.81, dtg: '242340Z DEC 26', stopKey: '24 DEC 26', theater: 'indopac', domain: 'Territorial', confidence: 'C-3 (Press / Defense)', flow: 'Undisclosed official value (prior est. ~$2.3B qualitative only)', impact: 'Expands PRC fighter-export footprint in Bay of Bengal / Indian Ocean.', links: 'ARC-006 | CP-02, CP-08 | AVIC / CATIC', pillars: { policymaker: 'Monitor PRC arms diplomacy along Indian Ocean littoral.', capital: 'Excluded from contract SUM until official figure confirmed.', military: 'Track regional air-power balance vis-à-vis India.' }, source: 'https://www.sipri.org/' },
+  { id: 'EV-CU-GTMO', label: 'CU / GTMO', name: 'Guantánamo Surge & USS Hershel \"Woody\" Williams (Playa Covarrubias)', layer: 'events', sym: 'tri', color: '#9E3A41', lon: -75.10, lat: 19.90, dtg: '260322Z DEC 26', stopKey: '26 DEC 26', theater: 'caribbean', domain: 'Naval / Cross-Domain', confidence: 'B-2 (Reuters / OSINT)', flow: 'C-130/C-17 surge; Dec 24 Reuters sighting 12 km off Playa Covarrubias', impact: 'Coercive oil blockade & military-option posture heightens Caribbean/Russia–China friction.', links: 'TH-12, TH-17, TH-20 | SC-23 | CP-36 | R41', pillars: { policymaker: 'Track OAS/Congressional war-powers posture & Russia/China signaling.', capital: 'Monitor Gulf energy shipping, insurance & tanker flows.', military: 'Watch GTMO airlift tempo, ESB positioning & Windward Passage transit.' }, source: 'https://www.reuters.com/' },
+  { id: 'EV-CU-HAV', label: 'CU / HAVANA', name: 'Cuba Energy Blackout Crisis & Russia/China Backing', layer: 'events', sym: 'tri', color: '#9E7A38', lon: -82.37, lat: 23.11, dtg: '260322Z DEC 26', stopKey: '26 DEC 26', theater: 'caribbean', domain: 'Energy / Geopolitics', confidence: 'B-3 (Press / OSINT)', flow: 'Grid crisis & fuel shortfall; Dec 25 Moscow/Beijing diplomatic backing', impact: 'Escalates migration, port-access & great-power proxy risk 90 mi from Florida.', links: 'TH-17 | SC-23 | CP-36 | R41', pillars: { policymaker: 'Balance coercive pressure against humanitarian/migration spillover.', capital: 'Limited direct equity exposure; watch Florida Straits shipping.', military: 'Monitor foreign naval port visits & SIGINT/radar posture.' }, source: 'https://www.reuters.com/' },
+  { id: 'EV-FI-KH101', label: 'FI / GULF', name: 'Finland Kh-101 Shootdown & NATO Eastern-Flank Escalation', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 24.94, lat: 60.17, dtg: '260106Z DEC 26', stopKey: '26 DEC 26', theater: 'europe', domain: 'Territorial / Airspace', confidence: 'B-2 (Official / Press)', flow: 'President Stubb confirmed Dec 23 downed object likely Russian Kh-101', impact: 'NATO pledged eastern-flank air-defense reinforcements; Dec 25 Gulf of Finland airspace incursion report.', links: 'TH-10, TH-16 | R39 | RTX, LMT, SAAB-B.ST, KOG.OL', pillars: { policymaker: 'Track NATO eastern-flank air-defense reinforcement pledges.', capital: 'Tailwind for European IAMD & munitions suppliers (SAAB, KOG, RTX).', military: 'Heightened Gulf of Finland QRA & radar surveillance posture.' }, source: 'https://www.reuters.com/' },
   { id: 'EV-DC', label: 'US / DC', name: 'S. 6088 Export Controls, BOD 26-04 & Rare-Earth Ban', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: -77.04, lat: 38.90, dtg: '262359Z DEC 26', stopKey: '26 DEC 26', theater: 'americas', domain: 'Policy / Cyber', confidence: 'A-1 (Official Gov / CBS)', flow: 'S. 6088 veto reversed; 010500Z JAN 27 magnet ban; 262359Z BOD 26-04', impact: 'Reshapes semiconductor/RE export controls and mandatory federal cyber patching.', links: 'TH-01, TH-05, TH-06, TH-23 | SC-02, SC-06 | FA-01, FA-02', pillars: { policymaker: 'Track S. 6088 signing & BIS rulemaking + 100001Z JAN 27 truce.', capital: 'High dispersion across REMX, MP, PANW, CRWD, LMT, RTX.', military: 'Execute BOD 26-04 triage & DFARS magnet compliance.' }, source: 'https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/' },
   { id: 'EV-ARC', label: 'ARCTIC', name: 'Arctic / NATO High North Deterrence Posture', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: 18.95, lat: 69.65, dtg: '240000Z DEC 26', stopKey: '24 DEC 26', theater: 'baltic', domain: 'Space / Naval', confidence: 'B-2 (NATO / Official)', flow: 'Allied polar ISR, icebreaker & GIUK-gap surveillance', impact: 'Subsea/polar radar & SSN bastion monitoring as ice recedes.', links: 'TH-21, TH-22 | CP-01, CP-04 | LMT, NOC, GD', pillars: { policymaker: 'Fund allied Arctic MDA & Greenland/GIUK agreements.', capital: 'Watch shipyard icebreaker & polar-satcom contracts.', military: 'Maintain ASW, SSN & proliferated-LEO polar coverage.' }, source: 'https://www.nato.int/' },
   { id: 'EV-CSO', label: 'US / CSO', name: 'Army Non-Kinetic C-UAS CSO Deadline (W912CH26S0001)', layer: 'events', sym: 'hex', color: '#5D7F9E', lon: -83.05, lat: 42.49, dtg: '082100Z JAN 27', stopKey: '08 JAN 27', theater: 'americas', domain: 'Territorial / Cyber', confidence: 'A-1 (SAM.gov)', flow: 'Solicitation deadline — award values TBD post-evaluation', impact: 'Accelerates non-kinetic EW / HPM / HEL counter-UAS procurement.', links: 'TH-20 | FA-03 | AVAV, KTOS, LHX, RTX', pillars: { policymaker: 'Speed C-UAS acquisition pathways via OTAs/CSOs.', capital: 'Watch short-listed defense-tech & EW suppliers.', military: 'Close >100:1 cost-exchange gap against attritable swarms.' }, source: 'https://sam.gov/' },
@@ -199,6 +208,7 @@ const geoState = {
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
   aisSocket: null,
   airMilStatus: 'HUBS', // HUBS | LOADING | LIVE | FALLBACK
+  airMilSource: 'adsb.lol',
   airMilList: [],
   airMilLastFetch: 0,
   airCommStatus: 'CORRIDORS', // CORRIDORS | LOADING | FALLBACK
@@ -379,36 +389,44 @@ async function fetchLiveAirMil() {
   geoState.airMilLastFetch = now;
   geoState.airMilStatus = 'LOADING';
   renderGeoMapCommand();
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const resp = await fetch('https://api.adsb.lol/v2/mil', { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const data = await resp.json();
-    const ac = (data.ac || [])
-      .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
-      .slice(0, 180)
-      .map(a => ({
-        hex: a.hex || '',
-        callsign: (a.flight || '').trim() || a.hex || 'MIL',
-        lon: a.lon,
-        lat: a.lat,
-        hdg: a.track ?? a.nav_heading ?? 0,
-        alt: a.alt_baro ?? a.alt_geom ?? '—',
-        gs: a.gs ?? '—',
-        type: a.t || 'MIL'
-      }));
-    if (ac.length) {
-      geoState.airMilList = ac;
-      geoState.airMilStatus = 'LIVE';
-    } else {
-      geoState.airMilStatus = 'FALLBACK';
+  const endpoints = [
+    ['adsb.lol', 'https://api.adsb.lol/v2/mil'],
+    ['airplanes.live', 'https://api.airplanes.live/v2/mil']
+  ];
+  let loaded = false;
+  for (const [label, url] of endpoints) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6500);
+    try {
+      const resp = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      const ac = (data.ac || [])
+        .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
+        .slice(0, 180)
+        .map(a => ({
+          hex: a.hex || '',
+          callsign: (a.flight || '').trim() || a.hex || 'MIL',
+          lon: a.lon,
+          lat: a.lat,
+          hdg: a.track ?? a.nav_heading ?? 0,
+          alt: a.alt_baro ?? a.alt_geom ?? '—',
+          gs: a.gs ?? '—',
+          type: a.t || 'MIL'
+        }));
+      if (ac.length) {
+        geoState.airMilList = ac;
+        geoState.airMilSource = label;
+        geoState.airMilStatus = 'LIVE';
+        loaded = true;
+        break;
+      }
+    } catch {
+      clearTimeout(timer);
     }
-  } catch {
-    clearTimeout(timer);
-    geoState.airMilStatus = 'FALLBACK';
   }
+  if (!loaded) geoState.airMilStatus = 'FALLBACK';
   if (geoState.showAirMil) renderGeoMapCommand();
 }
 
@@ -978,12 +996,12 @@ export function renderGeoMapCommand() {
           </div>
           <div class="gm-tact-bar flex flex-wrap items-center gap-1">
             <button type="button" id="gm-toggle-conflicts" class="gm-tact-btn px-2 py-0.5 border ${geoState.showConflicts ? 'border-[#9E3A41] bg-[#1A0D0E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Conflicts <span class="ml-1 text-[9px] text-[#9E3A41]">9 OSINT</span></button>
-            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (localStorage.getItem(AIS_KEY_STORAGE) ? 'CORRIDORS' : 'KEY NEEDED')}</span></button>
+            <button type="button" id="gm-toggle-maritime" class="gm-tact-btn px-2 py-0.5 border ${geoState.showMaritime ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}" title="8 verified shipping corridors (optional free AISStream key in Settings enables live vessels)">Maritime <span class="ml-1 text-[9px] ${geoState.aisStatus === 'LIVE AIS' ? 'text-[#2F7D57]' : (geoState.aisStatus === 'CONNECTING' ? 'text-[#9E7A38]' : 'text-[#5D7F9E]')}">${geoState.aisStatus === 'LIVE AIS' ? 'LIVE AIS' : (geoState.aisStatus === 'CONNECTING' ? 'CONNECTING' : 'CORRIDORS')}</span></button>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
             <button type="button" id="gm-toggle-aircomm" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirComm ? 'border-[#8E8E98] bg-[#151518] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Comm <span class="ml-1 text-[9px] text-[#8E8E98]">CORRIDORS</span></button>
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">54 PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">48 HUBS</span></button>
-            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">35 IC PROFILES</span></button>
+            <button type="button" id="gm-toggle-regions" class="gm-tact-btn px-2 py-0.5 border ${geoState.showRegions ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Regions <span class="ml-1 text-[9px] text-[#5D7F9E]">${(state.data?.countryProfiles||[]).length || 36} IC PROFILES</span></button>
             <button type="button" id="gm-toggle-nexus" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNexus ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nexus <span class="ml-1 text-[9px] text-[#9E7A38]">52 HUBS</span></button>
             <button type="button" id="gm-toggle-labels" class="px-1.5 py-0.5 border ${geoState.showLabels ? 'border-[#5D7F9E] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Labels</button>
             <button type="button" id="gm-toggle-zones" class="px-1.5 py-0.5 border ${geoState.showZones ? 'border-[#9E7A38] text-[#E8E8EC]' : 'border-[#1E1E24] text-[#5E5E68]'}">Zones</button>
@@ -1010,7 +1028,7 @@ export function renderGeoMapCommand() {
             ${geoState.showCyber ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">CYBER: 48 HUBS (NO FAKE ARCS)</span>` : ''}
             ${geoState.showRegions ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">REGIONS: ${(state.data?.countryProfiles||[]).length} IC PROFILES</span>` : ''}
             ${geoState.showNexus ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">NEXUS: 26 ROBOTICS · 26 LABS</span>` : ''}
-            ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#141008] border border-[#9E7A38] text-[#9E7A38] hover:text-[#E8E8EC]">SET AIS KEY IN CFG →</button>` : ''}
+            ${geoState.showMaritime && !localStorage.getItem(AIS_KEY_STORAGE) ? `<button type="button" id="gm-ais-cfg-jump" class="pointer-events-auto px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2A2A32] text-[#8E8E98] hover:text-[#E8E8EC] hover:border-[#5D7F9E]" title="Optional free AISStream.io key enables live vessel positions">OPT. AIS KEY →</button>` : ''}
           </div>
           <!-- Center crosshair reticle (shown during drag) -->
           <div id="gm-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -1241,9 +1259,9 @@ function bindGeoMapEvents(host) {
       if (a) {
         geoState.selected = {
           id: `MIL-${a.hex}`, name: `${a.callsign} (${a.type})`, lon: a.lon, lat: a.lat,
-          dtg: 'LIVE ADS-B', layer: 'air: mil', confidence: 'LIVE (adsb.lol)',
+          dtg: 'LIVE ADS-B', layer: 'air: mil', confidence: `LIVE (${geoState.airMilSource})`,
           flow: `HEX ${a.hex} • ALT ${a.alt} ft • GS ${a.gs} kt • HDG ${Math.round(a.hdg)}°`,
-          impact: 'Public military squawk position from api.adsb.lol/v2/mil.',
+          impact: `Public military squawk position from api.${geoState.airMilSource}/v2/mil (no API key required).`,
           links: 'AIR-MIL', verify: [['ADSBexchange', live.adsbx], ['adsb.lol', live.adsblol]]
         };
         renderGeoMapCommand();

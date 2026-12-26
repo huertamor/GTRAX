@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.30';
+import { state, esc, safeUrl } from './utils.js?v=2.31';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.30 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.31 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">20 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -590,7 +590,7 @@ export function renderScenarios() {
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Scenario Workbench (SC-01–SC-22)</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Scenario Workbench (SC-01–SC-${String((state.data?.scenarios||[]).length || 23).padStart(2,'0')})</h2>
           <span class="px-1.5 py-0.5 text-[9px] font-mono uppercase border border-[#2A2A34] bg-[#08080A] text-[#8E8E98]">${esc(lensLabel)}</span>
           <span class="text-[10px] font-mono text-[#5E5E68]">Showing ${filtered.length} / ${rows.length}</span>
         </div>
@@ -1596,10 +1596,10 @@ export function renderCyber(targetId = 'tab-threats_cyber', mode = 'all') {
     <div class="space-y-3">
       <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Cyber Operations &amp; Threat Ecosystem — Tab 23</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Threats &amp; Cyber — Operations &amp; Threat Ecosystem</h2>
           <p class="text-[10px] font-mono text-[#8E8E98]">Blue Hat Commercial Defenders, Red Hat Commands, White Hat CERTs/Insurers &amp; Black Hat Attributed Actors (No Synthetic Attack Arcs)</p>
         </div>
-        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${blue.length+red.length+white.length+black.length} / ${total} SHOWN</span>
+        <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${mode === 'incidents' ? `${incAll.length} INCIDENTS` : mode === 'cisa' ? `${feedsAll.length + advAll.length} ITEMS` : `${blue.length+red.length+white.length+black.length} / ${total} SHOWN`}</span>
       </div>
       ${(mode === 'all' || mode === 'ecosystem') ? `<div class="grid grid-cols-2 sm:grid-cols-6 gap-2 font-mono">
         <div class="border border-[#1E1E24] bg-[#0D0D10] p-2"><div class="text-[9px] uppercase text-[#5E5E68]">Total</div><div class="text-base font-semibold text-[#E8E8EC] tabular-nums">${total}</div></div>
