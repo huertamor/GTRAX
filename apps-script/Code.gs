@@ -641,7 +641,7 @@ function searchPublicWeb_(query) {
   }
 }
 
-// GTRAX v2.43 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
+// GTRAX v2.45 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
 // To enable, set Script Property ADSB_PROXY_ENABLED = 'true'. Zero hardcoded keys or private pins.
 function fetchAdsbPoint_(params) {
   var enabled = cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'true';
@@ -658,16 +658,27 @@ function fetchAdsbPoint_(params) {
   if (!isFinite(lat) || lat < -90 || lat > 90 || !isFinite(lon) || lon < -180 || lon > 180) {
     return { ac: [], error: 'Invalid lat/lon parameters.' };
   }
-  try {
-    var url = 'https://api.adsb.fi/v2/point/' + encodeURIComponent(lat.toFixed(4)) + '/' + encodeURIComponent(lon.toFixed(4)) + '/' + encodeURIComponent(dist);
-    var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    var code = resp.getResponseCode();
-    if (code < 200 || code >= 300) {
-      return { ac: [], error: 'Upstream api.adsb.fi returned HTTP ' + code + '.' };
+  var latStr = encodeURIComponent(lat.toFixed(4));
+  var lonStr = encodeURIComponent(lon.toFixed(4));
+  var distStr = encodeURIComponent(dist);
+  var endpoints = [
+    { name: 'api.adsb.lol', url: 'https://api.adsb.lol/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr },
+    { name: 'opendata.adsb.fi', url: 'https://opendata.adsb.fi/api/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr }
+  ];
+  var lastErr = 'No upstream ADS-B provider responded.';
+  for (var i = 0; i < endpoints.length; i++) {
+    try {
+      var resp = UrlFetchApp.fetch(endpoints[i].url, { muteHttpExceptions: true });
+      var code = resp.getResponseCode();
+      if (code >= 200 && code < 300) {
+        var payload = JSON.parse(resp.getContentText() || '{}');
+        var list = Array.isArray(payload.ac) ? payload.ac : (Array.isArray(payload.aircraft) ? payload.aircraft : []);
+        return { ac: list, configured: true, provider: endpoints[i].name };
+      }
+      lastErr = endpoints[i].name + ' returned HTTP ' + code;
+    } catch (err) {
+      lastErr = endpoints[i].name + ': ' + String((err && err.message) || err || 'fetch error');
     }
-    var payload = JSON.parse(resp.getContentText() || '{}');
-    return { ac: Array.isArray(payload.ac) ? payload.ac : [], configured: true };
-  } catch (err) {
-    return { ac: [], error: String((err && err.message) || err || 'ADS-B proxy error') };
   }
+  return { ac: [], configured: true, error: 'Upstream ADS-B error (' + lastErr + ').' };
 }

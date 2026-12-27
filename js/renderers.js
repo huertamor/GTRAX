@@ -1,5 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.44';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.44';
+import { renderGeoMapCommand } from './geomap.js?v=2.45';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.45';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -7,10 +7,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.44';
-import { renderCyber } from './v2views.js?v=2.44';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.44';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.44';
+} from './utils.js?v=2.45';
+import { renderCyber } from './v2views.js?v=2.45';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.45';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.45';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================

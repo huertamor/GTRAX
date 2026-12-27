@@ -1,6 +1,6 @@
-// GTRAX v2.44 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
-// Zero localStorage, zero sessionStorage, zero cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc } from './utils.js?v=2.44';
+// GTRAX v2.45 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
+import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.45';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -355,6 +355,17 @@ export function deactivateAirspaceLayer() {
   clearAutoTimer();
 }
 
+function resolveEffectiveProxy() {
+  const manual = (amState.proxyUrl || '').trim();
+  if (manual) return { url: manual, key: '', source: 'session' };
+  const cfgUrl = String(lsGet(STORAGE_KEYS.gasUrl, '') || '').trim();
+  if (cfgUrl) {
+    const cfgKey = String(lsGet(STORAGE_KEYS.gasKey, '') || '').trim();
+    return { url: cfgUrl, key: cfgKey, source: 'cfg' };
+  }
+  return { url: '', key: '', source: 'none' };
+}
+
 export async function fetchAirspaceData() {
   const lat = Number(amState.lat);
   const lon = Number(amState.lon);
@@ -371,31 +382,64 @@ export async function fetchAirspaceData() {
   amState.error = '';
   notifyChange();
 
-  const proxyBase = (amState.proxyUrl || '').trim();
-  const targetUrl = proxyBase
-    ? `${proxyBase}${proxyBase.includes('?') ? '&' : '?'}action=adsbPoint&lat=${encodeURIComponent(lat.toFixed(4))}&lon=${encodeURIComponent(lon.toFixed(4))}&dist=${encodeURIComponent(dist)}`
-    : `https://api.adsb.fi/v2/point/${encodeURIComponent(lat.toFixed(4))}/${encodeURIComponent(lon.toFixed(4))}/${encodeURIComponent(dist)}`;
+  const proxy = resolveEffectiveProxy();
+  const latStr = encodeURIComponent(lat.toFixed(4));
+  const lonStr = encodeURIComponent(lon.toFixed(4));
+  const distStr = encodeURIComponent(dist);
 
-  const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), 12000);
-  try {
-    const resp = await fetch(targetUrl, { signal: ctrl.signal, cache: 'no-store' });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} from ${proxyBase ? 'proxy' : 'api.adsb.fi'}`);
-    const payload = await resp.json();
-    if (payload?.error) throw new Error(String(payload.error));
-    const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
-    amState.aircraft = list.map(normalizeAircraft);
-    amState.sourceNote = proxyBase ? 'Via user Apps Script proxy' : 'Direct api.adsb.fi v2 feed';
-    amState.lastFetchMs = Date.now();
-    amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
-  } catch (err) {
-    const msg = err?.name === 'AbortError' ? 'Request timed out (12s).' : (err?.message || String(err));
-    amState.error = `Live fetch unavailable (${msg}). Public browsers can hit CORS or rate limits — use the optional Apps Script proxy URL or 1-click external viewers below.`;
-  } finally {
-    clearTimeout(timeout);
-    amState.loading = false;
-    notifyChange();
+  const candidates = [];
+  if (proxy.url) {
+    const sep = proxy.url.includes('?') ? '&' : '?';
+    const keyPart = proxy.key && !/[?&]key=/i.test(proxy.url) ? `&key=${encodeURIComponent(proxy.key)}` : '';
+    candidates.push({
+      label: proxy.source === 'cfg' ? 'GTRAX Cfg Apps Script proxy' : 'Session Apps Script proxy',
+      isProxy: true,
+      url: `${proxy.url}${sep}action=adsbPoint&lat=${latStr}&lon=${lonStr}&dist=${distStr}${keyPart}`,
+    });
+  } else {
+    candidates.push(
+      { label: 'api.adsb.lol', isProxy: false, url: `https://api.adsb.lol/v2/lat/${latStr}/lon/${lonStr}/dist/${distStr}` },
+      { label: 'opendata.adsb.fi', isProxy: false, url: `https://opendata.adsb.fi/api/v2/lat/${latStr}/lon/${lonStr}/dist/${distStr}` },
+    );
   }
+
+  let succeeded = false;
+  let lastErr = '';
+  for (const cand of candidates) {
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const resp = await fetch(cand.url, { signal: ctrl.signal, cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status} from ${cand.label}`);
+      const payload = await resp.json();
+      if (payload?.error) throw new Error(String(payload.error));
+      const hasAcArray = Array.isArray(payload?.ac) || Array.isArray(payload?.aircraft);
+      if (cand.isProxy && !hasAcArray) {
+        throw new Error('Apps Script proxy responded without ADS-B data — update Code.gs from repo, set ADSB_PROXY_ENABLED=true in Script Properties, and Deploy -> Manage deployments -> New version.');
+      }
+      const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
+      amState.aircraft = list.map(normalizeAircraft);
+      const provTag = payload?.provider ? ` (${payload.provider})` : '';
+      amState.sourceNote = cand.isProxy ? `Via ${cand.label}${provTag}` : `Direct ${cand.label} v2 feed`;
+      amState.lastFetchMs = Date.now();
+      amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
+      succeeded = true;
+      break;
+    } catch (err) {
+      lastErr = err?.name === 'AbortError' ? `${cand.label}: timed out (12s)` : `${cand.label}: ${err?.message || String(err)}`;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  if (!succeeded) {
+    amState.error = proxy.url
+      ? `Proxy fetch error (${lastErr}).`
+      : `Browser CORS blocked direct ADS-B feeds (${lastErr}). Public ADS-B APIs do not send browser CORS headers to GitHub Pages — paste your GTRAX Apps Script Web App URL above (or save it in Cfg with ADSB_PROXY_ENABLED=true in Script Properties), or use the 1-click adsb.fi / airplanes.live / ADSBexchange viewers above.`;
+  }
+
+  amState.loading = false;
+  notifyChange();
 }
 
 export function renderAirspaceMonitor(opts = {}) {
@@ -468,8 +512,9 @@ export function renderAirspaceMonitor(opts = {}) {
           <!-- Optional Proxy + FAA Feeds -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
             <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[260px]">
-              <span class="font-mono text-[#5E5E68]">Proxy URL (opt):</span>
-              <input id="am-proxy-input" type="url" value="${esc(amState.proxyUrl)}" placeholder="Apps Script Web App URL (session-only, never saved)" class="flex-1 max-w-md px-2 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[10px] font-mono text-[#E8E8EC]" />
+              <span class="font-mono text-[#5E5E68]">Proxy URL:</span>
+              <input id="am-proxy-input" type="url" value="${esc(amState.proxyUrl)}" placeholder="${resolveEffectiveProxy().source === 'cfg' ? 'Using saved Cfg Apps Script URL (override here if needed)' : 'Paste Apps Script /exec URL (or configure once in Cfg)'}" class="flex-1 max-w-md px-2 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[10px] font-mono text-[#E8E8EC]" />
+              <button type="button" id="am-open-cfg-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[9px] font-mono text-[#8E8E98] hover:text-[#E8E8EC]">Cfg →</button>
             </div>
             <div class="flex flex-wrap items-center gap-2 font-mono text-[9px]">
               <span class="text-[#5E5E68]">FAA Feeds:</span>
@@ -545,7 +590,7 @@ export function renderAirspaceMonitor(opts = {}) {
                     </td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="8" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Click Refresh to query public ADS-B (api.adsb.fi) for this coarse sector.')}</td></tr>
+                  <tr><td colspan="8" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Configure your GTRAX Apps Script proxy (with ADSB_PROXY_ENABLED=true) and click Refresh to plot live public ADS-B tracks on the map.')}</td></tr>
                 `}
               </tbody>
             </table>
@@ -602,6 +647,9 @@ export function renderAirspaceMonitor(opts = {}) {
   });
   document.getElementById('am-proxy-input')?.addEventListener('input', e => {
     amState.proxyUrl = e.target.value;
+  });
+  document.getElementById('am-open-cfg-btn')?.addEventListener('click', () => {
+    document.getElementById('btn-sync-settings')?.click();
   });
   document.getElementById('am-refresh-btn')?.addEventListener('click', () => {
     const latInp = document.getElementById('am-lat');
