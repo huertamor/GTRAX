@@ -471,6 +471,16 @@ function doGet(e) {
     return jsonResponse(searchPublicWeb_(cleanStr_(params.q || params.query)));
   }
 
+  // Fast-path for action=adsbPoint: optional disabled-by-default public ADS-B proxy.
+  // Does not open the private Sheet; accepts SEARCH_TOKEN or SHARED_SECRET when set.
+  if (action === 'adsbpoint') {
+    const validKeys = [cfg.searchToken, cfg.sharedSecret].filter(Boolean);
+    if (validKeys.length && reqKey && validKeys.indexOf(reqKey) === -1) {
+      return jsonResponse({ ac: [], error: 'Unauthorized' });
+    }
+    return jsonResponse(fetchAdsbPoint_(params));
+  }
+
   if (!cfg.sheetId || !cfg.sharedSecret) {
     return jsonResponse({ error: 'Set SHEET_ID and SHARED_SECRET in Apps Script Project Settings -> Script Properties.' });
   }
@@ -628,5 +638,36 @@ function searchPublicWeb_(query) {
     return { results: results, configured: true };
   } catch (err) {
     return { results: [], error: String((err && err.message) || err || 'Search proxy error') };
+  }
+}
+
+// GTRAX v2.43 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
+// To enable, set Script Property ADSB_PROXY_ENABLED = 'true'. Zero hardcoded keys or private pins.
+function fetchAdsbPoint_(params) {
+  var enabled = cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'true';
+  if (!enabled) {
+    return {
+      ac: [],
+      configured: false,
+      error: 'ADS-B proxy disabled: set ADSB_PROXY_ENABLED=true in Apps Script Project Settings -> Script Properties.'
+    };
+  }
+  var lat = Number(params.lat);
+  var lon = Number(params.lon);
+  var dist = Math.min(100, Math.max(5, Math.round(Number(params.dist) || 25)));
+  if (!isFinite(lat) || lat < -90 || lat > 90 || !isFinite(lon) || lon < -180 || lon > 180) {
+    return { ac: [], error: 'Invalid lat/lon parameters.' };
+  }
+  try {
+    var url = 'https://api.adsb.fi/v2/point/' + encodeURIComponent(lat.toFixed(4)) + '/' + encodeURIComponent(lon.toFixed(4)) + '/' + encodeURIComponent(dist);
+    var resp = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) {
+      return { ac: [], error: 'Upstream api.adsb.fi returned HTTP ' + code + '.' };
+    }
+    var payload = JSON.parse(resp.getContentText() || '{}');
+    return { ac: Array.isArray(payload.ac) ? payload.ac : [], configured: true };
+  } catch (err) {
+    return { ac: [], error: String((err && err.message) || err || 'ADS-B proxy error') };
   }
 }

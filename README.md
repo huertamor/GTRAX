@@ -1,7 +1,7 @@
 # GTRAX — Global Defense & Cross-Market Intelligence Tracker
 
 - **Live App:** [https://huertamor.github.io/GTRAX/](https://huertamor.github.io/GTRAX/)
-- **Release:** `v2.42` (`13T // v2.42 // COP`)
+- **Release:** `v2.43` (`13T // v2.43 // COP`)
 - **Backing Model:** 13-tab unclassified OSINT workbook (`DTG 261955Z DEC 26`)
 - **Archive:** `ARC-001`–`ARC-045`
 - **Status:** Active
@@ -22,7 +22,7 @@ Global defense and geopolitical intelligence rarely lives in the same place as t
 
 *Connect:* GitHub [@huertamor](https://github.com/huertamor) · Inquiries [gtrax-contact@yourdomain.com](mailto:gtrax-contact@yourdomain.com)
 
-## What's Inside (v2.42)
+## What's Inside (v2.43)
 
 - **Autonomous Systems Leader Matrix & Cross-Cultural Matrix:** 36 verified leaders across Maritime (`16` USV/UUV), Air (`12` CCA/UAS), and Cross-Domain Autonomy Stacks & UGVs (`8`) with Domain/Ownership filters, instant search, linked `SC-M*` bottleneck tags, and explicit `correlation ≠ causation` framing — alongside an 8-pole Cross-Cultural self-reporting comparative matrix and bias-stripping rubric.
 
