@@ -1,17 +1,18 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.52';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.52';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.52';
-import { trackEvent } from './analytics.js?v=2.52';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.52';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.52';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.53';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.53';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.53';
+import { trackEvent } from './analytics.js?v=2.53';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.53';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.53';
 import {
   renderAirspaceMonitor, getAirspaceLayerSnapshot,
-  activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener
-} from './airspace_monitor.js?v=2.52';
-import { renderTacticalMap, destroyTacticalMap } from './tactical_map.js?v=2.52';
+  activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener,
+  syncAirspaceToViewport, getFollowMapView, resolveAirspaceProxy
+} from './airspace_monitor.js?v=2.53';
+import { renderTacticalMap, destroyTacticalMap, panTacticalMapToTheater, focusAircraftOnTacticalMap } from './tactical_map.js?v=2.53';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -35,7 +36,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.52 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
+// GTRAX v2.53 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -477,12 +478,21 @@ async function fetchLiveAirMil() {
   geoState.airMilStatus = 'LOADING';
   renderGeoMapCommand();
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const proxy = resolveAirspaceProxy();
+  const isAppsScript = proxy.url && (/script\.google\.com|script\.googleusercontent\.com/i.test(proxy.url));
+  const timer = setTimeout(() => ctrl.abort(), isAppsScript ? 20000 : 8000);
   try {
-    const resp = await fetch('https://api.adsb.lol/v2/mil', { signal: ctrl.signal });
+    let url = 'https://api.adsb.lol/v2/mil';
+    if (isAppsScript) {
+      const sep = proxy.url.includes('?') ? '&' : '?';
+      const keyPart = proxy.key && !/[?&]key=/i.test(proxy.url) ? `&key=${encodeURIComponent(proxy.key)}` : '';
+      url = `${proxy.url}${sep}action=adsbMil${keyPart}`;
+    }
+    const resp = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
     clearTimeout(timer);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
+    if (data?.error) throw new Error(data.error);
     const ac = (data.ac || [])
       .filter(a => typeof a.lat === 'number' && typeof a.lon === 'number')
       .slice(0, 180)
@@ -699,7 +709,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.52: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.53: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -707,7 +717,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.52: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.53: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {
@@ -1320,7 +1330,20 @@ function bindGeoMapEvents(host) {
     if (!t) return;
     geoState.theater = t.id;
     geoState.vb = [...t.vb];
+    if (geoState.showTacticalMap) {
+      const [vx, vy, vw, vh] = t.vb;
+      const [lon, lat] = unproj(vx + vw / 2, vy + vh / 2);
+      const z = vw >= 800 ? 3 : vw >= 260 ? 5 : vw >= 170 ? 6 : 7;
+      host.querySelectorAll('.gm-theater-btn').forEach(b => {
+        const active = b.dataset.theater === t.id;
+        b.className = `gm-theater-btn px-1.5 py-0.5 text-[10px] font-mono border ${active ? 'border-[#5D7F9E] bg-[#121A22] text-[#E8E8EC]' : 'border-[#1E1E24] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+      });
+      if (panTacticalMapToTheater(lat, lon, z, t.label)) return;
+    }
     renderGeoMapCommand();
+    if (geoState.showAirspace && getFollowMapView()) {
+      scheduleSvgViewportAirSync(t.label, true);
+    }
   }));
   host.querySelectorAll('.gm-layer-btn').forEach(btn => btn.addEventListener('click', () => {
     trackEvent('layer', `${btn.dataset.layer}:on`);
@@ -1404,19 +1427,22 @@ function bindGeoMapEvents(host) {
     if (!geoState.showTacticalMap) return;
     geoState.showTacticalMap = false;
     destroyTacticalMap();
+    if (!geoState.showAirspace) deactivateAirspaceLayer();
     trackEvent('layer', 'map_mode:global_cop');
     renderGeoMapCommand();
   });
   window.__gtraxEnterTacticalZoom = () => {
     if (!geoState.showTacticalMap) {
       geoState.showTacticalMap = true;
+      geoState.showAirspace = true;
       renderGeoMapCommand();
     }
   };
   document.getElementById('gm-mode-tactical')?.addEventListener('click', () => {
     if (geoState.showTacticalMap) return;
     geoState.showTacticalMap = true;
-    activateAirspaceLayer();
+    geoState.showAirspace = true;
+    activateAirspaceLayer({ panToSector: false });
     trackEvent('layer', 'map_mode:tactical_zoom');
     renderGeoMapCommand();
   });
@@ -1430,19 +1456,25 @@ function bindGeoMapEvents(host) {
     trackEvent('layer', `airspace_ip:${geoState.showAirspace ? 'on' : 'off'}`);
     if (geoState.showAirspace) {
       activateAirspaceLayer();
-    } else {
+    } else if (!geoState.showTacticalMap) {
       deactivateAirspaceLayer();
     }
     renderGeoMapCommand();
   });
-  if (geoState.showAirspace) {
+  if (geoState.showAirspace || geoState.showTacticalMap) {
     renderAirspaceMonitor({
       embedded: true,
       onCenterMap: (lon, lat, dist) => {
-        panGeoMapToCoords(lon, lat, dist);
-        renderGeoMapCommand();
+        if (geoState.showTacticalMap) {
+          const z = dist <= 20 ? 11 : dist <= 45 ? 10 : dist <= 110 ? 8 : 6;
+          panTacticalMapToTheater(lat, lon, z);
+        } else {
+          panGeoMapToCoords(lon, lat, dist);
+          renderGeoMapCommand();
+        }
       },
       onSelectAircraft: (hex) => {
+        if (geoState.showTacticalMap && focusAircraftOnTacticalMap(hex)) return;
         selectAirspaceAircraftOnMap(hex);
       },
     });
@@ -1729,6 +1761,9 @@ function bindGeoMapEvents(host) {
         geoState.dragging = false;
         geoState.dragStart = null;
         reticle?.classList.add('hidden');
+        if (geoState.showAirspace && getFollowMapView()) {
+          scheduleSvgViewportAirSync('Observed Map Area', false);
+        }
       }
     };
     if (!window.__gtraxMouseUpBound) {
@@ -1738,6 +1773,9 @@ function bindGeoMapEvents(host) {
           geoState.dragging = false;
           geoState.dragStart = null;
           document.getElementById('gm-reticle')?.classList.add('hidden');
+          if (geoState.showAirspace && getFollowMapView()) {
+            scheduleSvgViewportAirSync('Observed Map Area', false);
+          }
         }
       });
     }
@@ -1745,6 +1783,9 @@ function bindGeoMapEvents(host) {
     svg.addEventListener('wheel', e => {
       e.preventDefault();
       zoom(e.deltaY < 0 ? 0.85 : 1.18);
+      if (geoState.showAirspace && getFollowMapView()) {
+        scheduleSvgViewportAirSync('Observed Map Area', false);
+      }
     }, { passive: false });
 
     // Touch controls: 1-finger drag-pan & 2-finger pinch-to-zoom (clamped 1x–8x)
@@ -2041,9 +2082,48 @@ function selectAirspaceAircraftOnMap(hex) {
   renderGeoMapCommand();
 }
 
+let _svgAirSyncTimer = null;
+function scheduleSvgViewportAirSync(label = 'Observed Map Area', force = false) {
+  if (!geoState.showAirspace || geoState.showTacticalMap) return;
+  if (_svgAirSyncTimer) clearTimeout(_svgAirSyncTimer);
+  _svgAirSyncTimer = setTimeout(() => {
+    _svgAirSyncTimer = null;
+    if (!geoState.showAirspace || geoState.showTacticalMap) return;
+    const [vx, vy, vw, vh] = geoState.vb;
+    const [lon, lat] = unproj(vx + vw / 2, vy + vh / 2);
+    // Estimate visible half-span in nm (1 deg lat ~ 60 nm), clamped 15..250 nm
+    const [lon2, lat2] = unproj(vx + vw, vy);
+    const dLatNm = Math.abs(lat2 - lat) * 60;
+    const dLonNm = Math.abs(lon2 - lon) * 60 * Math.max(0.25, Math.cos(lat * Math.PI / 180));
+    const distNm = Math.min(250, Math.max(15, Math.round(Math.hypot(dLatNm, dLonNm) / 5) * 5));
+    syncAirspaceToViewport(lat, lon, distNm, { label, force });
+  }, force ? 120 : 650);
+}
+
 registerAirspaceChangeListener((meta) => {
-  if (!geoState.showAirspace) return;
-  if (meta && meta.panToSector) {
+  if (!geoState.showAirspace && !geoState.showTacticalMap) return;
+  if (geoState.showTacticalMap) {
+    // Keep the live Leaflet map intact — only refresh the Airspace panel & toolbar badge
+    renderAirspaceMonitor({
+      embedded: true,
+      onCenterMap: (lon, lat, dist) => {
+        const z = dist <= 20 ? 11 : dist <= 45 ? 10 : dist <= 110 ? 8 : 6;
+        panTacticalMapToTheater(lat, lon, z);
+      },
+      onSelectAircraft: (hex) => {
+        if (geoState.showTacticalMap && focusAircraftOnTacticalMap(hex)) return;
+        selectAirspaceAircraftOnMap(hex);
+      },
+    });
+    const btn = document.getElementById('gm-toggle-airspace');
+    if (btn) {
+      const snap = getAirspaceLayerSnapshot();
+      const span = btn.querySelector('span');
+      if (span) span.textContent = (snap.loading || snap.ipStatus === 'DETECTING') ? 'SYNC' : `${snap.filtered.length} LIVE`;
+    }
+    return;
+  }
+  if (meta && meta.panToSector && !meta.fromViewport) {
     const snap = getAirspaceLayerSnapshot();
     panGeoMapToCoords(snap.lon, snap.lat, snap.dist);
   }

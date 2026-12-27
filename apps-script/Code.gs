@@ -471,14 +471,24 @@ function doGet(e) {
     return jsonResponse(searchPublicWeb_(cleanStr_(params.q || params.query)));
   }
 
-  // Fast-path for action=adsbPoint: optional disabled-by-default public ADS-B proxy.
-  // Does not open the private Sheet; accepts SEARCH_TOKEN or SHARED_SECRET when set.
+  // Fast-path for action=adsbPoint: public ADS-B proxy (never opens the private Sheet).
+  // Enabled by default unless Script Property ADSB_PROXY_ENABLED is explicitly set to 'false'.
+  // Rejects invalid keys when a key is supplied; accepts SEARCH_TOKEN or SHARED_SECRET.
   if (action === 'adsbpoint') {
     const validKeys = [cfg.searchToken, cfg.sharedSecret].filter(Boolean);
     if (validKeys.length && reqKey && validKeys.indexOf(reqKey) === -1) {
       return jsonResponse({ ac: [], error: 'Unauthorized' });
     }
     return jsonResponse(fetchAdsbPoint_(params));
+  }
+
+  // Fast-path for action=adsbMil: public military ADS-B feed (never opens the private Sheet).
+  if (action === 'adsbmil') {
+    const validKeys = [cfg.searchToken, cfg.sharedSecret].filter(Boolean);
+    if (validKeys.length && reqKey && validKeys.indexOf(reqKey) === -1) {
+      return jsonResponse({ ac: [], error: 'Unauthorized' });
+    }
+    return jsonResponse(fetchAdsbMil_());
   }
 
   if (!cfg.sheetId || !cfg.sharedSecret) {
@@ -653,25 +663,47 @@ function searchPublicWeb_(query) {
   }
 }
 
-// GTRAX v2.49 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
-// To enable, set Script Property ADSB_PROXY_ENABLED = 'true'. Zero hardcoded keys or private pins.
+// GTRAX v2.53 — Server-side public ADS-B proxy (action=adsbPoint / action=adsbMil)
+// Enabled by default (set Script Property ADSB_PROXY_ENABLED = 'false' to disable).
+// Zero hardcoded keys, zero private Sheet reads, compact trimmed records for fast 15s caching.
+function isAdsbProxyDisabled_() {
+  return cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'false';
+}
+
+function trimAdsbRecord_(a) {
+  return {
+    hex: a.hex || '',
+    flight: a.flight || '',
+    r: a.r || '',
+    t: a.t || '',
+    desc: a.desc || '',
+    ownOp: a.ownOp || '',
+    lat: a.lat,
+    lon: a.lon,
+    alt_baro: a.alt_baro !== undefined ? a.alt_baro : a.alt_geom,
+    gs: a.gs,
+    track: a.track !== undefined ? a.track : a.nav_heading,
+    squawk: a.squawk || '',
+    dbFlags: a.dbFlags || 0
+  };
+}
+
 function fetchAdsbPoint_(params) {
-  var enabled = cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'true';
-  if (!enabled) {
+  if (isAdsbProxyDisabled_()) {
     return {
       ac: [],
       configured: false,
-      error: 'ADS-B proxy disabled: set ADSB_PROXY_ENABLED=true in Apps Script Project Settings -> Script Properties.'
+      error: 'ADS-B proxy disabled: remove ADSB_PROXY_ENABLED=false (or set to true) in Apps Script Script Properties.'
     };
   }
   var lat = Number(params.lat);
   var lon = Number(params.lon);
-  var dist = Math.min(100, Math.max(5, Math.round(Number(params.dist) || 25)));
+  var dist = Math.min(250, Math.max(5, Math.round(Number(params.dist) || 25)));
   if (!isFinite(lat) || lat < -90 || lat > 90 || !isFinite(lon) || lon < -180 || lon > 180) {
     return { ac: [], error: 'Invalid lat/lon parameters.' };
   }
   var cache = CacheService.getScriptCache();
-  var cacheKey = 'adsb_' + lat.toFixed(1) + '_' + lon.toFixed(1) + '_' + dist;
+  var cacheKey = 'adsb2_' + lat.toFixed(1) + '_' + lon.toFixed(1) + '_' + dist;
   try {
     var cachedStr = cache.get(cacheKey);
     if (cachedStr) {
@@ -685,21 +717,75 @@ function fetchAdsbPoint_(params) {
   var lonStr = encodeURIComponent(lon.toFixed(4));
   var distStr = encodeURIComponent(dist);
   var endpoints = [
-    { name: 'opendata.adsb.fi', url: 'https://opendata.adsb.fi/api/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr },
-    { name: 'api.adsb.lol', url: 'https://api.adsb.lol/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr }
+    { name: 'opendata.adsb.fi', kind: 'v2', url: 'https://opendata.adsb.fi/api/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr },
+    { name: 'api.adsb.lol', kind: 'v2', url: 'https://api.adsb.lol/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr }
   ];
+
+  // OpenSky bounding-box fallback (clamped to ~6° box to stay within anonymous rate/area limits)
+  var dLat = Math.min(4.2, Math.max(0.25, dist / 60));
+  var cosLat = Math.max(0.25, Math.cos(lat * Math.PI / 180));
+  var dLon = Math.min(5.0, Math.max(0.25, dist / (60 * cosLat)));
+  var lamin = Math.max(-90, lat - dLat).toFixed(3);
+  var lamax = Math.min(90, lat + dLat).toFixed(3);
+  var lomin = Math.max(-180, lon - dLon).toFixed(3);
+  var lomax = Math.min(180, lon + dLon).toFixed(3);
+  endpoints.push({
+    name: 'opensky-network.org',
+    kind: 'opensky',
+    url: 'https://opensky-network.org/api/states/all?lamin=' + lamin + '&lomin=' + lomin + '&lamax=' + lamax + '&lomax=' + lomax
+  });
+
   var lastErr = 'No upstream ADS-B provider responded.';
   for (var i = 0; i < endpoints.length; i++) {
     try {
       var resp = UrlFetchApp.fetch(endpoints[i].url, {
         muteHttpExceptions: true,
-        headers: { 'User-Agent': 'GTRAX-OSINT/2.48' }
+        headers: { 'User-Agent': 'GTRAX-OSINT/2.53' }
       });
       var code = resp.getResponseCode();
       if (code >= 200 && code < 300) {
         var payload = JSON.parse(resp.getContentText() || '{}');
-        var list = Array.isArray(payload.ac) ? payload.ac : (Array.isArray(payload.aircraft) ? payload.aircraft : []);
-        var result = { ac: list, configured: true, provider: endpoints[i].name };
+        var rawList = [];
+        if (endpoints[i].kind === 'opensky') {
+          var states = Array.isArray(payload.states) ? payload.states : [];
+          for (var s = 0; s < states.length; s++) {
+            var sv = states[s];
+            if (!sv || sv[5] === null || sv[6] === null) continue;
+            rawList.push({
+              hex: String(sv[0] || '').trim(),
+              flight: String(sv[1] || '').trim(),
+              r: '',
+              t: '',
+              desc: sv[2] ? String(sv[2]) : '',
+              ownOp: '',
+              lon: Number(sv[5]),
+              lat: Number(sv[6]),
+              alt_baro: sv[8] ? 'ground' : (sv[7] !== null && isFinite(sv[7]) ? Math.round(Number(sv[7]) * 3.28084) : null),
+              gs: sv[9] !== null && isFinite(sv[9]) ? Math.round(Number(sv[9]) * 1.94384) : null,
+              track: sv[10] !== null && isFinite(sv[10]) ? Math.round(Number(sv[10])) : null,
+              squawk: sv[14] ? String(sv[14]).trim() : '',
+              dbFlags: 0
+            });
+          }
+        } else {
+          var acArr = Array.isArray(payload.ac) ? payload.ac : (Array.isArray(payload.aircraft) ? payload.aircraft : []);
+          for (var j = 0; j < acArr.length; j++) {
+            if (acArr[j] && isFinite(Number(acArr[j].lat)) && isFinite(Number(acArr[j].lon))) {
+              rawList.push(trimAdsbRecord_(acArr[j]));
+            }
+          }
+        }
+        // Keep priority (squawk/mil) first and cap at 450 to stay fast & cacheable (<95KB)
+        rawList.sort(function (a, b) {
+          var aSq = (a.squawk === '7500' || a.squawk === '7600' || a.squawk === '7700') ? 1 : 0;
+          var bSq = (b.squawk === '7500' || b.squawk === '7600' || b.squawk === '7700') ? 1 : 0;
+          if (aSq !== bSq) return bSq - aSq;
+          var aMil = (Number(a.dbFlags) & 1) ? 1 : 0;
+          var bMil = (Number(b.dbFlags) & 1) ? 1 : 0;
+          return bMil - aMil;
+        });
+        var trimmed = rawList.slice(0, 450);
+        var result = { ac: trimmed, totalAvailable: rawList.length, configured: true, provider: endpoints[i].name };
         try {
           var serialized = JSON.stringify(result);
           if (serialized.length < 95000) cache.put(cacheKey, serialized, 15);
@@ -712,4 +798,55 @@ function fetchAdsbPoint_(params) {
     }
   }
   return { ac: [], configured: true, error: 'Upstream ADS-B error (' + lastErr + ').' };
+}
+
+function fetchAdsbMil_() {
+  if (isAdsbProxyDisabled_()) {
+    return { ac: [], configured: false, error: 'ADS-B proxy disabled in Script Properties.' };
+  }
+  var cache = CacheService.getScriptCache();
+  var cacheKey = 'adsb_mil_v1';
+  try {
+    var cachedStr = cache.get(cacheKey);
+    if (cachedStr) {
+      var cachedObj = JSON.parse(cachedStr);
+      cachedObj.cached = true;
+      return cachedObj;
+    }
+  } catch (_) {}
+
+  var endpoints = [
+    { name: 'api.adsb.lol', url: 'https://api.adsb.lol/v2/mil' },
+    { name: 'opendata.adsb.fi', url: 'https://opendata.adsb.fi/api/v2/mil' }
+  ];
+  var lastErr = 'No upstream military ADS-B provider responded.';
+  for (var i = 0; i < endpoints.length; i++) {
+    try {
+      var resp = UrlFetchApp.fetch(endpoints[i].url, {
+        muteHttpExceptions: true,
+        headers: { 'User-Agent': 'GTRAX-OSINT/2.53' }
+      });
+      var code = resp.getResponseCode();
+      if (code >= 200 && code < 300) {
+        var payload = JSON.parse(resp.getContentText() || '{}');
+        var acArr = Array.isArray(payload.ac) ? payload.ac : (Array.isArray(payload.aircraft) ? payload.aircraft : []);
+        var trimmed = [];
+        for (var j = 0; j < acArr.length && trimmed.length < 250; j++) {
+          if (acArr[j] && isFinite(Number(acArr[j].lat)) && isFinite(Number(acArr[j].lon))) {
+            trimmed.push(trimAdsbRecord_(acArr[j]));
+          }
+        }
+        var result = { ac: trimmed, configured: true, provider: endpoints[i].name };
+        try {
+          var serialized = JSON.stringify(result);
+          if (serialized.length < 95000) cache.put(cacheKey, serialized, 20);
+        } catch (_) {}
+        return result;
+      }
+      lastErr = endpoints[i].name + ' returned HTTP ' + code;
+    } catch (err) {
+      lastErr = endpoints[i].name + ': ' + String((err && err.message) || err || 'fetch error');
+    }
+  }
+  return { ac: [], configured: true, error: 'Upstream military ADS-B error (' + lastErr + ').' };
 }

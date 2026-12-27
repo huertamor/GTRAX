@@ -1,6 +1,6 @@
-// GTRAX v2.52 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
-// Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.52';
+// GTRAX v2.53 — Live Viewport-Synced & IP-Located Airspace Monitor (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// Zero raw IP display, zero coordinates/tracks saved to storage or GitHub.
+import { esc, STORAGE_KEYS, lsGet, lsSet, showToast } from './utils.js?v=2.53';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -158,12 +158,14 @@ function renderDcNightOpsStrip() {
 
 // Strictly in-memory session state (cleared on page refresh)
 const amState = {
-  active: false,       // true when GeoMap Airspace layer is toggled ON
-  drawerOpen: true,    // collapsible detail table inside GeoMap while keeping SVG layer ON
-  presetId: 'ip',      // 'ip' | 'la_basin' | 'dc' | 'norfolk' | 'san_diego' | 'custom'
+  active: false,       // true when GeoMap Airspace layer or Tactical Map is active
+  drawerOpen: true,    // collapsible detail table inside GeoMap while keeping map layer ON
+  followMapView: true, // automatically track and fetch live ADS-B for the currently observed map area
+  presetId: 'ip',      // 'viewport' | 'ip' | 'la_basin' | 'dc' | 'norfolk' | 'san_diego' | 'custom'
+  viewportLabel: '',
   lat: 33.92,
   lon: -118.35,
-  dist: 25,
+  dist: 35,
   regionCode: '',
   countryCode: '',
   ipStatus: 'IDLE',    // IDLE | DETECTING | RESOLVED | FALLBACK
@@ -171,14 +173,20 @@ const amState = {
   ipNote: '',
   proxyUrl: '',
   filter: 'all',       // 'all' | 'mil' | 'low' | 'slow' | 'squawk'
-  hideCommercial: true,
-  autoRefresh: false,
+  hideCommercial: false,
+  autoRefresh: true,
   timerId: null,
+  abortCtrl: null,
   loading: false,
   error: '',
+  errorKind: '',       // '' | 'cors_needs_proxy' | 'proxy_error' | 'invalid_coords'
   sourceNote: '',
   lastFetchMs: 0,
   lastFetchUtc: '',
+  lastQueryKey: '',
+  lastQueryLat: null,
+  lastQueryLon: null,
+  lastQueryDist: null,
   aircraft: [],
 };
 
@@ -207,6 +215,9 @@ function isCaliforniaSector() {
 }
 
 function getActiveSectorLabel() {
+  if (amState.presetId === 'viewport') {
+    return amState.viewportLabel || 'Observed Map Area';
+  }
   if (amState.presetId === 'ip') {
     if (amState.ipSector?.label) return `IP Sector: ${amState.ipSector.label}`;
     if (amState.ipStatus === 'DETECTING') return 'Detecting IP Sector…';
@@ -214,6 +225,47 @@ function getActiveSectorLabel() {
   }
   const p = PRESETS.find(x => x.id === amState.presetId);
   return p ? p.label : 'Custom Sector';
+}
+
+export function getFollowMapView() {
+  return Boolean(amState.followMapView);
+}
+
+export function setFollowMapView(enabled) {
+  amState.followMapView = Boolean(enabled);
+  notifyChange({ fromControl: true });
+}
+
+export function syncAirspaceToViewport(lat, lon, distNm, { label = '', force = false } = {}) {
+  const nLat = Number(lat);
+  const nLon = Number(lon);
+  const nDist = Math.min(250, Math.max(10, Math.round((Number(distNm) || 35) / 5) * 5));
+  if (!Number.isFinite(nLat) || !Number.isFinite(nLon)) return false;
+
+  const movedNm = (amState.lastQueryLat !== null && amState.lastQueryLon !== null)
+    ? haversineNm(amState.lastQueryLat, amState.lastQueryLon, nLat, nLon)
+    : Infinity;
+  const distDelta = amState.lastQueryDist
+    ? Math.abs(nDist - amState.lastQueryDist) / amState.lastQueryDist
+    : Infinity;
+  const minMoveThreshold = Math.max(3, (amState.lastQueryDist || nDist) * 0.15);
+
+  amState.lat = roundCoarse(nLat);
+  amState.lon = roundCoarse(nLon);
+  amState.dist = nDist;
+  amState.presetId = 'viewport';
+  amState.viewportLabel = label || 'Observed Map Area';
+  amState.regionCode = '';
+  amState.ipNote = `Tracking observed map area (${amState.lat.toFixed(2)}, ${amState.lon.toFixed(2)} · ${amState.dist} nm)`;
+
+  const stale = !amState.lastFetchMs || (Date.now() - amState.lastFetchMs > 20000);
+  const needsFetch = force || movedNm >= minMoveThreshold || distDelta >= 0.25 || stale;
+  notifyChange({ fromViewport: true });
+  if (needsFetch) {
+    fetchAirspaceData();
+    return true;
+  }
+  return false;
 }
 
 function haversineNm(lat1, lon1, lat2, lon2) {
@@ -291,9 +343,11 @@ export function getFilteredAircraft() {
 
 export function getAirspaceLayerSnapshot() {
   const filtered = getFilteredAircraft();
+  const proxy = resolveEffectiveProxy();
   return {
     active: amState.active,
     drawerOpen: amState.drawerOpen,
+    followMapView: amState.followMapView,
     lat: amState.lat,
     lon: amState.lon,
     dist: amState.dist,
@@ -304,6 +358,8 @@ export function getAirspaceLayerSnapshot() {
     ipNote: amState.ipNote,
     loading: amState.loading,
     error: amState.error,
+    errorKind: amState.errorKind,
+    hasProxy: Boolean(proxy.url),
     sourceNote: amState.sourceNote,
     lastFetchUtc: amState.lastFetchUtc,
     totalCount: amState.aircraft.length,
@@ -326,8 +382,12 @@ function syncAutoTimer() {
   clearAutoTimer();
   if (amState.autoRefresh && amState.active) {
     amState.timerId = setInterval(() => {
-      if (!document.hidden && amState.active) fetchAirspaceData();
-    }, 30000);
+      if (!document.hidden && amState.active && !amState.loading) {
+        // Avoid hammering direct CORS-blocked endpoints when no proxy is configured yet
+        if (amState.errorKind === 'cors_needs_proxy' && !resolveEffectiveProxy().url) return;
+        fetchAirspaceData();
+      }
+    }, 20000);
   }
 }
 
@@ -461,15 +521,15 @@ export async function detectIpSector({ fetchAfter = true, autoCenter = true } = 
   }
 }
 
-export function activateAirspaceLayer() {
+export function activateAirspaceLayer({ skipIpDetect = false, panToSector = true } = {}) {
   amState.active = true;
   amState.drawerOpen = true;
   syncAutoTimer();
-  if (amState.ipStatus === 'IDLE') {
-    detectIpSector({ fetchAfter: true, autoCenter: true });
+  if (!skipIpDetect && amState.ipStatus === 'IDLE' && amState.presetId !== 'viewport') {
+    detectIpSector({ fetchAfter: true, autoCenter: panToSector });
     return;
   }
-  notifyChange({ panToSector: true });
+  notifyChange({ panToSector });
   const stale = !amState.aircraft.length || (Date.now() - amState.lastFetchMs > 15000);
   if (stale && !amState.loading) {
     fetchAirspaceData();
@@ -479,6 +539,10 @@ export function activateAirspaceLayer() {
 export function deactivateAirspaceLayer() {
   amState.active = false;
   clearAutoTimer();
+  if (amState.abortCtrl) {
+    try { amState.abortCtrl.abort(); } catch (_) {}
+    amState.abortCtrl = null;
+  }
 }
 
 function resolveEffectiveProxy() {
@@ -492,21 +556,71 @@ function resolveEffectiveProxy() {
   return { url: '', key: '', source: 'none' };
 }
 
+export function resolveAirspaceProxy() {
+  return resolveEffectiveProxy();
+}
+
+export function onProxyConfigSaved() {
+  const cfgUrl = String(lsGet(STORAGE_KEYS.gasUrl, '') || '').trim();
+  if (cfgUrl) {
+    amState.proxyUrl = '';
+    amState.error = '';
+    amState.errorKind = '';
+    if (amState.active) {
+      syncAutoTimer();
+      fetchAirspaceData();
+    } else {
+      notifyChange();
+    }
+  }
+}
+
+function buildProxyRequestUrl(proxy, latStr, lonStr, distStr) {
+  const rawUrl = proxy.url.trim();
+  if (rawUrl.includes('{lat}') || rawUrl.includes('{lon}')) {
+    return rawUrl
+      .replace(/\{lat\}/g, latStr)
+      .replace(/\{lon\}/g, lonStr)
+      .replace(/\{dist\}/g, distStr);
+  }
+  const sep = rawUrl.includes('?') ? '&' : '?';
+  const keyPart = proxy.key && !/[?&]key=/i.test(rawUrl) ? `&key=${encodeURIComponent(proxy.key)}` : '';
+  const isAppsScript = /script\.google\.com|script\.googleusercontent\.com/i.test(rawUrl) || /[?&]action=/i.test(rawUrl);
+  if (isAppsScript) {
+    const actionPart = /[?&]action=/i.test(rawUrl) ? '' : 'action=adsbPoint&';
+    return `${rawUrl}${sep}${actionPart}lat=${latStr}&lon=${lonStr}&dist=${distStr}${keyPart}`;
+  }
+  return `${rawUrl}${sep}lat=${latStr}&lon=${lonStr}&dist=${distStr}${keyPart}`;
+}
+
 export async function fetchAirspaceData() {
   const lat = Number(amState.lat);
   const lon = Number(amState.lon);
-  const dist = Math.min(100, Math.max(5, Math.round(Number(amState.dist) || 25)));
+  const dist = Math.min(250, Math.max(5, Math.round(Number(amState.dist) || 35)));
   amState.dist = dist;
 
   if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lon) || lon < -180 || lon > 180) {
     amState.error = 'Invalid coordinates: enter latitude (-90 to 90) and longitude (-180 to 180).';
+    amState.errorKind = 'invalid_coords';
     notifyChange();
     return;
   }
 
+  // Cancel any stale in-flight request when the user pans/zooms to a new map area
+  if (amState.abortCtrl) {
+    try { amState.abortCtrl.abort(); } catch (_) {}
+  }
+  const runCtrl = new AbortController();
+  amState.abortCtrl = runCtrl;
+
   amState.loading = true;
   amState.error = '';
-  notifyChange();
+  amState.errorKind = '';
+  amState.lastQueryLat = lat;
+  amState.lastQueryLon = lon;
+  amState.lastQueryDist = dist;
+  amState.lastQueryKey = `${lat.toFixed(2)},${lon.toFixed(2)},${dist}`;
+  notifyChange({ fromFetchStart: true });
 
   const proxy = resolveEffectiveProxy();
   const latStr = encodeURIComponent(lat.toFixed(4));
@@ -515,12 +629,10 @@ export async function fetchAirspaceData() {
 
   const candidates = [];
   if (proxy.url) {
-    const sep = proxy.url.includes('?') ? '&' : '?';
-    const keyPart = proxy.key && !/[?&]key=/i.test(proxy.url) ? `&key=${encodeURIComponent(proxy.key)}` : '';
     candidates.push({
-      label: proxy.source === 'cfg' ? 'GTRAX Cfg Apps Script proxy' : 'Session Apps Script proxy',
+      label: proxy.source === 'cfg' ? 'GTRAX Cfg proxy' : 'Session proxy',
       isProxy: true,
-      url: `${proxy.url}${sep}action=adsbPoint&lat=${latStr}&lon=${lonStr}&dist=${distStr}${keyPart}`,
+      url: buildProxyRequestUrl(proxy, latStr, lonStr, distStr),
     });
   } else {
     candidates.push(
@@ -531,9 +643,12 @@ export async function fetchAirspaceData() {
 
   let succeeded = false;
   let lastErr = '';
+  let superseded = false;
   for (const cand of candidates) {
     const ctrl = new AbortController();
-    const timeoutMs = cand.isProxy ? 30000 : 10000;
+    const timeoutMs = cand.isProxy ? 25000 : 8000;
+    const onRunAbort = () => ctrl.abort();
+    runCtrl.signal.addEventListener('abort', onRunAbort, { once: true });
     const timeout = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const resp = await fetch(cand.url, { signal: ctrl.signal, cache: 'no-store' });
@@ -542,38 +657,55 @@ export async function fetchAirspaceData() {
       if (payload?.error) throw new Error(String(payload.error));
       const hasAcArray = Array.isArray(payload?.ac) || Array.isArray(payload?.aircraft);
       if (cand.isProxy && !hasAcArray) {
-        throw new Error('Apps Script proxy responded without ADS-B data — update Code.gs from repo, set ADSB_PROXY_ENABLED=true in Script Properties, and Deploy -> Manage deployments -> New version.');
+        throw new Error('Proxy responded without ADS-B data — ensure Code.gs v2.53 is deployed (auto-deployed via GitHub Actions on push to main).');
       }
       const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
+      if (runCtrl.signal.aborted) { superseded = true; break; }
       amState.aircraft = list.map(normalizeAircraft);
       const provTag = payload?.provider ? ` (${payload.provider}${payload?.cached ? ', cached' : ''})` : '';
       amState.sourceNote = cand.isProxy ? `Via ${cand.label}${provTag}` : `Direct ${cand.label} v2 feed`;
       amState.lastFetchMs = Date.now();
       amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
+      amState.error = '';
+      amState.errorKind = '';
       succeeded = true;
       setTimeout(() => { enrichTopVisibleBatch().catch(() => {}); }, 80);
       break;
     } catch (err) {
+      if (runCtrl.signal.aborted) {
+        superseded = true;
+        break;
+      }
       if (err?.name === 'AbortError') {
         lastErr = cand.isProxy
-          ? `${cand.label}: timed out (${Math.round(timeoutMs / 1000)}s) — ensure Code.gs is updated and deployed as a New version with ADSB_PROXY_ENABLED=true so action=adsbPoint skips reading the 13-tab Sheet`
+          ? `${cand.label}: timed out (${Math.round(timeoutMs / 1000)}s)`
           : `${cand.label}: timed out (${Math.round(timeoutMs / 1000)}s)`;
       } else {
         lastErr = `${cand.label}: ${err?.message || String(err)}`;
       }
     } finally {
       clearTimeout(timeout);
+      runCtrl.signal.removeEventListener('abort', onRunAbort);
     }
   }
 
+  if (superseded) return;
+
   if (!succeeded) {
-    amState.error = proxy.url
-      ? `Proxy fetch error (${lastErr}).`
-      : `Browser CORS blocked direct ADS-B feeds (${lastErr}). Public ADS-B APIs do not send browser CORS headers to GitHub Pages — paste your GTRAX Apps Script Web App URL above (or save it in Cfg with ADSB_PROXY_ENABLED=true in Script Properties), or use the 1-click adsb.fi / airplanes.live / ADSBexchange viewers above.`;
+    if (proxy.url) {
+      amState.errorKind = 'proxy_error';
+      amState.error = `Proxy fetch error (${lastErr}).`;
+    } else {
+      amState.errorKind = 'cors_needs_proxy';
+      amState.error = `Direct browser fetch blocked by upstream CORS (${lastErr}). Connect your GTRAX Apps Script /exec URL (or custom CORS proxy) below once to stream live aircraft for any observed map area.`;
+    }
   }
 
-  amState.loading = false;
-  notifyChange();
+  if (amState.abortCtrl === runCtrl) {
+    amState.abortCtrl = null;
+    amState.loading = false;
+  }
+  notifyChange({ fromFetchDone: true });
 }
 
 export function renderAirspaceMonitor(opts = {}) {
@@ -596,12 +728,13 @@ export function renderAirspaceMonitor(opts = {}) {
     <div id="airspace-monitor-panel" class="bg-[#0D0D10]">
       <div class="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[#08080A] border-b border-[#1E1E24]">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Airspace Layer // IP-Located ADS-B</span>
-          <span class="px-1.5 py-0.5 border ${amState.presetId === 'ip' && amState.ipStatus === 'RESOLVED' ? 'border-[#54A47D]/60 bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'} text-[9px] font-mono">${esc(sectorLabel)} · ${amState.lat.toFixed(2)}, ${amState.lon.toFixed(2)} · ${amState.dist} nm</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Airspace Layer // Live Viewport ADS-B</span>
+          <span class="px-1.5 py-0.5 border ${amState.presetId === 'viewport' || (amState.presetId === 'ip' && amState.ipStatus === 'RESOLVED') ? 'border-[#54A47D]/60 bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'} text-[9px] font-mono">${esc(sectorLabel)} · ${amState.lat.toFixed(2)}, ${amState.lon.toFixed(2)} · ${amState.dist} nm</span>
           ${totalCount ? `<span class="px-1.5 py-0.5 border border-[#5D7F9E]/60 bg-[#1B1D29] text-[9px] font-mono text-[#A9B4DF]">${filtered.length}/${totalCount} PLOTTED${milCount ? ` · ${milCount} MIL` : ''}${sqkCount ? ` · ${sqkCount} SQK` : ''}</span>` : ''}
           ${amState.lastFetchUtc ? `<span class="text-[9px] font-mono text-[#5E5E68]">UPD ${esc(amState.lastFetchUtc)}</span>` : ''}
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="am-follow-view-btn" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${amState.followMapView ? 'border-[#54A47D] bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}" title="Automatically load active air traffic for whichever area is currently visible on the map">${amState.followMapView ? 'Follow Map: ON' : 'Follow Map: OFF'}</button>
           <button type="button" id="am-center-map-btn" class="px-2 py-0.5 border border-[#54A47D]/60 bg-[#102019] text-[9px] font-mono uppercase text-[#54A47D] hover:text-[#E8E8EC]">Center Map ⌖</button>
           ${viewerLinks.map(v => `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#5D7F9E] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(v.label)}</a>`).join('')}
           <button type="button" id="am-drawer-toggle-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono uppercase text-[#8E8E98] hover:text-[#E8E8EC]">${amState.drawerOpen ? 'Hide Table' : 'Show Table'}</button>
@@ -627,11 +760,11 @@ export function renderAirspaceMonitor(opts = {}) {
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
               <label class="text-[#5E5E68]">LAT <input id="am-lat" type="number" step="0.01" min="-90" max="90" value="${amState.lat}" class="w-20 px-1.5 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC]" /></label>
               <label class="text-[#5E5E68]">LON <input id="am-lon" type="number" step="0.01" min="-180" max="180" value="${amState.lon}" class="w-24 px-1.5 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC]" /></label>
-              <label class="text-[#5E5E68]">NM <input id="am-dist" type="number" min="5" max="100" value="${amState.dist}" class="w-16 px-1.5 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC]" /></label>
+              <label class="text-[#5E5E68]">NM <input id="am-dist" type="number" min="5" max="250" value="${amState.dist}" class="w-16 px-1.5 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[#E8E8EC]" /></label>
               <button type="button" id="am-refresh-btn" class="px-2.5 py-0.5 border border-[#2F7D57] bg-[#102019] text-[#54A47D] hover:text-[#E8E8EC]" ${amState.loading ? 'disabled' : ''}>${amState.loading ? 'Fetching…' : 'Refresh'}</button>
               <label class="inline-flex items-center gap-1 text-[#8E8E98] cursor-pointer ml-1">
                 <input id="am-auto-chk" type="checkbox" ${amState.autoRefresh ? 'checked' : ''} />
-                <span>Auto (30s)</span>
+                <span>Auto (20s)</span>
               </label>
             </div>
           </div>
@@ -646,8 +779,9 @@ export function renderAirspaceMonitor(opts = {}) {
           <!-- Optional Proxy + FAA Feeds -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
             <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-[260px]">
-              <span class="font-mono text-[#5E5E68]">Proxy URL:</span>
-              <input id="am-proxy-input" type="url" value="${esc(amState.proxyUrl)}" placeholder="${resolveEffectiveProxy().source === 'cfg' ? 'Using saved Cfg Apps Script URL (override here if needed)' : 'Paste Apps Script /exec URL (or configure once in Cfg)'}" class="flex-1 max-w-md px-2 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[10px] font-mono text-[#E8E8EC]" />
+              <span class="font-mono text-[#5E5E68]">ADS-B Proxy:</span>
+              <input id="am-proxy-input" type="url" value="${esc(amState.proxyUrl)}" placeholder="${resolveEffectiveProxy().source === 'cfg' ? 'Connected via Cfg Apps Script proxy (override here if needed)' : 'Paste GTRAX Apps Script /exec URL or Cloudflare Worker proxy'}" class="flex-1 max-w-md px-2 py-0.5 bg-[#08080A] border border-[#2A2A32] text-[10px] font-mono text-[#E8E8EC]" />
+              <button type="button" id="am-save-proxy-btn" class="px-2 py-0.5 border border-[#2F7D57] bg-[#102019] text-[9px] font-mono text-[#54A47D] hover:text-[#E8E8EC]">Connect &amp; Save</button>
               <button type="button" id="am-open-cfg-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[9px] font-mono text-[#8E8E98] hover:text-[#E8E8EC]">Cfg →</button>
             </div>
             <div class="flex flex-wrap items-center gap-2 font-mono text-[9px]">
@@ -684,9 +818,23 @@ export function renderAirspaceMonitor(opts = {}) {
             </label>
           </div>
 
-          ${amState.error ? `
+          ${amState.error ? (amState.errorKind === 'cors_needs_proxy' ? `
+            <div class="border border-[#5D7F9E]/60 bg-[#0D131B] px-3 py-2 text-[10px] font-mono space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[#E8E8EC] font-semibold">Live ADS-B Proxy Setup (One-Time Browser Connect)</span>
+                <span class="text-[#8E8E98] text-[9px]">Public ADS-B APIs block direct GitHub Pages browser CORS</span>
+              </div>
+              <div class="text-[#C7C7CF] text-[10px] leading-snug">Paste your GTRAX Apps Script Web App <code class="text-[#54A47D]">/exec</code> URL into <strong>ADS-B Proxy</strong> above and click <strong>Connect &amp; Save</strong> (saved locally in this browser only — live air traffic will then automatically track whichever area you view on the map).</div>
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button type="button" id="am-err-focus-proxy" class="px-2 py-0.5 border border-[#54A47D] bg-[#102019] text-[#54A47D] hover:text-[#E8E8EC] text-[9px]">Paste Proxy URL ↑</button>
+                <button type="button" id="am-err-open-cfg" class="px-2 py-0.5 border border-[#5D7F9E] bg-[#1B1D29] text-[#A9B4DF] hover:text-[#E8E8EC] text-[9px]">Open Cfg Modal →</button>
+                <span class="text-[#5E5E68] text-[9px]">or open observed sector directly:</span>
+                ${viewerLinks.map(v => `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] hover:text-[#E8E8EC] underline text-[9px]">${esc(v.label)}</a>`).join('')}
+              </div>
+            </div>
+          ` : `
             <div class="border border-[#9E7A38]/60 bg-[#221B10] px-2.5 py-2 text-[10px] text-[#E6C987] font-mono">${esc(amState.error)}</div>
-          ` : ''}
+          `) : ''}
 
           <!-- Results Table -->
           <div class="overflow-x-auto max-h-64 overflow-y-auto thin-scroll border border-[#1E1E24]">
@@ -733,7 +881,7 @@ export function renderAirspaceMonitor(opts = {}) {
                     </td>
                   </tr>`;
                 }).join('') : `
-                  <tr><td colspan="9" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Configure your GTRAX Apps Script proxy (with ADSB_PROXY_ENABLED=true) and click Refresh to plot live public ADS-B tracks on the map.')}</td></tr>
+                  <tr><td colspan="9" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Querying live public ADS-B feed for observed map area…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : (resolveEffectiveProxy().url ? 'No active aircraft reported in this area right now. Pan/zoom the map or click Refresh.' : 'Paste your GTRAX Apps Script /exec URL above and click Connect &amp; Save to stream live ADS-B traffic for whichever area is visible on the map.'))}</td></tr>
                 `}
               </tbody>
             </table>
@@ -750,9 +898,23 @@ export function renderAirspaceMonitor(opts = {}) {
   `;
 
   // Wire controls
+  document.getElementById('am-follow-view-btn')?.addEventListener('click', () => {
+    amState.followMapView = !amState.followMapView;
+    notifyChange({ fromControl: true });
+    renderAirspaceMonitor();
+  });
+
   document.getElementById('am-drawer-toggle-btn')?.addEventListener('click', () => {
     amState.drawerOpen = !amState.drawerOpen;
     renderAirspaceMonitor();
+  });
+
+  document.getElementById('am-err-focus-proxy')?.addEventListener('click', () => {
+    const inp = document.getElementById('am-proxy-input');
+    if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  document.getElementById('am-err-open-cfg')?.addEventListener('click', () => {
+    document.getElementById('btn-sync-settings')?.click();
   });
 
   document.getElementById('am-center-map-btn')?.addEventListener('click', () => {
@@ -786,12 +948,42 @@ export function renderAirspaceMonitor(opts = {}) {
     if (Number.isFinite(v)) { amState.lon = v; amState.presetId = 'custom'; amState.regionCode = ''; }
   });
   document.getElementById('am-dist')?.addEventListener('change', e => {
-    const v = Math.min(100, Math.max(5, Math.round(Number(e.target.value) || 25)));
+    const v = Math.min(250, Math.max(5, Math.round(Number(e.target.value) || 35)));
     amState.dist = v;
   });
+  const saveAndConnectProxy = () => {
+    const inp = document.getElementById('am-proxy-input');
+    const val = String(inp?.value || amState.proxyUrl || '').trim();
+    if (!val) {
+      if (resolveEffectiveProxy().url) {
+        fetchAirspaceData();
+      } else {
+        document.getElementById('btn-sync-settings')?.click();
+      }
+      return;
+    }
+    if (!/^https:\/\//i.test(val)) {
+      showToast('Proxy URL must start with https://', 'error');
+      return;
+    }
+    lsSet(STORAGE_KEYS.gasUrl, val);
+    amState.proxyUrl = '';
+    amState.error = '';
+    amState.errorKind = '';
+    showToast('ADS-B proxy saved locally — fetching live air traffic…', 'success');
+    syncAutoTimer();
+    fetchAirspaceData();
+  };
   document.getElementById('am-proxy-input')?.addEventListener('input', e => {
     amState.proxyUrl = e.target.value;
   });
+  document.getElementById('am-proxy-input')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      saveAndConnectProxy();
+    }
+  });
+  document.getElementById('am-save-proxy-btn')?.addEventListener('click', saveAndConnectProxy);
   document.getElementById('am-open-cfg-btn')?.addEventListener('click', () => {
     document.getElementById('btn-sync-settings')?.click();
   });

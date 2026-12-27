@@ -1,6 +1,6 @@
-// GTRAX v2.52 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.53 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.52';
+import { esc, state, safeUrl } from './utils.js?v=2.53';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -9,10 +9,14 @@ import {
   faaRegistryUrl,
   registerAirspaceChangeListener,
   isDcSectorPublic,
-} from './airspace_monitor.js?v=2.52';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.52';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.52';
-import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.52';
+  syncAirspaceToViewport,
+  getFollowMapView,
+  setFollowMapView,
+  activateAirspaceLayer,
+} from './airspace_monitor.js?v=2.53';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.53';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.53';
+import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.53';
 
 const tmState = {
   map: null,
@@ -28,13 +32,85 @@ const tmState = {
   activeScenarioId: 'SC-23',
   activeDossier: null,
   airGroup: null,
+  airMarkers: new Map(),
   groundGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   sectorCircle: null,
   lastCenterKey: '',
   listenerBound: false,
+  moveDebounceId: null,
+  suppressMoveSyncUntil: 0,
+  viewportLabel: '',
 };
+
+function computeViewportSyncParams(map) {
+  if (!map) return null;
+  const center = map.getCenter();
+  const bounds = map.getBounds();
+  if (!center || !bounds) return null;
+  const ne = bounds.getNorthEast();
+  const meters = map.distance(center, ne);
+  const rawNm = Number.isFinite(meters) ? meters / 1852 : 35;
+  const distNm = Math.min(250, Math.max(10, Math.round(rawNm / 5) * 5));
+  return { lat: center.lat, lon: center.lng, distNm };
+}
+
+function scheduleViewportAirSync({ label = '', force = false, delayMs = 600 } = {}) {
+  if (!tmState.map || !tmState.layers.air) return;
+  if (!force && !getFollowMapView()) return;
+  if (!force && Date.now() < tmState.suppressMoveSyncUntil) return;
+  if (tmState.moveDebounceId) clearTimeout(tmState.moveDebounceId);
+  const run = () => {
+    tmState.moveDebounceId = null;
+    if (!tmState.map || !tmState.layers.air) return;
+    const p = computeViewportSyncParams(tmState.map);
+    if (!p) return;
+    if (label) tmState.viewportLabel = label;
+    syncAirspaceToViewport(p.lat, p.lon, p.distNm, {
+      label: label || tmState.viewportLabel || 'Observed Map Area',
+      force,
+    });
+  };
+  if (delayMs <= 0) run();
+  else tmState.moveDebounceId = setTimeout(run, delayMs);
+}
+
+function updateAirHudOverlay() {
+  const snap = getAirspaceLayerSnapshot();
+  const countEl = document.getElementById('tm-air-count');
+  if (countEl) countEl.textContent = String(snap.filtered.length);
+
+  const followBtn = document.getElementById('tm-follow-btn');
+  if (followBtn) {
+    followBtn.textContent = snap.followMapView ? 'FOLLOW VIEW: ON' : 'FOLLOW VIEW: OFF';
+    followBtn.className = `px-2 py-0.5 border text-[9px] font-mono uppercase transition ${snap.followMapView ? 'border-[#54A47D] bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+  }
+
+  const hud = document.getElementById('tm-air-hud');
+  if (!hud) return;
+  if (!tmState.layers.air) {
+    hud.innerHTML = '';
+    return;
+  }
+  if (snap.loading) {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#5D7F9E]/70 bg-[#08080A]/90 text-[9px] font-mono text-[#A9B4DF]">SYNCING LIVE ADS-B · ${snap.dist} NM…</div>`;
+  } else if (snap.errorKind === 'cors_needs_proxy') {
+    hud.innerHTML = `<button type="button" id="tm-hud-connect-btn" class="px-2 py-1 border border-[#5D7F9E] bg-[#0D131B]/95 text-[9px] font-mono text-[#E8E8EC] hover:border-[#54A47D] cursor-pointer">ADS-B PROXY REQUIRED · <span class="text-[#54A47D] underline">Connect →</span></button>`;
+    document.getElementById('tm-hud-connect-btn')?.addEventListener('click', () => {
+      const inp = document.getElementById('am-proxy-input');
+      if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else document.getElementById('btn-sync-settings')?.click();
+    });
+  } else if (snap.error) {
+    hud.innerHTML = `<button type="button" id="tm-hud-retry-btn" class="px-2 py-1 border border-[#9E7A38] bg-[#221B10]/95 text-[9px] font-mono text-[#E6C987] hover:text-[#FFFFFF] cursor-pointer">ADS-B FEED ISSUE · Retry ↻</button>`;
+    document.getElementById('tm-hud-retry-btn')?.addEventListener('click', () => fetchAirspaceData());
+  } else if (snap.lastFetchUtc) {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#2F7D57]/80 bg-[#08080A]/90 text-[9px] font-mono text-[#E8E8EC] flex items-center gap-1.5"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#54A47D]"></span><span>LIVE ADS-B · <strong class="text-[#54A47D]">${snap.filtered.length}</strong> AC · ${snap.dist} NM · ${esc(snap.lastFetchUtc)}</span></div>`;
+  } else {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#2A2A32] bg-[#08080A]/90 text-[9px] font-mono text-[#8E8E98]">ADS-B READY · ${snap.dist} NM</div>`;
+  }
+}
 
 function aircraftColor(ac) {
   if (ac.isSquawkAlert) return '#E37A80';
@@ -118,8 +194,10 @@ function getGroundAdvisoryLinks(isDc) {
 }
 
 function renderAirLayer() {
+  updateAirHudOverlay();
   if (!tmState.map || !tmState.airGroup) return;
   tmState.airGroup.clearLayers();
+  tmState.airMarkers.clear();
   if (!tmState.layers.air) return;
 
   const snap = getAirspaceLayerSnapshot();
@@ -128,13 +206,14 @@ function renderAirLayer() {
   // Coarse sector radius ring
   if (Number.isFinite(snap.lat) && Number.isFinite(snap.lon)) {
     window.L.circle([snap.lat, snap.lon], {
-      radius: (Number(snap.dist) || 25) * 1852,
+      radius: (Number(snap.dist) || 35) * 1852,
       color: '#54A47D',
       weight: 1,
-      opacity: 0.45,
+      opacity: 0.38,
       fillColor: '#54A47D',
-      fillOpacity: 0.04,
+      fillOpacity: 0.03,
       dashArray: '4 4',
+      interactive: false,
     }).addTo(tmState.airGroup);
   }
 
@@ -152,7 +231,20 @@ function renderAirLayer() {
       }
     });
     marker.addTo(tmState.airGroup);
+    if (ac.hex) tmState.airMarkers.set(ac.hex, marker);
   });
+}
+
+export function focusAircraftOnTacticalMap(hex) {
+  if (!tmState.map || !hex) return false;
+  const key = String(hex).toUpperCase();
+  const marker = tmState.airMarkers.get(key);
+  if (!marker) return false;
+  const ll = marker.getLatLng();
+  tmState.suppressMoveSyncUntil = Date.now() + 900;
+  tmState.map.setView(ll, Math.max(tmState.map.getZoom(), 11), { animate: true });
+  setTimeout(() => { try { marker.openPopup(); } catch (_) {} }, 250);
+  return true;
 }
 
 function renderGroundLayer() {
@@ -327,13 +419,18 @@ function syncAllLayers({ panToSector = false } = {}) {
   if (panToSector) {
     const snap = getAirspaceLayerSnapshot();
     if (Number.isFinite(snap.lat) && Number.isFinite(snap.lon)) {
-      const targetZoom = snap.dist <= 20 ? 11 : snap.dist <= 40 ? 10 : 9;
+      const targetZoom = snap.dist <= 20 ? 11 : snap.dist <= 45 ? 10 : snap.dist <= 110 ? 8 : 6;
+      tmState.suppressMoveSyncUntil = Date.now() + 900;
       tmState.map.setView([snap.lat, snap.lon], targetZoom, { animate: true });
     }
   }
 }
 
 export function destroyTacticalMap() {
+  if (tmState.moveDebounceId) {
+    clearTimeout(tmState.moveDebounceId);
+    tmState.moveDebounceId = null;
+  }
   if (tmState.map) {
     try { tmState.map.remove(); } catch (_) {}
     tmState.map = null;
@@ -343,6 +440,17 @@ export function destroyTacticalMap() {
     tmState.hqGroup = null;
     tmState.scenarioGroup = null;
   }
+}
+
+export function panTacticalMapToTheater(lat, lon, zoom = 6, label = '') {
+  if (!tmState.map || !Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+  tmState.viewportLabel = label || 'Observed Map Area';
+  tmState.suppressMoveSyncUntil = Date.now() + 900;
+  tmState.map.setView([lat, lon], zoom, { animate: true });
+  setTimeout(() => {
+    scheduleViewportAirSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
+  }, 260);
+  return true;
 }
 
 export function renderTacticalMap(hostId = 'tactical-map-root') {
@@ -363,7 +471,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] bg-[#0D0D10]">
         <div class="flex flex-wrap items-center gap-1">
           <span class="text-[9px] font-mono uppercase tracking-wider text-[#8E8E98] mr-1">Tactical Layers:</span>
-          <button type="button" data-tm-layer="air" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.air ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">AIR (ADS-B) <span class="ml-0.5 text-[#54A47D]">${snap.filtered.length}</span></button>
+          <button type="button" data-tm-layer="air" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.air ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">AIR (ADS-B) <span id="tm-air-count" class="ml-0.5 text-[#54A47D]">${snap.filtered.length}</span></button>
           <button type="button" data-tm-layer="ground" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.ground ? 'border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">GROUND / EVENTS &amp; FLOWS</button>
           <button type="button" data-tm-layer="hqs" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.hqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">INTEL HQs (${INTEL_HQ_NODES.length})</button>
           <button type="button" data-tm-layer="maritime" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.maritime ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">MARITIME (REF)</button>
@@ -371,6 +479,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" id="tm-legend-btn" class="px-2 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono uppercase text-[#43d98a]">2525 / JP 5-0</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-mono">
+          <button type="button" id="tm-follow-btn" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${snap.followMapView ? 'border-[#54A47D] bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}" title="Auto-fetch live ADS-B traffic for the currently viewed map area">${snap.followMapView ? 'FOLLOW VIEW: ON' : 'FOLLOW VIEW: OFF'}</button>
           <button type="button" id="tm-center-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#54A47D] hover:text-[#E8E8EC]">Center Sector ⌖</button>
           <button type="button" id="tm-refresh-btn" class="px-2 py-0.5 border border-[#2F7D57] bg-[#102019] text-[#54A47D] hover:text-[#E8E8EC]">Refresh ADS-B</button>
         </div>
@@ -387,7 +496,10 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
         </div>
       ` : ''}
       <!-- Leaflet Map Container -->
-      <div id="tm-leaflet-canvas" class="w-full flex-1 min-h-[340px] bg-[#050507] relative"></div>
+      <div class="w-full flex-1 min-h-[340px] bg-[#050507] relative">
+        <div id="tm-leaflet-canvas" class="w-full h-full min-h-[340px] bg-[#050507]"></div>
+        <div id="tm-air-hud" class="absolute top-2 right-2 z-[450]"></div>
+      </div>
 
       <!-- Ground / Public-Safety Advisory Quick-Links -->
       ${tmState.layers.ground ? `
@@ -421,6 +533,12 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     tmState.layers[k] = !tmState.layers[k];
     renderTacticalMap(hostId);
   }));
+  document.getElementById('tm-follow-btn')?.addEventListener('click', () => {
+    const next = !getFollowMapView();
+    setFollowMapView(next);
+    updateAirHudOverlay();
+    if (next) scheduleViewportAirSync({ force: true, delayMs: 0 });
+  });
   document.getElementById('tm-center-btn')?.addEventListener('click', () => {
     syncAllLayers({ panToSector: true });
   });
@@ -429,7 +547,11 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     renderTacticalMap(hostId);
   });
   document.getElementById('tm-refresh-btn')?.addEventListener('click', () => {
-    fetchAirspaceData();
+    if (getFollowMapView() && tmState.map) {
+      scheduleViewportAirSync({ force: true, delayMs: 0 });
+    } else {
+      fetchAirspaceData();
+    }
   });
 
   // Mount Leaflet map safely
@@ -473,6 +595,11 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   map.on('zoomend', () => {
     renderAirLayer();
   });
+  map.on('moveend', () => {
+    renderAirLayer();
+    tmState.viewportLabel = 'Observed Map Area';
+    scheduleViewportAirSync({ label: 'Observed Map Area', force: false, delayMs: 600 });
+  });
 
   if (tmState.activeScenarioId && !tmState.activeDossier) {
     fetchDossier(tmState.activeScenarioId).then(d => {
@@ -482,13 +609,18 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   syncAllLayers({ panToSector: false });
   try { map.invalidateSize(false); } catch (_) {}
   requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
-  setTimeout(() => { try { map.invalidateSize(false); } catch (_) {} }, 180);
+  setTimeout(() => {
+    try { map.invalidateSize(false); } catch (_) {}
+    if (getFollowMapView() && tmState.layers.air) {
+      scheduleViewportAirSync({ force: false, delayMs: 120 });
+    }
+  }, 180);
 
   if (!tmState.listenerBound) {
     tmState.listenerBound = true;
     registerAirspaceChangeListener((meta = {}) => {
       if (tmState.map && document.getElementById('tm-leaflet-canvas')) {
-        syncAllLayers({ panToSector: Boolean(meta.panToSector) });
+        syncAllLayers({ panToSector: Boolean(meta.panToSector) && !meta.fromViewport });
       }
     });
   }
@@ -500,13 +632,20 @@ export async function focusTacticalMapOnDossier(scId) {
   tmState.activeScenarioId = dossier.id || scId;
   tmState.activeDossier = dossier;
   tmState.layers.scenario = true;
+  tmState.layers.air = true;
   if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
   if (window.__gtraxEnterTacticalZoom) window.__gtraxEnterTacticalZoom();
+  activateAirspaceLayer({ skipIpDetect: true, panToSector: false });
   setTimeout(() => {
     if (tmState.map && dossier.mapFocus) {
       tmState.map.invalidateSize(false);
+      tmState.viewportLabel = `${dossier.id || scId} AO`;
+      tmState.suppressMoveSyncUntil = Date.now() + 900;
       tmState.map.setView([dossier.mapFocus.lat, dossier.mapFocus.lon], dossier.mapFocus.zoom || 6, { animate: true });
       renderScenarioNodesLayer();
+      setTimeout(() => {
+        scheduleViewportAirSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
+      }, 260);
     }
   }, 220);
 }
