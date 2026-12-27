@@ -1,12 +1,16 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.43';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.43';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.43';
-import { trackEvent } from './analytics.js?v=2.43';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.43';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.43';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.44';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.44';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.44';
+import { trackEvent } from './analytics.js?v=2.44';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.44';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.44';
+import {
+  renderAirspaceMonitor, getAirspaceLayerSnapshot,
+  activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener
+} from './airspace_monitor.js?v=2.44';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -30,7 +34,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.43 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 2026)
+// GTRAX v2.44 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -276,6 +280,7 @@ const geoState = {
   showMaritime: false,
   showAirComm: false,
   showAirMil: false,
+  showAirspace: false,
   showNuclear: false,
   showCyber: false,
   showNexus: false,
@@ -693,7 +698,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.43: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.44: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -701,7 +706,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.43: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.44: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {
@@ -743,6 +748,32 @@ function renderMapSvgContent() {
         return `<g class="gm-tact-item cursor-pointer" data-tkind="airmil" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${Math.round(a.hdg)})"><circle r="9" fill="transparent" pointer-events="all"/><polygon points="0,-3.4 2.3,2.8 0,1.4 -2.3,2.8" fill="#9E7A38" stroke="#050507" stroke-width="0.3"/></g>`;
       }).join('');
     }
+  }
+  if (geoState.showAirspace) {
+    const amSnap = getAirspaceLayerSnapshot();
+    const [cx, cy] = proj(amSnap.lon, amSnap.lat);
+    const dLatDeg = amSnap.dist / 60;
+    const cosLat = Math.max(0.2, Math.cos((amSnap.lat * Math.PI) / 180));
+    const dLonDeg = dLatDeg / cosLat;
+    const [pxEdge, pyEdge] = proj(amSnap.lon + dLonDeg, amSnap.lat + dLatDeg);
+    const rx = Math.max(2.5, Math.abs(pxEdge - cx));
+    const ry = Math.max(2.5, Math.abs(cy - pyEdge));
+    tacticalSvg += `
+      <g class="pointer-events-none">
+        <ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="#54A47D" fill-opacity="0.06" stroke="#54A47D" stroke-width="0.85" stroke-dasharray="2.5 2" vector-effect="non-scaling-stroke"/>
+        <line x1="${(cx - 2.2).toFixed(2)}" y1="${cy.toFixed(2)}" x2="${(cx + 2.2).toFixed(2)}" y2="${cy.toFixed(2)}" stroke="#54A47D" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
+        <line x1="${cx.toFixed(2)}" y1="${(cy - 2.2).toFixed(2)}" x2="${cx.toFixed(2)}" y2="${(cy + 2.2).toFixed(2)}" stroke="#54A47D" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
+        <text x="${cx.toFixed(2)}" y="${(cy - ry - 2.2).toFixed(2)}" text-anchor="middle" fill="#54A47D" font-family="JetBrains Mono, monospace" font-size="4.2" stroke="#050507" stroke-width="0.9" paint-order="stroke">${esc(amSnap.sectorLabel)} · ${amSnap.dist} NM</text>
+      </g>
+    `;
+    tacticalSvg += amSnap.filtered.filter(a => a.lat !== null && a.lon !== null).slice(0, 180).map(a => {
+      const [ax, ay] = proj(a.lon, a.lat);
+      const col = a.isSquawkAlert ? '#E37A80' : (a.isMil ? '#A9B4DF' : (a.isSlow ? '#C2994A' : (a.isLow ? '#54A47D' : '#8E8E98')));
+      const rot = a.track !== null ? Math.round(a.track) : 0;
+      const isSel = geoState.selected && geoState.selected.id === `ADSB-${a.hex}`;
+      const sc = isSel ? 1.45 : 1;
+      return `<g class="gm-tact-item cursor-pointer" data-tkind="airspace_ac" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(2)},${ay.toFixed(2)}) rotate(${rot}) scale(${sc})"><circle r="7" fill="transparent" pointer-events="all"/><polygon points="0,-2.8 1.9,2.2 0,1.1 -1.9,2.2" fill="${col}" stroke="#050507" stroke-width="0.28"><title>${esc(a.callsign)} (${esc(a.type)}) · ALT ${esc(a.altLabel)} ft · GS ${a.gsKt ?? '—'} kt · SQK ${esc(a.squawk)}</title></polygon></g>`;
+    }).join('');
   }
   if (geoState.showRegions && state.data) {
     tacticalSvg += (state.data.countryProfiles || []).filter(cp => Number.isFinite(Number(cp.lat)) && Number.isFinite(Number(cp.lon)) && cp.lat !== '' && cp.lon !== '').map(cp => {
@@ -1117,6 +1148,7 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-toggle-events" class="gm-tact-btn px-2 py-0.5 border ${geoState.showEvents ? 'border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Events <span class="ml-1 text-[9px] text-[#E09F3E]">${parseEventSymbols(state.data).filter(e => isWithinRecency(e.ts, geoState.eventRecency)).length}</span></button>
             <span class="inline-flex border border-[#2A2A32] bg-[#0D0D10]">${['24H','7D','30D','ALL'].map(r => `<button type="button" data-rec="${r}" class="gm-rec-btn px-1.5 py-0.5 text-[9px] ${geoState.eventRecency === r ? 'bg-[#1D1508] text-[#E09F3E] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">${r}</button>`).join('')}</span>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
+            <button type="button" id="gm-toggle-airspace" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirspace ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Airspace (IP) <span class="ml-1 text-[9px] text-[#54A47D]">${geoState.showAirspace ? (getAirspaceLayerSnapshot().loading || getAirspaceLayerSnapshot().ipStatus === 'DETECTING' ? 'SYNC' : `${getAirspaceLayerSnapshot().filtered.length} LIVE`) : 'LOCAL'}</span></button>
             
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">${nucPlotted} PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">${cyberPlotted} HUBS</span></button>
@@ -1143,6 +1175,7 @@ export function renderGeoMapCommand() {
             ${geoState.showConflicts ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E3A41] text-[#E8E8EC]">CONFLICTS: ${CONFLICT_POINTS.length} OSINT</span>` : ''}
             ${geoState.showMaritime ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">MARITIME: ${geoState.aisStatus === 'LIVE AIS' ? `LIVE AIS (${geoState.aisVessels.size})` : geoState.aisStatus}</span>` : ''}
             ${geoState.showAirMil ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#9E7A38] text-[#E8E8EC]">AIR-MIL: ${geoState.airMilStatus === 'LIVE' ? `LIVE (${geoState.airMilList.length})` : geoState.airMilStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — HUBS' : geoState.airMilStatus}</span>` : ''}
+            ${geoState.showAirspace ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#54A47D] text-[#E8E8EC]">AIRSPACE: ${esc(getAirspaceLayerSnapshot().sectorLabel)} · ${getAirspaceLayerSnapshot().filtered.length} AC (${getAirspaceLayerSnapshot().dist} NM)</span>` : ''}
             ${geoState.showAirComm ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#8E8E98] text-[#E8E8EC]">AIR-COMM: ${geoState.airCommStatus === 'FALLBACK' ? 'FEED UNAVAILABLE — CORRIDORS' : geoState.airCommStatus}</span>` : ''}
             ${geoState.showNuclear ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#2F7D57] text-[#E8E8EC]">NUCLEAR: ${(state.data?.nuclearSites||[]).length} SITES · ${(state.data?.nuclearAgencies||[]).length} HQs</span>` : ''}
             ${geoState.showCyber ? `<span class="px-1.5 py-0.5 bg-[#08080A]/90 border border-[#5D7F9E] text-[#E8E8EC]">CYBER: 48 HUBS (NO FAKE ARCS)</span>` : ''}
@@ -1183,6 +1216,7 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-scrub-reset" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Reset</button>
           </div>
         </div>
+        ${geoState.showAirspace ? `<div id="airspace-monitor-root" class="border-t border-[#1E1E24]"></div>` : ''}
       </div>
 
       <!-- RIGHT: Docked Live Catalyst DTG Calendar Rail (~30%) -->
@@ -1342,6 +1376,28 @@ function bindGeoMapEvents(host) {
     if (geoState.showAirMil) fetchLiveAirMil();
     renderGeoMapCommand();
   });
+  document.getElementById('gm-toggle-airspace')?.addEventListener('click', () => {
+    geoState.showAirspace = !geoState.showAirspace;
+    trackEvent('layer', `airspace_ip:${geoState.showAirspace ? 'on' : 'off'}`);
+    if (geoState.showAirspace) {
+      activateAirspaceLayer();
+    } else {
+      deactivateAirspaceLayer();
+    }
+    renderGeoMapCommand();
+  });
+  if (geoState.showAirspace) {
+    renderAirspaceMonitor({
+      embedded: true,
+      onCenterMap: (lon, lat, dist) => {
+        panGeoMapToCoords(lon, lat, dist);
+        renderGeoMapCommand();
+      },
+      onSelectAircraft: (hex) => {
+        selectAirspaceAircraftOnMap(hex);
+      },
+    });
+  }
   host.querySelectorAll('.gm-tact-item').forEach(el => el.addEventListener('click', e => {
     e.stopPropagation();
     const kind = el.dataset.tkind;
@@ -1458,6 +1514,8 @@ function bindGeoMapEvents(host) {
         };
         renderGeoMapCommand();
       }
+    } else if (kind === 'airspace_ac') {
+      selectAirspaceAircraftOnMap(tid);
     } else if (kind && kind.startsWith('nexus_')) {
       const sub = kind.split('_')[1];
       const list = sub === 'robotics' ? (state.data?.robotics || []) : (state.data?.researchPartners || []);
@@ -1875,6 +1933,7 @@ export function getGeoMapLayerState() {
     showConflicts: geoState.showConflicts,
     showMaritime: geoState.showMaritime,
     showAirMil: geoState.showAirMil,
+    showAirspace: geoState.showAirspace,
     showAirComm: geoState.showAirComm,
     showNuclear: geoState.showNuclear,
     showCyber: geoState.showCyber,
@@ -1882,3 +1941,62 @@ export function getGeoMapLayerState() {
     showRegions: geoState.showRegions,
   };
 }
+
+function panGeoMapToCoords(lon, lat, distNm = 25) {
+  if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+  const [cx, cy] = proj(lon, lat);
+  // Frame the monitoring radius comfortably on the 1000x500 SVG viewport
+  const vw = Math.max(40, Math.min(180, (Number(distNm) || 25) * 2.2));
+  const vh = vw / 2;
+  geoState.vb = [
+    Math.max(0, Math.min(1000 - vw, cx - vw / 2)),
+    Math.max(0, Math.min(500 - vh, cy - vh / 2)),
+    vw,
+    vh,
+  ];
+}
+
+function selectAirspaceAircraftOnMap(hex) {
+  const amSnap = getAirspaceLayerSnapshot();
+  const a = amSnap.allAircraft.find(x => x.hex === hex);
+  if (!a) return;
+  const lat = a.lat ?? amSnap.lat;
+  const lon = a.lon ?? amSnap.lon;
+  const flags = [
+    a.isSquawkAlert ? 'SQUAWK ALERT' : '',
+    a.isMil ? 'MIL/GOV' : '',
+    a.isLow ? 'LOW <5,000 ft' : '',
+    a.isSlow ? 'SLOW/ORBIT <140 kt' : '',
+  ].filter(Boolean).join(' • ') || 'PUBLIC ADS-B';
+  const z = amSnap.dist <= 20 ? 11 : 10;
+  geoState.selected = {
+    id: `ADSB-${a.hex}`,
+    name: `${a.callsign} (${a.type})`,
+    lon,
+    lat,
+    dtg: amSnap.lastFetchUtc ? `LIVE ADS-B • ${amSnap.lastFetchUtc}` : 'LIVE ADS-B',
+    layer: `airspace (ip) / ${amSnap.sectorLabel}`,
+    confidence: flags,
+    flow: `REG ${a.reg} • HEX ${a.hex} • ALT ${a.altLabel} ft • GS ${a.gsKt ?? '—'} kt • HDG ${a.track !== null ? `${a.track}°` : '—'} • SQK ${a.squawk} • DIST ${a.distNm !== null ? `${a.distNm.toFixed(1)} nm` : '—'}`,
+    impact: 'Public ADS-B transponder broadcast only — cannot identify active, covert, or non-public law enforcement operations or distinguish routine patrols from non-transponder/LADD aircraft.',
+    links: amSnap.sectorLabel,
+    verify: [
+      ['adsb.fi', `https://globe.adsb.fi/?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}&zoom=${z}`],
+      ['airplanes.live', `https://globe.airplanes.live/?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}&zoom=${z}`],
+      ['ADSBexchange', `https://globe.adsbexchange.com/?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}&zoom=${z}`],
+    ],
+  };
+  if (a.lat !== null && a.lon !== null) {
+    panGeoMapToCoords(a.lon, a.lat, Math.min(amSnap.dist, 30));
+  }
+  renderGeoMapCommand();
+}
+
+registerAirspaceChangeListener((meta) => {
+  if (!geoState.showAirspace) return;
+  if (meta && meta.panToSector) {
+    const snap = getAirspaceLayerSnapshot();
+    panGeoMapToCoords(snap.lon, snap.lat, snap.dist);
+  }
+  renderGeoMapCommand();
+});

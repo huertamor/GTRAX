@@ -1,6 +1,5 @@
-import { renderGeoMapCommand } from './geomap.js?v=2.43';
-import { renderAirspaceMonitor } from './airspace_monitor.js?v=2.43';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.43';
+import { renderGeoMapCommand } from './geomap.js?v=2.44';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.44';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -8,10 +7,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=2.43';
-import { renderCyber } from './v2views.js?v=2.43';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.43';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.43';
+} from './utils.js?v=2.44';
+import { renderCyber } from './v2views.js?v=2.44';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=2.44';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=2.44';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -271,9 +270,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
     
       const _ovRoot = document.getElementById('tab-overview');
       if (_ovRoot && state.data) {
-        _ovRoot.insertAdjacentHTML('afterbegin', `<div id="geomap-command-root" class="mb-3"></div><div id="airspace-monitor-root" class="mb-3"></div>` + buildExecSummaryHtml(state.data));
+        _ovRoot.insertAdjacentHTML('afterbegin', `<div id="geomap-command-root" class="mb-3"></div>` + buildExecSummaryHtml(state.data));
         renderGeoMapCommand();
-        renderAirspaceMonitor();
         _ovRoot.querySelectorAll('.v2-jump-card').forEach(c => {
           c.addEventListener('click', () => {
             if (window.__gtraxSwitchTab && c.dataset.jump) window.__gtraxSwitchTab(c.dataset.jump);

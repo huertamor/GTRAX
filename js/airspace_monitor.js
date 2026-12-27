@@ -1,12 +1,12 @@
-// GTRAX v2.43 — Overhead Airspace Monitor (Strictly Unclassified, Ephemeral, OPSEC-Safe)
-// Zero localStorage, zero sessionStorage, zero cookies, zero writes to snapshot.json or GitHub.
-import { esc } from './utils.js?v=2.43';
+// GTRAX v2.44 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// Zero localStorage, zero sessionStorage, zero cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
+import { esc } from './utils.js?v=2.44';
 
 const PRESETS = [
-  { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25 },
-  { id: 'dc', label: 'Washington DC', sub: 'NCR / DCA–IAD Sector', lat: 38.90, lon: -77.04, dist: 30 },
-  { id: 'norfolk', label: 'Norfolk / Hampton Roads', sub: 'NGU–ORF Sector', lat: 36.94, lon: -76.30, dist: 35 },
-  { id: 'san_diego', label: 'San Diego', sub: 'SAN–NZY Sector', lat: 32.72, lon: -117.16, dist: 30 },
+  { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
+  { id: 'dc', label: 'Washington DC', sub: 'NCR / DCA–IAD Sector', lat: 38.90, lon: -77.04, dist: 30, regionCode: 'DC', countryCode: 'US' },
+  { id: 'norfolk', label: 'Norfolk / Hampton Roads', sub: 'NGU–ORF Sector', lat: 36.94, lon: -76.30, dist: 35, regionCode: 'VA', countryCode: 'US' },
+  { id: 'san_diego', label: 'San Diego', sub: 'SAN–NZY Sector', lat: 32.72, lon: -117.16, dist: 30, regionCode: 'CA', countryCode: 'US' },
 ];
 
 const COMMERCIAL_PREFIX_RE = /^(AAL|UAL|DAL|SWA|ASA|JBU|FFT|NKS|SKW|FDX|UPS|VRD|AFR|BAW|DLH|QFA|ANA|JAL|CAL|EVA|ACA|AMX|ASH|AWI|CPA|CSN|ENY|HAL|JIA|KAL|KLM|MXA|QTR|RPA|SCX|SIA|UAE|VOI|WJA)\d/i;
@@ -19,7 +19,7 @@ const FA_FEEDS = [
   { label: 'FAA NOTAMs', url: 'https://notams.aim.faa.gov/' },
 ];
 
-const PUBLIC_SAFETY_FEEDS = [
+const CA_PUBLIC_SAFETY_FEEDS = [
   { label: 'CHP Incidents', url: 'https://cad.chp.ca.gov/' },
   { label: 'Caltrans QuickMap', url: 'https://quickmap.dot.ca.gov/' },
   { label: 'Hawthorne PD', url: 'https://www.hawthornepd.org/' },
@@ -28,24 +28,71 @@ const PUBLIC_SAFETY_FEEDS = [
   { label: 'Alert LA County', url: 'https://alert.lacounty.gov/' },
 ];
 
+const GENERAL_PUBLIC_SAFETY_FEEDS = [
+  { label: 'Nixle Local Alerts', url: 'https://www.nixle.com/' },
+  { label: 'NWS Alerts', url: 'https://www.weather.gov/' },
+  { label: 'Ready.gov Alerts', url: 'https://www.ready.gov/alerts' },
+];
+
 // Strictly in-memory session state (cleared on page refresh)
 const amState = {
-  expanded: false,
-  presetId: 'la_basin',
+  active: false,       // true when GeoMap Airspace layer is toggled ON
+  drawerOpen: true,    // collapsible detail table inside GeoMap while keeping SVG layer ON
+  presetId: 'ip',      // 'ip' | 'la_basin' | 'dc' | 'norfolk' | 'san_diego' | 'custom'
   lat: 33.92,
   lon: -118.35,
   dist: 25,
+  regionCode: '',
+  countryCode: '',
+  ipStatus: 'IDLE',    // IDLE | DETECTING | RESOLVED | FALLBACK
+  ipSector: null,      // { label, regionCode, countryCode, lat, lon, provider } — zero raw IP stored
+  ipNote: '',
   proxyUrl: '',
-  filter: 'all', // 'all' | 'mil' | 'low' | 'slow' | 'squawk'
+  filter: 'all',       // 'all' | 'mil' | 'low' | 'slow' | 'squawk'
   hideCommercial: true,
   autoRefresh: false,
   timerId: null,
   loading: false,
   error: '',
   sourceNote: '',
+  lastFetchMs: 0,
   lastFetchUtc: '',
   aircraft: [],
 };
+
+const _listeners = new Set();
+let _uiHooks = { onCenterMap: null, onSelectAircraft: null };
+
+export function registerAirspaceChangeListener(fn) {
+  if (typeof fn === 'function') _listeners.add(fn);
+  return () => _listeners.delete(fn);
+}
+
+function notifyChange(meta = {}) {
+  _listeners.forEach(fn => {
+    try { fn(meta); } catch (_) {}
+  });
+}
+
+function roundCoarse(val) {
+  return Math.round(Number(val) * 100) / 100;
+}
+
+function isCaliforniaSector() {
+  if (amState.regionCode && String(amState.regionCode).toUpperCase() === 'CA') return true;
+  if (amState.presetId === 'la_basin' || amState.presetId === 'san_diego') return true;
+  return amState.lat >= 32.4 && amState.lat <= 42.1 && amState.lon >= -124.5 && amState.lon <= -114.0;
+}
+
+function getActiveSectorLabel() {
+  if (amState.presetId === 'ip') {
+    if (amState.ipSector?.label) return `IP Sector: ${amState.ipSector.label}`;
+    if (amState.ipStatus === 'DETECTING') return 'Detecting IP Sector…';
+    return 'LA Basin / South Bay (Fallback)';
+  }
+  const p = PRESETS.find(x => x.id === amState.presetId);
+  return p ? p.label : 'Custom Sector';
+}
 
 function haversineNm(lat1, lon1, lat2, lon2) {
   if (!Number.isFinite(lat2) || !Number.isFinite(lon2)) return null;
@@ -64,6 +111,8 @@ function normalizeAircraft(raw) {
   const hex = String(raw.hex || '').trim().toUpperCase();
   const reg = String(raw.r || '').trim().toUpperCase();
   const type = String(raw.t || raw.desc || '—').trim().toUpperCase();
+  const lat = Number.isFinite(Number(raw.lat)) ? Number(raw.lat) : null;
+  const lon = Number.isFinite(Number(raw.lon)) ? Number(raw.lon) : null;
   const altRaw = raw.alt_baro;
   const altFt = altRaw === 'ground' ? 0 : (Number.isFinite(Number(altRaw)) ? Number(altRaw) : null);
   const gsKt = Number.isFinite(Number(raw.gs)) ? Math.round(Number(raw.gs)) : null;
@@ -77,12 +126,14 @@ function normalizeAircraft(raw) {
   const isLow = altFt !== null && altFt > 0 && altFt < 5000;
   const isSlow = gsKt !== null && gsKt > 0 && gsKt < 140;
   const isCommercial = !isMil && COMMERCIAL_PREFIX_RE.test(callsign);
-  const distNm = haversineNm(amState.lat, amState.lon, Number(raw.lat), Number(raw.lon));
+  const distNm = (lat !== null && lon !== null) ? haversineNm(amState.lat, amState.lon, lat, lon) : null;
   return {
     hex,
     callsign: callsign || hex || 'UNKN',
     reg: reg || '—',
     type,
+    lat,
+    lon,
     altLabel: altRaw === 'ground' ? 'GND' : (altFt !== null ? altFt.toLocaleString('en-US') : '—'),
     altFt,
     gsKt,
@@ -97,7 +148,7 @@ function normalizeAircraft(raw) {
   };
 }
 
-function getFilteredAircraft() {
+export function getFilteredAircraft() {
   return amState.aircraft.filter(ac => {
     if (amState.hideCommercial && ac.isCommercial) return false;
     if (amState.filter === 'mil') return ac.isMil;
@@ -112,6 +163,32 @@ function getFilteredAircraft() {
   });
 }
 
+export function getAirspaceLayerSnapshot() {
+  const filtered = getFilteredAircraft();
+  return {
+    active: amState.active,
+    drawerOpen: amState.drawerOpen,
+    lat: amState.lat,
+    lon: amState.lon,
+    dist: amState.dist,
+    presetId: amState.presetId,
+    sectorLabel: getActiveSectorLabel(),
+    ipStatus: amState.ipStatus,
+    ipSector: amState.ipSector,
+    ipNote: amState.ipNote,
+    loading: amState.loading,
+    error: amState.error,
+    sourceNote: amState.sourceNote,
+    lastFetchUtc: amState.lastFetchUtc,
+    totalCount: amState.aircraft.length,
+    milCount: amState.aircraft.filter(a => a.isMil).length,
+    sqkCount: amState.aircraft.filter(a => a.isSquawkAlert).length,
+    filtered,
+    allAircraft: amState.aircraft,
+    autoRefresh: amState.autoRefresh,
+  };
+}
+
 function clearAutoTimer() {
   if (amState.timerId) {
     clearInterval(amState.timerId);
@@ -121,9 +198,9 @@ function clearAutoTimer() {
 
 function syncAutoTimer() {
   clearAutoTimer();
-  if (amState.autoRefresh && amState.expanded) {
+  if (amState.autoRefresh && amState.active) {
     amState.timerId = setInterval(() => {
-      if (!document.hidden) fetchAirspaceData();
+      if (!document.hidden && amState.active) fetchAirspaceData();
     }, 30000);
   }
 }
@@ -139,6 +216,145 @@ function buildExternalViewerLinks() {
   ];
 }
 
+// Client-side ephemeral IP geolocation (coarse metro ~0.01°, zero raw IP stored/shown)
+async function queryIpProvider(url, parseFn) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const resp = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const parsed = parseFn(data);
+    if (!parsed || !Number.isFinite(parsed.lat) || !Number.isFinite(parsed.lon)) {
+      throw new Error('Missing coordinates');
+    }
+    return parsed;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+export async function detectIpSector({ fetchAfter = true, autoCenter = true } = {}) {
+  amState.ipStatus = 'DETECTING';
+  amState.ipNote = 'Resolving coarse metro sector from your current IP…';
+  amState.presetId = 'ip';
+  notifyChange();
+
+  const providers = [
+    {
+      name: 'ipwho.is',
+      url: 'https://ipwho.is/',
+      parse: d => {
+        if (d && d.success === false) return null;
+        return {
+          lat: Number(d?.latitude),
+          lon: Number(d?.longitude),
+          city: String(d?.city || '').trim(),
+          region: String(d?.region || '').trim(),
+          regionCode: String(d?.region_code || '').trim(),
+          countryCode: String(d?.country_code || '').trim(),
+        };
+      },
+    },
+    {
+      name: 'geojs.io',
+      url: 'https://get.geojs.io/v1/ip/geo.json',
+      parse: d => ({
+        lat: Number(d?.latitude),
+        lon: Number(d?.longitude),
+        city: String(d?.city || '').trim(),
+        region: String(d?.region || '').trim(),
+        regionCode: String(d?.region || '').trim().length === 2 ? String(d.region).trim() : '',
+        countryCode: String(d?.country_code || '').trim(),
+      }),
+    },
+    {
+      name: 'ipapi.co',
+      url: 'https://ipapi.co/json/',
+      parse: d => {
+        if (d && d.error) return null;
+        return {
+          lat: Number(d?.latitude),
+          lon: Number(d?.longitude),
+          city: String(d?.city || '').trim(),
+          region: String(d?.region || '').trim(),
+          regionCode: String(d?.region_code || '').trim(),
+          countryCode: String(d?.country_code || '').trim(),
+        };
+      },
+    },
+  ];
+
+  let resolved = null;
+  for (const prov of providers) {
+    try {
+      const res = await queryIpProvider(prov.url, prov.parse);
+      if (res && res.lat >= -90 && res.lat <= 90 && res.lon >= -180 && res.lon <= 180) {
+        const coarseLat = roundCoarse(res.lat);
+        const coarseLon = roundCoarse(res.lon);
+        const regionDisplay = res.regionCode || res.region || res.countryCode;
+        const label = [res.city, regionDisplay].filter(Boolean).join(', ') || `${coarseLat.toFixed(2)}, ${coarseLon.toFixed(2)}`;
+        resolved = {
+          lat: coarseLat,
+          lon: coarseLon,
+          label,
+          regionCode: res.regionCode || (res.region === 'California' ? 'CA' : ''),
+          countryCode: res.countryCode,
+          provider: prov.name,
+        };
+        break;
+      }
+    } catch (_) {
+      // Try next CORS-friendly IP geolocation provider
+    }
+  }
+
+  if (resolved) {
+    amState.ipSector = resolved;
+    amState.ipStatus = 'RESOLVED';
+    amState.presetId = 'ip';
+    amState.lat = resolved.lat;
+    amState.lon = resolved.lon;
+    amState.regionCode = resolved.regionCode;
+    amState.countryCode = resolved.countryCode;
+    amState.ipNote = `Coarse IP metro (${resolved.label}, rounded to 0.01° via ${resolved.provider}; raw IP never stored)`;
+    notifyChange({ panToSector: autoCenter });
+  } else {
+    amState.ipStatus = 'FALLBACK';
+    amState.presetId = 'la_basin';
+    amState.lat = PRESETS[0].lat;
+    amState.lon = PRESETS[0].lon;
+    amState.regionCode = PRESETS[0].regionCode;
+    amState.countryCode = PRESETS[0].countryCode;
+    amState.ipNote = 'IP geolocation blocked by browser/VPN — using coarse preset (or enter custom LAT/LON).';
+    notifyChange({ panToSector: autoCenter });
+  }
+
+  if (fetchAfter && amState.active) {
+    await fetchAirspaceData();
+  }
+}
+
+export function activateAirspaceLayer() {
+  amState.active = true;
+  amState.drawerOpen = true;
+  syncAutoTimer();
+  if (amState.ipStatus === 'IDLE') {
+    detectIpSector({ fetchAfter: true, autoCenter: true });
+    return;
+  }
+  notifyChange({ panToSector: true });
+  const stale = !amState.aircraft.length || (Date.now() - amState.lastFetchMs > 15000);
+  if (stale && !amState.loading) {
+    fetchAirspaceData();
+  }
+}
+
+export function deactivateAirspaceLayer() {
+  amState.active = false;
+  clearAutoTimer();
+}
+
 export async function fetchAirspaceData() {
   const lat = Number(amState.lat);
   const lon = Number(amState.lon);
@@ -147,13 +363,13 @@ export async function fetchAirspaceData() {
 
   if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lon) || lon < -180 || lon > 180) {
     amState.error = 'Invalid coordinates: enter latitude (-90 to 90) and longitude (-180 to 180).';
-    renderAirspaceMonitor();
+    notifyChange();
     return;
   }
 
   amState.loading = true;
   amState.error = '';
-  renderAirspaceMonitor();
+  notifyChange();
 
   const proxyBase = (amState.proxyUrl || '').trim();
   const targetUrl = proxyBase
@@ -170,6 +386,7 @@ export async function fetchAirspaceData() {
     const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
     amState.aircraft = list.map(normalizeAircraft);
     amState.sourceNote = proxyBase ? 'Via user Apps Script proxy' : 'Direct api.adsb.fi v2 feed';
+    amState.lastFetchMs = Date.now();
     amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
   } catch (err) {
     const msg = err?.name === 'AbortError' ? 'Request timed out (12s).' : (err?.message || String(err));
@@ -177,60 +394,56 @@ export async function fetchAirspaceData() {
   } finally {
     clearTimeout(timeout);
     amState.loading = false;
-    renderAirspaceMonitor();
+    notifyChange();
   }
 }
 
-export function renderAirspaceMonitor() {
+export function renderAirspaceMonitor(opts = {}) {
+  if (opts.onCenterMap) _uiHooks.onCenterMap = opts.onCenterMap;
+  if (opts.onSelectAircraft) _uiHooks.onSelectAircraft = opts.onSelectAircraft;
+
   const host = document.getElementById('airspace-monitor-root');
   if (!host) return;
 
-  const activePreset = PRESETS.find(p => p.id === amState.presetId);
   const viewerLinks = buildExternalViewerLinks();
   const totalCount = amState.aircraft.length;
   const milCount = amState.aircraft.filter(a => a.isMil).length;
   const sqkCount = amState.aircraft.filter(a => a.isSquawkAlert).length;
   const filtered = getFilteredAircraft();
+  const sectorLabel = getActiveSectorLabel();
+  const showCaSafety = isCaliforniaSector();
+  const safetyFeeds = showCaSafety ? CA_PUBLIC_SAFETY_FEEDS : GENERAL_PUBLIC_SAFETY_FEEDS;
 
   host.innerHTML = `
-    <div id="airspace-monitor-panel" class="bg-[#0D0D10] border border-[#1E1E24]">
+    <div id="airspace-monitor-panel" class="bg-[#0D0D10]">
       <div class="px-3 py-2 flex flex-wrap items-center justify-between gap-2 bg-[#08080A] border-b border-[#1E1E24]">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Overhead Airspace Monitor</span>
-          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#8E8E98]">${esc(activePreset ? activePreset.label : 'Custom Sector')} · ${amState.lat.toFixed(2)}, ${amState.lon.toFixed(2)} · ${amState.dist} nm</span>
-          ${totalCount ? `<span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#102019] text-[9px] font-mono text-[#54A47D]">${totalCount} AC${milCount ? ` · ${milCount} MIL` : ''}${sqkCount ? ` · ${sqkCount} SQK` : ''}</span>` : ''}
+          <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Airspace Layer // IP-Located ADS-B</span>
+          <span class="px-1.5 py-0.5 border ${amState.presetId === 'ip' && amState.ipStatus === 'RESOLVED' ? 'border-[#54A47D]/60 bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'} text-[9px] font-mono">${esc(sectorLabel)} · ${amState.lat.toFixed(2)}, ${amState.lon.toFixed(2)} · ${amState.dist} nm</span>
+          ${totalCount ? `<span class="px-1.5 py-0.5 border border-[#5D7F9E]/60 bg-[#1B1D29] text-[9px] font-mono text-[#A9B4DF]">${filtered.length}/${totalCount} PLOTTED${milCount ? ` · ${milCount} MIL` : ''}${sqkCount ? ` · ${sqkCount} SQK` : ''}</span>` : ''}
           ${amState.lastFetchUtc ? `<span class="text-[9px] font-mono text-[#5E5E68]">UPD ${esc(amState.lastFetchUtc)}</span>` : ''}
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="am-center-map-btn" class="px-2 py-0.5 border border-[#54A47D]/60 bg-[#102019] text-[9px] font-mono uppercase text-[#54A47D] hover:text-[#E8E8EC]">Center Map ⌖</button>
           ${viewerLinks.map(v => `<a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#5D7F9E] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(v.label)}</a>`).join('')}
-          <button type="button" id="am-toggle-btn" class="px-2.5 py-0.5 border border-[#5D7F9E]/60 bg-[#1B1D29] text-[9px] font-mono uppercase tracking-wider text-[#A9B4DF] hover:text-[#E8E8EC]">${amState.expanded ? 'Collapse' : 'Expand Live ADS-B'}</button>
+          <button type="button" id="am-drawer-toggle-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono uppercase text-[#8E8E98] hover:text-[#E8E8EC]">${amState.drawerOpen ? 'Hide Table' : 'Show Table'}</button>
         </div>
       </div>
 
-      ${!amState.expanded ? `
-        <div class="px-3 py-1.5 space-y-1.5 text-[10px]">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1">
-              ${PRESETS.map(p => `<button type="button" data-am-preset="${p.id}" class="px-2 py-0.5 border text-[9px] font-mono transition ${amState.presetId === p.id ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(p.label)}</button>`).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-2 font-mono text-[9px] text-[#5E5E68]">
-              <span>FAA Primary:</span>
-              ${FA_FEEDS.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="text-[#8E8E98] hover:text-[#E8E8EC] underline">${esc(f.label)}</a>`).join('')}
-            </div>
+      ${!amState.drawerOpen ? `
+        <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[9px] font-mono">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[#54A47D] uppercase tracking-wider">Public-Safety Advisories:</span>
+            ${safetyFeeds.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="text-[#C7C7CF] hover:text-[#E8E8EC] underline">${esc(f.label)}</a>`).join('')}
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#1E1E24] font-mono text-[9px]">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[#54A47D] uppercase tracking-wider">Public-Safety Advisories:</span>
-              ${PUBLIC_SAFETY_FEEDS.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="text-[#C7C7CF] hover:text-[#E8E8EC] underline">${esc(f.label)}</a>`).join('')}
-            </div>
-            <span class="text-[#5E5E68]">Official agency alerts only — ADS-B shows public transponders only, not non-public LE ops</span>
-          </div>
+          <span class="text-[#5E5E68]">Map markers stay live while table is collapsed • Public ADS-B only (not covert/non-public LE ops)</span>
         </div>
       ` : `
         <div class="p-3 space-y-2.5">
-          <!-- Presets + Custom Ephemeral Coordinates -->
+          <!-- IP Sector + Presets + Custom Ephemeral Coordinates -->
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1">
+              <button type="button" id="am-ip-btn" class="px-2 py-1 border text-[10px] font-mono transition ${amState.presetId === 'ip' ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#54A47D] hover:text-[#E8E8EC]'}">${amState.ipStatus === 'DETECTING' ? 'Detecting IP…' : (amState.ipSector ? `My IP (${esc(amState.ipSector.label)})` : 'My IP Sector')}</button>
               ${PRESETS.map(p => `<button type="button" data-am-preset="${p.id}" class="px-2 py-1 border text-[10px] font-mono transition ${amState.presetId === p.id ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(p.label)}</button>`).join('')}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
@@ -244,6 +457,13 @@ export function renderAirspaceMonitor() {
               </label>
             </div>
           </div>
+
+          ${amState.ipNote ? `
+            <div class="text-[9px] font-mono text-[#8E8E98] flex flex-wrap items-center justify-between gap-2">
+              <span>${esc(amState.ipNote)}</span>
+              <span class="text-[#5E5E68]">Click any aircraft marker on the map or row below to open its Spot Report</span>
+            </div>
+          ` : ''}
 
           <!-- Optional Proxy + FAA Feeds -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
@@ -260,13 +480,13 @@ export function renderAirspaceMonitor() {
           <!-- Official Public-Safety Advisories Quick-Link Row -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-[#08080A] border border-[#1E1E24] px-2.5 py-1.5 text-[10px] font-mono">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[9px] uppercase tracking-wider text-[#54A47D] font-semibold">Official Public-Safety Advisories:</span>
-              ${PUBLIC_SAFETY_FEEDS.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] text-[#C7C7CF] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(f.label)} ↗</a>`).join('')}
+              <span class="text-[9px] uppercase tracking-wider text-[#54A47D] font-semibold">Official Public-Safety Advisories${showCaSafety ? ' (LA / CA)' : ''}:</span>
+              ${safetyFeeds.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] text-[#C7C7CF] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(f.label)} ↗</a>`).join('')}
             </div>
             <span class="text-[9px] text-[#8E8E98]">Road closures, perimeters &amp; shelter-in-place orders</span>
           </div>
 
-          <!-- Noise Filters -->
+          <!-- Noise Filters (sync live with GeoMap SVG markers) -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-b border-[#1E1E24] py-2">
             <div class="flex flex-wrap items-center gap-1">
               ${[
@@ -290,7 +510,7 @@ export function renderAirspaceMonitor() {
           ` : ''}
 
           <!-- Results Table -->
-          <div class="overflow-x-auto max-h-72 overflow-y-auto thin-scroll border border-[#1E1E24]">
+          <div class="overflow-x-auto max-h-64 overflow-y-auto thin-scroll border border-[#1E1E24]">
             <table class="w-full text-left text-[11px]">
               <thead class="sticky top-0 bg-[#08080A] border-b border-[#1E1E24]">
                 <tr class="font-mono text-[9px] uppercase text-[#8E8E98]">
@@ -306,7 +526,7 @@ export function renderAirspaceMonitor() {
               </thead>
               <tbody class="divide-y divide-[#1E1E24]">
                 ${filtered.length ? filtered.slice(0, 120).map(ac => `
-                  <tr class="hover:bg-[#121216] ${ac.isSquawkAlert ? 'bg-[#1A0D10]' : (ac.isMil ? 'bg-[#131924]' : '')}">
+                  <tr data-am-hex="${esc(ac.hex)}" class="am-ac-row cursor-pointer hover:bg-[#121216] ${ac.isSquawkAlert ? 'bg-[#1A0D10]' : (ac.isMil ? 'bg-[#131924]' : '')}">
                     <td class="py-1 px-2 font-mono whitespace-nowrap">
                       <span class="text-[#E8E8EC] font-semibold">${esc(ac.callsign)}</span>
                       <span class="text-[#5E5E68] text-[10px] ml-1">${esc(ac.reg)} · ${esc(ac.hex)}</span>
@@ -325,7 +545,7 @@ export function renderAirspaceMonitor() {
                     </td>
                   </tr>
                 `).join('') : `
-                  <tr><td colspan="8" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading ? 'Querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Click Refresh to query public ADS-B (api.adsb.fi) for this coarse sector — zero automatic background polling on load.')}</td></tr>
+                  <tr><td colspan="8" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Click Refresh to query public ADS-B (api.adsb.fi) for this coarse sector.')}</td></tr>
                 `}
               </tbody>
             </table>
@@ -333,7 +553,7 @@ export function renderAirspaceMonitor() {
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[9px] font-mono text-[#5E5E68]">
             <span>Showing ${Math.min(filtered.length, 120)} of ${filtered.length} filtered (${totalCount} total)${amState.sourceNote ? ` • ${esc(amState.sourceNote)}` : ''}</span>
-            <span>CAVEAT: Public ADS-B shows only aircraft choosing to broadcast publicly — cannot identify covert/non-public law enforcement operations or distinguish routine patrols from LADD/non-transponder aircraft. Use official agency advisories above for local safety. Ephemeral session state only (never saved).</span>
+            <span>CAVEAT: Public ADS-B shows only aircraft choosing to broadcast publicly — cannot identify active, covert, or non-public law enforcement operations or distinguish routine patrols from LADD/non-transponder aircraft. Use official agency advisories above for local safety. Ephemeral session state only (never saved).</span>
           </div>
         </div>
       `}
@@ -341,10 +561,17 @@ export function renderAirspaceMonitor() {
   `;
 
   // Wire controls
-  document.getElementById('am-toggle-btn')?.addEventListener('click', () => {
-    amState.expanded = !amState.expanded;
-    syncAutoTimer();
+  document.getElementById('am-drawer-toggle-btn')?.addEventListener('click', () => {
+    amState.drawerOpen = !amState.drawerOpen;
     renderAirspaceMonitor();
+  });
+
+  document.getElementById('am-center-map-btn')?.addEventListener('click', () => {
+    if (_uiHooks.onCenterMap) _uiHooks.onCenterMap(amState.lon, amState.lat, amState.dist);
+  });
+
+  document.getElementById('am-ip-btn')?.addEventListener('click', () => {
+    detectIpSector({ fetchAfter: true, autoCenter: true });
   });
 
   host.querySelectorAll('[data-am-preset]').forEach(btn => btn.addEventListener('click', () => {
@@ -354,20 +581,20 @@ export function renderAirspaceMonitor() {
     amState.lat = p.lat;
     amState.lon = p.lon;
     amState.dist = p.dist;
-    if (amState.expanded) {
-      fetchAirspaceData();
-    } else {
-      renderAirspaceMonitor();
-    }
+    amState.regionCode = p.regionCode || '';
+    amState.countryCode = p.countryCode || '';
+    amState.ipNote = `Preset sector: ${p.label} (${p.sub})`;
+    notifyChange({ panToSector: true });
+    fetchAirspaceData();
   }));
 
   document.getElementById('am-lat')?.addEventListener('change', e => {
     const v = Number(e.target.value);
-    if (Number.isFinite(v)) { amState.lat = v; amState.presetId = 'custom'; }
+    if (Number.isFinite(v)) { amState.lat = v; amState.presetId = 'custom'; amState.regionCode = ''; }
   });
   document.getElementById('am-lon')?.addEventListener('change', e => {
     const v = Number(e.target.value);
-    if (Number.isFinite(v)) { amState.lon = v; amState.presetId = 'custom'; }
+    if (Number.isFinite(v)) { amState.lon = v; amState.presetId = 'custom'; amState.regionCode = ''; }
   });
   document.getElementById('am-dist')?.addEventListener('change', e => {
     const v = Math.min(100, Math.max(5, Math.round(Number(e.target.value) || 25)));
@@ -385,6 +612,7 @@ export function renderAirspaceMonitor() {
     if (lonInp) amState.lon = Number(lonInp.value);
     if (distInp) amState.dist = Number(distInp.value);
     if (proxyInp) amState.proxyUrl = proxyInp.value;
+    notifyChange({ panToSector: true });
     fetchAirspaceData();
   });
   document.getElementById('am-auto-chk')?.addEventListener('change', e => {
@@ -393,10 +621,14 @@ export function renderAirspaceMonitor() {
   });
   document.getElementById('am-hide-comm-chk')?.addEventListener('change', e => {
     amState.hideCommercial = Boolean(e.target.checked);
-    renderAirspaceMonitor();
+    notifyChange();
   });
   host.querySelectorAll('[data-am-filter]').forEach(btn => btn.addEventListener('click', () => {
     amState.filter = btn.dataset.amFilter || 'all';
-    renderAirspaceMonitor();
+    notifyChange();
+  }));
+  host.querySelectorAll('.am-ac-row').forEach(row => row.addEventListener('click', () => {
+    const hex = row.dataset.amHex;
+    if (hex && _uiHooks.onSelectAircraft) _uiHooks.onSelectAircraft(hex);
   }));
 }
