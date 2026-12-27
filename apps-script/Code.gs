@@ -551,10 +551,22 @@ function onOpen() {
     SpreadsheetApp.getUi()
       .createMenu('GTRAX')
       .addItem('Publish Snapshot to GitHub (Instant)', 'triggerGitHubSync')
+      .addItem('Show Web App /exec URL', 'printExecUrl')
       .addToUi();
   } catch (err) {
     // Headless / Web App context without UI — ignore safely
   }
+}
+
+function printExecUrl() {
+  var url = ScriptApp.getService().getUrl() || '(Not yet deployed — click Deploy -> New deployment -> Web app)';
+  Logger.log('GTRAX Web App /exec URL: ' + url);
+  try {
+    SpreadsheetApp.getUi().alert('GTRAX Web App /exec URL:\n\n' + url);
+  } catch (err) {
+    // Editor execution log context without Sheet UI
+  }
+  return url;
 }
 
 function triggerGitHubSync() {
@@ -641,7 +653,7 @@ function searchPublicWeb_(query) {
   }
 }
 
-// GTRAX v2.47 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
+// GTRAX v2.48 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
 // To enable, set Script Property ADSB_PROXY_ENABLED = 'true'. Zero hardcoded keys or private pins.
 function fetchAdsbPoint_(params) {
   var enabled = cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'true';
@@ -658,22 +670,41 @@ function fetchAdsbPoint_(params) {
   if (!isFinite(lat) || lat < -90 || lat > 90 || !isFinite(lon) || lon < -180 || lon > 180) {
     return { ac: [], error: 'Invalid lat/lon parameters.' };
   }
+  var cache = CacheService.getScriptCache();
+  var cacheKey = 'adsb_' + lat.toFixed(1) + '_' + lon.toFixed(1) + '_' + dist;
+  try {
+    var cachedStr = cache.get(cacheKey);
+    if (cachedStr) {
+      var cachedObj = JSON.parse(cachedStr);
+      cachedObj.cached = true;
+      return cachedObj;
+    }
+  } catch (_) {}
+
   var latStr = encodeURIComponent(lat.toFixed(4));
   var lonStr = encodeURIComponent(lon.toFixed(4));
   var distStr = encodeURIComponent(dist);
   var endpoints = [
-    { name: 'api.adsb.lol', url: 'https://api.adsb.lol/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr },
-    { name: 'opendata.adsb.fi', url: 'https://opendata.adsb.fi/api/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr }
+    { name: 'opendata.adsb.fi', url: 'https://opendata.adsb.fi/api/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr },
+    { name: 'api.adsb.lol', url: 'https://api.adsb.lol/v2/lat/' + latStr + '/lon/' + lonStr + '/dist/' + distStr }
   ];
   var lastErr = 'No upstream ADS-B provider responded.';
   for (var i = 0; i < endpoints.length; i++) {
     try {
-      var resp = UrlFetchApp.fetch(endpoints[i].url, { muteHttpExceptions: true });
+      var resp = UrlFetchApp.fetch(endpoints[i].url, {
+        muteHttpExceptions: true,
+        headers: { 'User-Agent': 'GTRAX-OSINT/2.48' }
+      });
       var code = resp.getResponseCode();
       if (code >= 200 && code < 300) {
         var payload = JSON.parse(resp.getContentText() || '{}');
         var list = Array.isArray(payload.ac) ? payload.ac : (Array.isArray(payload.aircraft) ? payload.aircraft : []);
-        return { ac: list, configured: true, provider: endpoints[i].name };
+        var result = { ac: list, configured: true, provider: endpoints[i].name };
+        try {
+          var serialized = JSON.stringify(result);
+          if (serialized.length < 95000) cache.put(cacheKey, serialized, 15);
+        } catch (_) {}
+        return result;
       }
       lastErr = endpoints[i].name + ' returned HTTP ' + code;
     } catch (err) {

@@ -1,6 +1,6 @@
-// GTRAX v2.47 — Zoomable Interactive Tactical Map (Leaflet + Carto Dark Matter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.48 — Zoomable Interactive Tactical Map (Leaflet + Carto Dark Matter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.47';
+import { esc, state, safeUrl } from './utils.js?v=2.48';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -9,9 +9,9 @@ import {
   faaRegistryUrl,
   registerAirspaceChangeListener,
   isDcSectorPublic,
-} from './airspace_monitor.js?v=2.47';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.47';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.47';
+} from './airspace_monitor.js?v=2.48';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.48';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.48';
 
 const tmState = {
   map: null,

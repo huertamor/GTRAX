@@ -1,6 +1,6 @@
-// GTRAX v2.47 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// GTRAX v2.48 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.47';
+import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.48';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -533,7 +533,8 @@ export async function fetchAirspaceData() {
   let lastErr = '';
   for (const cand of candidates) {
     const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 12000);
+    const timeoutMs = cand.isProxy ? 30000 : 10000;
+    const timeout = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const resp = await fetch(cand.url, { signal: ctrl.signal, cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status} from ${cand.label}`);
@@ -545,7 +546,7 @@ export async function fetchAirspaceData() {
       }
       const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
       amState.aircraft = list.map(normalizeAircraft);
-      const provTag = payload?.provider ? ` (${payload.provider})` : '';
+      const provTag = payload?.provider ? ` (${payload.provider}${payload?.cached ? ', cached' : ''})` : '';
       amState.sourceNote = cand.isProxy ? `Via ${cand.label}${provTag}` : `Direct ${cand.label} v2 feed`;
       amState.lastFetchMs = Date.now();
       amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
@@ -553,7 +554,13 @@ export async function fetchAirspaceData() {
       setTimeout(() => { enrichTopVisibleBatch().catch(() => {}); }, 80);
       break;
     } catch (err) {
-      lastErr = err?.name === 'AbortError' ? `${cand.label}: timed out (12s)` : `${cand.label}: ${err?.message || String(err)}`;
+      if (err?.name === 'AbortError') {
+        lastErr = cand.isProxy
+          ? `${cand.label}: timed out (${Math.round(timeoutMs / 1000)}s) — ensure Code.gs is updated and deployed as a New version with ADSB_PROXY_ENABLED=true so action=adsbPoint skips reading the 13-tab Sheet`
+          : `${cand.label}: timed out (${Math.round(timeoutMs / 1000)}s)`;
+      } else {
+        lastErr = `${cand.label}: ${err?.message || String(err)}`;
+      }
     } finally {
       clearTimeout(timeout);
     }
