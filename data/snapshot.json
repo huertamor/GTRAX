@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-27T03:31:00.224Z",
+    "snapshotTimestamp": "2026-12-27T10:27:56.115Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 16,
-      "monitorFeed": 41,
+      "catalysts": 18,
+      "monitorFeed": 43,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 44,
+      "archive": 45,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 44,
+    "archiveCount": 45,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 41,
+    "monitorFeedCount": 43,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-27T03:31:00.224Z"
+    "updatedAt": "2026-12-27T10:27:56.115Z"
   },
   "corePrimes": [
     {
@@ -5948,6 +5948,30 @@
       "sourceUrl": "https://odihr.osce.org/node/670356",
       "status": "Confirmed",
       "reviewed": false
+    },
+    {
+      "dtg": "270000Z DEC 26 (TBD time)",
+      "localPT": "Sun Dec 27, 2026",
+      "date": "2026-12-27",
+      "event": "Israel National Security Council (NSC) Session — Convened by PM Gadi Eisenkot amid 3rd week of Tel Aviv anti-government unrest & cross-border Hezbollah strike",
+      "affected": "Israel / MENA Defense Posture & Security Cabinet",
+      "volatility": "High / Geopolitical & Domestic Security",
+      "sourceText": "Times of Israel | LA Times",
+      "sourceUrl": "https://www.timesofisrael.com/hours-of-rioting-for-3rd-week-as-netanyahu-tells-rally-eisenkot-plans-iran-style-dictatorship/",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "282359Z DEC 26 / 300000Z DEC 26–042359Z JAN 27",
+      "localPT": "Through Dec 28, 2026 & Dec 30, 2026–Jan 4, 2027",
+      "date": "2026-12-28",
+      "event": "Guantánamo Bay NOTAM Closure Windows (thru Dec 28 & Dec 30–Jan 4) — Mar-a-Lago VIP TFR Noise Filter: Dec 17–26 South Florida FAA \"special operations\" reroute expired 6:00 PM PST Dec 26, overlapped Trump's Mar-a-Lago stay with NO official Cuba link.",
+      "affected": "Caribbean / South Florida Aviation & U.S.-Cuba Posture (SC-23)",
+      "volatility": "Moderate / Maritime & Airspace Signal",
+      "sourceText": "Turkiye Today",
+      "sourceUrl": "https://www.turkiyetoday.com/world/faa-reroutes-florida-flights-for-special-operations-as-us-warship-nears-cuba-3235261",
+      "status": "Confirmed",
+      "reviewed": false
     }
   ],
   "monitorFeed": [
@@ -6533,17 +6557,19 @@
     },
     {
       "date": "2026-12-26",
-      "dtg": "262053Z DEC 26",
-      "section": "[Layer 2] Global Escalation & Chokepoints",
-      "region": "Greater Eurasia (Ukraine / Russia / DPRK)",
-      "entity": "Ukraine / Russia (TASS) / DPRK (RTX, LMT)",
-      "signalType": "[Territorial] Kinetic / Post-Truce Infrastructure Barrage",
-      "headline": "Russia Strikes Kyiv Heat/Water/Power Post-Christmas Truce — Ukraine's Air Force reported Saturday evening that Russia fired 187 long-range drones (146 downed) alongside 11 ballistic missiles (some DPRK-supplied per Zelensky) after the 48-hr truce ended (2101Z Dec 25), killing 1, injuring 13 in Kyiv, wounding 2 in Vinnytsia, and cutting heat to 3,000+ Kyiv apartment blocks. Zelensky warned Russia is stockpiling missiles for a year-end strike. Russian MoD (via TASS) claimed 172 Ukrainian drones downed in 12 hrs Saturday, and Perm's governor reported 48 drones downed.",
-      "keyFigures": "11 ballistic missiles (incl. DPRK-supplied claimed); 187 Russian drones (146 downed); 3,000+ Kyiv blocks w/o heat; 1 killed, 13 hurt Kyiv / 2 Vinnytsia; TASS: 172 UKR drones claimed downed (12 hrs); 48 drones claimed over Perm",
-      "source": "Reuters / Jerusalem Post (https://www.jpost.com/international/internationalrussia-ukraine-war/article-919423)",
-      "takeaway": "[ARC-029 Alignment: Russia (State-Owned) / DPRK (State-Owned) vs. U.S. Ally / Partner (Ukraine)] [Conflict Tier: All-Out War] [Evidence Grade: Documented (strikes, casualties, grid outages, official statements) / Unverified Claim (TASS 172-drone claim & uncorroborated DPRK missile origin in this barrage)] Sustains acute air-defense/energy-grid demand and cross-theater DPRK munitions risk ahead of planned Dec 31–Jan 2 New Year ceasefire window.",
+      "dtg": "261930Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "MENA / Israel & Lebanon",
+      "entity": "Israel (PM Gadi Eisenkot Gov) / Hezbollah (Bilal Abu Issa)",
+      "signalType": "[Territorial] [Cross-Domain] [Layer 2] Domestic Unrest & Cross-Border Strike",
+      "headline": "Tel Aviv anti-government highway blockade (3rd week) injures 31 officers (29 arrested, 2 for threats against elected officials); separately, IDF reports striking Hezbollah chief of staff Bilal Abu Issa in Lebanon (strike outcome/status unconfirmed).",
+      "keyFigures": "31 officers injured; 29 arrested (incl. 2 for threats to elected officials); Bilal Abu Issa strike status: unconfirmed",
+      "source": "Times of Israel (https://www.timesofisrael.com/hours-of-rioting-for-3rd-week-as-netanyahu-tells-rally-eisenkot-plans-iran-style-dictatorship/) | LA Times (https://www.latimes.com/world-nation/story/2026-12-26/israeli-leader-warns-against-immediate-threat-as-latest-anti-government-protest-begins)",
+      "takeaway": "[Evidence Grade: Documented — Tel Aviv unrest, injuries & arrests; Unconfirmed — IDF strike outcome on Bilal Abu Issa] PM Eisenkot convenes Israel National Security Council session Sun Dec 27, 2026; domestic polarization raises escalation risk across Israeli defense/political posture.",
       "reviewed": true,
-      "eventDomain": "Space / Strategic"
+      "eventDomain": "Maritime",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
     },
     {
       "date": "2026-12-26",
@@ -6559,6 +6585,38 @@
       "reviewed": true,
       "eventDomain": "Maritime",
       "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "270435Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Middle East / Lebanon",
+      "entity": "Hezbollah / IDF / Beirut Airport (BEY) / MEA",
+      "signalType": "[Territorial] Kinetic Escalation & Aviation Disruption",
+      "headline": "Hezbollah confirms Israeli precision airstrike south of Beirut (Dohat al-Hoss, Mount Lebanon) killed its military chief Bilal Abu Issa (identified by Hezbollah as Mohammad Ali Sharaf, \"Hajj Abu Issa\") — Israel's first strike near Beirut since the June ceasefire. Israeli official says U.S. was notified in advance. Hezbollah supporters blockaded airport access roads, forcing 36 Sunday flight cancellations at Beirut-Rafic Hariri International Airport (30+ MEA flights).",
+      "keyFigures": "1 senior military chief killed; 36 Sunday flights canceled at BEY (30+ MEA); first strike near Beirut since June 2026 ceasefire",
+      "source": "https://www.cbsnews.com/news/israel-strike-targets-hezbollah-chief-bilal-abu-issa/ | https://www.timesofisrael.com/liveblog_entry/hezbollah-confirms-death-of-military-chief-in-israeli-strike/ | https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+      "takeaway": "Alignment: Iran (State / IRGC) proxy [Hezbollah] vs. U.S. Ally [Israel] (U.S. notified in advance). Conflict Tier: All-Out War / Escalation Breach of June Ceasefire. Evidence Grade: Documented (confirmed by both IDF and Hezbollah statements plus AFP/CBS/Guardian reporting). Simultaneous internal Lebanese standoff over disarmament and BEY road closures elevate regional aviation/retaliation risk.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "270450Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Americas / Cuba & Caribbean",
+      "entity": "Cuba / U.S. / China MFA (CGTN)",
+      "signalType": "[Cross-Domain] Official Policy & State-Media Framing Shift",
+      "headline": "Cuban President Miguel Diaz-Canel offered serious diplomatic dialogue with the U.S. while stating Cuba \"will not surrender\" sovereignty, the Revolution, or socialism and has prepared for any attack (Villa Clara / National Assembly remarks, shared by FM Bruno Rodriguez). Follows U.S. military staging near Cuba (19 KC-135/KC-46A tankers to Florida; USS Hershel \"Woody\" Williams off eastern Cuba). Chinese state media (CGTN) amplified remarks citing Chinese MFA urging U.S. to \"cease threats of force.\"",
+      "keyFigures": "19 U.S. tankers repositioned to MacDill AFB & Cecil Airport; 1 expeditionary sea base (USS Hershel \"Woody\" Williams) spotted ~12km off Cuba on Dec 24",
+      "source": "https://www.straitstimes.com/world/cuban-president-says-country-will-not-surrender-in-face-of-us-aggression | https://www.hindustantimes.com/world-news/us-news/cuba-open-to-dialogue-with-us-but-will-not-give-up-sovereignty-socialism-president-diazcanel-101798333056264.html | https://news.cgtn.com/news/2026-12-27/Cuban-president-says-will-neither-surrender-nor-be-caught-off-guard-1Td3ukM5Jhm/p.html",
+      "takeaway": "Alignment: U.S. vs. Non-Aligned/Partner-adjacent target state [Cuba], with separate China (PRC State-Owned) diplomatic/media backing (CGTN/MFA; distinct from Russia). Conflict Tier: Coercion. Evidence Grade: Documented (Diaz-Canel public remarks corroborated by Straits Times/Hindustan Times/Reuters; PRC state-media framing separated from independent reporting). Note: Public official posture of U.S. Sec. of State Marco Rubio previously referenced by Trump as maintaining diplomatic contact with Havana.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Aviation / Airspace",
       "flowStatus": "Elevated Risk"
     }
   ],
@@ -26614,6 +26672,16 @@
       "after": "Sources & OSINT Hub S:V added (Source Rights, Admiralty A–F/1–6, Retrieval Date, Correction/Note Log), Catalysts & Forecasts N60:N74 Probability History & F58 Small-Sample Warning added, Start Here A79:C89 Canonical Baseline & Taxonomy added, 44 Archive revisions; 13 tabs intact; 0 formula errors",
       "reason": "Execute evaluation-driven ARC-046 governance, source-rights, Admiralty-split, forecast-transparency, and canonical-baseline upgrades non-destructively across 4 tabs.",
       "source": "Internal GTRAX governance & methodology upgrade (ARC-046); existing primary source URLs & CISA/CRS/NSArchive baselines preserved."
+    },
+    {
+      "id": "ARC-047",
+      "dtg": "270330Z DEC 26",
+      "tab": "Weekday Monitor Feed (A50:K50, B5:B7, F5:F7, J5:J7), Catalysts & Forecasts (A52:I53, +2 row shift Section 3 R53->R55, B3, B30:B34), Start Here (G17, K17, N17), Intelligence Archive & Change History (A4:E4, A51:K51)",
+      "type": "Catalyst",
+      "before": "Weekday Monitor Feed 39 rows (A11:A49), Catalysts & Forecasts 16 DTG catalysts (R36:R51, Section 3 at R53, D3=42), 44 Archive revisions",
+      "after": "Weekday Monitor Feed 40 rows (+R50 Israel unrest/Hezbollah strike, Reviewed=TRUE), Catalysts & Forecasts 18 DTG catalysts (+R52 Israel NSC, +R53 Guantanamo NOTAM/Mar-a-Lago filter; Section 3 at R55, D3=44), 45 Archive revisions; 13 tabs intact; 0 formula errors",
+      "reason": "Log ARC-047 Israel domestic unrest & Hezbollah strike intelligence, Israel NSC Dec 27 session, and Guantanamo Bay NOTAM closure windows with Mar-a-Lago VIP TFR noise filter.",
+      "source": "Times of Israel (https://www.timesofisrael.com/hours-of-rioting-for-3rd-week-as-netanyahu-tells-rally-eisenkot-plans-iran-style-dictatorship/) | LA Times (https://www.latimes.com/world-nation/story/2026-12-26/israeli-leader-warns-against-immediate-threat-as-latest-anti-government-protest-begins) | Turkiye Today (https://www.turkiyetoday.com/world/faa-reroutes-florida-flights-for-special-operations-as-us-warship-nears-cuba-3235261)"
     }
   ],
   "academia": [
