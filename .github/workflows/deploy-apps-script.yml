@@ -1,0 +1,78 @@
+name: Deploy GTRAX Apps Script
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps-script/Code.gs'
+      - 'apps-script/appsscript.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-gtrax-apps-script
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Apps Script deployment secrets
+        id: check
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          APPS_SCRIPT_ID: ${{ secrets.APPS_SCRIPT_ID }}
+          GTRAX_PROXY_URL: ${{ secrets.GTRAX_PROXY_URL }}
+          APPS_SCRIPT_DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DEPLOYMENT_ID }}
+        run: |
+          if [ -z "${CLASPRC_JSON}" ] || [ -z "${APPS_SCRIPT_ID}" ]; then
+            echo "ready=false" >> "${GITHUB_OUTPUT}"
+            echo "Skipping Apps Script auto-deploy: set CLASPRC_JSON and APPS_SCRIPT_ID in GitHub Repository Secrets to enable automatic deployment."
+            exit 0
+          fi
+          DEP_ID="${APPS_SCRIPT_DEPLOYMENT_ID}"
+          if [ -z "${DEP_ID}" ] && [ -n "${GTRAX_PROXY_URL}" ]; then
+            DEP_ID="$(python3 -c 'import os,re; m=re.search(r"/macros/s/([A-Za-z0-9_-]+)/exec", os.environ.get("GTRAX_PROXY_URL","")); print(m.group(1) if m else "")')"
+          fi
+          if [ -z "${DEP_ID}" ]; then
+            echo "ready=false" >> "${GITHUB_OUTPUT}"
+            echo "Skipping Apps Script auto-deploy: could not determine Deployment ID from GTRAX_PROXY_URL or APPS_SCRIPT_DEPLOYMENT_ID."
+            exit 0
+          fi
+          echo "::add-mask::${DEP_ID}"
+          echo "dep_id=${DEP_ID}" >> "${GITHUB_OUTPUT}"
+          echo "ready=true" >> "${GITHUB_OUTPUT}"
+
+      - name: Setup Node.js
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Push Code.gs and update live Web App deployment in place
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          APPS_SCRIPT_ID: ${{ secrets.APPS_SCRIPT_ID }}
+          DEP_ID: ${{ steps.check.outputs.dep_id }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${CLASPRC_JSON}" > "${HOME}/.clasprc.json"
+          chmod 600 "${HOME}/.clasprc.json"
+          python3 -c '
+          import json, os
+          cfg = {"scriptId": os.environ["APPS_SCRIPT_ID"], "rootDir": "apps-script"}
+          with open(".clasp.json", "w", encoding="utf-8") as f:
+              json.dump(cfg, f)
+          '
+          # Verify Code.gs syntax before pushing
+          node --check < apps-script/Code.gs
+          npx --yes @google/clasp@2.4.2 push --force
+          npx --yes @google/clasp@2.4.2 deploy -i "${DEP_ID}" -d "GTRAX auto-deploy ${GITHUB_SHA:0:7}"
+          rm -f "${HOME}/.clasprc.json" .clasp.json
+          echo "Apps Script pushed and live Web App deployment updated in place (same /exec URL)."
