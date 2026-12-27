@@ -218,6 +218,44 @@ export function buildExecSummaryHtml(d) {
           <button type="button" class="font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline v2-jump-card" data-jump="pdb">Open PDB Principals</button>
         </div>
       </div>
+
+      <details id="methodology-charters-panel" class="bg-[#0D0D10] border border-[#1E1E24] group">
+        <summary class="px-3 py-2 cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 bg-[#08080A] hover:bg-[#121216] list-none">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Methodology &amp; Charters</span>
+            <span class="px-1.5 py-0.5 border border-[#5D7F9E]/50 bg-[#1B1D29] text-[9px] font-mono text-[#A9B4DF]">ARC-050 · ARC-051</span>
+            <span class="text-[9px] font-mono text-[#5E5E68]">3-Tier Sourcing &amp; Framing Rule • 4-Check Propaganda &amp; Narrative-Coordination Lens</span>
+          </div>
+          <span class="text-[9px] font-mono text-[#5D7F9E] group-open:hidden">Expand ▾</span>
+          <span class="text-[9px] font-mono text-[#5D7F9E] hidden group-open:inline">Collapse ▴</span>
+        </summary>
+        <div class="p-3 grid grid-cols-1 lg:grid-cols-2 gap-2.5 border-t border-[#1E1E24] text-[11px]">
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold">3-Tier Sourcing &amp; Framing Rule</span>
+              <span class="font-mono text-[9px] text-[#5D7F9E]">ARC-050</span>
+            </div>
+            <ul class="space-y-1 text-[10px] text-[#C7C7CF] leading-snug list-disc pl-4">
+              <li><strong class="text-[#E8E8EC]">Tier 1 — Mainstream General News:</strong> Treated as <em>baseline / status-quo framing</em> — maps dominant narrative boundaries, never used alone as ground truth.</li>
+              <li><strong class="text-[#E8E8EC]">Tier 2 — Financial Press (WSJ / Bloomberg):</strong> Elevated weight for target economies, capital flows, sanctions transmission, and corporate posture.</li>
+              <li><strong class="text-[#E8E8EC]">Tier 3 — Primary Records &amp; Counter-Perspectives:</strong> Official filings, readouts, treaties, CRS/GAO, and posture-tagged domestic/cross-cultural outlets.</li>
+            </ul>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold">4-Check Narrative-Coordination Lens</span>
+              <span class="font-mono text-[9px] text-[#C2994A]">ARC-051</span>
+            </div>
+            <div class="text-[9px] font-mono text-[#5E5E68]">Lippmann · Bernays · Ellul · Herman &amp; Chomsky — observable effects, no unproven covert claims</div>
+            <ol class="space-y-1 text-[10px] text-[#C7C7CF] leading-snug list-decimal pl-4">
+              <li><strong class="text-[#E8E8EC]">Angle Sought:</strong> Intended takeaway or framing boundary pushed by the source.</li>
+              <li><strong class="text-[#E8E8EC]">Cross-Channel Sync:</strong> Timing/phrasing overlap across spokespeople, press, and platforms.</li>
+              <li><strong class="text-[#E8E8EC]">Omissions:</strong> Primary records, timelines, or counter-voices systematically excluded.</li>
+              <li><strong class="text-[#E8E8EC]">Observable Effect vs. Intent:</strong> Documented policy, market, or public-behavior shift separated from speculation.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
     </div>
   `;
 }
@@ -911,6 +949,9 @@ export function renderForecasts() {
   const rows = state.data.forecasts || [];
   const resolved = rows.filter(r => !/pending/i.test(r.outcome || '') && r.brierScore !== null);
   const meanBrier = resolved.length ? (resolved.reduce((a, b) => a + Number(b.brierScore), 0) / resolved.length).toFixed(4) : 'N/A — Pending';
+  const hasProbHist = rows.some(r => String(r.probabilityHistory || '').trim().length > 0);
+  const firstFaId = rows[0]?.id || 'FA-01';
+  const lastFaId = rows[rows.length - 1]?.id || `FA-${String(rows.length).padStart(2, '0')}`;
 
   el.innerHTML = `
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -919,9 +960,15 @@ export function renderForecasts() {
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Resolved</div><div class="text-lg font-mono tabular-nums text-[#2F7D57]">${resolved.length}</div></div>
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Mean Brier Score</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${meanBrier}</div></div>
     </div>
+    ${rows.length < 30 ? `
+      <div class="border border-[#9E7A38]/60 bg-[#221B10] px-3 py-2 text-[10px] font-mono text-[#E6C987] flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-[#C2994A]">SMALL-SAMPLE WARNING (n=${rows.length}):</strong> Calibration &amp; Brier skill metrics (${meanBrier}) are statistically noisy below n=30 resolved forecasts. Treat probabilities as structured priors only.</span>
+        <span class="text-[#C2994A]">ARC-046+ GOVERNANCE</span>
+      </div>
+    ` : ''}
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Forecast Audit &amp; Validation Ledger (FA-01–FA-14)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Forecast Audit &amp; Validation Ledger (${esc(firstFaId)}–${esc(lastFaId)})</h2>
         <span class="text-[10px] font-mono text-[#5E5E68]">Brier Scale: 0.00 = perfect • 0.25 = coin flip at 50% • lower is better</span>
       </div>
       <div class="overflow-x-auto">
@@ -932,6 +979,7 @@ export function renderForecasts() {
               <th class="py-1.5 pr-2">Linked</th>
               <th class="py-1.5 pr-2">Falsifiable Statement</th>
               <th class="py-1.5 pr-2 text-right">Prob</th>
+              ${hasProbHist ? '<th class="py-1.5 pr-2">Probability History</th>' : ''}
               <th class="py-1.5 pr-2">Deadline DTG</th>
               <th class="py-1.5 pr-2">Outcome</th>
               <th class="py-1.5 pr-2 text-right">Brier</th>
@@ -945,6 +993,7 @@ export function renderForecasts() {
                 <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.linked)}</td>
                 <td class="py-1.5 pr-2 text-[#E8E8EC]">${esc(r.prediction)}</td>
                 <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#E8E8EC]">${pct(r.probability, 0)}</td>
+                ${hasProbHist ? `<td class="py-1.5 pr-2 font-mono text-[10px] text-[#A9B4DF] whitespace-nowrap">${esc(r.probabilityHistory || '—')}</td>` : ''}
                 <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.deadlineDtg)}</td>
                 <td class="py-1.5 pr-2 font-mono text-[10px] text-[#9E7A38] whitespace-nowrap">${esc(r.outcome)}</td>
                 <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#5E5E68]">${r.brierScore != null ? Number(r.brierScore).toFixed(4) : '—'}</td>

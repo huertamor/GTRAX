@@ -1282,7 +1282,17 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
                     <h3 class="text-sm font-semibold text-slate-100 leading-snug">${esc(b.name)}</h3>
                     <div class="mt-0.5 text-[11px] text-sky-300/90">${esc(b.sphere)} <span class="text-slate-500">•</span> <span class="text-slate-400">${esc(b.platform)}</span></div>
                   </div>
-                  <div class="text-[11px]">${biasBadge(b.biasTier)}</div>
+                  <div class="text-[11px] flex flex-wrap items-center gap-1">${biasBadge(b.biasTier)}${(() => {
+                    const sr = String(b.sourceRights || '').trim();
+                    const adm = String(b.admiralty || ((b.reliability && b.credibility) ? `${b.reliability}-${b.credibility}` : '')).trim();
+                    const ret = String(b.retrievalDate || '').trim();
+                    const srTone = /redistributable/i.test(sr) ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : /license/i.test(sr) ? 'border-amber-500/40 bg-amber-500/10 text-amber-300' : 'border-slate-600/60 bg-slate-800/60 text-slate-300';
+                    return [
+                      sr ? `<span class="rounded border px-1.5 py-0.5 font-mono text-[9px] ${srTone}" title="Source Rights">${esc(sr)}</span>` : '',
+                      adm ? `<span class="rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[9px] text-sky-300" title="Admiralty Grade (A-F / 1-6)">${esc(adm)}</span>` : '',
+                      ret ? `<span class="font-mono text-[9px] text-slate-500" title="Retrieval Date">${esc(ret)}</span>` : '',
+                    ].filter(Boolean).join('');
+                  })()}</div>
                   <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${esc(b.signals)}</p>
 
                   <!-- Ready-to-Copy Query / Operator Template -->
@@ -1348,7 +1358,16 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
           subtitle: `${b.id} • ${b.platform} • ${b.sphere}`,
           badges: [domainBadge(b.domain), discBadge(b.discipline), chTypeBadge(b.channelType), biasBadge(b.biasTier)],
           sections: [
-            { type: 'kv', items: [['Covered Domains', esc(b.coveredDomains || b.domain)], ['Access Tier', esc(b.accessTier)], ['Sphere of Influence', esc(b.sphere)], ['Region / Pole', esc(b.region)]] },
+            { type: 'kv', items: [
+              ['Covered Domains', esc(b.coveredDomains || b.domain)],
+              ['Access Tier', esc(b.accessTier)],
+              ['Sphere of Influence', esc(b.sphere)],
+              ['Region / Pole', esc(b.region)],
+              ...(b.sourceRights ? [['Source Rights', esc(b.sourceRights)]] : []),
+              ...((b.admiralty || (b.reliability && b.credibility)) ? [['Admiralty (A–F / 1–6)', esc(b.admiralty || `${b.reliability}-${b.credibility}`)]] : []),
+              ...(b.retrievalDate ? [['Retrieval Date', esc(b.retrievalDate)]] : []),
+              ...((b.correctionLog || b.noteLog) ? [['Correction / Note Log', esc(b.correctionLog || b.noteLog)]] : []),
+            ] },
             { label: 'Ready-to-Copy Query / Operator Template', value: b.queryTemplate },
             { label: 'What It Signals', value: b.signals },
             { label: 'Verification & Anti-Deception Protocol', value: b.tradecraft },
