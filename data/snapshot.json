@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-27T17:25:44.432Z",
+    "snapshotTimestamp": "2026-12-27T22:25:16.814Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 49,
+      "archive": 50,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 49,
+    "archiveCount": 50,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -119,7 +119,7 @@
     },
     "monitorFeedCount": 47,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-27T17:25:44.432Z"
+    "updatedAt": "2026-12-27T22:25:16.814Z"
   },
   "corePrimes": [
     {
@@ -26894,6 +26894,16 @@
       "after": "Start Here!A97:C103 Propaganda, Engineering of Consent & Cross-Channel Messaging addendum added; 49 archive revisions (ARC-051); Start Here!N17=49; 13 tabs intact; 0 formula errors",
       "reason": "Appended concise 4-check Propaganda, Engineering of Consent & Cross-Channel Messaging addendum to Start Here!A97:C103 (Row 96 blank, A1:C95 and B5:D5 untouched), logged ARC-051, and extended Archive summary formulas A4:E4 through Row 55.",
       "source": "Internal GTRAX governance & methodology addendum (ARC-051); Lippmann, Bernays, Ellul, Herman & Chomsky analytical framework."
+    },
+    {
+      "id": "ARC-052",
+      "dtg": "271912Z DEC 26",
+      "tab": "Strategic Scenario Modeling (X7:Y7, X30:Y30), Intelligence Archive & Change History (A4:E4, A56:K56), Start Here (N17)",
+      "type": "Structural",
+      "before": "Strategic Scenario Modeling A:W (23 columns, no Dossier File / Map Focus columns); 49 archive revisions (ARC-051 latest)",
+      "after": "Strategic Scenario Modeling X7=\"Dossier File\", Y7=\"Map Focus\", SC-23 X30=\"sc-23.json\", Y30=\"21.5,-79.5,6\" (X8:Y29 blank); 50 archive revisions (ARC-052); Start Here!N17=50; 13 tabs intact; 0 formula errors",
+      "reason": "Added two optional trailing Scenario-as-Entrypoint columns (Dossier File, Map Focus) to Strategic Scenario Modeling!X7:Y7, populated SC-23 (Row 30) only, logged ARC-052, and extended Archive summary formulas A4:E4 through Row 56.",
+      "source": "Internal GTRAX structural upgrade (ARC-052); Scenario-as-Entrypoint schema alignment."
     }
   ],
   "academia": [
