@@ -1,0 +1,804 @@
+{
+  "id": "SC-23",
+  "title": "U.S.–Cuba Coercive Oil Blockade, Military Option & Russia–China Backing",
+  "asOfDtg": "271655Z DEC 26",
+  "horizon": "0–30D",
+  "evidenceGrade": "Documented / Mixed",
+  "admiralty": "B-2 (Core signals) / D-4 (Chatter)",
+  "disclaimer": "Strictly unclassified open-source analysis for informational research only — not investment advice. Market relationships reflect correlation ≠ causation; no tactical targeting or assault guidance is included.",
+  "summary": "Washington maintains a coercive maritime interdiction and fuel-pressure posture around Cuba alongside staged air-refueling mobility, while Havana pairs internal territorial-defense messaging with diplomatic dialogue offers and PRC/Russian political framing.",
+  "keySignals": [
+    {
+      "signal": "USS Hershel \"Woody\" Williams positioned off Playa Covarrubias / southeast Cuba",
+      "grade": "Documented",
+      "admiralty": "B-2",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "19–22 reported USAF tanker aircraft staged in regional posture",
+      "grade": "Plausible / Reported",
+      "admiralty": "C-3",
+      "tab": "contingencies"
+    },
+    {
+      "signal": "MV Grace (70,200-gal diesel) seized at Port of Haina with CBP / HSI coordination",
+      "grade": "Documented",
+      "admiralty": "B-2",
+      "tab": "marketsTickers"
+    },
+    {
+      "signal": "FAA ADVZY 019 airspace advisory expiring 270200Z DEC 26; Gitmo NOTAM windows through Dec 28 & Dec 30–Jan 4",
+      "grade": "Documented (Primary)",
+      "admiralty": "A-1",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "Mar-a-Lago VIP TFR activity treated as routine executive security noise (filtered out)",
+      "grade": "Documented (Noise Filter)",
+      "admiralty": "A-1",
+      "tab": "narrativeFraming"
+    },
+    {
+      "signal": "Díaz-Canel dialogue offer paired with PRC CGTN / MFA framing against unilateral coercion",
+      "grade": "Documented",
+      "admiralty": "B-2",
+      "tab": "narrativeFraming"
+    },
+    {
+      "signal": "Drone-purchase rumors & imminent-kinetic-strike social chatter",
+      "grade": "Unverified Claim",
+      "admiralty": "D-4",
+      "tab": "narrativeFraming"
+    }
+  ],
+  "mapFocus": {
+    "lat": 21.5,
+    "lon": -79.5,
+    "zoom": 6,
+    "label": "Cuba & Caribbean Chokepoints"
+  },
+  "tabs": {
+    "defenseTerrain": {
+      "label": "Defense & Terrain",
+      "netBalance": "Conventional asymmetry favors U.S. air-sea superiority, but Cuba's coercive durability rests on economic endurance, decentralized territorial-defense doctrine, and cohesive internal security rather than peer conventional platforms.",
+      "metrics": [
+        {
+          "item": "Economic Baseline",
+          "detail": "~12% contraction since 2019; acute fuel shortages and rolling electrical-grid collapse constraining mechanized readiness.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "item": "FAR Force Posture",
+          "detail": "Aging Soviet-era air defense, armored, and naval inventory with severe fuel/spares bottlenecks limiting sustained conventional operations.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "operational"
+          ]
+        },
+        {
+          "item": "Doctrine",
+          "detail": "Guerra de Todo el Pueblo (War of All the People) emphasizes decentralized territorial defense, dispersion, and protracted cost-imposition.",
+          "grade": "Documented (A-2)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "item": "Internal Security",
+          "detail": "Cohesive MININT apparatus maintains tight domestic communications, border, and counterintelligence control.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "strategic",
+            "ground"
+          ]
+        },
+        {
+          "item": "Terrain Friction",
+          "detail": "Dense urban corridors (Havana, Santiago de Cuba) plus rugged Sierra Maestra, Escambray, and Sierra de los Órganos ranges complicate any stabilization.",
+          "grade": "Documented (A-1)",
+          "echelon": [
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "item": "Terrain & Trafficability (Ground)",
+          "detail": "Coastal plains allow vehicle movement, whereas Escambray, Sierra Maestra, and Sierra de los Órganos feature karst relief, steep grades, narrow switchbacks, and degraded bridges/secondary roads restricting heavy mobility.",
+          "grade": "Documented (A-2)",
+          "echelon": [
+            "ground"
+          ]
+        },
+        {
+          "item": "LOS & Subterranean Concealment",
+          "detail": "Dense urban street canyons and mountain foliage shorten direct line-of-sight (LOS); historic territorial-defense doctrine incorporates hardened caches, caves, and tunnel concealment to complicate persistent overhead observation.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        },
+        {
+          "item": "Weather, Heat & Optics Effects",
+          "detail": "Late-December Caribbean humidity, salt air, and intermittent rain/squalls degrade thermal/electro-optical contrast and accelerate corrosion; tropical heat load increases hydration and battery-sustainment demands on dismounted teams.",
+          "grade": "Documented (A-1)",
+          "echelon": [
+            "ground"
+          ]
+        },
+        {
+          "item": "Power, Water & Comms Austerity",
+          "detail": "Rolling multi-hour blackouts, strained municipal water pumping, and cellular/SMS throttling drive heavy dependence on diesel generators, offline navigation, and low-bandwidth comms redundancy.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        },
+        {
+          "item": "Human Terrain & Civil Friction",
+          "detail": "Acute economic exhaustion, fuel/food queues, and household frustration coexist with deterrence against open dissent; humanitarian and civil-affairs friction rises rapidly during extended power or supply outages.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "strategic"
+          ]
+        },
+        {
+          "item": "Internal Security & MTT Posture",
+          "detail": "Local territorial militias (MTT), MININT units, plainclothes neighborhood monitoring (CDR-linked), and elite internal-security formations (Avispas Negras) form a layered regime-survival presence focused on domestic control.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        }
+      ],
+      "caveat": "No tactical assault routes, force packages, or targeting instructions are modeled. Analysis tracks strategic-level balance and documented force constraints only."
+    },
+    "narrativeFraming": {
+      "label": "Narrative & Framing",
+      "sourcingRule": [
+        {
+          "tier": "Tier 1 — Mainstream General News (ARC-050)",
+          "role": "Baseline / status-quo framing",
+          "assessment": "Tracks headline escalation vocabulary ('blockade', 'showdown') and maps dominant public-debate boundaries; should not be treated alone as ground truth.",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "tier": "Tier 2 — Financial Press: WSJ / Bloomberg (ARC-050)",
+          "role": "Elevated target-economy weight",
+          "assessment": "Prioritizes diesel supply crunch, Sherritt Moa Bay halt, Helms-Burton exposure, and sovereign liquidity stress over dramatic rhetoric.",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "tier": "Tier 3 — Primary Records & Counter-Perspectives (ARC-050)",
+          "role": "Anchor verification",
+          "assessment": "FAA NOTAMs / ADVZY 019, CBP/HSI seizure records, official State Dept. readouts, balanced against posture-tagged Cuban (Presidencia/PCC), PRC (CGTN/MFA), and Russian MFA framing.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        }
+      ],
+      "propagandaLens": [
+        {
+          "check": "1. Angle Sought",
+          "usAllied": "Demonstrates resolve, sanctions enforcement, and deterrent leverage without committing to open-ended conflict.",
+          "cubaPrcRus": "Frames U.S. posture as unlawful unilateral coercion / blockade while signaling diplomatic reasonableness (Díaz-Canel dialogue offer).",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "check": "2. Cross-Channel Sync",
+          "usAllied": "Maritime seizure disclosures + tanker mobility reports echo across wire services and commentary.",
+          "cubaPrcRus": "Rapid echoing across Cuban state outlets, CGTN/MFA press briefings, and Russian diplomatic statements emphasizing sovereignty.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "check": "3. Omissions",
+          "usAllied": "Often under-reports routine VIP TFR noise (Mar-a-Lago) or humanitarian/grid knock-on costs inside Cuba.",
+          "cubaPrcRus": "Omits structural economic mismanagement since 2019 (~12% contraction) and internal fuel-diversion dynamics.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "check": "4. Observable Effect vs. Intent",
+          "usAllied": "Verified diesel interdiction (MV Grace) and refinery/shipping compliance risk; kinetic-strike intent remains unverified.",
+          "cubaPrcRus": "Limited tangible material relief pledged beyond diplomatic backing; drone-purchase chatter remains Unverified Claim.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        }
+      ],
+      "groundIndicators": [
+        {
+          "indicator": "Fuel-Queue Lengths & Rationing",
+          "detail": "Sudden lengthening or overnight queueing at civilian stations signals distribution strain faster than ministry statements.",
+          "grade": "Plausible / OSINT",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        },
+        {
+          "indicator": "Port Truck Flow & Container Dwell",
+          "detail": "Visible changes in outbound truck activity at Mariel, Matanzas, Cienfuegos, or Santiago de Cuba reflect near-term energy/food throughput.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        },
+        {
+          "indicator": "Blackout Duration & Grid Load",
+          "detail": "Extended unscheduled outage windows outside baseline schedules correlate with acute generator fuel shortfalls or substation stress.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground"
+          ]
+        },
+        {
+          "indicator": "Cellular / SMS Throttling Windows",
+          "detail": "Localized mobile-data slowdowns or SMS drops often precede heightened internal-security posture or public-gathering restrictions.",
+          "grade": "Plausible / OSINT",
+          "echelon": [
+            "ground",
+            "operational"
+          ]
+        },
+        {
+          "indicator": "State-Media Phrasing Shifts",
+          "detail": "Abrupt pivots in Granma/Cubadebate phrasing (dialogue vs. mobilization language) provide early narrative-posture signals compared with lagging external wires.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "ground",
+            "strategic"
+          ]
+        }
+      ]
+    },
+    "marketsTickers": {
+      "label": "Markets & Tickers",
+      "disclaimer": "Informational research only — not investment advice. Ticker sensitivities denote structural exposure (correlation ≠ causation).",
+      "scenarios": [
+        {
+          "name": "Base — Coercion & Interdiction",
+          "prob": "55%",
+          "tone": "base",
+          "detail": "Sustained maritime interdiction, secondary-sanctions pressure, NOTAM signaling, and diplomatic brinkmanship without kinetic strikes.",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "name": "Escalation — Kinetic / Formal Quarantine",
+          "prob": "25%",
+          "tone": "esc",
+          "detail": "Formal quarantine or limited coercive strikes triggering Caribbean shipping/aviation disruption, migration surge, and retaliatory PRC/Russia sanctions posture.",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "name": "De-escalation — Managed Off-Ramp",
+          "prob": "20%",
+          "tone": "deesc",
+          "detail": "Dialogue channel yields calibrated enforcement relaxation and reduced regional staging tempo.",
+          "echelon": [
+            "strategic"
+          ]
+        }
+      ],
+      "watchlist": [
+        {
+          "ticker": "STNG",
+          "name": "Scorpio Tankers",
+          "exposure": "Clean product tanker spot-rate sensitivity if Caribbean diesel rerouting lengthens voyage distances.",
+          "grade": "Contextual",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "ticker": "VLO / MPC",
+          "name": "Valero / Marathon Petroleum",
+          "exposure": "U.S. Gulf Coast refining margin & Caribbean distillate flow sensitivity.",
+          "grade": "Contextual",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "ticker": "RTX / NOC",
+          "name": "RTX / Northrop Grumman",
+          "exposure": "Regional ISR, maritime domain awareness, and C-UAS demand sentiment (multi-quarter, not single-event).",
+          "grade": "Contextual",
+          "echelon": [
+            "strategic"
+          ]
+        },
+        {
+          "ticker": "TSX: S",
+          "name": "Sherritt International",
+          "exposure": "Direct Moa Bay nickel/cobalt JV halt exposure; CA$0.20 close & Dec 29 AGM watchlist catalyst.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "ticker": "RCL / CCL",
+          "name": "Royal Caribbean / Carnival",
+          "exposure": "Helms-Burton Act litigation tail risk and Caribbean cruise routing/insurance sensitivity.",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "strategic"
+          ]
+        }
+      ]
+    },
+    "contingencies": {
+      "label": "Doctrinal Contingencies",
+      "options": [
+        {
+          "option": "Maritime Interdiction / Fuel Quarantine",
+          "cost": "Low–Moderate",
+          "escalationRisk": "Moderate",
+          "note": "Aligns with observed MV Grace / CBP-HSI posture; pressures grid/logistics without ground footprint, but risks humanitarian & legal friction.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "option": "Limited Coercive Standoff",
+          "cost": "Moderate",
+          "escalationRisk": "Moderate–High",
+          "note": "Air/naval signaling and NOTAM windows to compel concessions; high risk of miscalculation or retaliatory proxy moves.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "option": "Focused Expeditionary Lodgment (Concept)",
+          "cost": "High",
+          "escalationRisk": "High",
+          "note": "High-level doctrinal contingency only; faces severe urban/terrain friction and uncertain political exit state.",
+          "echelon": [
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "option": "Full-Scale Stabilization / Occupation",
+          "cost": "Extreme (Multi-Year)",
+          "escalationRisk": "Severe",
+          "note": "Protracted fiscal, humanitarian, grid-reconstruction, and counter-insurgency burden given population scale and Guerra de Todo el Pueblo doctrine.",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        }
+      ],
+      "parallels": [
+        {
+          "case": "Bay of Pigs (1961)",
+          "lesson": "Underestimating domestic security cohesion (MININT/militias) and assuming rapid collapse creates acute operational failure.",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "case": "Grenada (1983)",
+          "lesson": "Small-island permissive assumptions do not scale linearly to Cuba's population, geography, and institutional depth.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "case": "Panama (1989)",
+          "lesson": "Rapid decapitation requires clear post-conflict governance legitimacy and pre-staged humanitarian/economic stabilization.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        }
+      ],
+      "tripwires": [
+        {
+          "text": "Extension of Gitmo NOTAM windows beyond Jan 4 or expansion of FAA Gulf/Florida Straits airspace advisories.",
+          "echelon": [
+            "operational"
+          ]
+        },
+        {
+          "text": "Verified follow-on diesel/crude seizures comparable to MV Grace (70,200 gal) across regional transshipment ports.",
+          "echelon": [
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "text": "Official announcement of Sherritt International (TSX: S) Moa Bay operational status at the Dec 29 AGM.",
+          "echelon": [
+            "strategic",
+            "operational"
+          ]
+        },
+        {
+          "text": "Confirmed PRC or Russian material energy shipments arriving at Matanzas or Cienfuegos (vs. diplomatic statements alone).",
+          "echelon": [
+            "operational",
+            "ground"
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "CUBA-HAV",
+      "name": "Havana / Port of Mariel",
+      "kind": "port",
+      "role": "Capital, political command & primary container/import port",
+      "status": "Active Watch",
+      "grade": "Documented (B-2)",
+      "lat": 23.02,
+      "lon": -82.76,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG",
+      "pmesii": "P/M/E",
+      "dime": "D/M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "CUBA-MTZ",
+      "name": "Matanzas Oil Terminal",
+      "kind": "energy",
+      "role": "Strategic fuel storage & import terminal under supply stress",
+      "status": "Flow Risk",
+      "grade": "Documented (B-2)",
+      "lat": 23.06,
+      "lon": -81.57,
+      "tab": "marketsTickers",
+      "affiliation": "hostile",
+      "jpTag": "COG / NAI",
+      "pmesii": "E/I",
+      "dime": "E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-SAB",
+      "name": "San Antonio de los Baños",
+      "kind": "military",
+      "role": "Historic airbase / western air-defense node",
+      "status": "Monitored",
+      "grade": "Documented (B-2)",
+      "lat": 22.87,
+      "lon": -82.51,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-CFG",
+      "name": "Cienfuegos Port / Refinery",
+      "kind": "energy",
+      "role": "South-coast refining & fuel-distribution hub",
+      "status": "Flow Risk",
+      "grade": "Documented (B-2)",
+      "lat": 22.14,
+      "lon": -80.44,
+      "tab": "marketsTickers",
+      "affiliation": "hostile",
+      "jpTag": "COG / NAI",
+      "pmesii": "E/I",
+      "dime": "E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-SNU",
+      "name": "Santa Clara",
+      "kind": "logistics",
+      "role": "Central highway/rail logistics spine linking east & west",
+      "status": "Monitored",
+      "grade": "Documented (B-2)",
+      "lat": 22.41,
+      "lon": -79.97,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "I/M",
+      "dime": "M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "CUBA-MOA",
+      "name": "Moa Bay (Nickel / Cobalt)",
+      "kind": "mineral",
+      "role": "Sherritt (TSX: S) JV nickel/cobalt facility — operations halted",
+      "status": "Compromised",
+      "grade": "Documented (B-2)",
+      "lat": 20.66,
+      "lon": -74.94,
+      "tab": "marketsTickers",
+      "affiliation": "hostile",
+      "jpTag": "COG / NAI",
+      "pmesii": "E/I",
+      "dime": "E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "CUBA-HOG",
+      "name": "Holguín",
+      "kind": "logistics",
+      "role": "Eastern industrial & military district hub",
+      "status": "Monitored",
+      "grade": "Documented (B-2)",
+      "lat": 20.89,
+      "lon": -76.26,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M/I",
+      "dime": "M",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-SCU",
+      "name": "Santiago de Cuba",
+      "kind": "port",
+      "role": "Second city, major eastern port & refinery hub",
+      "status": "Active Watch",
+      "grade": "Documented (B-2)",
+      "lat": 20.02,
+      "lon": -75.83,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG / NAI",
+      "pmesii": "P/E/I",
+      "dime": "M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-GTMO",
+      "name": "Guantánamo Bay (NSGB)",
+      "kind": "military",
+      "role": "U.S. naval station; NOTAM windows through Dec 28 & Dec 30–Jan 4",
+      "status": "NOTAM Active",
+      "grade": "Documented (A-1)",
+      "lat": 19.9,
+      "lon": -75.1,
+      "tab": "contingencies",
+      "affiliation": "friendly",
+      "jpTag": "AO / NAI",
+      "pmesii": "M/D",
+      "dime": "M/D",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-HAINA",
+      "name": "Port of Haina (MV Grace Seizure)",
+      "kind": "flow",
+      "role": "70,200-gal diesel interdiction with CBP/HSI coordination",
+      "status": "Compromised",
+      "grade": "Documented (B-2)",
+      "lat": 18.42,
+      "lon": -70.02,
+      "tab": "marketsTickers",
+      "affiliation": "friendly",
+      "jpTag": "NAI",
+      "pmesii": "E/I",
+      "dime": "D/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "CUBA-T-SM",
+      "name": "Sierra Maestra",
+      "kind": "terrain",
+      "role": "Major eastern mountain range — defensive terrain friction",
+      "status": "Terrain Ref",
+      "grade": "Documented (A-1)",
+      "lat": 20.0,
+      "lon": -76.83,
+      "tab": "defenseTerrain",
+      "affiliation": "neutral",
+      "jpTag": "NAI (Terrain)",
+      "pmesii": "P/M",
+      "dime": "M",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "CUBA-T-ESC",
+      "name": "Escambray Mountains",
+      "kind": "terrain",
+      "role": "Central mountain massif — historic insurgency terrain",
+      "status": "Terrain Ref",
+      "grade": "Documented (A-1)",
+      "lat": 21.95,
+      "lon": -80.02,
+      "tab": "defenseTerrain",
+      "affiliation": "neutral",
+      "jpTag": "NAI (Terrain)",
+      "pmesii": "P/M",
+      "dime": "M",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "CUBA-T-SO",
+      "name": "Sierra de los Órganos",
+      "kind": "terrain",
+      "role": "Western karst mountain range (Pinar del Río)",
+      "status": "Terrain Ref",
+      "grade": "Documented (A-1)",
+      "lat": 22.62,
+      "lon": -83.85,
+      "tab": "defenseTerrain",
+      "affiliation": "neutral",
+      "jpTag": "NAI (Terrain)",
+      "pmesii": "P/M",
+      "dime": "M",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "CUBA-CK-FL",
+      "name": "Straits of Florida",
+      "kind": "chokepoint",
+      "role": "Primary U.S.–Cuba maritime & migration corridor",
+      "status": "Elevated Risk",
+      "grade": "Documented (A-2)",
+      "lat": 23.75,
+      "lon": -81.2,
+      "tab": "contingencies",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/I/M",
+      "dime": "D/M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-CK-YUC",
+      "name": "Yucatán Channel",
+      "kind": "chokepoint",
+      "role": "Western Gulf–Caribbean maritime chokepoint",
+      "status": "Elevated Risk",
+      "grade": "Documented (A-2)",
+      "lat": 21.65,
+      "lon": -85.75,
+      "tab": "contingencies",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/I",
+      "dime": "M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-CK-WW",
+      "name": "Windward Passage",
+      "kind": "chokepoint",
+      "role": "Eastern Cuba–Haiti maritime chokepoint near NSGB",
+      "status": "Elevated Risk",
+      "grade": "Documented (A-2)",
+      "lat": 20.15,
+      "lon": -73.85,
+      "tab": "contingencies",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/I/M",
+      "dime": "M/E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "CUBA-CK-OB",
+      "name": "Old Bahama Channel",
+      "kind": "chokepoint",
+      "role": "Northern coastal corridor separating Cuba & Bahamas banks",
+      "status": "Elevated Risk",
+      "grade": "Documented (A-2)",
+      "lat": 22.65,
+      "lon": -78.1,
+      "tab": "contingencies",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/I",
+      "dime": "E",
+      "dtg": "271655Z DEC 26",
+      "echelonBadge": "OPS"
+    }
+  ],
+  "flowAlerts": [
+    {
+      "id": "FLOW-CU-HAINA",
+      "label": "Diesel Interdiction Corridor (MV Grace)",
+      "flowType": "Energy / Maritime Chokepoint",
+      "status": "Compromised",
+      "color": "#D64550",
+      "from": [
+        -70.02,
+        18.42
+      ],
+      "to": [
+        -75.83,
+        20.02
+      ],
+      "grade": "Documented (B-2)",
+      "tab": "marketsTickers"
+    },
+    {
+      "id": "FLOW-CU-MOA",
+      "label": "Moa Bay Nickel/Cobalt Export Halt",
+      "flowType": "Trade / Sanctions",
+      "status": "Compromised",
+      "color": "#C47E2C",
+      "from": [
+        -74.94,
+        20.66
+      ],
+      "to": [
+        -78.1,
+        22.65
+      ],
+      "grade": "Documented (B-2)",
+      "tab": "marketsTickers"
+    }
+  ],
+  "classificationBanner": "UNCLASSIFIED // OSINT",
+  "doctrineStandard": "MIL-STD-2525D/E (inspired) · JP 5-0 / JP 2-01.3 · Echelon-Scaled (STRAT/OPS/GND)",
+  "aoBounds": [
+    [
+      17.8,
+      -86.5
+    ],
+    [
+      24.6,
+      -69.5
+    ]
+  ],
+  "aoLabel": "AI // SC-23 CUBA & CARIBBEAN SLOCs // UNCLASSIFIED"
+}

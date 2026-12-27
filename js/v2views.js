@@ -1,6 +1,7 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.50';
+import { state, esc, safeUrl } from './utils.js?v=2.52';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.52';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +129,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.50 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.52 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">13 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -613,9 +614,14 @@ function _scTheaterBucket(region) {
   return 'Global / Cross-Theater';
 }
 
+let _scManifestLoaded = false;
 export function renderScenarios() {
   const el = document.getElementById('tab-scenarios');
   if (!el || !state.data) return;
+  if (!_scManifestLoaded) {
+    _scManifestLoaded = true;
+    loadDossierManifest().then(() => { if (state.activeTab === 'scenarios') renderScenarios(); });
+  }
   const rows = state.data.scenarios || [];
   const q = (state.v2ScSearch || '').trim().toLowerCase();
   const hz = state.v2ScHorizon || 'all';
@@ -791,8 +797,8 @@ export function renderScenarios() {
             </div>
 
             <div class="sc-card-footer pt-2 border-t border-[#1E1E24]">
-              <div class="flex items-center gap-2">
-                ${hasCoords ? `<button type="button" class="sc-action-btn sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : ''}
+              <div class="flex flex-wrap items-center gap-2">
+                ${getDossierFileSync(r) ? `<button type="button" class="sc-action-btn border-[#4aa3ff]/60 bg-[#0E1824] text-[#4aa3ff] hover:text-[#E8E8EC] sc-dossier-btn" data-sc-dossier="${esc(r.id)}" data-sc-dfile="${esc(getDossierFileSync(r))}">Open Dossier</button><button type="button" class="sc-action-btn border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#E8E8EC] sc-focus-btn" data-sc-focus="${esc(r.id)}">Focus on Map</button>` : (hasCoords ? `<button type="button" class="sc-action-btn sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : '')}
                 <button type="button" class="sc-action-btn sc-sources-toggle ${isOpen ? 'active' : ''}" data-sc-src-toggle="${esc(r.id)}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="sc-src-panel-${esc(r.id)}">SOURCES ${isOpen ? '▴' : '▾'}</button>
               </div>
             </div>
@@ -841,6 +847,12 @@ export function renderScenarios() {
   el.querySelectorAll('.sc-hz-pill').forEach(btn => btn.addEventListener('click', () => {
     state.v2ScHorizon = btn.dataset.hz || 'all';
     renderScenarios();
+  }));
+  el.querySelectorAll('.sc-dossier-btn').forEach(btn => btn.addEventListener('click', () => {
+    openScenarioDossier(btn.dataset.scDossier, 'defenseTerrain', btn.dataset.scDfile || '');
+  }));
+  el.querySelectorAll('.sc-focus-btn').forEach(btn => btn.addEventListener('click', () => {
+    if (window.__gtraxFocusScenarioMap) window.__gtraxFocusScenarioMap(btn.dataset.scFocus);
   }));
   el.querySelectorAll('.sc-map-btn').forEach(btn => btn.addEventListener('click', () => {
     if (window.__gtraxFocusScenarioOnMap) window.__gtraxFocusScenarioOnMap(btn.dataset.scMap);

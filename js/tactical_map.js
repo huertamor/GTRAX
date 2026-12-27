@@ -1,6 +1,6 @@
-// GTRAX v2.50 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.52 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.50';
+import { esc, state, safeUrl } from './utils.js?v=2.52';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -9,9 +9,10 @@ import {
   faaRegistryUrl,
   registerAirspaceChangeListener,
   isDcSectorPublic,
-} from './airspace_monitor.js?v=2.50';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.50';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.50';
+} from './airspace_monitor.js?v=2.52';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.52';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.52';
+import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.52';
 
 const tmState = {
   map: null,
@@ -21,10 +22,15 @@ const tmState = {
     ground: true,
     hqs: false,
     maritime: false,
+    scenario: true,
+    showLegend: false,
   },
+  activeScenarioId: 'SC-23',
+  activeDossier: null,
   airGroup: null,
   groundGroup: null,
   hqGroup: null,
+  scenarioGroup: null,
   sectorCircle: null,
   lastCenterKey: '',
   listenerBound: false,
@@ -203,6 +209,88 @@ function renderGroundLayer() {
   });
 }
 
+// MIL-STD-2525D/E-inspired inline SVG frames (UNCLASSIFIED // OSINT)
+function build2525Icon(node) {
+  const aff = String(node.affiliation || 'unknown').toLowerCase();
+  let svg = '';
+  if (aff === 'friendly') {
+    svg = `<svg width="20" height="16" viewBox="0 0 24 18" style="filter:drop-shadow(0 0 2px #000);"><rect x="2" y="2" width="20" height="14" rx="2" fill="#4aa3ff" fill-opacity="0.26" stroke="#4aa3ff" stroke-width="2"/><circle cx="12" cy="9" r="2.2" fill="#4aa3ff"/></svg>`;
+  } else if (aff === 'hostile') {
+    svg = `<svg width="20" height="20" viewBox="0 0 24 24" style="filter:drop-shadow(0 0 2px #000);"><polygon points="12,2 22,12 12,22 2,12" fill="#ff5a5f" fill-opacity="0.26" stroke="#ff5a5f" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="#ff5a5f"/></svg>`;
+  } else if (aff === 'neutral') {
+    svg = `<svg width="18" height="18" viewBox="0 0 24 24" style="filter:drop-shadow(0 0 2px #000);"><rect x="4" y="4" width="16" height="16" fill="#43d98a" fill-opacity="0.22" stroke="#43d98a" stroke-width="1.8" stroke-dasharray="${node.kind === 'chokepoint' ? '3 2' : 'none'}"/><circle cx="12" cy="12" r="1.8" fill="#43d98a"/></svg>`;
+  } else {
+    svg = `<svg width="20" height="20" viewBox="0 0 24 24" style="filter:drop-shadow(0 0 2px #000);"><circle cx="12" cy="12" r="8" fill="#f5c542" fill-opacity="0.20" stroke="#f5c542" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2" fill="#f5c542"/></svg>`;
+  }
+  return window.L.divIcon({
+    className: 'gtrax-tm-plane-icon',
+    html: `<div style="display:flex;align-items:center;justify-content:center;">${svg}</div>`,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10],
+    popupAnchor: [0, -10],
+  });
+}
+
+function renderScenarioNodesLayer() {
+  if (!tmState.map || !tmState.scenarioGroup) return;
+  tmState.scenarioGroup.clearLayers();
+  if (!tmState.layers.scenario || !tmState.activeDossier) return;
+  const d = tmState.activeDossier;
+
+  // Dashed Area of Interest (AI) boundary per JP 2-01.3
+  if (Array.isArray(d.aoBounds) && d.aoBounds.length === 2) {
+    window.L.rectangle(d.aoBounds, {
+      color: '#4aa3ff',
+      weight: 1.2,
+      opacity: 0.65,
+      fillColor: '#4aa3ff',
+      fillOpacity: 0.03,
+      dashArray: '6 5',
+      interactive: false,
+    }).addTo(tmState.scenarioGroup);
+  }
+
+  // Dynamic Flow-Compromise Alerts (zero static decorative shipping lanes)
+  (d.flowAlerts || []).forEach(fl => {
+    if (!Array.isArray(fl.from) || !Array.isArray(fl.to)) return;
+    const col = fl.color || '#D64550';
+    const line = window.L.polyline([[fl.from[1], fl.from[0]], [fl.to[1], fl.to[0]]], {
+      color: col,
+      weight: 2.2,
+      opacity: 0.85,
+      dashArray: '5 4',
+    });
+    line.bindPopup(`<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E8E8EC;max-width:250px;line-height:1.4;">
+      <div style="color:${col};font-weight:700;">SLOC FLOW ALERT // ${esc(fl.status)}</div>
+      <div style="font-weight:600;margin:2px 0;">${esc(fl.label)}</div>
+      <div style="color:#8E8E98;">${esc(fl.flowType)} · ${esc(fl.grade)}</div>
+      <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(d.id)}','${esc(fl.tab || 'marketsTickers')}')" style="margin-top:5px;color:#4aa3ff;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:10px;">Jump to Dossier →</button>
+    </div>`, { className: 'gtrax-tm-popup' });
+    line.addTo(tmState.scenarioGroup);
+  });
+
+  // MIL-STD-2525D/E-inspired nodes
+  (d.nodes || []).forEach(n => {
+    if (!Number.isFinite(n.lat) || !Number.isFinite(n.lon)) return;
+    const marker = window.L.marker([n.lat, n.lon], { icon: build2525Icon(n) });
+    marker.bindPopup(`<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E8E8EC;min-width:225px;line-height:1.45;">
+      <div style="display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #2A2A32;padding-bottom:3px;margin-bottom:3px;">
+        <strong style="color:#E8E8EC;">${esc(n.name)}</strong>
+        <span style="display:flex;gap:4px;align-items:center;"><span style="color:#C2994A;border:1px solid rgba(194,153,74,0.5);padding:0 3px;font-size:8px;">${esc(n.echelonBadge || 'OPS')}</span><span style="color:#43d98a;font-size:9px;">${esc(n.jpTag || 'NAI')}</span></span>
+      </div>
+      <div style="color:#C7C7CF;margin-bottom:3px;">${esc(n.role || '')}</div>
+      <div><span style="color:#5E5E68;">Status:</span> <span>${esc(n.status || '—')}</span> · <span style="color:#54A47D;">${esc(n.grade || '—')}</span></div>
+      <div><span style="color:#5E5E68;">DIME / PMESII:</span> <span style="color:#A9B4DF;">${esc(n.dime || '—')}</span> / <span>${esc(n.pmesii || '—')}</span></div>
+      <div><span style="color:#5E5E68;">DTG:</span> <span>${esc(n.dtg || d.asOfDtg || '—')}</span> · <span style="color:#8E8E98;">${n.lat.toFixed(2)}, ${n.lon.toFixed(2)}</span></div>
+      <div style="margin-top:5px;padding-top:4px;border-top:1px solid #1E1E24;display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#43d98a;font-size:9px;">UNCLASSIFIED // OSINT</span>
+        <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(d.id)}','${esc(n.tab || 'defenseTerrain')}')" style="color:#4aa3ff;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:10px;">Jump to Dossier →</button>
+      </div>
+    </div>`, { className: 'gtrax-tm-popup', maxWidth: 290 });
+    marker.addTo(tmState.scenarioGroup);
+  });
+}
+
 function renderHqsLayer() {
   if (!tmState.map || !tmState.hqGroup) return;
   tmState.hqGroup.clearLayers();
@@ -235,6 +323,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderAirLayer();
   renderGroundLayer();
   renderHqsLayer();
+  renderScenarioNodesLayer();
   if (panToSector) {
     const snap = getAirspaceLayerSnapshot();
     if (Number.isFinite(snap.lat) && Number.isFinite(snap.lon)) {
@@ -252,6 +341,7 @@ export function destroyTacticalMap() {
     tmState.airGroup = null;
     tmState.groundGroup = null;
     tmState.hqGroup = null;
+    tmState.scenarioGroup = null;
   }
 }
 
@@ -277,6 +367,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="ground" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.ground ? 'border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">GROUND / EVENTS &amp; FLOWS</button>
           <button type="button" data-tm-layer="hqs" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.hqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">INTEL HQs (${INTEL_HQ_NODES.length})</button>
           <button type="button" data-tm-layer="maritime" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.maritime ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">MARITIME (REF)</button>
+          <button type="button" data-tm-layer="scenario" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.scenario ? 'border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">SCENARIO NODES <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
+          <button type="button" id="tm-legend-btn" class="px-2 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono uppercase text-[#43d98a]">2525 / JP 5-0</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-mono">
           <button type="button" id="tm-center-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#54A47D] hover:text-[#E8E8EC]">Center Sector ⌖</button>
@@ -284,6 +376,16 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
         </div>
       </div>
 
+      ${tmState.layers.showLegend ? `
+        <div class="px-3 py-1 border-b border-[#1E1E24] bg-[#07080C] flex flex-wrap items-center gap-3 font-mono text-[9px] text-[#C7C7CF]">
+          <span class="text-[#43d98a] font-semibold">UNCLASSIFIED // OSINT</span>
+          <span><span class="inline-block w-2.5 h-2 rounded-[2px] border border-[#4aa3ff] bg-[#4aa3ff]/25 mr-1 align-middle"></span>Friendly / Partner (US)</span>
+          <span><span class="inline-block w-2 h-2 rotate-45 border border-[#ff5a5f] bg-[#ff5a5f]/25 mr-1 align-middle"></span>Hostile / Target Infra</span>
+          <span><span class="inline-block w-2 h-2 border border-[#43d98a] bg-[#43d98a]/25 mr-1 align-middle"></span>Neutral / SLOC</span>
+          <span><span class="inline-block w-2 h-2 rounded-full border border-dashed border-[#f5c542] bg-[#f5c542]/25 mr-1 align-middle"></span>Unknown / Unverified</span>
+          <span class="text-[#5E5E68] ml-auto">AO / AI (dashed) · COG · NAI · SLOC · DIME / PMESII-PT</span>
+        </div>
+      ` : ''}
       <!-- Leaflet Map Container -->
       <div id="tm-leaflet-canvas" class="w-full flex-1 min-h-[340px] bg-[#050507] relative"></div>
 
@@ -321,6 +423,10 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   }));
   document.getElementById('tm-center-btn')?.addEventListener('click', () => {
     syncAllLayers({ panToSector: true });
+  });
+  document.getElementById('tm-legend-btn')?.addEventListener('click', () => {
+    tmState.layers.showLegend = !tmState.layers.showLegend;
+    renderTacticalMap(hostId);
   });
   document.getElementById('tm-refresh-btn')?.addEventListener('click', () => {
     fetchAirspaceData();
@@ -362,11 +468,17 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.airGroup = window.L.layerGroup().addTo(map);
   tmState.groundGroup = window.L.layerGroup().addTo(map);
   tmState.hqGroup = window.L.layerGroup().addTo(map);
+  tmState.scenarioGroup = window.L.layerGroup().addTo(map);
 
   map.on('zoomend', () => {
     renderAirLayer();
   });
 
+  if (tmState.activeScenarioId && !tmState.activeDossier) {
+    fetchDossier(tmState.activeScenarioId).then(d => {
+      if (d) { tmState.activeDossier = d; renderScenarioNodesLayer(); }
+    }).catch(() => {});
+  }
   syncAllLayers({ panToSector: false });
   try { map.invalidateSize(false); } catch (_) {}
   requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
@@ -381,3 +493,21 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     });
   }
 }
+
+export async function focusTacticalMapOnDossier(scId) {
+  const dossier = await fetchDossier(scId).catch(() => null);
+  if (!dossier) return;
+  tmState.activeScenarioId = dossier.id || scId;
+  tmState.activeDossier = dossier;
+  tmState.layers.scenario = true;
+  if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+  if (window.__gtraxEnterTacticalZoom) window.__gtraxEnterTacticalZoom();
+  setTimeout(() => {
+    if (tmState.map && dossier.mapFocus) {
+      tmState.map.invalidateSize(false);
+      tmState.map.setView([dossier.mapFocus.lat, dossier.mapFocus.lon], dossier.mapFocus.zoom || 6, { animate: true });
+      renderScenarioNodesLayer();
+    }
+  }, 220);
+}
+window.__gtraxFocusScenarioMap = focusTacticalMapOnDossier;
