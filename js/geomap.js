@@ -1,18 +1,18 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.53';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.53';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.53';
-import { trackEvent } from './analytics.js?v=2.53';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.53';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.53';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.54';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.54';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.54';
+import { trackEvent } from './analytics.js?v=2.54';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.54';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.54';
 import {
   renderAirspaceMonitor, getAirspaceLayerSnapshot,
   activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener,
   syncAirspaceToViewport, getFollowMapView, resolveAirspaceProxy
-} from './airspace_monitor.js?v=2.53';
-import { renderTacticalMap, destroyTacticalMap, panTacticalMapToTheater, focusAircraftOnTacticalMap } from './tactical_map.js?v=2.53';
+} from './airspace_monitor.js?v=2.54';
+import { renderTacticalMap, destroyTacticalMap, panTacticalMapToTheater, focusAircraftOnTacticalMap } from './tactical_map.js?v=2.54';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -36,7 +36,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.53 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
+// GTRAX v2.54 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -709,7 +709,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.53: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.54: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -717,7 +717,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.53: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.54: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {

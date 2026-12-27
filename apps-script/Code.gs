@@ -491,6 +491,15 @@ function doGet(e) {
     return jsonResponse(fetchAdsbMil_());
   }
 
+  // Fast-path for action=aisVessels: public Open Waters AIS proxy fallback (never opens the private Sheet).
+  if (action === 'aisvessels') {
+    const validKeys = [cfg.searchToken, cfg.sharedSecret].filter(Boolean);
+    if (validKeys.length && reqKey && validKeys.indexOf(reqKey) === -1) {
+      return jsonResponse({ type: 'FeatureCollection', features: [], error: 'Unauthorized' });
+    }
+    return fetchAisVessels_(params);
+  }
+
   if (!cfg.sheetId || !cfg.sharedSecret) {
     return jsonResponse({ error: 'Set SHEET_ID and SHARED_SECRET in Apps Script Project Settings -> Script Properties.' });
   }
@@ -849,4 +858,48 @@ function fetchAdsbMil_() {
     }
   }
   return { ac: [], configured: true, error: 'Upstream military ADS-B error (' + lastErr + ').' };
+}
+
+// GTRAX v2.54 — Server-side public Open Waters AIS proxy fallback (action=aisVessels)
+// Never opens the private Sheet; sends compliant User-Agent header and caches for 15s.
+function fetchAisVessels_(params) {
+  var bbox = cleanStr_(params.bbox);
+  var maxAge = cleanStr_(params.max_age || '30m');
+  if (!/^-?\d+(\.\d+)?,-?\d+(\.\d+)?,-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(bbox)) {
+    return jsonResponse({ type: 'FeatureCollection', features: [], error: 'Invalid bbox (expected south,west,north,east).' });
+  }
+  if (!/^\d{1,3}[mh]$/.test(maxAge)) {
+    maxAge = '30m';
+  }
+  var cache = CacheService.getScriptCache();
+  var cacheKey = 'ais_' + bbox.split(',').map(function (n) { return Number(n).toFixed(1); }).join('_') + '_' + maxAge;
+  try {
+    var cachedStr = cache.get(cacheKey);
+    if (cachedStr) {
+      return ContentService.createTextOutput(cachedStr).setMimeType(ContentService.MimeType.JSON);
+    }
+  } catch (_) {}
+
+  try {
+    var url = 'https://ais.openwaters.io/v1/vessels?bbox=' + encodeURIComponent(bbox) +
+      '&max_age=' + encodeURIComponent(maxAge) + '&kind=vessel';
+    var resp = UrlFetchApp.fetch(url, {
+      muteHttpExceptions: true,
+      headers: { 'User-Agent': 'GTRAX/2.54 (https://github.com/huertamor/GTRAX)' }
+    });
+    var code = resp.getResponseCode();
+    var body = resp.getContentText() || '';
+    if (code === 429) {
+      return jsonResponse({ type: 'FeatureCollection', features: [], error: 'Open Waters AIS rate limit (429). Retry shortly.' });
+    }
+    if (code < 200 || code >= 300) {
+      return jsonResponse({ type: 'FeatureCollection', features: [], error: 'Open Waters AIS returned HTTP ' + code + ': ' + body.slice(0, 120) });
+    }
+    try {
+      if (body.length < 95000) cache.put(cacheKey, body, 15);
+    } catch (_) {}
+    return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return jsonResponse({ type: 'FeatureCollection', features: [], error: 'Open Waters AIS proxy error: ' + String((err && err.message) || err) });
+  }
 }

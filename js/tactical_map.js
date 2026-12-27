@@ -1,6 +1,6 @@
-// GTRAX v2.53 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.54 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.53';
+import { esc, state, safeUrl } from './utils.js?v=2.54';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -13,10 +13,19 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=2.53';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.53';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.53';
-import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.53';
+} from './airspace_monitor.js?v=2.54';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.54';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.54';
+import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.54';
+import {
+  getMaritimeLayerSnapshot,
+  fetchMaritimeData,
+  syncMaritimeToViewport,
+  registerMaritimeChangeListener,
+  renderMaritimeMonitor,
+  formatSeenAge,
+  VESSEL_CLASSES,
+} from './maritime_monitor.js?v=2.54';
 
 const tmState = {
   map: null,
@@ -33,13 +42,17 @@ const tmState = {
   activeDossier: null,
   airGroup: null,
   airMarkers: new Map(),
+  maritimeGroup: null,
+  maritimeMarkers: new Map(),
   groundGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   sectorCircle: null,
   lastCenterKey: '',
   listenerBound: false,
+  maritimeListenerBound: false,
   moveDebounceId: null,
+  maritimeMoveDebounceId: null,
   suppressMoveSyncUntil: 0,
   viewportLabel: '',
 };
@@ -191,6 +204,164 @@ function getGroundAdvisoryLinks(isDc) {
     { label: 'FAA NAS Status ↗', url: 'https://nasstatus.faa.gov/' },
   );
   return links;
+}
+
+function scheduleViewportMaritimeSync({ label = '', force = false, delayMs = 700 } = {}) {
+  if (!tmState.map || !tmState.layers.maritime) return;
+  if (!force && !getFollowMapView()) return;
+  if (!force && Date.now() < tmState.suppressMoveSyncUntil) return;
+  if (tmState.maritimeMoveDebounceId) clearTimeout(tmState.maritimeMoveDebounceId);
+  const run = () => {
+    tmState.maritimeMoveDebounceId = null;
+    if (!tmState.map || !tmState.layers.maritime) return;
+    syncMaritimeToViewport(tmState.map.getBounds(), {
+      label: label || tmState.viewportLabel || 'Observed Map Area',
+      force,
+    });
+  };
+  if (delayMs <= 0) run();
+  else tmState.maritimeMoveDebounceId = setTimeout(run, delayMs);
+}
+
+function updateMaritimeHudOverlay() {
+  const snap = getMaritimeLayerSnapshot();
+  const countEl = document.getElementById('tm-ais-count');
+  if (countEl) countEl.textContent = String(snap.filtered.length);
+
+  const hud = document.getElementById('tm-ais-hud');
+  if (!hud) return;
+  if (!tmState.layers.maritime) {
+    hud.innerHTML = '';
+    return;
+  }
+  if (snap.loading) {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#4aa3ff]/70 bg-[#08080A]/90 text-[9px] font-mono text-[#A9D0FF]">SYNCING LIVE AIS…</div>`;
+  } else if (snap.errorKind === 'cors_needs_proxy') {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#C2994A] bg-[#1B1508]/95 text-[9px] font-mono text-[#E6C987]">AIS PROXY NEEDED · <span class="underline cursor-pointer" id="tm-ais-hud-focus">See below</span></div>`;
+    document.getElementById('tm-ais-hud-focus')?.addEventListener('click', () => {
+      document.getElementById('mm-proxy-input')?.focus();
+    });
+  } else if (snap.errorKind === 'rate_limited') {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#9E7A38] bg-[#221B10]/95 text-[9px] font-mono text-[#E6C987]">AIS 429 COOLDOWN (~${snap.retryAfterSec}s)</div>`;
+  } else if (snap.error) {
+    hud.innerHTML = `<button type="button" id="tm-ais-hud-retry" class="px-2 py-1 border border-[#9E7A38] bg-[#221B10]/95 text-[9px] font-mono text-[#E6C987] cursor-pointer">AIS FEED ISSUE · Retry ↻</button>`;
+    document.getElementById('tm-ais-hud-retry')?.addEventListener('click', () => fetchMaritimeData({ force: true }));
+  } else if (snap.lastFetchUtc) {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#4aa3ff]/80 bg-[#08080A]/90 text-[9px] font-mono text-[#E8E8EC] flex items-center gap-1.5"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#4aa3ff]"></span><span>AIS-REPORTED · <strong class="text-[#4aa3ff]">${snap.filtered.length}</strong> VSL · ${esc(snap.lastFetchUtc)}</span></div>`;
+  } else {
+    hud.innerHTML = `<div class="px-2 py-1 border border-[#2A2A32] bg-[#08080A]/90 text-[9px] font-mono text-[#8E8E98]">AIS READY · ABSENCE ≠ CLEAR</div>`;
+  }
+}
+
+function vesselColor(v) {
+  return VESSEL_CLASSES[v.vesselClass]?.color || '#f5c542';
+}
+
+// MIL-STD-2525D/E-inspired inline SVG vessel markers (blue rect=mil/gov, green sq=commercial, cyan diamond=private, yellow dashed=unknown)
+function buildVesselIcon(v, zoom) {
+  const col = vesselColor(v);
+  const sz = zoom <= 7 ? 10 : zoom <= 10 ? 14 : 18;
+  const box = sz + 6;
+  const half = Math.round(box / 2);
+  const hasRot = Number.isFinite(v.rotCourse);
+  const rotStyle = hasRot ? `transform:rotate(${v.rotCourse}deg);` : '';
+  let shapeSvg = '';
+  if (v.vesselClass === 'mil_gov') {
+    shapeSvg = `<rect x="3" y="5" width="18" height="14" rx="2" fill="${col}" fill-opacity="0.30" stroke="${col}" stroke-width="2"/><polygon points="12,1 15,5 9,5" fill="${col}"/>`;
+  } else if (v.vesselClass === 'commercial') {
+    shapeSvg = `<rect x="4" y="4" width="16" height="16" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="1.9"/><polygon points="12,1 14.5,4 9.5,4" fill="${col}"/>`;
+  } else if (v.vesselClass === 'private') {
+    shapeSvg = `<polygon points="12,3 21,12 12,21 3,12" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="${col}"/>`;
+  } else {
+    shapeSvg = `<circle cx="12" cy="12" r="8" fill="${col}" fill-opacity="0.20" stroke="${col}" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2" fill="${col}"/>`;
+  }
+  const showLabel = zoom >= 11;
+  const labelHtml = showLabel
+    ? `<div style="position:absolute;left:${sz + 4}px;top:-4px;white-space:nowrap;background:rgba(8,8,10,0.88);border:1px solid ${col};color:#E8E8EC;font:9px/1.2 'JetBrains Mono',monospace;padding:1px 4px;pointer-events:none;">${esc(v.name)}</div>`
+    : '';
+  return window.L.divIcon({
+    className: 'gtrax-tm-plane-icon',
+    html: `<div style="position:relative;width:${box}px;height:${box}px;display:flex;align-items:center;justify-content:center;">
+      <svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="${rotStyle}filter:drop-shadow(0 0 2px #000);">${shapeSvg}</svg>${labelHtml}
+    </div>`,
+    iconSize: [box, box],
+    iconAnchor: [half, half],
+    popupAnchor: [0, -half],
+  });
+}
+
+function buildVesselPopupHtml(v) {
+  const col = vesselColor(v);
+  const clsLabel = VESSEL_CLASSES[v.vesselClass]?.label || 'Unknown';
+  const mtUrl = v.mmsi ? `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${encodeURIComponent(v.mmsi)}` : '';
+  const vfUrl = v.mmsi ? `https://www.vesselfinder.com/vessels/details/${encodeURIComponent(v.mmsi)}` : '';
+  const courseStr = v.heading !== null ? `${v.heading}° (HDG)` : (v.cog !== null ? `${v.cog.toFixed(0)}° (COG)` : '—');
+  return `
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E8E8EC;min-width:235px;line-height:1.45;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #2A2A32;padding-bottom:3px;margin-bottom:4px;">
+        <strong style="font-size:11px;color:${col};">${esc(v.name)}</strong>
+        <span style="display:flex;gap:3px;align-items:center;">
+          <span style="color:#C2994A;border:1px solid rgba(194,153,74,0.5);padding:0 3px;font-size:8px;">${esc(v.echelonBadge || 'OPS')}</span>
+          <span style="color:${col};border:1px solid ${col};padding:0 3px;font-size:8px;">${esc(clsLabel)}</span>
+        </span>
+      </div>
+      <div><span style="color:#5E5E68;">MMSI / IMO:</span> <span>${esc(v.mmsi || '—')}${v.imo ? ` / ${esc(v.imo)}` : ''}</span></div>
+      <div><span style="color:#5E5E68;">Callsign / Flag:</span> <span>${esc(v.callsign || '—')}${v.flag ? ` · ${esc(v.flag)}` : ''}</span></div>
+      <div><span style="color:#5E5E68;">Type:</span> <span>${esc(v.typeLabel)}${v.typeCode ? ` (AIS ${v.typeCode})` : ''}${v.heuristic ? ' *' : ''}</span></div>
+      <div><span style="color:#5E5E68;">Spd / Crs:</span> <span>${v.sog !== null ? `${v.sog.toFixed(1)} kt` : '—'} · ${esc(courseStr)}</span></div>
+      <div><span style="color:#5E5E68;">Dest / ETA:</span> <span style="color:#A9B4DF;">${esc(v.destination || '—')}${v.eta ? ` (${esc(v.eta)})` : ''}</span></div>
+      <div><span style="color:#5E5E68;">Seen:</span> <span>${esc(formatSeenAge(v.seen))}${v.seen ? ` · ${esc(v.seen.replace('T', ' ').slice(0, 19))}` : ''}</span></div>
+      <div style="margin-top:5px;padding-top:4px;border-top:1px solid #1E1E24;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="color:#E6C987;font-size:8px;">AIS-REPORTED ONLY</span>
+        <span style="display:flex;gap:6px;">
+          ${mtUrl ? `<a href="${esc(mtUrl)}" target="_blank" rel="noopener noreferrer" style="color:#5D7F9E;text-decoration:underline;">MT ↗</a>` : ''}
+          ${vfUrl ? `<a href="${esc(vfUrl)}" target="_blank" rel="noopener noreferrer" style="color:#4aa3ff;text-decoration:underline;">VF ↗</a>` : ''}
+        </span>
+      </div>
+    </div>
+  `;
+}
+
+function renderMaritimeLayer() {
+  updateMaritimeHudOverlay();
+  if (!tmState.map || !tmState.maritimeGroup) return;
+  tmState.maritimeGroup.clearLayers();
+  tmState.maritimeMarkers.clear();
+  if (!tmState.layers.maritime) return;
+
+  const snap = getMaritimeLayerSnapshot();
+  const curZoom = tmState.map.getZoom();
+  snap.filtered.forEach(v => {
+    if (!Number.isFinite(v.lat) || !Number.isFinite(v.lon)) return;
+    const marker = window.L.marker([v.lat, v.lon], {
+      icon: buildVesselIcon(v, curZoom),
+      zIndexOffset: v.vesselClass === 'mil_gov' ? 500 : (v.vesselClass === 'commercial' ? 150 : 80),
+    });
+    marker.bindPopup(() => buildVesselPopupHtml(v), { className: 'gtrax-tm-popup', maxWidth: 300 });
+    marker.addTo(tmState.maritimeGroup);
+    if (v.mmsi) tmState.maritimeMarkers.set(v.mmsi, marker);
+  });
+}
+
+function mountMaritimeMonitorPanel() {
+  if (!tmState.layers.maritime) return;
+  renderMaritimeMonitor({
+    hostId: 'maritime-monitor-root',
+    onSelectPreset: preset => {
+      if (tmState.map && preset) {
+        tmState.suppressMoveSyncUntil = Date.now() + 900;
+        tmState.viewportLabel = preset.label;
+        tmState.map.setView([preset.lat, preset.lon], preset.zoom || 8, { animate: true });
+      }
+    },
+    onUseCurrentView: () => {
+      if (tmState.map) {
+        syncMaritimeToViewport(tmState.map.getBounds(), { label: 'Observed Map Area', force: true });
+      } else {
+        fetchMaritimeData({ force: true });
+      }
+    },
+  });
 }
 
 function renderAirLayer() {
@@ -413,6 +584,7 @@ function renderHqsLayer() {
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderAirLayer();
+  renderMaritimeLayer();
   renderGroundLayer();
   renderHqsLayer();
   renderScenarioNodesLayer();
@@ -431,11 +603,16 @@ export function destroyTacticalMap() {
     clearTimeout(tmState.moveDebounceId);
     tmState.moveDebounceId = null;
   }
+  if (tmState.maritimeMoveDebounceId) {
+    clearTimeout(tmState.maritimeMoveDebounceId);
+    tmState.maritimeMoveDebounceId = null;
+  }
   if (tmState.map) {
     try { tmState.map.remove(); } catch (_) {}
     tmState.map = null;
     tmState.containerEl = null;
     tmState.airGroup = null;
+    tmState.maritimeGroup = null;
     tmState.groundGroup = null;
     tmState.hqGroup = null;
     tmState.scenarioGroup = null;
@@ -449,6 +626,7 @@ export function panTacticalMapToTheater(lat, lon, zoom = 6, label = '') {
   tmState.map.setView([lat, lon], zoom, { animate: true });
   setTimeout(() => {
     scheduleViewportAirSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
+    scheduleViewportMaritimeSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
   }, 260);
   return true;
 }
@@ -474,7 +652,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="air" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.air ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">AIR (ADS-B) <span id="tm-air-count" class="ml-0.5 text-[#54A47D]">${snap.filtered.length}</span></button>
           <button type="button" data-tm-layer="ground" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.ground ? 'border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">GROUND / EVENTS &amp; FLOWS</button>
           <button type="button" data-tm-layer="hqs" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.hqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">INTEL HQs (${INTEL_HQ_NODES.length})</button>
-          <button type="button" data-tm-layer="maritime" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.maritime ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">MARITIME (REF)</button>
+          <button type="button" data-tm-layer="maritime" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.maritime ? 'border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">MARITIME (AIS) <span id="tm-ais-count" class="ml-0.5 text-[#4aa3ff]">${getMaritimeLayerSnapshot().filtered.length}</span></button>
           <button type="button" data-tm-layer="scenario" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.scenario ? 'border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">SCENARIO NODES <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
           <button type="button" id="tm-legend-btn" class="px-2 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono uppercase text-[#43d98a]">2525 / JP 5-0</button>
         </div>
@@ -498,7 +676,10 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       <!-- Leaflet Map Container -->
       <div class="w-full flex-1 min-h-[340px] bg-[#050507] relative">
         <div id="tm-leaflet-canvas" class="w-full h-full min-h-[340px] bg-[#050507]"></div>
-        <div id="tm-air-hud" class="absolute top-2 right-2 z-[450]"></div>
+        <div class="absolute top-2 right-2 z-[450] flex flex-col items-end gap-1">
+          <div id="tm-air-hud"></div>
+          <div id="tm-ais-hud"></div>
+        </div>
       </div>
 
       <!-- Ground / Public-Safety Advisory Quick-Links -->
@@ -512,17 +693,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
         </div>
       ` : ''}
 
-      <!-- Maritime Reference Bar -->
-      ${tmState.layers.maritime ? `
-        <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1E24] bg-[#0A0B0F] text-[9px] font-mono">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[#5D7F9E] uppercase tracking-wider">Live AIS Reference (${latStr}, ${lonStr}):</span>
-            <a href="${esc(mtUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#5D7F9E] hover:text-[#E8E8EC]">MarineTraffic ↗</a>
-            <a href="${esc(vfUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#5D7F9E] hover:text-[#E8E8EC]">VesselFinder ↗</a>
-          </div>
-          <span class="text-[#5E5E68]">Inline live AIS vessel pins require a user AIS API key or proxy.</span>
-        </div>
-      ` : ''}
+      <!-- Live Maritime (AIS) Monitor Panel -->
+      ${tmState.layers.maritime ? `<div id="maritime-monitor-root"></div>` : ''}
     </div>
   `;
 
@@ -532,12 +704,18 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     if (!k) return;
     tmState.layers[k] = !tmState.layers[k];
     renderTacticalMap(hostId);
+    if (k === 'maritime' && tmState.layers.maritime && tmState.map) {
+      syncMaritimeToViewport(tmState.map.getBounds(), { label: tmState.viewportLabel || 'Observed Map Area', force: false });
+    }
   }));
   document.getElementById('tm-follow-btn')?.addEventListener('click', () => {
     const next = !getFollowMapView();
     setFollowMapView(next);
     updateAirHudOverlay();
-    if (next) scheduleViewportAirSync({ force: true, delayMs: 0 });
+    if (next) {
+      scheduleViewportAirSync({ force: true, delayMs: 0 });
+      scheduleViewportMaritimeSync({ force: true, delayMs: 0 });
+    }
   });
   document.getElementById('tm-center-btn')?.addEventListener('click', () => {
     syncAllLayers({ panToSector: true });
@@ -588,17 +766,21 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.map = map;
   tmState.containerEl = canvasEl;
   tmState.airGroup = window.L.layerGroup().addTo(map);
+  tmState.maritimeGroup = window.L.layerGroup().addTo(map);
   tmState.groundGroup = window.L.layerGroup().addTo(map);
   tmState.hqGroup = window.L.layerGroup().addTo(map);
   tmState.scenarioGroup = window.L.layerGroup().addTo(map);
 
   map.on('zoomend', () => {
     renderAirLayer();
+    renderMaritimeLayer();
   });
   map.on('moveend', () => {
     renderAirLayer();
+    renderMaritimeLayer();
     tmState.viewportLabel = 'Observed Map Area';
     scheduleViewportAirSync({ label: 'Observed Map Area', force: false, delayMs: 600 });
+    scheduleViewportMaritimeSync({ label: 'Observed Map Area', force: false, delayMs: 750 });
   });
 
   if (tmState.activeScenarioId && !tmState.activeDossier) {
@@ -607,6 +789,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     }).catch(() => {});
   }
   syncAllLayers({ panToSector: false });
+  mountMaritimeMonitorPanel();
   try { map.invalidateSize(false); } catch (_) {}
   requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
   setTimeout(() => {
@@ -621,6 +804,15 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     registerAirspaceChangeListener((meta = {}) => {
       if (tmState.map && document.getElementById('tm-leaflet-canvas')) {
         syncAllLayers({ panToSector: Boolean(meta.panToSector) && !meta.fromViewport });
+      }
+    });
+  }
+  if (!tmState.maritimeListenerBound) {
+    tmState.maritimeListenerBound = true;
+    registerMaritimeChangeListener(() => {
+      if (tmState.map && document.getElementById('tm-leaflet-canvas')) {
+        renderMaritimeLayer();
+        mountMaritimeMonitorPanel();
       }
     });
   }
@@ -645,6 +837,7 @@ export async function focusTacticalMapOnDossier(scId) {
       renderScenarioNodesLayer();
       setTimeout(() => {
         scheduleViewportAirSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
+        scheduleViewportMaritimeSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
       }, 260);
     }
   }, 220);

@@ -1,6 +1,6 @@
-// GTRAX v2.53 — Live Viewport-Synced & IP-Located Airspace Monitor (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// GTRAX v2.54 — Live Viewport-Synced & IP-Located Airspace Monitor (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero raw IP display, zero coordinates/tracks saved to storage or GitHub.
-import { esc, STORAGE_KEYS, lsGet, lsSet, showToast } from './utils.js?v=2.53';
+import { esc, STORAGE_KEYS, lsGet, lsSet, showToast } from './utils.js?v=2.54';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -657,7 +657,7 @@ export async function fetchAirspaceData() {
       if (payload?.error) throw new Error(String(payload.error));
       const hasAcArray = Array.isArray(payload?.ac) || Array.isArray(payload?.aircraft);
       if (cand.isProxy && !hasAcArray) {
-        throw new Error('Proxy responded without ADS-B data — ensure Code.gs v2.53 is deployed (auto-deployed via GitHub Actions on push to main).');
+        throw new Error('Proxy responded without ADS-B data — ensure Code.gs v2.54 is deployed (auto-deployed via GitHub Actions on push to main).');
       }
       const list = Array.isArray(payload?.ac) ? payload.ac : (Array.isArray(payload?.aircraft) ? payload.aircraft : []);
       if (runCtrl.signal.aborted) { superseded = true; break; }
