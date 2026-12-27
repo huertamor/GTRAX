@@ -1,6 +1,6 @@
-// GTRAX v2.46 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// GTRAX v2.47 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.46';
+import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.47';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -44,6 +44,98 @@ const DC_NIGHT_OPS_PROXIES = [
 function isDcSector() {
   if (amState.presetId === 'dc') return true;
   return String(amState.regionCode || '').toUpperCase() === 'DC';
+}
+
+export function isDcSectorPublic() {
+  return isDcSector();
+}
+
+export function faaRegistryUrl(reg) {
+  const clean = String(reg || '').trim().toUpperCase();
+  if (!clean.startsWith('N') || clean.length < 2) return '';
+  return `https://registry.faa.gov/AircraftInquiry/Search/NNumberResult?nNumberTxt=${encodeURIComponent(clean.slice(1))}`;
+}
+
+// Strictly in-memory enrichment cache (never saved to localStorage/sessionStorage/GitHub)
+const _acEnrichCache = new Map(); // hex -> { owner, typeDesc, route, loading, fetchedAt }
+let _lastAdsbdbCallMs = 0;
+
+export function getAircraftEnrichment(hex) {
+  if (!hex) return null;
+  return _acEnrichCache.get(String(hex).toUpperCase()) || null;
+}
+
+export async function enrichAircraftDetails(hex) {
+  const key = String(hex || '').trim().toUpperCase();
+  if (!key) return null;
+  const existing = _acEnrichCache.get(key);
+  if (existing && (existing.loading || (Date.now() - existing.fetchedAt < 300000))) {
+    return existing;
+  }
+  const ac = amState.aircraft.find(a => a.hex === key);
+  const entry = {
+    owner: ac?.ownOp || '',
+    typeDesc: ac?.desc || ac?.type || '',
+    route: '',
+    loading: true,
+    fetchedAt: Date.now(),
+  };
+  _acEnrichCache.set(key, entry);
+
+  // Light rate-limit spacing (>=120ms)
+  const waitMs = Math.max(0, 120 - (Date.now() - _lastAdsbdbCallMs));
+  if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
+  _lastAdsbdbCallMs = Date.now();
+
+  try {
+    if (!entry.owner) {
+      const ctrl1 = new AbortController();
+      const t1 = setTimeout(() => ctrl1.abort(), 5000);
+      try {
+        const resp = await fetch(`https://api.adsbdb.com/v0/aircraft/${encodeURIComponent(key)}`, { signal: ctrl1.signal });
+        if (resp.ok) {
+          const data = await resp.json();
+          const a = data?.response?.aircraft;
+          if (a?.registered_owner) entry.owner = String(a.registered_owner).trim();
+          if (!entry.typeDesc && a?.type) entry.typeDesc = String(a.type).trim();
+        }
+      } finally { clearTimeout(t1); }
+    }
+    const cs = ac?.callsign && ac.callsign !== key && ac.callsign !== 'UNKN' ? ac.callsign : '';
+    if (cs) {
+      const ctrl2 = new AbortController();
+      const t2 = setTimeout(() => ctrl2.abort(), 5000);
+      try {
+        const resp = await fetch(`https://api.adsbdb.com/v0/callsign/${encodeURIComponent(cs)}`, { signal: ctrl2.signal });
+        if (resp.ok) {
+          const data = await resp.json();
+          const rt = data?.response?.flightroute;
+          const orig = rt?.origin?.icao_code || rt?.origin?.iata_code || '';
+          const dest = rt?.destination?.icao_code || rt?.destination?.iata_code || '';
+          if (orig && dest) entry.route = `${orig} → ${dest}`;
+        }
+      } finally { clearTimeout(t2); }
+    }
+  } catch (_) {
+    // Graceful fallback if adsbdb.com is unavailable or rate-limited
+  } finally {
+    entry.loading = false;
+    entry.fetchedAt = Date.now();
+    _acEnrichCache.set(key, entry);
+  }
+  return entry;
+}
+
+async function enrichTopVisibleBatch() {
+  const batch = getFilteredAircraft().slice(0, 6);
+  let changed = false;
+  for (const ac of batch) {
+    const cached = _acEnrichCache.get(ac.hex);
+    if (cached && (cached.loading || (Date.now() - cached.fetchedAt < 300000))) continue;
+    await enrichAircraftDetails(ac.hex);
+    changed = true;
+  }
+  if (changed && amState.active) notifyChange();
 }
 
 function renderDcNightOpsStrip() {
@@ -141,6 +233,8 @@ function normalizeAircraft(raw) {
   const hex = String(raw.hex || '').trim().toUpperCase();
   const reg = String(raw.r || '').trim().toUpperCase();
   const type = String(raw.t || raw.desc || '—').trim().toUpperCase();
+  const desc = String(raw.desc || '').trim();
+  const ownOp = String(raw.ownOp || '').trim();
   const lat = Number.isFinite(Number(raw.lat)) ? Number(raw.lat) : null;
   const lon = Number.isFinite(Number(raw.lon)) ? Number(raw.lon) : null;
   const altRaw = raw.alt_baro;
@@ -162,6 +256,8 @@ function normalizeAircraft(raw) {
     callsign: callsign || hex || 'UNKN',
     reg: reg || '—',
     type,
+    desc,
+    ownOp,
     lat,
     lon,
     altLabel: altRaw === 'ground' ? 'GND' : (altFt !== null ? altFt.toLocaleString('en-US') : '—'),
@@ -454,6 +550,7 @@ export async function fetchAirspaceData() {
       amState.lastFetchMs = Date.now();
       amState.lastFetchUtc = new Date().toISOString().slice(11, 19) + 'Z';
       succeeded = true;
+      setTimeout(() => { enrichTopVisibleBatch().catch(() => {}); }, 80);
       break;
     } catch (err) {
       lastErr = err?.name === 'AbortError' ? `${cand.label}: timed out (12s)` : `${cand.label}: ${err?.message || String(err)}`;
@@ -590,37 +687,46 @@ export function renderAirspaceMonitor(opts = {}) {
               <thead class="sticky top-0 bg-[#08080A] border-b border-[#1E1E24]">
                 <tr class="font-mono text-[9px] uppercase text-[#8E8E98]">
                   <th class="py-1.5 px-2">Callsign / Reg / Hex</th>
+                  <th class="py-1.5 px-2">Owner / Operator</th>
                   <th class="py-1.5 px-2">Type</th>
+                  <th class="py-1.5 px-2">Route (Orig → Dest)</th>
                   <th class="py-1.5 px-2 text-right">Alt (ft)</th>
                   <th class="py-1.5 px-2 text-right">Spd (kt)</th>
                   <th class="py-1.5 px-2 text-right">Hdg</th>
-                  <th class="py-1.5 px-2">Squawk</th>
                   <th class="py-1.5 px-2 text-right">Dist (nm)</th>
                   <th class="py-1.5 px-2">Flags</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[#1E1E24]">
-                ${filtered.length ? filtered.slice(0, 120).map(ac => `
+                ${filtered.length ? filtered.slice(0, 120).map(ac => {
+                  const enr = getAircraftEnrichment(ac.hex);
+                  const ownerLabel = ac.ownOp || enr?.owner || (enr?.loading ? 'Lookup…' : '—');
+                  const routeLabel = enr?.route || (enr?.loading ? 'Lookup…' : 'Unfiled / Local');
+                  const faaHref = faaRegistryUrl(ac.reg);
+                  return `
                   <tr data-am-hex="${esc(ac.hex)}" class="am-ac-row cursor-pointer hover:bg-[#121216] ${ac.isSquawkAlert ? 'bg-[#1A0D10]' : (ac.isMil ? 'bg-[#131924]' : '')}">
                     <td class="py-1 px-2 font-mono whitespace-nowrap">
                       <span class="text-[#E8E8EC] font-semibold">${esc(ac.callsign)}</span>
                       <span class="text-[#5E5E68] text-[10px] ml-1">${esc(ac.reg)} · ${esc(ac.hex)}</span>
                     </td>
-                    <td class="py-1 px-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(ac.type)}</td>
+                    <td class="py-1 px-2 text-[10px] text-[#C7C7CF] max-w-[190px] truncate" title="${esc(ownerLabel)}">
+                      ${esc(ownerLabel)}${faaHref ? ` <a href="${esc(faaHref)}" target="_blank" rel="noopener noreferrer" class="text-[#54A47D] hover:text-[#E8E8EC] underline font-mono text-[9px]" onclick="event.stopPropagation()">FAA↗</a>` : ''}
+                    </td>
+                    <td class="py-1 px-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap" title="${esc(ac.desc || ac.type)}">${esc(ac.type)}</td>
+                    <td class="py-1 px-2 font-mono text-[10px] ${enr?.route ? 'text-[#A9B4DF]' : 'text-[#5E5E68]'} whitespace-nowrap">${esc(routeLabel)}</td>
                     <td class="py-1 px-2 font-mono tabular-nums text-right text-[#E8E8EC]">${esc(ac.altLabel)}</td>
                     <td class="py-1 px-2 font-mono tabular-nums text-right text-[#C7C7CF]">${ac.gsKt !== null ? ac.gsKt : '—'}</td>
                     <td class="py-1 px-2 font-mono tabular-nums text-right text-[#8E8E98]">${ac.track !== null ? `${ac.track}°` : '—'}</td>
-                    <td class="py-1 px-2 font-mono tabular-nums ${ac.isSquawkAlert ? 'text-[#E37A80] font-semibold' : 'text-[#8E8E98]'}">${esc(ac.squawk)}</td>
                     <td class="py-1 px-2 font-mono tabular-nums text-right text-[#8E8E98]">${ac.distNm !== null ? ac.distNm.toFixed(1) : '—'}</td>
                     <td class="py-1 px-2 whitespace-nowrap">
-                      ${ac.isSquawkAlert ? '<span class="px-1 py-0.2 border border-[#9E3A41] bg-[#1A0D10] text-[9px] font-mono text-[#E37A80] mr-1">SQK</span>' : ''}
+                      ${ac.isSquawkAlert ? `<span class="px-1 py-0.2 border border-[#9E3A41] bg-[#1A0D10] text-[9px] font-mono text-[#E37A80] mr-1">SQK ${esc(ac.squawk)}</span>` : ''}
                       ${ac.isMil ? '<span class="px-1 py-0.2 border border-[#5D7F9E] bg-[#1B1D29] text-[9px] font-mono text-[#A9B4DF] mr-1">MIL</span>' : ''}
                       ${ac.isLow ? '<span class="px-1 py-0.2 border border-[#9E7A38] bg-[#221B10] text-[9px] font-mono text-[#C2994A] mr-1">LOW</span>' : ''}
                       ${ac.isSlow ? '<span class="px-1 py-0.2 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#8E8E98]">SLOW</span>' : ''}
                     </td>
-                  </tr>
-                `).join('') : `
-                  <tr><td colspan="8" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Configure your GTRAX Apps Script proxy (with ADSB_PROXY_ENABLED=true) and click Refresh to plot live public ADS-B tracks on the map.')}</td></tr>
+                  </tr>`;
+                }).join('') : `
+                  <tr><td colspan="9" class="py-4 px-3 text-center text-[10px] font-mono text-[#5E5E68]">${amState.loading || amState.ipStatus === 'DETECTING' ? 'Resolving IP sector &amp; querying public ADS-B feed…' : (totalCount ? 'No aircraft match current filters. Uncheck Hide Commercial Airliners or pick ALL.' : 'Configure your GTRAX Apps Script proxy (with ADSB_PROXY_ENABLED=true) and click Refresh to plot live public ADS-B tracks on the map.')}</td></tr>
                 `}
               </tbody>
             </table>
@@ -706,8 +812,12 @@ export function renderAirspaceMonitor(opts = {}) {
     amState.filter = btn.dataset.amFilter || 'all';
     notifyChange();
   }));
-  host.querySelectorAll('.am-ac-row').forEach(row => row.addEventListener('click', () => {
+  host.querySelectorAll('.am-ac-row').forEach(row => row.addEventListener('click', async () => {
     const hex = row.dataset.amHex;
-    if (hex && _uiHooks.onSelectAircraft) _uiHooks.onSelectAircraft(hex);
+    if (hex) {
+      if (_uiHooks.onSelectAircraft) _uiHooks.onSelectAircraft(hex);
+      await enrichAircraftDetails(hex);
+      renderAirspaceMonitor();
+    }
   }));
 }

@@ -68,7 +68,7 @@
       "cyberAdvisories": 6,
       "powerPlayers": 241
     },
-    "modelVersion": "v2.46",
+    "modelVersion": "v2.47",
     "sheetTabs": [
       "Start Here",
       "Weekday Monitor Feed",
@@ -95,7 +95,7 @@
     "admiraltyCF": 144,
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
-    "versionBadge": "13T // v2.46 // COP",
+    "versionBadge": "13T // v2.47 // COP",
     "lastSyncedDtg": "261955Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
@@ -118,7 +118,7 @@
       "Belarus (State-Owned)": 2
     },
     "monitorFeedCount": 41,
-    "schemaVersion": "2.46.0",
+    "schemaVersion": "2.47.0",
     "updatedAt": "2026-12-26T22:50:40.543Z"
   },
   "corePrimes": [

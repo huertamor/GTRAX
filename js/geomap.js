@@ -1,16 +1,17 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.46';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.46';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.46';
-import { trackEvent } from './analytics.js?v=2.46';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.46';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.46';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.47';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.47';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.47';
+import { trackEvent } from './analytics.js?v=2.47';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.47';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.47';
 import {
   renderAirspaceMonitor, getAirspaceLayerSnapshot,
   activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener
-} from './airspace_monitor.js?v=2.46';
+} from './airspace_monitor.js?v=2.47';
+import { renderTacticalMap, destroyTacticalMap } from './tactical_map.js?v=2.47';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -34,7 +35,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.46 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
+// GTRAX v2.47 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -698,7 +699,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.46: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.47: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -706,7 +707,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.46: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.47: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {
@@ -749,7 +750,12 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  if (geoState.showAirspace) {
+  if (geoState.showTacticalMap) {
+    renderTacticalMap('tactical-map-root');
+  } else {
+    destroyTacticalMap();
+  }
+  if (geoState.showAirspace || geoState.showTacticalMap) {
     const amSnap = getAirspaceLayerSnapshot();
     const [cx, cy] = proj(amSnap.lon, amSnap.lat);
     const dLatDeg = amSnap.dist / 60;
@@ -1149,6 +1155,7 @@ export function renderGeoMapCommand() {
             <span class="inline-flex border border-[#2A2A32] bg-[#0D0D10]">${['24H','7D','30D','ALL'].map(r => `<button type="button" data-rec="${r}" class="gm-rec-btn px-1.5 py-0.5 text-[9px] ${geoState.eventRecency === r ? 'bg-[#1D1508] text-[#E09F3E] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">${r}</button>`).join('')}</span>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
             <button type="button" id="gm-toggle-airspace" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirspace ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Airspace (IP) <span class="ml-1 text-[9px] text-[#54A47D]">${geoState.showAirspace ? (getAirspaceLayerSnapshot().loading || getAirspaceLayerSnapshot().ipStatus === 'DETECTING' ? 'SYNC' : `${getAirspaceLayerSnapshot().filtered.length} LIVE`) : 'LOCAL'}</span></button>
+            <button type="button" id="gm-toggle-tactical" class="gm-tact-btn px-2 py-0.5 border ${geoState.showTacticalMap ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">TACTICAL MAP <span class="ml-1 text-[9px] text-[#A9B4DF]">ZOOM</span></button>
             
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">${nucPlotted} PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">${cyberPlotted} HUBS</span></button>
@@ -1216,7 +1223,8 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-scrub-reset" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Reset</button>
           </div>
         </div>
-        ${geoState.showAirspace ? `<div id="airspace-monitor-root" class="border-t border-[#1E1E24]"></div>` : ''}
+        ${geoState.showTacticalMap ? `<div id="tactical-map-root" class="border-t border-[#1E1E24]"></div>` : ''}
+        ${geoState.showAirspace || geoState.showTacticalMap ? `<div id="airspace-monitor-root" class="border-t border-[#1E1E24]"></div>` : ''}
       </div>
 
       <!-- RIGHT: Docked Live Catalyst DTG Calendar Rail (~30%) -->
@@ -1374,6 +1382,12 @@ function bindGeoMapEvents(host) {
     geoState.showAirMil = !geoState.showAirMil;
     trackEvent('layer', `air_mil:${geoState.showAirMil ? 'on' : 'off'}`);
     if (geoState.showAirMil) fetchLiveAirMil();
+    renderGeoMapCommand();
+  });
+  document.getElementById('gm-toggle-tactical')?.addEventListener('click', () => {
+    geoState.showTacticalMap = !geoState.showTacticalMap;
+    if (geoState.showTacticalMap) activateAirspaceLayer();
+    trackEvent('layer', `tactical_map:${geoState.showTacticalMap ? 'on' : 'off'}`);
     renderGeoMapCommand();
   });
   document.getElementById('gm-toggle-airspace')?.addEventListener('click', () => {
@@ -1589,7 +1603,7 @@ function bindGeoMapEvents(host) {
 
   const zoom = factor => {
     const [x, y, w, h] = geoState.vb;
-    const nw = Math.max(125, Math.min(1000, w * factor)); // clamp 1x-8x consistently
+    const nw = Math.max(20, Math.min(1000, w * factor)); // clamp 1x-50x consistently
     const nh = nw / 2;
     const nx = Math.max(0, Math.min(1000 - nw, x + (w - nw) / 2));
     const ny = Math.max(0, Math.min(500 - nh, y + (h - nh) / 2));
@@ -1765,7 +1779,7 @@ function bindGeoMapEvents(host) {
         const newDist = Math.hypot(dx, dy) || 1;
         const scale = touchState.dist / newDist;
         const [vx, vy, vw, vh] = touchState.vb;
-        const nvw = Math.max(125, Math.min(1000, vw * scale)); // 1x..8x clamp
+        const nvw = Math.max(20, Math.min(1000, vw * scale)); // 1x..50x clamp
         const nvh = nvw * 0.5;
         const fx = (touchState.midX - rect.left) / rect.width;
         const fy = (touchState.midY - rect.top) / rect.height;
