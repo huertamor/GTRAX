@@ -1,4 +1,4 @@
-// GTRAX v2.40 — Autonomous Systems Cross-Sectional Leader Matrix
+// GTRAX v2.41 — Autonomous Systems Cross-Sectional Leader Matrix
 // Strictly unclassified, read-only analytical framework. Zero fabricated metrics.
 // Market Corollary Note: correlation != causation.
 

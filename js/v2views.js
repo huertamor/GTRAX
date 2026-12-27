@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.40';
+import { state, esc, safeUrl } from './utils.js?v=2.41';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.40 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.41 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">13 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -798,7 +798,7 @@ export function renderSupplyChain() {
     </div>
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Defense Industrial Supply Chain Bottlenecks (SC-M01–SC-M20)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Defense Industrial Supply Chain Bottlenecks (${esc(rows[0]?.id || 'SC-M01')}–${esc(rows[rows.length - 1]?.id || 'SC-M' + String(rows.length).padStart(2, '0'))})</h2>
         <div class="flex items-center gap-2">
           <input id="v2-sup-search" type="search" value="${esc(state.v2SupSearch || '')}" placeholder="Search mineral, ticker, program..." class="px-2 py-1 text-xs font-mono w-56" />
           <select id="v2-sup-cat" class="px-2 py-1 text-xs font-mono">
@@ -924,8 +924,8 @@ export function renderForecasts() {
 
 // 7. NEW TAB: GLOBAL DEFENSE BUDGETS & PROCUREMENT (18 COUNTRIES/BLOCS, $1,207.18B)
 let budgetChartInstance = null;
-export function renderBudgets() {
-  const el = document.getElementById('tab-budgets');
+export function renderBudgets(targetEl) {
+  const el = targetEl || document.getElementById('tab-budgets');
   if (!el || !state.data) return;
   const rows = state.data.defenseBudgets || [];
   const total = state.data.meta?.budgetTotalB || rows.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
@@ -1043,10 +1043,33 @@ function _cpMatchesPill(r, pill) {
   return true;
 }
 
-export function renderCountries() {
+export function renderCountries(subTab) {
   const el = document.getElementById('tab-countries');
   if (!el || !state.data) return;
+  if (subTab === 'budgets' || subTab === 'profiles') state.v2CpSubTab = subTab;
+  const activeSub = state.v2CpSubTab || 'profiles';
   const rows = state.data.countryProfiles || [];
+  const bgRows = state.data.defenseBudgets || [];
+  const firstCpId = rows[0]?.id || 'CP-01';
+  const lastCpId = rows[rows.length - 1]?.id || `CP-${String(rows.length).padStart(2, '0')}`;
+  const subToggleHtml = `
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-[#0D0D10] border border-[#1E1E24] p-2">
+      <div class="inline-flex items-center gap-1" role="tablist" aria-label="Countries sub-views">
+        <button type="button" role="tab" aria-selected="${activeSub === 'profiles'}" data-cp-subtab="profiles" class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider border transition ${activeSub === 'profiles' ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">Country Profiles (${rows.length})</button>
+        <button type="button" role="tab" aria-selected="${activeSub === 'budgets'}" data-cp-subtab="budgets" class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider border transition ${activeSub === 'budgets' ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">Defense Budgets (${bgRows.length})</button>
+      </div>
+      <div class="text-[10px] font-mono text-[#5E5E68] uppercase tracking-wider">${activeSub === 'budgets' ? 'Consolidated FY Budgets &amp; Procurement View' : `${esc(firstCpId)}–${esc(lastCpId)} // Unclassified IC`}</div>
+    </div>
+  `;
+  if (activeSub === 'budgets') {
+    el.innerHTML = `${subToggleHtml}<div id="countries-budgets-mount" class="space-y-3"></div>`;
+    el.querySelectorAll('[data-cp-subtab]').forEach(btn => btn.addEventListener('click', () => {
+      state.v2CpSubTab = btn.dataset.cpSubtab || 'profiles';
+      renderCountries();
+    }));
+    renderBudgets(document.getElementById('countries-budgets-mount'));
+    return;
+  }
   const q = (state.v2CpSearch || '').toLowerCase();
   const theater = state.v2CpTheater || 'all';
   const regionPill = state.v2CpRegionPill || 'all';
@@ -1059,9 +1082,10 @@ export function renderCountries() {
   });
 
   el.innerHTML = `
+    ${subToggleHtml}
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (CP-01–CP-${String(rows.length || 55).padStart(2, '0')} // Unclassified IC)</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (${esc(firstCpId)}–${esc(lastCpId)} // Unclassified IC)</h2>
         <div class="flex items-center gap-2">
           <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, agency, leader, HQ..." class="px-2 py-1 text-xs font-mono w-56" />
           <select id="v2-cp-theater" class="px-2 py-1 text-xs font-mono">
@@ -1111,6 +1135,10 @@ export function renderCountries() {
       </div>
     </div>
   `;
+  el.querySelectorAll('[data-cp-subtab]').forEach(btn => btn.addEventListener('click', () => {
+    state.v2CpSubTab = btn.dataset.cpSubtab || 'profiles';
+    renderCountries();
+  }));
   document.getElementById('v2-cp-search')?.addEventListener('input', e => { state.v2CpSearch = e.target.value; renderCountries(); });
   document.getElementById('v2-cp-theater')?.addEventListener('change', e => { state.v2CpTheater = e.target.value; renderCountries(); });
   el.querySelectorAll('[data-cp-pill]').forEach(btn => btn.addEventListener('click', () => { state.v2CpRegionPill = btn.dataset.cpPill || 'all'; renderCountries(); }));

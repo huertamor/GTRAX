@@ -2,8 +2,8 @@
 import {
   state, esc, safeUrl, normalizeKey, extractFirstUrl,
   matchSearch, parseDtgUtc, formatCountdown, showToast
-} from './utils.js?v=2.40';
-import { openDrawer } from './renderers.js?v=2.40';
+} from './utils.js?v=2.41';
+import { openDrawer } from './renderers.js?v=2.41';
 
     // =========================================================================
     // 10. TAB 3: VISUAL CATALYST CALENDAR + AGENDA + CARD LIST (.ICS EXPORT)
@@ -315,7 +315,10 @@ import { openDrawer } from './renderers.js?v=2.40';
       });
 
       const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      const TODAY_STR = '2026-12-24';
+      const nowDt = new Date();
+      const TODAY_STR = `${nowDt.getFullYear()}-${String(nowDt.getMonth() + 1).padStart(2, '0')}-${String(nowDt.getDate()).padStart(2, '0')}`;
+      const todayShortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const todayBtnLabel = `Today (${todayShortMonths[nowDt.getMonth()]} ${nowDt.getDate()})`;
 
       const headerBar = `
         <!-- Top Controls: View Switcher + Month Jumps + Export Filtered .ics -->
@@ -332,7 +335,7 @@ import { openDrawer } from './renderers.js?v=2.40';
               <button type="button" data-caljump="2027-0" class="rounded border px-2 py-1 ${state.calYear===2027 && state.calMonth===0 ? 'border-sky-400/50 bg-sky-500/15 text-sky-200' : 'border-slate-700 bg-navy-850 text-slate-300 hover:text-white'}">Jan 2027</button>
               <button type="button" data-caljump="2027-1" class="rounded border px-2 py-1 ${state.calYear===2027 && state.calMonth===1 ? 'border-sky-400/50 bg-sky-500/15 text-sky-200' : 'border-slate-700 bg-navy-850 text-slate-300 hover:text-white'}">Feb 2027</button>
               <button type="button" data-caljump="2027-2" class="rounded border px-2 py-1 ${state.calYear===2027 && state.calMonth===2 ? 'border-sky-400/50 bg-sky-500/15 text-sky-200' : 'border-slate-700 bg-navy-850 text-slate-300 hover:text-white'}">Mar 2027</button>
-              <button type="button" id="cal-today-btn" class="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-1 text-emerald-300 hover:bg-emerald-500/20">Today (Dec 24)</button>
+              <button type="button" id="cal-today-btn" class="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-1 text-emerald-300 hover:bg-emerald-500/20">${todayBtnLabel}</button>
             </div>
           </div>
 
@@ -508,7 +511,8 @@ import { openDrawer } from './renderers.js?v=2.40';
         state.calYear = yy; state.calMonth = mm; state.calView = 'month'; renderCatalysts();
       }));
       document.getElementById('cal-today-btn').addEventListener('click', () => {
-        state.calYear = 2026; state.calMonth = 11; state.calView = 'month'; renderCatalysts();
+        const t = new Date();
+        state.calYear = t.getFullYear(); state.calMonth = t.getMonth(); state.calView = 'month'; renderCatalysts();
       });
       el.querySelectorAll('[data-calcat]').forEach(btn => btn.addEventListener('click', () => {
         state.calCategory = btn.dataset.calcat; renderCatalysts();
