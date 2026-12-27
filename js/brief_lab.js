@@ -1,10 +1,10 @@
-// GTRAX v2.45 — Decision-Maker Brief Lab (Option C Auto-Populated Matrix)
+// GTRAX v2.46 — Decision-Maker Brief Lab (Option C Auto-Populated Matrix)
 // Strictly public figures & official entities only. Ephemeral in-memory session:
 // Zero persistent browser storage, zero cookies, zero network writes.
 //
 // Custom passcode hash: replace GATE_SHA256_HEX with the output of:
 //   echo -n "YOUR_CODE" | shasum -a 256
-import { state } from './utils.js?v=2.45';
+import { state } from './utils.js?v=2.46';
 
 const GATE_SHA256_HEX = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
 

@@ -1,6 +1,6 @@
-// GTRAX v2.45 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// GTRAX v2.46 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.45';
+import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.46';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },
@@ -33,6 +33,36 @@ const GENERAL_PUBLIC_SAFETY_FEEDS = [
   { label: 'NWS Alerts', url: 'https://www.weather.gov/' },
   { label: 'Ready.gov Alerts', url: 'https://www.ready.gov/alerts' },
 ];
+
+const DC_NIGHT_OPS_PROXIES = [
+  { label: 'Pentagon Pizza Alert ↗', url: 'https://pentagonpizzaalert.com', title: 'Pentagon area late-night dining proxy' },
+  { label: 'Pizza Meter ↗', url: 'https://pizzameter.live', title: 'Aggregate DC dining crowd-traffic proxy' },
+  { label: 'VDOT 511 Virginia ↗', url: 'https://511virginia.org', title: 'I-395 / Route 110 Pentagon corridor live traffic' },
+  { label: 'FAA TFRs ↗', url: 'https://tfr.faa.gov', title: 'Official FAA Temporary Flight Restrictions' },
+];
+
+function isDcSector() {
+  if (amState.presetId === 'dc') return true;
+  return String(amState.regionCode || '').toUpperCase() === 'DC';
+}
+
+function renderDcNightOpsStrip() {
+  if (!isDcSector()) return '';
+  return `
+    <div id="am-dc-night-ops-strip" class="border-t border-[#1E1E24] bg-[#0A0B0F] px-3 py-2 space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[9px] font-mono uppercase tracking-wider text-[#E8E8EC] font-semibold">DC Night-Ops Proxy Links</span>
+          <span class="px-1.5 py-0.5 border border-[#9E7A38]/60 bg-[#221B10] text-[9px] font-mono text-[#C2994A]">LOW-WEIGHT · CORROBORATIVE ONLY (Contextual / plausible)</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          ${DC_NIGHT_OPS_PROXIES.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.title)}" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono text-[#5D7F9E] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(x.label)}</a>`).join('')}
+        </div>
+      </div>
+      <div class="text-[9px] font-mono text-[#5E5E68] leading-snug">Public crowd-traffic proxies fluctuate on holidays, weekends, and missing live feeds; internal Pentagon dining reduces signal. Pair only with harder airspace, road, or official press-lid shifts.</div>
+    </div>
+  `;
+}
 
 // Strictly in-memory session state (cleared on page refresh)
 const amState = {
@@ -602,6 +632,7 @@ export function renderAirspaceMonitor(opts = {}) {
           </div>
         </div>
       `}
+      ${renderDcNightOpsStrip()}
     </div>
   `;
 
