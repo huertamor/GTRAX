@@ -653,7 +653,7 @@ function searchPublicWeb_(query) {
   }
 }
 
-// GTRAX v2.48 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
+// GTRAX v2.49 — Optional disabled-by-default server-side public ADS-B proxy (action=adsbPoint)
 // To enable, set Script Property ADSB_PROXY_ENABLED = 'true'. Zero hardcoded keys or private pins.
 function fetchAdsbPoint_(params) {
   var enabled = cleanStr_(PropertiesService.getScriptProperties().getProperty('ADSB_PROXY_ENABLED')).toLowerCase() === 'true';

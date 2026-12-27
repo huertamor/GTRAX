@@ -1,6 +1,6 @@
-// GTRAX v2.48 — Zoomable Interactive Tactical Map (Leaflet + Carto Dark Matter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.49 — Zoomable Interactive Tactical Map (Leaflet + Carto Dark Matter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.48';
+import { esc, state, safeUrl } from './utils.js?v=2.49';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -9,9 +9,9 @@ import {
   faaRegistryUrl,
   registerAirspaceChangeListener,
   isDcSectorPublic,
-} from './airspace_monitor.js?v=2.48';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.48';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.48';
+} from './airspace_monitor.js?v=2.49';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.49';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.49';
 
 const tmState = {
   map: null,
@@ -38,22 +38,32 @@ function aircraftColor(ac) {
   return '#8E8E98';
 }
 
-function buildPlaneIcon(ac, showLabel) {
+function planeSizeForZoom(z) {
+  if (z <= 7) return 10;
+  if (z <= 10) return 14;
+  return 18;
+}
+
+function buildPlaneIcon(ac, zoom) {
   const col = aircraftColor(ac);
   const rot = Number.isFinite(ac.track) ? ac.track : 0;
+  const sz = planeSizeForZoom(zoom);
+  const box = sz + 4;
+  const half = Math.round(box / 2);
+  const showLabel = zoom >= 11;
   const labelHtml = showLabel
-    ? `<div style="position:absolute;left:14px;top:-6px;white-space:nowrap;background:rgba(8,8,10,0.88);border:1px solid ${col};color:#E8E8EC;font:10px/1.2 'JetBrains Mono',monospace;padding:1px 4px;pointer-events:none;">${esc(ac.callsign)} · ${esc(ac.altLabel)}</div>`
+    ? `<div style="position:absolute;left:${sz + 2}px;top:-4px;white-space:nowrap;background:rgba(8,8,10,0.88);border:1px solid ${col};color:#E8E8EC;font:10px/1.2 'JetBrains Mono',monospace;padding:1px 4px;pointer-events:none;">${esc(ac.callsign)} · ${esc(ac.altLabel)}</div>`
     : '';
   return window.L.divIcon({
     className: 'gtrax-tm-plane-icon',
-    html: `<div style="position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;">
-      <svg width="18" height="18" viewBox="0 0 24 24" style="transform:rotate(${rot}deg);filter:drop-shadow(0 0 2px #000);">
+    html: `<div style="position:relative;width:${box}px;height:${box}px;display:flex;align-items:center;justify-content:center;">
+      <svg width="${sz}" height="${sz}" viewBox="0 0 24 24" style="transform:rotate(${rot}deg);filter:drop-shadow(0 0 2px #000);">
         <path d="M12 2L14.5 9.5L21 13V15L14.2 13L13.5 18.5L16 20.5V22L12 21L8 22V20.5L10.5 18.5L9.8 13L3 15V13L9.5 9.5L12 2Z" fill="${col}" stroke="#050507" stroke-width="1"/>
       </svg>${labelHtml}
     </div>`,
-    iconSize: [22, 22],
-    iconAnchor: [11, 11],
-    popupAnchor: [0, -11],
+    iconSize: [box, box],
+    iconAnchor: [half, half],
+    popupAnchor: [0, -half],
   });
 }
 
@@ -107,7 +117,7 @@ function renderAirLayer() {
   if (!tmState.layers.air) return;
 
   const snap = getAirspaceLayerSnapshot();
-  const showLabels = tmState.map.getZoom() >= 11;
+  const curZoom = tmState.map.getZoom();
 
   // Coarse sector radius ring
   if (Number.isFinite(snap.lat) && Number.isFinite(snap.lon)) {
@@ -125,7 +135,7 @@ function renderAirLayer() {
   snap.filtered.forEach(ac => {
     if (!Number.isFinite(ac.lat) || !Number.isFinite(ac.lon)) return;
     const marker = window.L.marker([ac.lat, ac.lon], {
-      icon: buildPlaneIcon(ac, showLabels),
+      icon: buildPlaneIcon(ac, curZoom),
       zIndexOffset: ac.isSquawkAlert ? 1000 : (ac.isMil ? 600 : 100),
     });
     marker.bindPopup(() => buildAircraftPopupHtml(ac), { className: 'gtrax-tm-popup', maxWidth: 300 });
@@ -258,7 +268,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   const vfUrl = `https://www.vesselfinder.com/?lat=${latStr}&lon=${lonStr}&zoom=10`;
 
   host.innerHTML = `
-    <div id="tactical-map-panel" class="bg-[#08080A] border-t border-[#1E1E24]">
+    <div id="tactical-map-panel" class="bg-[#08080A] flex flex-col w-full h-full min-h-[420px]">
       <!-- Interactive Layer Toggle Bar -->
       <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] bg-[#0D0D10]">
         <div class="flex flex-wrap items-center gap-1">
@@ -275,7 +285,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       </div>
 
       <!-- Leaflet Map Container -->
-      <div id="tm-leaflet-canvas" class="w-full h-[460px] bg-[#050507] relative"></div>
+      <div id="tm-leaflet-canvas" class="w-full flex-1 min-h-[340px] bg-[#050507] relative"></div>
 
       <!-- Ground / Public-Safety Advisory Quick-Links -->
       ${tmState.layers.ground ? `
@@ -321,10 +331,11 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   if (!canvasEl) return;
 
   if (!window.L) {
-    canvasEl.innerHTML = `<div class="h-full flex items-center justify-center p-6 text-center font-mono text-xs text-[#8E8E98]">
-      <div>
-        <div class="text-[#C2994A] font-semibold mb-1">Leaflet map library unavailable (offline / CDN blocked)</div>
-        <div>Switch back to the global SVG COP view or use the 1-click adsb.fi / ADSBexchange viewers.</div>
+    canvasEl.innerHTML = `<div class="w-full h-full min-h-[340px] flex items-center justify-center p-6 text-center font-mono text-xs text-[#E6C987] bg-[#141008] border border-[#9E7A38]/60">
+      <div class="max-w-md space-y-1.5">
+        <div class="text-[#C2994A] font-semibold uppercase tracking-wider">Tactical Zoom Library Unavailable</div>
+        <div class="text-[#C7C7CF] text-[11px]">Local vendor asset <code>./assets/vendor/leaflet.js</code> did not initialize (<code>window.L</code> missing).</div>
+        <div class="text-[#8E8E98] text-[10px]">Verify <code>assets/vendor/leaflet.js</code> &amp; <code>leaflet.css</code> are deployed, or switch back to <strong>Global COP</strong>.</div>
       </div>
     </div>`;
     return;
@@ -358,7 +369,9 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   });
 
   syncAllLayers({ panToSector: false });
-  setTimeout(() => { try { map.invalidateSize(); } catch (_) {} }, 120);
+  try { map.invalidateSize(false); } catch (_) {}
+  requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
+  setTimeout(() => { try { map.invalidateSize(false); } catch (_) {} }, 180);
 
   if (!tmState.listenerBound) {
     tmState.listenerBound = true;

@@ -1,6 +1,6 @@
-// GTRAX v2.48 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
+// GTRAX v2.49 — IP-Located Overhead Airspace Monitor & GeoMap Layer (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero writes to localStorage/sessionStorage/cookies, zero raw IP display, zero writes to snapshot.json or GitHub.
-import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.48';
+import { esc, STORAGE_KEYS, lsGet } from './utils.js?v=2.49';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },

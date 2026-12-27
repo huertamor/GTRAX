@@ -1,17 +1,17 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.48';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.48';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.48';
-import { trackEvent } from './analytics.js?v=2.48';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.48';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.48';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.49';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.49';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.49';
+import { trackEvent } from './analytics.js?v=2.49';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.49';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.49';
 import {
   renderAirspaceMonitor, getAirspaceLayerSnapshot,
   activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener
-} from './airspace_monitor.js?v=2.48';
-import { renderTacticalMap, destroyTacticalMap } from './tactical_map.js?v=2.48';
+} from './airspace_monitor.js?v=2.49';
+import { renderTacticalMap, destroyTacticalMap } from './tactical_map.js?v=2.49';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;
@@ -35,7 +35,7 @@ function fmtCoord(lon, lat) {
   return `${Math.abs(lat).toFixed(4)}°${ns} ${Math.abs(lon).toFixed(4)}°${ew}`;
 }
 
-// GTRAX v2.48 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
+// GTRAX v2.49 — Recency cutoff relative to latest snapshot timestamp (fallback Dec 26 26)
 function getAnchorMs() {
   const ts = Date.parse(state.data?.meta?.snapshotTimestamp || '');
   return Number.isFinite(ts) ? ts : Date.UTC(2026, 11, 26, 16, 0, 0);
@@ -699,7 +699,7 @@ function renderMapSvgContent() {
     // v2.7 Optional Tactical Layers (independent toggles)
   let tacticalSvg = '';
   if (geoState.showMaritime) {
-    // v2.48: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
+    // v2.49: Decorative static shipping lanes removed. Only live AIS vessels draw here when a key is active.
     if (geoState.aisStatus === 'LIVE AIS' && geoState.aisVessels.size) {
       tacticalSvg += Array.from(geoState.aisVessels.values()).map(v => {
         const [vx, vy] = proj(v.lon, v.lat);
@@ -707,7 +707,7 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  // v2.48: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
+  // v2.49: Static decorative AIR_COMM_CORRIDORS removed in favor of data-driven Flow-Compromise Alerts.
   const __flowAlerts = deriveFlowCompromiseAlerts(state.data);
   const __eventSymbols = parseEventSymbols(state.data);
   if (geoState.showFlowAlerts) {
@@ -750,11 +750,6 @@ function renderMapSvgContent() {
       }).join('');
     }
   }
-  if (geoState.showTacticalMap) {
-    renderTacticalMap('tactical-map-root');
-  } else {
-    destroyTacticalMap();
-  }
   if (geoState.showAirspace || geoState.showTacticalMap) {
     const amSnap = getAirspaceLayerSnapshot();
     const [cx, cy] = proj(amSnap.lon, amSnap.lat);
@@ -772,14 +767,29 @@ function renderMapSvgContent() {
         <text x="${cx.toFixed(2)}" y="${(cy - ry - 2.2).toFixed(2)}" text-anchor="middle" fill="#54A47D" font-family="JetBrains Mono, monospace" font-size="4.2" stroke="#050507" stroke-width="0.9" paint-order="stroke">${esc(amSnap.sectorLabel)} · ${amSnap.dist} NM</text>
       </g>
     `;
-    tacticalSvg += amSnap.filtered.filter(a => a.lat !== null && a.lon !== null).slice(0, 180).map(a => {
-      const [ax, ay] = proj(a.lon, a.lat);
-      const col = a.isSquawkAlert ? '#E37A80' : (a.isMil ? '#A9B4DF' : (a.isSlow ? '#C2994A' : (a.isLow ? '#54A47D' : '#8E8E98')));
-      const rot = a.track !== null ? Math.round(a.track) : 0;
-      const isSel = geoState.selected && geoState.selected.id === `ADSB-${a.hex}`;
-      const sc = isSel ? 1.45 : 1;
-      return `<g class="gm-tact-item cursor-pointer" data-tkind="airspace_ac" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(2)},${ay.toFixed(2)}) rotate(${rot}) scale(${sc})"><circle r="7" fill="transparent" pointer-events="all"/><polygon points="0,-2.8 1.9,2.2 0,1.1 -1.9,2.2" fill="${col}" stroke="#050507" stroke-width="0.28"><title>${esc(a.callsign)} (${esc(a.type)}) · ALT ${esc(a.altLabel)} ft · GS ${a.gsKt ?? '—'} kt · SQK ${esc(a.squawk)}</title></polygon></g>`;
-    }).join('');
+    const vbW = geoState.vb[2] || 1000;
+    const isZoomedIn = vbW <= 250; // Z >= 4x
+    const acList = amSnap.filtered.filter(a => a.lat !== null && a.lon !== null).slice(0, 180);
+    if (!isZoomedIn) {
+      // World / zoomed-out view: single clean sector beacon + crisp micro-dots (zero huge directional arrows)
+      tacticalSvg += `<g class="pointer-events-none"><circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="4.5" fill="none" stroke="#54A47D" stroke-width="1" stroke-opacity="0.7" vector-effect="non-scaling-stroke"><title>${esc(amSnap.sectorLabel)} — ${acList.length} live ADS-B track(s). Zoom in (≥4x) or switch to Tactical Zoom for directional icons.</title></circle><circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1.4" fill="#54A47D" /></g>`;
+      tacticalSvg += acList.map(a => {
+        const [ax, ay] = proj(a.lon, a.lat);
+        const col = a.isSquawkAlert ? '#E37A80' : (a.isMil ? '#A9B4DF' : (a.isSlow ? '#C2994A' : (a.isLow ? '#54A47D' : '#8E8E98')));
+        return `<circle class="gm-tact-item cursor-pointer" data-tkind="airspace_ac" data-tid="${esc(a.hex)}" cx="${ax.toFixed(2)}" cy="${ay.toFixed(2)}" r="${Math.max(0.55, vbW * 0.0012).toFixed(2)}" fill="${col}" fill-opacity="0.88" stroke="#050507" stroke-width="0.25" vector-effect="non-scaling-stroke"><title>${esc(a.callsign)} (${esc(a.type)}) · ALT ${esc(a.altLabel)} ft · GS ${a.gsKt ?? '—'} kt</title></circle>`;
+      }).join('');
+    } else {
+      // Zoomed-in (Z >= 4x): compact, dynamically scaled directional chevrons
+      const baseSc = Math.max(0.18, Math.min(0.85, vbW / 240));
+      tacticalSvg += acList.map(a => {
+        const [ax, ay] = proj(a.lon, a.lat);
+        const col = a.isSquawkAlert ? '#E37A80' : (a.isMil ? '#A9B4DF' : (a.isSlow ? '#C2994A' : (a.isLow ? '#54A47D' : '#8E8E98')));
+        const rot = a.track !== null ? Math.round(a.track) : 0;
+        const isSel = geoState.selected && geoState.selected.id === `ADSB-${a.hex}`;
+        const sc = (baseSc * (isSel ? 1.35 : 1)).toFixed(3);
+        return `<g class="gm-tact-item cursor-pointer" data-tkind="airspace_ac" data-tid="${esc(a.hex)}" transform="translate(${ax.toFixed(2)},${ay.toFixed(2)}) rotate(${rot}) scale(${sc})"><circle r="6" fill="transparent" pointer-events="all"/><polygon points="0,-2.6 1.7,2.0 0,0.9 -1.7,2.0" fill="${col}" stroke="#050507" stroke-width="0.25" vector-effect="non-scaling-stroke"><title>${esc(a.callsign)} (${esc(a.type)}) · ALT ${esc(a.altLabel)} ft · GS ${a.gsKt ?? '—'} kt</title></polygon></g>`;
+      }).join('');
+    }
   }
   if (geoState.showRegions && state.data) {
     tacticalSvg += (state.data.countryProfiles || []).filter(cp => Number.isFinite(Number(cp.lat)) && Number.isFinite(Number(cp.lon)) && cp.lat !== '' && cp.lon !== '').map(cp => {
@@ -1132,8 +1142,14 @@ export function renderGeoMapCommand() {
       <div class="xl:col-span-8 bg-[#050507] border border-[#1E1E24] flex flex-col">
         <!-- Tactical Top Bar -->
         <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 border-b border-[#1E1E24] bg-[#08080A]">
-          <div class="gm-theater-bar flex flex-wrap items-center gap-1" role="group" aria-label="Theater presets">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex border border-[#2A2A32] bg-[#050507]" role="group" aria-label="Map mode switch">
+              <button type="button" id="gm-mode-cop" aria-pressed="${!geoState.showTacticalMap}" class="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider transition ${!geoState.showTacticalMap ? 'bg-[#1B1D29] text-[#E8E8EC] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Global COP</button>
+              <button type="button" id="gm-mode-tactical" aria-pressed="${Boolean(geoState.showTacticalMap)}" class="px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider transition border-l border-[#2A2A32] ${geoState.showTacticalMap ? 'bg-[#102019] text-[#54A47D] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Tactical Zoom</button>
+            </div>
+            <div class="gm-theater-bar flex flex-wrap items-center gap-1" role="group" aria-label="Theater presets">
             ${THEATERS.map(t => `<button type="button" data-theater="${t.id}" class="gm-theater-btn px-1.5 py-0.5 text-[10px] font-mono border ${geoState.theater === t.id ? 'border-[#5D7F9E] bg-[#121A22] text-[#E8E8EC]' : 'border-[#1E1E24] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(t.label)}</button>`).join('')}
+          </div>
           </div>
           <div class="gm-base-layer-bar flex flex-wrap items-center gap-1">
             ${[
@@ -1155,7 +1171,6 @@ export function renderGeoMapCommand() {
             <span class="inline-flex border border-[#2A2A32] bg-[#0D0D10]">${['24H','7D','30D','ALL'].map(r => `<button type="button" data-rec="${r}" class="gm-rec-btn px-1.5 py-0.5 text-[9px] ${geoState.eventRecency === r ? 'bg-[#1D1508] text-[#E09F3E] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">${r}</button>`).join('')}</span>
             <button type="button" id="gm-toggle-airmil" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirMil ? 'border-[#9E7A38] bg-[#1A150B] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Air: Mil <span class="ml-1 text-[9px] ${geoState.airMilStatus === 'LIVE' ? 'text-[#2F7D57]' : 'text-[#9E7A38]'}">${geoState.airMilStatus === 'LIVE' ? 'LIVE' : 'HUBS'}</span></button>
             <button type="button" id="gm-toggle-airspace" class="gm-tact-btn px-2 py-0.5 border ${geoState.showAirspace ? 'border-[#54A47D] bg-[#102019] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Airspace (IP) <span class="ml-1 text-[9px] text-[#54A47D]">${geoState.showAirspace ? (getAirspaceLayerSnapshot().loading || getAirspaceLayerSnapshot().ipStatus === 'DETECTING' ? 'SYNC' : `${getAirspaceLayerSnapshot().filtered.length} LIVE`) : 'LOCAL'}</span></button>
-            <button type="button" id="gm-toggle-tactical" class="gm-tact-btn px-2 py-0.5 border ${geoState.showTacticalMap ? 'border-[#5D7F9E] bg-[#1B1D29] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">TACTICAL MAP <span class="ml-1 text-[9px] text-[#A9B4DF]">ZOOM</span></button>
             
             <button type="button" id="gm-toggle-nuclear" class="gm-tact-btn px-2 py-0.5 border ${geoState.showNuclear ? 'border-[#2F7D57] bg-[#0B1610] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Nuclear <span class="ml-1 text-[9px] text-[#2F7D57]">${nucPlotted} PLOTTED</span></button>
             <button type="button" id="gm-toggle-cyber" class="gm-tact-btn px-2 py-0.5 border ${geoState.showCyber ? 'border-[#5D7F9E] bg-[#0E161E] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]'}">Cyber <span class="ml-1 text-[9px] text-[#5D7F9E]">${cyberPlotted} HUBS</span></button>
@@ -1172,8 +1187,9 @@ export function renderGeoMapCommand() {
           </div>
         </div>
 
-        <!-- SVG Map Viewport -->
-        <div class="relative w-full aspect-[2/1] bg-[#050507] overflow-hidden select-none">
+        <!-- Unified Map Viewport (Global COP SVG | Tactical Zoom Leaflet) -->
+        <div class="relative w-full aspect-[2/1] min-h-[420px] bg-[#050507] overflow-hidden select-none">
+          ${geoState.showTacticalMap ? `<div id="tactical-map-root" class="w-full h-full flex flex-col"></div>` : `
           <svg id="gm-svg" viewBox="${geoState.vb.join(' ')}" preserveAspectRatio="xMidYMid meet" class="w-full h-full cursor-grab active:cursor-grabbing block">
             ${renderMapSvgContent()}
           </svg>
@@ -1209,6 +1225,7 @@ export function renderGeoMapCommand() {
             <span><span class="text-[#9E7A38]">◇</span> Chokepoint</span>
             <span><span class="text-[#5D7F9E]">⬡</span> Policy</span>
           </div>
+          `}
         </div>
 
         <!-- Slim Bottom DTG Timeline Scrubber (Military Summary feel) -->
@@ -1223,7 +1240,6 @@ export function renderGeoMapCommand() {
             <button type="button" id="gm-scrub-reset" class="px-1.5 py-0.5 border border-[#1E1E24] text-[#8E8E98] hover:text-[#E8E8EC]">Reset</button>
           </div>
         </div>
-        ${geoState.showTacticalMap ? `<div id="tactical-map-root" class="border-t border-[#1E1E24]"></div>` : ''}
         ${geoState.showAirspace || geoState.showTacticalMap ? `<div id="airspace-monitor-root" class="border-t border-[#1E1E24]"></div>` : ''}
       </div>
 
@@ -1384,12 +1400,25 @@ function bindGeoMapEvents(host) {
     if (geoState.showAirMil) fetchLiveAirMil();
     renderGeoMapCommand();
   });
-  document.getElementById('gm-toggle-tactical')?.addEventListener('click', () => {
-    geoState.showTacticalMap = !geoState.showTacticalMap;
-    if (geoState.showTacticalMap) activateAirspaceLayer();
-    trackEvent('layer', `tactical_map:${geoState.showTacticalMap ? 'on' : 'off'}`);
+  document.getElementById('gm-mode-cop')?.addEventListener('click', () => {
+    if (!geoState.showTacticalMap) return;
+    geoState.showTacticalMap = false;
+    destroyTacticalMap();
+    trackEvent('layer', 'map_mode:global_cop');
     renderGeoMapCommand();
   });
+  document.getElementById('gm-mode-tactical')?.addEventListener('click', () => {
+    if (geoState.showTacticalMap) return;
+    geoState.showTacticalMap = true;
+    activateAirspaceLayer();
+    trackEvent('layer', 'map_mode:tactical_zoom');
+    renderGeoMapCommand();
+  });
+  if (geoState.showTacticalMap) {
+    renderTacticalMap('tactical-map-root');
+  } else {
+    destroyTacticalMap();
+  }
   document.getElementById('gm-toggle-airspace')?.addEventListener('click', () => {
     geoState.showAirspace = !geoState.showAirspace;
     trackEvent('layer', `airspace_ip:${geoState.showAirspace ? 'on' : 'off'}`);
