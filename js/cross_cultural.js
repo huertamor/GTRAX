@@ -1,4 +1,4 @@
-// GTRAX v2.49 — Cross-Cultural Self-Reporting Comparative Matrix
+// GTRAX v2.50 — Cross-Cultural Self-Reporting Comparative Matrix
 // Strictly unclassified, read-only analytical framework. Zero fabricated URLs.
 // Reduces single-lens bias by contrasting what each pole publishes about itself
 // against domestic independent media and external assessments.

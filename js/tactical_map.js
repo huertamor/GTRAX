@@ -1,6 +1,6 @@
-// GTRAX v2.49 — Zoomable Interactive Tactical Map (Leaflet + Carto Dark Matter, maxZoom: 19, Zero API Keys)
+// GTRAX v2.50 — Zoomable Interactive Tactical Map (Leaflet + OpenStreetMap Dark Filter, maxZoom: 19, Zero API Keys)
 // Strictly unclassified, ephemeral session state (zero localStorage/sessionStorage/cookies, zero street/home pins).
-import { esc, state, safeUrl } from './utils.js?v=2.49';
+import { esc, state, safeUrl } from './utils.js?v=2.50';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -9,9 +9,9 @@ import {
   faaRegistryUrl,
   registerAirspaceChangeListener,
   isDcSectorPublic,
-} from './airspace_monitor.js?v=2.49';
-import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.49';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.49';
+} from './airspace_monitor.js?v=2.50';
+import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.50';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.50';
 
 const tmState = {
   map: null,
@@ -352,9 +352,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     attributionControl: true,
   });
 
-  window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19,
   }).addTo(map);
 

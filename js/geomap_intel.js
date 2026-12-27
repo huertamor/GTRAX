@@ -1,4 +1,4 @@
-// GTRAX v2.49 — Data-Driven Event Symbols & Flow-Compromise Alert Engine
+// GTRAX v2.50 — Data-Driven Event Symbols & Flow-Compromise Alert Engine
 // Strictly unclassified, open-source snapshot-driven intelligence.
 // Auto-updates on every Sheet sync with zero manual JS edits required.
 
