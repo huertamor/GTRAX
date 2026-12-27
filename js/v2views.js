@@ -1,6 +1,6 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.41';
+import { state, esc, safeUrl } from './utils.js?v=2.42';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -128,7 +128,7 @@ export function buildExecSummaryHtml(d) {
     <div class="space-y-2.5 mb-3">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
         <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.41 // 6-Panel Executive Decision Summary</span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E8E8EC] font-semibold">GTRAX v2.42 // 6-Panel Executive Decision Summary</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">${faPending}/${fa.length} Forecasts Pending</span>
         </div>
         <div class="text-[10px] font-mono text-[#5E5E68] tabular-nums">13 TABS • MODEL ${esc(tm.modelVersion || 'v1.0-extensible')} • UPDATED ${esc(tm.lastUpdatedDtg || '250130Z DEC 26')}</div>
@@ -168,6 +168,54 @@ export function buildExecSummaryHtml(d) {
               <span class="text-[#8E8E98]"> ${esc(a.reason)}</span>
             </div>
           `).join('')}
+        </div>
+      </div>
+
+      <div id="automation-pipelines-panel" class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E8E8EC] font-semibold">Automation &amp; Pipelines Status</span>
+            <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#102019] text-[9px] font-mono text-[#54A47D] uppercase tracking-wider">3 ACTIVE · 1 PAUSED</span>
+          </div>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[9px] font-mono text-[#8E8E98]">SCOPE: Public, official, unclassified clear-net records only — zero private/personal tracking</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2 text-[11px]">
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-semibold text-[#E8E8EC]">Breaking News Watch</span>
+              <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#102019] text-[9px] font-mono text-[#54A47D] whitespace-nowrap">ACTIVE</span>
+            </div>
+            <div class="font-mono text-[10px] text-[#5D7F9E]">Hourly 24/7 (PT)</div>
+            <div class="text-[10px] text-[#8E8E98] leading-snug">Direct Auto-Push (<span class="font-mono text-[#C7C7CF]">Reviewed = TRUE</span>, no staging queue). Layer 1/2 + clear-net official public appearances for tracked <span class="text-[#C7C7CF]">Administration Principals</span>.</div>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-semibold text-[#E8E8EC]">Weekday Watchlist</span>
+              <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#102019] text-[9px] font-mono text-[#54A47D] whitespace-nowrap">ACTIVE</span>
+            </div>
+            <div class="font-mono text-[10px] text-[#5D7F9E]">Weekdays ~9:00 AM PT</div>
+            <div class="text-[10px] text-[#8E8E98] leading-snug">2-layer schema, academic/institutional/archival research (<span class="font-mono text-[#C7C7CF]">CRS/GAO, FRUS, NSArchive</span>, think tanks), Cross-Cultural Self-Reporting, Market Corollary Basket (<span class="font-mono text-[#C7C7CF]">correlation ≠ causation</span>), and clear-net principal public-activity refresh.</div>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-semibold text-[#E8E8EC]">Daily Executive Brief</span>
+              <span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#102019] text-[9px] font-mono text-[#54A47D] whitespace-nowrap">ACTIVE</span>
+            </div>
+            <div class="font-mono text-[10px] text-[#5D7F9E]">Daily ~6:00 AM PT</div>
+            <div class="text-[10px] text-[#8E8E98] leading-snug">13-tab reconcile + clear-net <span class="text-[#C7C7CF]">Administration Principals</span> public-activity refresh.</div>
+          </div>
+          <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-semibold text-[#8E8E98]">Legacy Snapshot Sync Schedule</span>
+              <span class="px-1.5 py-0.5 border border-[#9E7A38]/60 bg-[#221B10] text-[9px] font-mono text-[#C2994A] whitespace-nowrap">PAUSED</span>
+            </div>
+            <div class="font-mono text-[10px] text-[#5E5E68]">Superseded Schedule</div>
+            <div class="text-[10px] text-[#8E8E98] leading-snug">Replaced by GitHub Actions <span class="font-mono text-[#C7C7CF]">sync-snapshot.yml</span> with <span class="font-mono text-[#C7C7CF]">concurrency:</span> lock.</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#1E1E24] text-[10px]">
+          <span class="font-mono text-[#8E8E98]">Last-Known Official Public Activity · Auto-refreshed via clear-net mentions (official/public events only)</span>
+          <button type="button" class="font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline v2-jump-card" data-jump="pdb">Open PDB Principals</button>
         </div>
       </div>
     </div>
@@ -2078,9 +2126,15 @@ export function renderPdb() {
       <!-- Section 2: Administration Principals — Moves, Decisions & Policy Signals -->
       ${principals.length ? `
       <div class="bg-[#0D0D10] border border-[#1E1E24]">
-        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 2 — Administration Principals — Moves, Decisions &amp; Policy Signals (${principals.length})</h2>
-          <span class="font-mono text-[9px] text-[#5E5E68]">NEUTRAL // NON-PARTISAN // NO RATINGS</span>
+        <div class="px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E8E8EC]">Section 2 — Administration Principals — Moves, Decisions &amp; Policy Signals (${principals.length})</h2>
+            <span class="font-mono text-[9px] text-[#5E5E68]">NEUTRAL // NON-PARTISAN // NO RATINGS</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+            <span class="px-1.5 py-0.5 border border-[#5D7F9E]/50 bg-[#1B1D29] font-mono text-[#A9B4DF]">Last-Known Official Public Activity · Auto-refreshed via clear-net mentions</span>
+            <span class="font-mono text-[#5E5E68]">Official/public events only (readouts, summits, travel, testimony, press briefings) — zero private/personal tracking</span>
+          </div>
         </div>
         <div class="overflow-x-auto thin-scroll">
           <table class="w-full text-left text-[11px]">
