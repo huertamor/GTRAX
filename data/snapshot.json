@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-26T22:50:40.543Z",
+    "snapshotTimestamp": "2026-12-27T03:31:00.224Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 43,
+      "archive": 44,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 43,
+    "archiveCount": 44,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -119,7 +119,7 @@
     },
     "monitorFeedCount": 41,
     "schemaVersion": "2.48.0",
-    "updatedAt": "2026-12-26T22:50:40.543Z"
+    "updatedAt": "2026-12-27T03:31:00.224Z"
   },
   "corePrimes": [
     {
@@ -26604,6 +26604,16 @@
       "after": "429 Unified Intel & OSINT Hub rows (+OS-235–OS-253 + 12 companion links; H3=677), 12 Country Profile cross-references updated, 43 Archive revisions; 13 tabs intact; 0 formula errors",
       "reason": "Integrate 19 verified institutional, archival, CRS, and think-tank reports across GTRAX's 7 priority theaters with institutional posture tags and 4-tier Evidence Grades",
       "source": "https://www.congress.gov/crs_external_products/IF/PDF/IF10119/IF10119.126.pdf | https://www.csis.org/analysis/signals-swarm-data-behind-chinas-maritime-gray-zone-campaign-near-taiwan | https://www.congress.gov/crs_external_products/R/PDF/R48887/R48887.3.pdf | https://www.atlanticcouncil.org/energy-sanctions-dashboard/ | https://www.brookings.edu/articles/the-global-implications-of-the-us-military-operation-in-venezuela/"
+    },
+    {
+      "id": "ARC-046",
+      "dtg": "262300Z DEC 26",
+      "tab": "Sources & OSINT Hub (S304:V734), Catalysts & Forecasts (F58, N60:N74), Start Here (A79:C89), Intelligence Archive & Change History (A4:E4, A50:K50)",
+      "type": "Structural",
+      "before": "Sources & OSINT Hub A:R (429 rows, no Source Rights/Admiralty Split/Retrieval Date/Correction Log), Catalysts & Forecasts missing Probability History & Small-Sample Warning, Start Here missing Canonical Baseline block, 43 Archive revisions",
+      "after": "Sources & OSINT Hub S:V added (Source Rights, Admiralty A–F/1–6, Retrieval Date, Correction/Note Log), Catalysts & Forecasts N60:N74 Probability History & F58 Small-Sample Warning added, Start Here A79:C89 Canonical Baseline & Taxonomy added, 44 Archive revisions; 13 tabs intact; 0 formula errors",
+      "reason": "Execute evaluation-driven ARC-046 governance, source-rights, Admiralty-split, forecast-transparency, and canonical-baseline upgrades non-destructively across 4 tabs.",
+      "source": "Internal GTRAX governance & methodology upgrade (ARC-046); existing primary source URLs & CISA/CRS/NSArchive baselines preserved."
     }
   ],
   "academia": [
