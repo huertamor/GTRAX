@@ -364,7 +364,7 @@ function renderDeepDiveBody() {
   ` : `
     <div class="border border-[#9E7A38]/50 bg-[#141008] p-3 text-[11px] font-mono text-[#E8E8EC] space-y-1">
       <div class="text-[#9E7A38] font-semibold">PRIVATE / HISTORY UNAVAILABLE</div>
-      <div class="text-[#8E8E98]">No verified multi-year public equity price series is stored for this entity in the local GTRAX dataset. No synthetic prices are plotted. Live Sheet metadata and threat/scenario linkages are shown below.</div>
+      <div class="text-[#8E8E98]">No verified multi-year public equity price series is stored for this entity in the local GTRAX dataset. No synthetic prices are plotted. Snapshot metadata and threat/scenario linkages are shown below.</div>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
       <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">

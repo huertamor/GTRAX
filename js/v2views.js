@@ -1373,7 +1373,7 @@ export function renderAcademia() {
     <div class="space-y-3">
       <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Academia &amp; Think Tanks — Tab 21</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Academia &amp; Think Tanks</h2>
           <p class="text-[10px] font-mono text-[#8E8E98]">Defense Policy, Strategic Doctrine, University Labs, FFRDCs &amp; Quantitative Datasets</p>
         </div>
         <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#5D7F9E]">${rows.length} / ${rowsAll.length} SHOWN</span>
@@ -1486,7 +1486,7 @@ export function renderLobbying() {
     <div class="space-y-3">
       <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Lobbying &amp; Influence Groups — Tab 22</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Lobbying &amp; Influence Groups</h2>
           <p class="text-[10px] font-mono text-[#8E8E98]">Defense Trade Associations, K-Street Firms, Prime In-House GR, PACs, FARA Registrants &amp; Coalitions</p>
         </div>
         <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#9E7A38]">${rows.length} / ${rowsAll.length} SHOWN</span>
@@ -1959,7 +1959,7 @@ export function renderNexus() {
             <th class="px-2.5 py-2 min-w-[150px]">Programs</th>
             <th class="px-2.5 py-2 min-w-[150px]">Funding / Scale</th>
             <th class="px-2.5 py-2 min-w-[170px]">Research Domains</th>
-            <th class="px-2.5 py-2 whitespace-nowrap">Tab 21 Link</th>
+            <th class="px-2.5 py-2 whitespace-nowrap">Academia Link</th>
             <th class="px-2.5 py-2 whitespace-nowrap">Rel.</th>
             <th class="px-2.5 py-2 whitespace-nowrap">Map / Src</th>
           </tr></thead>
@@ -1989,7 +1989,7 @@ export function renderNexus() {
     <div class="space-y-3">
       <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Gov Grants, Robotics &amp; Academic Nexus — Tab 24</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Gov Grants, Robotics &amp; Academic Nexus</h2>
           <p class="text-[10px] font-mono text-[#8E8E98]">SBIR/STTR &amp; BAA/OTA Portals, Active NatSec Robotics/Tech Contractors, FFRDCs, UARCs, IC CAE &amp; Allied Labs</p>
         </div>
         <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[10px] text-[#9E7A38]">${gr.length+rb.length+rp.length} / ${total} SHOWN</span>

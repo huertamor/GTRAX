@@ -556,7 +556,7 @@ export const AUTONOMOUS_LEADERS = [
     ownership: 'Public',
     ticker: 'RHM.DE',
     platforms: 'Mission Master SP / XT / CXT Autonomous UGVs, PATH Autonomy Kit',
-    moat: 'Unmatched European armored-vehicle manufacturing, munitions scale, and NATO depot MRO.',
+    moat: 'Scale-leading European armored-vehicle manufacturing, munitions capacity, and NATO depot MRO.',
     programs: 'German/European/allied unmanned ground logistics, fire-support & force-protection trials.',
     bottlenecks: ['SC-M06', 'SC-M07', 'SC-M29', 'SC-M34', 'SC-M37'],
     bottleneckTags: 'Munitions/energetics, forgings, actuators, barrels, depot MRO',

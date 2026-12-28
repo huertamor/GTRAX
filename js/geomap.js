@@ -195,7 +195,7 @@ export const TENSION_ZONES = [
   },
 ];
 
-// Geolocated Events, Policy Nodes, Industrial/Contract Hubs & Chokepoints (strictly grounded in 22-tab snapshot)
+// Geolocated Events, Policy Nodes, Industrial/Contract Hubs & Chokepoints (strictly grounded in 13-tab snapshot)
 export const MAP_NODES = [
   // KINETIC / FLASHPOINTS (triangle)
   { id: 'EV-UA', label: 'UA / KYIV', name: 'Ukraine–Russia Ceasefire Dispute & Strikes', layer: 'events', sym: 'tri', color: '#9E3A41', lon: 30.52, lat: 50.45, dtg: '242340Z DEC 26', stopKey: '24 DEC 26', theater: 'europe', domain: 'Territorial', confidence: 'B-2 (AP News / OSINT)', flow: 'No direct USD figure — structural NATO/EU replenishment driver', impact: '48-hr Christmas truce dispute sustains ammunition, air-defense & drone supercycle.', links: 'TH-16, TH-10, TH-20 | SC-03 | RHM, SAAB, BAE, RTX', pillars: { policymaker: 'Maintain EU/NATO deterrence supply regardless of tactical truce noise.', capital: 'Stay structurally positioned in EU munitions & IAMD backlogs.', military: 'Track air-raid tempo, UA deep strikes & interceptor burn rates.' }, source: 'https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482' },

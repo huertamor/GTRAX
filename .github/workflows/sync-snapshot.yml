@@ -295,11 +295,22 @@ jobs:
               if pattern.search(raw):
                   raise SystemExit(f"VALIDATION FAILED: blocked commit due to detected {label}")
 
+          # G0-3 Source Rights Export Guard: block verbatim paywalled / license-required text dumps
+          restricted_tiers = ("hard paywall", "paid", "paywall / subscription")
+          for entry in data.get("unifiedHub", []):
+              tier = str(entry.get("accessTier", "")).lower()
+              notes = str(entry.get("notes", ""))
+              if any(rt in tier for rt in restricted_tiers) and "free" not in tier and len(notes) > 800:
+                  raise SystemExit(
+                      f"VALIDATION FAILED: G0-3 source-rights guard blocked oversized text ({len(notes)} chars) "
+                      f"on restricted source {entry.get('id', '?')} ({entry.get('name', '?')})"
+                  )
+
           print(
               f"Pre-commit validation PASSED: {len(raw):,} bytes, tabsRead=13, "
               f"version={meta.get('modelVersion')}, archive={len(data['archive'])}, "
               f"unifiedHub={len(data['unifiedHub'])}, countryProfiles={len(data['countryProfiles'])}, "
-              f"0 secrets/PII detected."
+              f"0 secrets/PII detected, G0-3 rights export guard PASSED."
           )
           PYEOF
 

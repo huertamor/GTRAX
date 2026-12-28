@@ -208,15 +208,26 @@ const SPREADSHEET_URL = getSpreadsheetUrl();
         : '<span class="ml-1 text-sky-400">↓</span>';
     }
     function showToast(msg, tone = 'info') {
-      const el = document.getElementById('toast-bar');
+      const bar = document.getElementById('toast-bar');
+      const container = document.getElementById('toast-container');
       const border = tone === 'success' ? 'border-emerald-500/40 text-emerald-200'
         : tone === 'warn' ? 'border-amber-500/40 text-amber-200'
         : tone === 'error' ? 'border-rose-500/40 text-rose-200'
         : 'border-sky-500/40 text-sky-100';
-      el.className = `fixed bottom-5 right-5 z-50 max-w-sm rounded-lg border bg-navy-800 px-4 py-2.5 text-xs shadow-2xl fade-in ${border}`;
-      el.textContent = msg;
+      if (bar) {
+        bar.className = `fixed bottom-5 right-5 z-50 max-w-sm rounded-lg border bg-navy-800 px-4 py-2.5 text-xs shadow-2xl fade-in ${border}`;
+        bar.textContent = msg;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => bar.classList.add('hidden'), 3600);
+        return;
+      }
+      if (!container) return;
+      const item = document.createElement('div');
+      item.className = `pointer-events-auto border bg-[#0D0D10] px-3 py-2 text-[11px] font-mono shadow-xl ${border}`;
+      item.textContent = msg;
+      container.replaceChildren(item);
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 3600);
+      showToast._t = setTimeout(() => { if (item.parentNode === container) item.remove(); }, 3600);
     }
 
     // DTG Parser: "010500Z JAN 27" -> Date UTC

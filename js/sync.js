@@ -505,7 +505,7 @@ function renderActiveTab() { _onSyncComplete(); }
       }
       if (footer) {
         const ds = (state.data && state.data.meta && state.data.meta.dedupStats) || {};
-        footer.textContent = `Source of Truth: Global Defense & Cross-Market Intelligence Tracker (${state.data.meta?.tabsRead || 13} tabs, read-only) • ${ds.powerPlayersUnique || state.data.powerPlayers.length} entities • ${ds.unifiedHub || (state.data.unifiedHub||[]).length} unified hub • ${(state.data.nuclearEntities||[]).length} nuclear • ${(state.data.aiEntities||[]).length} AI/IC • ${ds.telegramUnique || state.data.telegram.length} Telegram channels.`;
+        footer.textContent = `Source of Truth: Global Defense & Cross-Market Intelligence Tracker (${state.data.meta?.tabsRead || 13} consolidated tabs, read-only lagged snapshot) • ${ds.powerPlayersUnique || state.data.powerPlayers.length} entities • ${ds.unifiedHub || (state.data.unifiedHub||[]).length} unified hub • ${(state.data.nuclearEntities||[]).length} nuclear • ${(state.data.aiEntities||[]).length} AI/IC • ${ds.telegramUnique || state.data.telegram.length} Telegram channels.`;
       }
     }
 
