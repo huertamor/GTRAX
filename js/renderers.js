@@ -1,5 +1,6 @@
 import { renderGeoMapCommand } from './geomap.js?v=2.54';
 import { renderPulseStripHtml } from './pulse_strip.js?v=2.55';
+import { renderMarketsDirectoryPanel } from './markets_directory.js?v=2.56';
 import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.54';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
@@ -660,6 +661,8 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
     
       const _mkRoot = document.getElementById('tab-markets');
       if (_mkRoot && state.data) {
+        _mkRoot.insertAdjacentHTML('afterbegin', '<div id="markets-directory-panel" class="mb-4"></div>');
+        renderMarketsDirectoryPanel('markets-directory-panel');
         _mkRoot.insertAdjacentHTML('beforeend', buildContractQualityHtml(state.data));
       }
     }
