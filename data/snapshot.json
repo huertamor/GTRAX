@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T03:28:34.915Z",
+    "snapshotTimestamp": "2026-12-28T11:46:23.712Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 19,
-      "monitorFeed": 56,
+      "catalysts": 21,
+      "monitorFeed": 69,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 55,
+      "archive": 57,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 55,
+    "archiveCount": 57,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 56,
+    "monitorFeedCount": 69,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T03:28:34.915Z"
+    "updatedAt": "2026-12-28T11:46:23.712Z"
   },
   "corePrimes": [
     {
@@ -5984,6 +5984,30 @@
       "sourceUrl": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
       "status": "Confirmed",
       "reviewed": false
+    },
+    {
+      "dtg": "090500Z JAN 27 (082100 PST)",
+      "localPT": "Fri Jan 8, 2027, 9:00 PM PST (Sat Jan 9, 2027, 00:00 EST)",
+      "date": "2027-01-09",
+      "event": "FinCEN Section 9714(a) MEXC Global Transfer Ban Effective Date — Prohibits U.S. covered financial institutions (31 CFR 1010.100(t)) from transmitting funds or CVC to/from MEXC Global and named non-U.S. affiliates (extended 30 days from Dec 10, 2026; $16.7B illicit flows assessed).",
+      "affected": "[Layer 1] / [Cyber] & Illicit Capital Flows (Crypto Exchanges, MSBs, U.S. Banks, COIN, Russia/Iran/DPRK Sanctions Evasion)",
+      "volatility": "High / Regulatory & Sanctions Enforcement",
+      "sourceText": "FinCEN / Federal Register (91 FR 72420 / 91 FR 80109 | https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf | https://cogentlaw.com/latest-news/fincen-mexc-transfer-ban-jan-9-2027)",
+      "sourceUrl": "https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "282300Z DEC 26",
+      "localPT": "Mon Dec 28, 2026, 3:00 PM PST (Tue Dec 29, 2026, 10:00 AM AEDT)",
+      "date": "2026-12-28",
+      "event": "PaperCut NG/MF Emergency Zero-Day Patch Release (v26.0.8 & v25.0.15) — Scheduled security release addressing actively exploited AI-assisted multi-step zero-day chains (v24 and earlier will NOT receive fixes; immediate isolation recommended for internet-facing servers).",
+      "affected": "[Layer 2] / [Cyber] Enterprise & Gov Print-Server Surface (CISA KEV watch; Anthropic-disclosed chains)",
+      "volatility": "High / Cyber Zero-Day Patch Deadline",
+      "sourceText": "PaperCut / SecurityWeek | Tenable",
+      "sourceUrl": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "status": "Confirmed",
+      "reviewed": false
     }
   ],
   "monitorFeed": [
@@ -6820,6 +6844,194 @@
       "takeaway": "Evidence Grade: Documented (Axios-obtained holiday message text). ARC-051 Check: frames statutory chip-control override as acute escalation risk to build GOP resistance ahead of Jan 1, 2027 effective date.",
       "reviewed": true,
       "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280227Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Middle East / Lebanon (Beirut)",
+      "entity": "Hezbollah / IDF / Al-Manar TV",
+      "signalType": "[Cross-Domain] Escalation Clarification / Incident Verification",
+      "headline": "Explosions in Hezbollah's Beirut stronghold (Dahiyeh / Madi neighborhood) attributed by Hezbollah MP Ibrahim al-Moussawi to a chemical reaction involving thinner inside a shoe factory; IDF separately told AFP it conducted no overnight strikes in Beirut. Resolves earlier conflicting Reuters/Lebanese security source reports of alleged Israeli strikes (see Row 64).",
+      "keyFigures": "3 successive explosions (~1:20 a.m. local Dec 28); 0 injuries reported; 0 IDF airstrikes confirmed overnight in Beirut",
+      "source": "https://www.timesofisrael.com/liveblog-december-28-2026/ (AFP / ToI liveblog Dec 28, 2026)",
+      "takeaway": "Alignment: Iran (State / IRGC) [Hezbollah proxy] / U.S. Ally [Israel] / Non-Aligned/Partner [Lebanon] | Conflict Tier: Gray-Zone Warfare | Evidence Grade: Corroborated Inference (both IDF and Hezbollah deny overnight airstrike; exact ignition cause attributed to Hezbollah MP pending independent forensics). Resolves Row 64 strike ambiguity and lowers immediate Beirut re-escalation risk following Abu Issa strike.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "272200Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / Taiwan Strait (Penghu)",
+      "entity": "Taiwan Coast Guard / Xi'an Tianhe Defense Technology Co.",
+      "signalType": "[Naval] Maritime Gray-Zone / UUV Recovery",
+      "headline": "Taiwan Coast Guard Administration (7th Corps) recovered a suspected Chinese-made orange, torpedo-shaped unmanned underwater vehicle (UUV) on Penghu shore (~50m from pier near Yuwengdao Visitor Center) at ~6:00 a.m. local Dec 27 and transferred it to Taipei for technical analysis. Hull bears markings of Xi'an-based \"Tianhe Defense.\"",
+      "keyFigures": "~5 m long, ~1 m wide, ~1 metric ton; orange metal hull with vertical/cross-shaped rear stabilizing fins, scratches, peeling paint, and tangled ropes/debris",
+      "source": "https://www.taiwannews.com.tw/news/6493512 | https://thedefensepost.com/2026/12/27/taiwan-finds-suspected-chinese-underwater-drone-on-penghu-shore-alerts-military/",
+      "takeaway": "Alignment: China (PRC State-Owned) [defense-linked firm] vs. U.S. Ally [Taiwan] | Conflict Tier: Gray-Zone Warfare | Evidence Grade: Documented (physical recovery and hull markings); mission/operator Unresolved / Redacted pending Taipei examination. Taiwan INDSR analyst Su Tzu-yun noted entangled debris suggests possible propeller snag/auto-surfacing during seabed mapping; unconfirmed whether military/ISR payload.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280259Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Greater Eurasia / Russia-Ukraine (Smolensk & Sochi)",
+      "entity": "Smolensk Aviation Plant / Ukrainian Armed Forces",
+      "signalType": "[Cross-Domain] Deep-Strike / Defense-Industrial Targeting",
+      "headline": "Overnight Dec. 28 monitoring channels reported Ukrainian missile strike on the sanctioned Smolensk Aviation Plant (produces Kh-59 and Kh-101 cruise missiles) followed by a reported strike on a Russian military post in Sochi. Independent battle-damage assessment remains unverified.",
+      "keyFigures": "2 reported deep-strike targets overnight (Smolensk Aviation Plant ~02:00 Kyiv; Sochi military post ~04:59 Kyiv); damage extent unverified",
+      "source": "https://kyivindependent.com/ukrainian-missiles-reportedly-strike-russian-aerospace-plant-in-smolensk/ | https://kyivindependent.com/ukrainian-forces-strike-russian-military-post-in-sochi-reports-say/",
+      "takeaway": "Alignment: Russia (State-Owned) [defense plant targeted] vs. U.S. Ally/Partner [Ukraine] | Conflict Tier: All-Out War | Evidence Grade: Unverified Claim (monitoring-channel/Telegram reports not yet independently verified by Kyiv Independent or official MoDs). If confirmed, targeting Kh-101/Kh-59 production compounds pressure on Russian long-range strike reconstitution ahead of the Dec. 30–Jan. 1 New Year ceasefire window.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280545Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Greater Eurasia / Russia (Rostov & Stavropol)",
+      "entity": "Rostov-on-Don / Nevinnomyssk (Stavropol) Chemical Plant / Ukrainian Armed Forces",
+      "signalType": "[Cross-Domain] Deep-Strike / Industrial & Chemical Infrastructure",
+      "headline": "Early Dec. 28 Russian regional governors reported Ukrainian drone strikes across southern Russia: ~2 dozen drones downed in Rostov-on-Don region (6 injured, building damage) and a strike in Nevinnomyssk, Stavropol (3 injured; home to a major chemical plant), prompting school closures and transit limits.",
+      "keyFigures": "~24 drones downed (Rostov); 9 injured total (6 Rostov, 3 Stavropol); schools closed & public transit restricted in Nevinnomyssk",
+      "source": "https://www.thehindu.com/news/international/ukrainian-drone-strikes-injure-nine-in-southern-russia-officials-say/article71864048.ece (Reuters Dec 28, 2026)",
+      "takeaway": "Alignment: Russia (State-Owned / regional officials) vs. U.S. Ally/Partner [Ukraine] | Conflict Tier: All-Out War | Evidence Grade: Unverified Claim (official Russian regional Telegram statements; Reuters could not independently verify). Signals sustained Ukrainian pressure on southern Russian chemical/energetics & logistics nodes (alongside Row 69 Smolensk/Sochi reports) ahead of the Dec. 30–Jan. 1 ceasefire window.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280240Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Greater Eurasia / Ukraine (Kyiv)",
+      "entity": "Kyiv / DSNS / Russian Armed Forces",
+      "signalType": "[Cross-Domain] Overnight UAS Strike / Urban Infrastructure",
+      "headline": "Waves of Russian drones struck Kyiv overnight Dec. 28 (~04:40 a.m. local), igniting a non-residential building in Dniprovskyi district and a roadway fire in Darnytskyi district with zero casualties from the overnight wave, per Ukraine's State Emergency Service (DSNS). Follows daytime Dec. 27 strikes killing 9 across Ukraine.",
+      "keyFigures": "0 overnight Kyiv casualties; 2 fire sites (Dniprovskyi non-residential building, Darnytskyi roadway); 9 killed across Ukraine on Dec. 27 daytime (per Reuters)",
+      "source": "https://kyivindependent.com/russian-drones-attack-kyiv-setting-fires-during-waves-of-air-raid-alerts/ | https://www.thehindu.com/news/international/ukrainian-drone-strikes-injure-nine-in-southern-russia-officials-say/article71864048.ece",
+      "takeaway": "Alignment: Russia (State-Owned) vs. U.S. Ally/Partner [Ukraine] | Conflict Tier: All-Out War | Evidence Grade: Documented (DSNS official statement & Kyiv Independent on-the-ground reporting). Confirms resumed bilateral deep-strike tempo after the Dec. 23–25 Christmas truce ended and ahead of the planned Dec. 30–Jan. 1 New Year ceasefire.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280700Z DEC 26",
+      "section": "[Layer 1] / [Layer 2]",
+      "region": "Americas / Caribbean (Cuba — Port of Havana)",
+      "entity": "U.S. SOUTHCOM / Cuba / LMT (F-35) / Trump / Hegseth / Rubio",
+      "signalType": "[Cross-Domain] Kinetic Strike / Homeland Approach & Principals Public Activity",
+      "headline": "At 02:00 EST (280700Z DEC 26), U.S. Southern Command launched standoff precision airstrikes with F-35 fighter jets from outside Cuban airspace against a military facility and naval shipyard in the Port of Havana, hitting four warehouse units allegedly housing amphibious/underwater and aerial attack drones. Two U.S. officials told CBS News the operation was limited with no further strikes planned and that U.S. officials communicated with Havana that the strikes were localized. Most direct U.S.–Cuba confrontation since 1961 Bay of Pigs.",
+      "keyFigures": "4 warehouse units struck; 02:00 EST start; F-35 standoff delivery outside Cuban airspace; 90 mi from Florida; bipartisan war-powers pushback ahead of Jan. 2027 Democratic House majority",
+      "source": "https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026 | https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1 | https://www.cbsnews.com/news/cuba-us-military-strikes/ | https://www.jpost.com/international/article-919554",
+      "takeaway": "Alignment: U.S. vs. Cuba [State-Owned / non-aligned adversary] | Conflict Tier: Gray-Zone Warfare → Kinetic Strike / Direct Coercion | Evidence Grade: Documented (AP Tier 1 wire ARC-050 baseline confirmation + CBS News + official public statements); extent of weapon destruction and Cuban missile/drone threat claims not yet independently verified. Administration Principals (official clear-net only): President Trump announced via Truth Social and warned against retaliation; SecDef Pete Hegseth confirmed SOUTHCOM F-35 strikes on air/sea attack drones; Sec. of State Marco Rubio reposted purported drone photos (all Dec 28, 2026; Documented). Watch Caribbean maritime war-risk insurance, Florida airspace/NOTAMs, Cuban retaliatory/asymmetric posture, and congressional war-powers action.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280852Z DEC 26",
+      "section": "[Layer 1] / [Layer 2]",
+      "region": "Americas / Caribbean (Cuba — Port of Havana) & Middle East (Iran)",
+      "entity": "Cuba (Port of Havana Naval Base) / AFP / Iran MFA",
+      "signalType": "[Cross-Domain] Visual Corroboration / Adversary Reaction",
+      "headline": "Follow-up to Row 72: AFP reporter in Havana confirmed hearing six explosions early Dec. 28, and first AFP/Getty imagery confirmed smoke billowing from a warehouse at a Cuban naval base in the Port of Havana (near El Malecón). Tehran swiftly condemned the U.S. strike; Havana had issued no formal post-strike response as of ~03:52 EST.",
+      "keyFigures": "6 explosions heard by AFP in Havana; smoke confirmed at naval base warehouse; 22+ USAF tanker planes tracked repositioning to Florida prior to strike (AFP analysis); 0 formal post-strike Cuban statements as of 03:52 EST",
+      "source": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates | https://politicstoday.org/us-strikes-cuba-trump-announces-havana-port-attack",
+      "takeaway": "Alignment: U.S. vs. Cuba & Iran (State / IRGC) [Iran condemned strike] | Conflict Tier: Gray-Zone Warfare → Kinetic Strike / Direct Coercion | Evidence Grade: Documented (independent AFP eyewitness & photographic verification of Port of Havana naval base warehouse smoke; internal weapon-destruction claims remain unverified). Cross-theater linkage: Tehran condemnation reinforces parallel U.S.–adversary alignment framing across Caribbean and Middle East theaters.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280753Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Greater Eurasia / South Asia (India–Bangladesh Border)",
+      "entity": "Bangladesh / India / Sheikh Hasina / Awami League",
+      "signalType": "[Territorial] Border Standoff / Diplomatic Friction",
+      "headline": "Ousted Bangladeshi PM Sheikh Hasina (79, living in exile in India since Aug. 2024; faces in-absentia death sentence) made her first public appearance since exile at the Petrapole–Benapole border crossing, vowed to return, and was turned back after Bangladeshi authorities locked the gates amid heightened border security and clashes.",
+      "keyFigures": "1st public appearance since Aug. 2024 exile; death sentence pending in absentia in Bangladesh; bilateral India–Bangladesh extradition dispute ongoing",
+      "source": "https://www.expressnews.com/news/world/article/bangladesh-s-ousted-pm-hasina-vows-return-despite-22599315.php | https://www.cnn.com/2026/12/28/asia/sheikh-hasina-bangladesh-return-india-intl-hnk | https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return",
+      "takeaway": "Alignment: Non-Aligned/Partner [India & Bangladesh] | Conflict Tier: Competition | Evidence Grade: Documented (AP Tier 1 wire ARC-050 baseline confirmation, Reuters/Guardian, CNN). Elevates India–Bangladesh border security and diplomatic friction around Awami League ban and extradition treaty; monitor for Bay of Bengal / South Asia regional spillover.",
+      "reviewed": true,
+      "eventDomain": "Policy / Sanctions"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "272358Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Indo-Pacific / South Korea & Global AI Supply Chain",
+      "entity": "SK hynix (KRX: 000660) / Samsung Electronics / NVDA",
+      "signalType": "[Cross-Domain] [Layer 2] Semiconductor / AI Compute Milestone (INN-49)",
+      "headline": "SK hynix completed development and began early mass production of 8-High 32GB HBM4E (7th-gen AI memory) using 32Gb 1c DRAM, 12nm base die, and Advanced MR-MUF, pulling in production ahead of schedule to meet surging Big Tech AI accelerator demand.",
+      "keyFigures": ">16 Gbps/pin; >20% lower power vs. HBM4; 8-High 32GB (vs. 12-High 48GB sampled Jun 2026); 44% SK hynix vs. 35% Samsung Q3 2026 HBM share (Counterpoint)",
+      "source": "SK hynix Newsroom (https://news.skhynix.com/en/mass-production-hbm4e/) | Chosun Ilbo (https://www.chosun.com/english/industry-en/2026/12/27/YQFSFU2ZKJFOLDV7R47ADKVT5Y/)",
+      "takeaway": "Evidence Grade: Documented (official SK hynix release + Chosun Ilbo). Allied AI memory milestone strengthening non-PRC AI compute & defense-autonomy supply chain; 8-High stacks yield ~1.5x more cubes per DRAM chip pool than 12-High, addressing severe accelerator shortages.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280950Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Americas / Caribbean (Cuba) & Greater Eurasia (Russia / China State Media)",
+      "entity": "Government of Cuba (MINREX / MINCOM) / Russian Federation (Kremlin / MFA) / PRC State Media (Xinhua) / U.S.",
+      "signalType": "[Cross-Domain] Official Diplomatic Response & State-Media Framing Shift (Follow-up to Rows 72–73)",
+      "headline": "Havana issued its first official response to the U.S. Port of Havana strike: Cuba's Ministry of Communications demanded respect for Cuban sovereignty and called the strike a violation of international law, while Deputy FM Carlos Fernández de Cossío posted \"HOMELAND OR DEATH, WE SHALL OVERCOME!\" on X. Simultaneously, Russian presidential aide Yuri Ushakov told state media/Interfax the attack was \"blatant aggression, entirely unprovoked\" that could \"to some extent\" affect U.S.–Russia relations (while ruling out immediate Moscow–Havana leadership talks: \"Not for now\"). Russia's Foreign Ministry separately called the strike \"unlawful\" and urged an end to \"blackmail and provocations against Havana.\" PRC state agency Xinhua framed Havana's condemnation as denouncing a \"criminal act.\"",
+      "keyFigures": "1st official post-strike Cuban gov response (MINCOM + Deputy FM); 0 immediate Russia–Cuba leadership contacts confirmed (\"Not for now\"); Kremlin + MFA dual condemnation + Xinhua amplification.",
+      "source": "AFP (https://www.afp.com/en/trump-announces-us-strike-cuba-warns-against-retaliation) | Channels TV / Reuters-AFP (https://www.channelstv.com/2026/12/28/russia-condemns-unprovoked-us-strikes-on-cuba-as-blatant-aggression/) | Armenpress / Interfax (https://armenpress.am/en/article/1269433) | Internazionale / Reuters (https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/kremlin-calls-us-strike-on-cuba-an-unprovoked-act-of-aggression-that-may-hurt-us-russia-ties) | Xinhua [PRC State Media] (https://english.news.cn/northamerica/20261228/4ac5f690db174553ad8faf46c45d7a50/c.html)",
+      "takeaway": "Alignment: U.S. vs. Cuba (Primary), Russia (State / Diplomatic Backing), China (State-Media Framing — split per ARC-029; no PRC kinetic/material pledge). Conflict Tier: Gray-Zone Warfare → Kinetic Strike / Diplomatic Coercion. Evidence Grade: Documented (official statements independently corroborated via AFP/Reuters/Interfax; PRC Xinhua framing separated from independent reporting per ARC-050/ARC-051). Ushakov's \"Not for now\" signals Moscow is calibrating rhetorical condemnation without committing immediate emergency military support to Havana.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280940Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / Taiwan Strait (U.S.–Taiwan–PRC)",
+      "entity": "Taiwan MOFA / PRC MFA (Mao Ning) / TSMC (TSM) / NVDA / Export Controls Modernization Act",
+      "signalType": "[Cross-Domain] Sovereign Diplomatic Framing & Semiconductor Supply-Chain Policy Clash (Follow-up to Row 66)",
+      "headline": "Taiwan's Ministry of Foreign Affairs (MOFA) issued a sharp Dec. 28 public rebuke after Axios reported President Trump told GOP lawmakers in a holiday text that \"Taiwan is China\" while opposing the Export Controls Modernization Act. MOFA stated \"Taiwan is Taiwan. 'Made in Taiwan' means precisely that,\" warning erroneous remarks undermine U.S.–Taiwan AI supply-chain cooperation and describing tech/defense ties as \"symbiotic.\" Beijing's Foreign Ministry spokeswoman Mao Ning responded that Taiwan is \"China's internal affair\" and urged Washington to adhere strictly to the one-China principle.",
+      "keyFigures": "~90% share of world's most advanced semiconductors produced in Taiwan (Al Jazeera); follow-up to bipartisan unanimous House Export Controls Modernization Act (penalties raised $300K to $1.2M; Blackwell/AI chip location tracking).",
+      "source": "Taipei Times / CNA (https://www.taipeitimes.com/News/taiwan/archives/2026/12/28/2003870227) | Focus Taiwan / CNA (https://focustaiwan.tw/politics/202612280007) | Al Jazeera (https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china) | Axios [ARC-050/ARC-051 Baseline] (https://www.axios.com/2026/12/27/trump-china-taiwan-invasion)",
+      "takeaway": "Alignment: U.S. (Executive vs. Congressional Split) & Taiwan (Partner) vs. China (PRC — split per ARC-029). Conflict Tier: Competition / Coercion (diplomatic & export-control signaling). Evidence Grade: Documented (official Taiwan MOFA + PRC MFA statements corroborated across CNA/Taipei Times/Al Jazeera; builds on Axios leak/narrative-priming baseline ARC-050/ARC-051). Amplifies policy ambiguity risk over advanced AI/semiconductor supply-chain alignment while the Export Controls Modernization Act moves toward law absent a veto.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281028Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Americas / Caribbean (Cuba) & Global Cross-Asset Markets",
+      "entity": "U.S. State Dept (Sec. Marco Rubio) / Cuba / SPX / DJI / WTI / Brent / KOSPI / HSI / N225 / DAX / CAC40",
+      "signalType": "[Cross-Domain] Post-Strike Operational Claim, Backchannel Signaling & Market Corollary Move (Follow-up to Rows 72, 73, 76)",
+      "headline": "President Trump told Fox News U.S. fighter jets dropped 32 precision-guided bombs on the Port of Havana naval shipyard and claimed every bomb hit its target. He also stated U.S. Secretary of State Marco Rubio is talking directly to Cuban leadership post-strike to contain the situation and relay that no additional strikes are planned unless Cuba retaliates. In global markets following the strike, U.S. futures slipped (S&P 500 -0.6%, Dow -0.3%), WTI crude edged up +0.1% to $80.96/bbl (Brent holds above its $72/bbl pre-Iran-war level), and Asian indices sold off (KOSPI -2.1%, Hang Seng -1.4%, Nikkei 225 -0.5%, Taiex -0.5%).",
+      "keyFigures": "32 precision-guided bombs (Trump claim, unverified independently); S&P 500 futures -0.6%, Dow futures -0.3%; WTI +0.1% ($80.96/bbl); KOSPI -2.1% (5,139.09), Hang Seng -1.4% (22,383.55), Nikkei 225 -0.5% (59,947.27), Taiex -0.5%, Shanghai -0.1% (3,553.67); DAX +0.3% (26,388.17), CAC 40 +0.1% (8,393.96).",
+      "source": "CNN (https://www.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk) | AP [ARC-050 Tier 1] (https://apnews.com/article/stocks-markets-ai-trump-oil-a810c9f2147ee8a8e9b1cfc45771f3fe) | Newsday / AP (https://www.newsday.com/business/stocks-markets-ai-trump-oil-u55834) | The Guardian (https://www.theguardian.com/world/2026/dec/28/cuba-attack-trump-administration) | UNN (https://unn.ua/en/news/32-bombs-hit-cuba-rubio-is-negotiating-with-havana-trump)",
+      "takeaway": "Alignment: U.S. vs. Cuba (split per ARC-029). Conflict Tier: Gray-Zone Warfare -> Kinetic Strike / De-escalation Backchannel. Evidence Grade: Documented (market figures via AP Tier 1 wire ARC-050; 32-bomb count & Rubio direct channel are official U.S. statements pending independent/Cuban confirmation). Administration Principals public official activity update: Sec. Marco Rubio publicly reported by Trump as conducting direct post-strike diplomatic contact with Cuban leadership (Dec 28, 2026; zero private data). Market corollary note: correlation != causation — thin holiday liquidity (UK & Australia closed) amplifies cross-asset volatility.",
+      "reviewed": true,
+      "eventDomain": "Airspace"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "280727Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Global / Enterprise & Government Print-Server Cyber Surface",
+      "entity": "PaperCut NG/MF / Anthropic Security Research Lab / CISA KEV Context",
+      "signalType": "[Cyber] AI-Assisted Zero-Day Exploitation Warning",
+      "headline": "PaperCut warned that unpatched zero-day vulnerabilities in PaperCut NG/MF are being actively exploited in targeted, AI-assisted multi-step attacks against internet-facing servers (exploit chains identified by Anthropic's security research lab). PaperCut advised disconnecting internet-facing servers immediately until patches v26.0.8 and v25.0.15 ship Dec. 28 at 23:00 UTC (3:00 PM PT). Version 24 and earlier will not receive fixes.",
+      "keyFigures": "2 patched branches scheduled (v26.0.8 & v25.0.15 at 23:00 UTC Dec 28); v24 and earlier unpatched/end-of-fix; 5 prior PaperCut NG/MF flaws previously listed in CISA KEV (2 ransomware-linked).",
+      "source": "SecurityWeek (https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/) | Tenable (https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities)",
+      "takeaway": "Alignment: Non-State / Unattributed Threat Actors (AI-assisted exploitation). Conflict Tier: Gray-Zone Warfare / Cyber Espionage & Disruption Risk. Evidence Grade: Documented (vendor advisory corroborated by SecurityWeek & Tenable). Elevated enterprise/government exposure window ahead of 23:00 UTC patch drop, especially given historical ransomware abuse of PaperCut servers.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
     }
   ],
   "sources": [
@@ -27155,6 +27367,26 @@
       "after": "Weekday Monitor Feed R65:R66 logged (formulas through R66 = 56 alerts); Feb 22, 2027 Megaspeed hearing added at Catalysts R54; INN-* expanded to INN-01–INN-22 with Posture/Domain/Brief Description & verified public URLs (L239=22); Start Here!A105:C106 charter addendum added.",
       "reason": "Logged Megaspeed CDSA charges (SC-21) & Axios White House chip-bill warning (ARC-051 context for R62), scheduled Feb 22, 2027 hearing, expanded Innovation Portfolio mandate across offensive/defensive weapons systems and added INN-13–INN-22 (plus K:M backfill on INN-01–INN-12).",
       "source": "SPF, Straits Times, Business Times, Axios, GA-ASI, Hermeus, Saildrone, HII, SpaceX, True Anomaly, Castelion, AeroVironment, Rafael, Kongsberg"
+    },
+    {
+      "id": "ARC-058",
+      "dtg": "280345Z DEC 26",
+      "tab": "Tech, AI & Supply Chain (A239:M288), Intelligence Archive & Change History (A4:E4, A62:K62), Start Here (N17)",
+      "type": "Structural",
+      "before": "Tech, AI & Supply Chain Innovation Portfolio at INN-01–INN-22 (A241:M262, L239=22); 55 archive revisions (ARC-057 latest).",
+      "after": "Tech, AI & Supply Chain Innovation Portfolio expanded to INN-01–INN-48 (A241:M288, L239=48); 56 archive revisions (ARC-058); Start Here!N17=56; 13 tabs intact; 0 formula errors.",
+      "reason": "Auto-logged 26 net-new verified 2026–2027 defense and dual-use innovators (INN-23–INN-48) across U.S., Europe, Indo-Pacific, and Israel; updated Section 4 header (A239) and L239 counter formula.",
+      "source": "Official IR/press portals (Hadrian, Ursa Major, X-Bow, Impulse Space, HawkEye 360, Skydio, BWXT, D-Wave, PsiQuantum, Quantum Systems, Diehl, ARX, Saab, Rolls-Royce, Hanwha, LIG Nex1, KAI, Rapidus, MHI, DroneShield, EOS, Auterion, HAL, BDL, IAI, Elbit)"
+    },
+    {
+      "id": "ARC-059",
+      "dtg": "281012Z DEC 26",
+      "tab": "Tech, AI & Supply Chain (A239, L239, A289:M289); Weekday Monitor Feed (B5:B7, F5:F7, J5:J7, A75:K75); Start Here (G17, N17)",
+      "type": "Structural",
+      "before": "Innovation Portfolio capped at INN-48 (R288); Weekday Monitor Feed max_row=74 (Start Here!G17 capped at A11:A66=56); Archive count=56 (ARC-058).",
+      "after": "INN-49 (SK hynix HBM4E) added at R289 (L239=49); Weekday Monitor Feed R75 logged (formulas & Start Here!G17 synced to A11:A75=65); Archive count=57 (ARC-059).",
+      "reason": "Auto-logged verified SK hynix 8-High 32GB HBM4E early mass production (>16 Gbps/pin, >20% lower power vs. HBM4) as INN-49 (after dedup check vs. INN-01–INN-48) and Weekday Monitor Feed R75 (Reviewed = TRUE); caught up Start Here!G17 to 65 alerts.",
+      "source": ""
     }
   ],
   "academia": [
@@ -31460,6 +31692,1044 @@
       "observation": "Washington, DC / Executive Office of the President",
       "source": "https://en.wikipedia.org/wiki/Executive_Office_appointments_of_the_second_Trump_administration",
       "evidenceGrade": "Documented"
+    }
+  ],
+  "innovationPortfolio": [
+    {
+      "innId": "INN-01",
+      "name": "MP Materials",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Independence Fort Worth NdFeB magnetics facility & Stage III mine-to-magnet / 10X expansion (DoD $400M preferred equity + 10-yr magnet offtake)",
+      "stage": "Commercial Qualification / TRL 8–9",
+      "timeline": "Commercial equipment online Dec 2025; scaling toward 10,000 tpa U.S. capacity (10X milestones through 2028)",
+      "linkedScenarios": [
+        "https://mpmaterials.com/",
+        "(IR:",
+        "https://investors.mpmaterials.com/)"
+      ],
+      "portalUrl": "SC-02, SC-M01, SC-M18",
+      "evidenceGrade": "Actors R216 (NYSE: MP)",
+      "posture": "Documented — MP Materials IR (https://investors.mpmaterials.com/investor-news/news-details/2025/MP-Materials-Restores-U.S.-Rare-Earth-Magnet-Production/default.aspx) | Rare Earth Exchanges Sep 21, 2026 (https://rareearthexchanges.com/news/mp-materials-fort-worth-magnets-qualification/)",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Critical Minerals",
+      "sourceUrl": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-02",
+      "name": "USA Rare Earth",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Stillwater, OK NdFeB magnet plant (Phase 1a/1b) & Serra Verde heavy REE MREC supply",
+      "stage": "Commercial Commissioning / TRL 8",
+      "timeline": "Phase 1a ramping to 600 mtpa end-Q4 2026; Phase 1b 1,200 mtpa Q1 2027; Serra Verde Stage 2 ~6,400 tpa TREO late 2027",
+      "linkedScenarios": [
+        "https://investors.usare.com/"
+      ],
+      "portalUrl": "SC-02, SC-M01, SC-M18",
+      "evidenceGrade": "Watchlist (Unlisted in Actors)",
+      "posture": "Documented — USA Rare Earth IR Mar 26, 2026 (https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-achieves-major-operational-and-strategic) & Nov 9, 2026 (https://investors.usare.com/node/9801/pdf)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Critical Minerals",
+      "sourceUrl": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-03",
+      "name": "Noveon Magnetics",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "San Marcos, TX sintered NdFeB rare-earth magnet manufacturing",
+      "stage": "Commercial Production / TRL 9",
+      "timeline": "Active domestic sintered NdFeB supplier aligned with Jan 1, 2027 DoD magnet ban",
+      "linkedScenarios": [
+        "https://noveon.co/"
+      ],
+      "portalUrl": "SC-02, SC-M01",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Noveon official corporate portal (https://noveon.co/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Critical Minerals",
+      "sourceUrl": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-04",
+      "name": "Energy Fuels",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "White Mesa Mill (UT) REE separation & Donald Project JV (Victoria, AU) heavy rare earths (Dy/Tb/NdPr)",
+      "stage": "Pre-Commissioning / TRL 7",
+      "timeline": "Major gov financing milestone Oct 2026; Phase 1 targets ~9,000 tpa REEC feeding White Mesa downstream magnetics",
+      "linkedScenarios": [
+        "https://investors.energyfuels.com/"
+      ],
+      "portalUrl": "SC-02, SC-M01, SC-M18",
+      "evidenceGrade": "Watchlist (Public)",
+      "posture": "Documented — Energy Fuels IR Oct 26, 2026 (https://investors.energyfuels.com/2026-10-26-Donald-Rare-Earth-and-Mineral-Sands-Project-Achieves-Major-Government-Financing-Milestone)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Critical Minerals",
+      "sourceUrl": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-05",
+      "name": "Lynas Rare Earths",
+      "domain": "Dual-Use",
+      "countryCode": "Australia (CP-10)",
+      "project": "Proposed Seadrift, TX heavy & light rare-earth processing facility (DoD-supported)",
+      "stage": "Permitting / Development / TRL 6–7",
+      "timeline": "Ongoing U.S. project permitting & community outreach (Dec 2026 Open House); commercial ramp post-construction",
+      "linkedScenarios": [
+        "https://lynasrareearths.com/us-project-updates/"
+      ],
+      "portalUrl": "SC-02, SC-M01, SC-M18",
+      "evidenceGrade": "Actors R217 (ASX: LYC)",
+      "posture": "Documented — Lynas official U.S. Project Updates portal (https://lynasrareearths.com/us-project-updates/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Critical Minerals",
+      "sourceUrl": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-06",
+      "name": "Anduril Industries",
+      "domain": "Off & Def / Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Arsenal-1 hyperscale factory (OH), Lattice OS, YFQ-44 Fury CCA, Roadrunner & Barracuda autonomous systems",
+      "stage": "LRIP / Scaling / TRL 8–9",
+      "timeline": "$900M+ / 5M+ sq ft Arsenal-1 buildout; $5B Series H (May 2026); multi-year fielding across 2026–2030",
+      "linkedScenarios": [
+        "https://www.anduril.com/arsenal/arsenal-1"
+      ],
+      "portalUrl": "SC-M09, SC-M10",
+      "evidenceGrade": "Actors R51 (Private)",
+      "posture": "Documented — Anduril official Arsenal-1 portal (https://www.anduril.com/arsenal/arsenal-1)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Multi-Domain / Autonomy",
+      "sourceUrl": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-07",
+      "name": "Shield AI",
+      "domain": "Off & Def / Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Hivemind autonomous AI pilot, V-BAT & X-BAT VTOL autonomous strike fighter (1,000 NM radius)",
+      "stage": "Prototype / Flight Test / TRL 7–8",
+      "timeline": "First X-BAT prototype completed 12 mo post-unveil; $2.25B raised at $12.7B val (Apr 2026); USAF CCA pathway",
+      "linkedScenarios": [
+        "https://shield.ai/x-bat/"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Actors R52 (Private)",
+      "posture": "Documented — Shield AI official X-BAT portal (https://shield.ai/x-bat/) & Aug 20, 2026 release (https://shield.ai/shield-ais-x-bat-named-official-autonomous-aircraft-of-the-army-navy-game/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Aviation / Autonomy",
+      "sourceUrl": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-08",
+      "name": "Saronic Technologies",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Autonomous Surface Vessels (Corsair, 180' Marauder MUSV) & Port Alpha shipyard",
+      "stage": "Production Contract / TRL 8–9",
+      "timeline": "U.S. Navy production contract for Marauder; Corsair Hormuz downed-pilot rescue first (2026); Port Alpha scaling",
+      "linkedScenarios": [
+        "https://www.saronic.com/"
+      ],
+      "portalUrl": "SC-M10, SC-M36",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Saronic official portal (https://www.saronic.com/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Naval / Autonomy",
+      "sourceUrl": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-09",
+      "name": "Epirus",
+      "domain": "Defensive",
+      "countryCode": "United States (CP-01)",
+      "project": "Leonidas solid-state GaN High-Power Microwave (HPM) C-UAS & counter-swarm family (Mobile, Pod, H2O)",
+      "stage": "Production / Fielding / TRL 8",
+      "timeline": "IFPC-HPM Gen II ($43.5M Army), USMC HAVOC ($11M Aug 2026), $17M Army (Aug 2026), DoW Directed Energy Pilot (Oct 2026)",
+      "linkedScenarios": [
+        "https://www.epirusinc.com/electronic-warfare"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Epirus official portal (https://www.epirusinc.com/electronic-warfare)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "EW / Directed Energy",
+      "sourceUrl": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-10",
+      "name": "Rocket Lab",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Neutron reusable medium-lift launch vehicle & Flatellite spacecraft bus",
+      "stage": "Integration & Test / TRL 7–8",
+      "timeline": "Neutron debut launch targeted NET 2027 (LC-3 Wallops); 16-mission backlog ($515M+ Q3 2026 deals, $70M base price)",
+      "linkedScenarios": [
+        "https://investors.rocketlabcorp.com/"
+      ],
+      "portalUrl": "SC-M16, SC-M36",
+      "evidenceGrade": "Actors R49 (NASDAQ: RKLB)",
+      "posture": "Documented — Rocket Lab IR Nov 9, 2026 (https://investors.rocketlabcorp.com/node/13501/pdf)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Space",
+      "sourceUrl": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-11",
+      "name": "Helsing",
+      "domain": "Offensive / Dual-Use",
+      "countryCode": "Germany (CP-39)",
+      "project": "HX-2 AI strike drone (100 km range, EW-resistant) & Altra/Clarity software-defined defense platforms",
+      "stage": "Full Production / Delivery / TRL 9",
+      "timeline": "Bundeswehr deliveries started Dec 2026 (~4,300 initial call-off); U.S. Martinsburg WV plant ($50M, Jul 2026) delivering to U.S. SOF",
+      "linkedScenarios": [
+        "https://helsing.ai/hx-2"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (Private, DE)",
+      "posture": "Documented — Helsing official HX-2 portal (https://helsing.ai/hx-2) | Strongly reported — DroneFront Dec 19, 2026 (https://dronefront.com/helsing-hx-2-germanys-ai-strike-drone-explained/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Land / Autonomy / AI",
+      "sourceUrl": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-12",
+      "name": "ICEYE",
+      "domain": "Dual-Use",
+      "countryCode": "Finland (EU/NATO — No standalone CP-*)",
+      "project": "Sovereign SAR microsatellite constellation (Gen5 11 cm/16 cm + onboard AI; 87 launched to date, 25 in 2026)",
+      "stage": "Operational / Scaling / TRL 9",
+      "timeline": "Scaling from 50 to 100 satellites/yr in 2027; operational sovereign deliveries to Finland, Poland (POLSARIS), Germany (RISS/SPOCK 1) & Portugal",
+      "linkedScenarios": [
+        "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further"
+      ],
+      "portalUrl": "SC-M16, SC-M41",
+      "evidenceGrade": "Actors R239 (Private, FI)",
+      "posture": "Documented — ICEYE official 2026 review Dec 22, 2026 (https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Space / ISR",
+      "sourceUrl": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-13",
+      "name": "General Atomics Aeronautical Systems (GA-ASI)",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "YFQ-42A Dark Merlin Collaborative Combat Aircraft (USAF CCA Increment 1)",
+      "stage": "Flight Test / Weapons Shot / TRL 7–8",
+      "timeline": "Announced Feb 23, 2026; completed weapons shot Nov 2026; USAF CCA fielding pathway",
+      "linkedScenarios": [
+        "https://www.ga-asi.com/ga-asi-announces-yfq-42a-dark-merlin"
+      ],
+      "portalUrl": "SC-M09, SC-M43",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — GA-ASI official Dark Merlin release (https://www.ga-asi.com/ga-asi-announces-yfq-42a-dark-merlin) & weapons shot release (https://www.ga-asi.com/ga-asi-and-usaf-complete-weapons-shot-using-yfq-42-cca)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Aviation",
+      "sourceUrl": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-14",
+      "name": "Hermeus",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Quarterhorse Mk 1/2 high-Mach uncrewed aircraft, Ramjet-X & Darkhorse hypersonic concept (DIU HyCAT)",
+      "stage": "Flight Test / Prototype / TRL 6–7",
+      "timeline": "Quarterhorse Mk 1 flown at Edwards AFB; DIU contract expanded to $1.15B ceiling (from $219M May 2026) for high-Mach flight/payload tests",
+      "linkedScenarios": [
+        "https://www.hermeus.com/article/diu-expansion"
+      ],
+      "portalUrl": "SC-M09, SC-M16",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Hermeus official DIU $1.15B release (https://www.hermeus.com/article/diu-expansion), $219M release (https://www.hermeus.com/article/hermeus-scales-diu-contract-to-219m-to-demonstrate-high-mach-flight-for-department-of-war) & Mk 1 release (https://www.hermeus.com/article/hermeus-flies-quarterhorse-mk-1-at-edwards-air-force-base)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Aviation",
+      "sourceUrl": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-15",
+      "name": "Saildrone",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Autonomous USVs (Explorer, Voyager, Surveyor) for persistent Maritime Domain Awareness (MDA)",
+      "stage": "Operational / Commercial / TRL 9",
+      "timeline": "Active deployments with U.S. Navy, USCG & international navies; dual-use oceanography & chokepoint monitoring",
+      "linkedScenarios": [
+        "https://www.saildrone.com/capabilities/maritime-domain-awareness"
+      ],
+      "portalUrl": "SC-M10, SC-M36",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Saildrone official MDA portal (https://www.saildrone.com/capabilities/maritime-domain-awareness)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Naval",
+      "sourceUrl": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-16",
+      "name": "Huntington Ingalls Industries (HII)",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "REMUS 620 medium-class UUV (600 m depth, 110 hr endurance, Odyssey autonomy)",
+      "stage": "Production / Commercial / TRL 9",
+      "timeline": "Active allied navy & commercial subsea deliveries for MCM, seabed warfare, and hydrography",
+      "linkedScenarios": [
+        "https://hii.com/products/remus-620-uuvs"
+      ],
+      "portalUrl": "SC-M10, SC-M36",
+      "evidenceGrade": "Actors R28 (NYSE: HII)",
+      "posture": "Documented — HII official REMUS 620 product portal (https://hii.com/products/remus-620-uuvs)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Naval",
+      "sourceUrl": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-17",
+      "name": "SpaceX / Starshield",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Starshield sovereign satellite network (Earth observation, secure comms, hosted payloads)",
+      "stage": "Operational / Scaling / TRL 9",
+      "timeline": "Active DoD/government SDN constellation launches accelerating through 2026–2027 alongside Starlink commercial scale",
+      "linkedScenarios": [
+        "https://www.spacex.com/starshield"
+      ],
+      "portalUrl": "SC-M16, SC-M41",
+      "evidenceGrade": "Actors R53 (Private / Starlink-Starshield)",
+      "posture": "Documented — SpaceX official Starshield portal (https://www.spacex.com/starshield), Dec 2026 briefing (https://content.spacex.com/cms-assets/assets/2026_Ukraine_Space_X_Briefing_509b51b920.pdf) & Updates (https://www.spacex.com/updates)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Space",
+      "sourceUrl": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-18",
+      "name": "True Anomaly",
+      "domain": "Defensive & Offensive",
+      "countryCode": "United States (CP-01)",
+      "project": "Jackal multirole RPO spacecraft (LEO/GEO/Cislunar) & Mosaic AI space-control C2 software",
+      "stage": "On-Orbit Demo / Scaling / TRL 7–8",
+      "timeline": "First GEO & Cislunar missions targeted for 2026+; high-rate spacecraft manufacturing & Mosaic operator software",
+      "linkedScenarios": [
+        "https://www.trueanomaly.space/"
+      ],
+      "portalUrl": "SC-M16, SC-M41",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — True Anomaly official portal (https://www.trueanomaly.space/), Mosaic page (https://www.trueanomaly.space/mosaic) & Jackal GEO/Cislunar release (https://www.trueanomaly.space/newsroom/jackal-for-geosynchronous-orbit-and-cislunar-space)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Space",
+      "sourceUrl": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-19",
+      "name": "Castelion",
+      "domain": "Offensive",
+      "countryCode": "United States (CP-01)",
+      "project": "Blackbeard low-cost mass-producible hypersonic strike weapon (Project Ranger)",
+      "stage": "Development / Contracted / TRL 6–7",
+      "timeline": "Scaling U.S. defense hypersonic strike manufacturing under Navy EOC / DoD rapid-production pathways",
+      "linkedScenarios": [
+        "https://www.castelion.com/"
+      ],
+      "portalUrl": "SC-M09, SC-M16",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Castelion official corporate portal (https://www.castelion.com/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Multi-Domain",
+      "sourceUrl": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-20",
+      "name": "AeroVironment",
+      "domain": "Offensive & Defensive",
+      "countryCode": "United States (CP-01)",
+      "project": "Switchblade loitering munitions + BlueHalo acquisition (C-UAS, directed energy, space)",
+      "stage": "Full Production / Integrated / TRL 9",
+      "timeline": "BlueHalo acquisition approved/closed 2025; expanded FY2026 global defense portfolio across UAS, C-UAS & space",
+      "linkedScenarios": [
+        "https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo"
+      ],
+      "portalUrl": "SC-M09, SC-M10",
+      "evidenceGrade": "Actors R48 (NASDAQ: AVAV)",
+      "posture": "Documented — AeroVironment IR release (https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Multi-Domain",
+      "sourceUrl": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-21",
+      "name": "Rafael Advanced Defense Systems",
+      "domain": "Defensive",
+      "countryCode": "Israel (CP-05)",
+      "project": "IRON BEAM / IRON BEAM-M / NAVAL IRON BEAM / LITE BEAM high-energy laser weapon systems",
+      "stage": "Operational / Fielding / TRL 8–9",
+      "timeline": "Integrated into multi-tier air/missile defense architecture; naval & mobile variants advancing international interest",
+      "linkedScenarios": [
+        "https://www.rafael.co.il/system/iron-beam/"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Actors R81 (State-Owned, IL)",
+      "posture": "Documented — Rafael official IRON BEAM portal (https://www.rafael.co.il/system/iron-beam/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Air & Missile Defense",
+      "sourceUrl": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-22",
+      "name": "Kongsberg Gruppen",
+      "domain": "Defensive & Offensive",
+      "countryCode": "Norway (EU/NATO — No standalone CP-*)",
+      "project": "NASAMS air defense, NSM/JSM strike missiles, C-UAS & PROTECTOR remote weapon stations",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "Active NATO & global multi-domain backlog spanning air defense, anti-ship/strike missiles, and subsea-to-space systems",
+      "linkedScenarios": [
+        "https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/"
+      ],
+      "portalUrl": "SC-M09, SC-M10, SC-M36",
+      "evidenceGrade": "Actors R69 (OB: KOG)",
+      "posture": "Documented — Kongsberg official 2026 overview (https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Multi-Domain",
+      "sourceUrl": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-23",
+      "name": "Hadrian",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Automated AI-powered precision factories for missile/rocket/submarine parts (Torrance CA, AZ, AL; Kutztown Foundry)",
+      "stage": "Scaling / TRL 8–9",
+      "timeline": "$1.37B Series D (Aug 2026); ~3M sq ft across 4 U.S. sites ramping missile & submarine component output through 2027",
+      "linkedScenarios": [
+        "https://www.hadrian.co/press"
+      ],
+      "portalUrl": "SC-M09, SC-M36",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — PR Newswire Aug 6, 2026 (https://www.prnewswire.com/news-releases/hadrian-raises-1-37b-series-d-to-build-highly-automated-factories-to-accelerate-americas-industrial-renewal-302844408.html)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Enabling Base / Manufacturing",
+      "sourceUrl": "Autonomous defense/aerospace parts manufacturer eliminating CNC/foundry bottlenecks for missiles, spacecraft, and submarines.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-24",
+      "name": "Ursa Major",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Hypersonics, solid rocket motors (SRMs), liquid propulsion & HAVOC missile system",
+      "stage": "Flight Test / Production / TRL 7–8",
+      "timeline": "High-speed HAVOC test & Anduril SRM 2nd-source award (2026); Nasdaq SPAC closing targeted Q1 2027",
+      "linkedScenarios": [
+        "https://ursamajor.com/media/press-release/ursa-major-to-go-public/"
+      ],
+      "portalUrl": "SC-M09, SC-M16",
+      "evidenceGrade": "Watchlist (Private/SPAC)",
+      "posture": "Documented — Ursa Major IR Aug 25, 2026 (https://ursamajor.com/media/press-release/ursa-major-to-go-public/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Weapons / Propulsion",
+      "sourceUrl": "Rapidly scalable solid rocket motor and hypersonic propulsion supplier breaking prime-contractor munitions bottlenecks.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-25",
+      "name": "X-Bow Systems",
+      "domain": "Offensive & Defensive",
+      "countryCode": "United States (CP-01)",
+      "project": "Additively manufactured solid rocket motors (SRMs) for Army LCCM & Navy interceptor boosters",
+      "stage": "Production / TRL 8–9",
+      "timeline": "Delivered 2,100+ combat-ready motors; Leidos Army LCCM award Oct 2026; scaling 6 new 2026 programs into 2027",
+      "linkedScenarios": [
+        "https://www.nasdaq.com/press-release/leidos-selects-x-bow-provide-rocket-motors-us-armys-low-cost-cruise-missile-2026-10"
+      ],
+      "portalUrl": "SC-M09, SC-M10",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Nasdaq/X-Bow release Oct 12, 2026 (https://www.nasdaq.com/press-release/leidos-selects-x-bow-provide-rocket-motors-us-armys-low-cost-cruise-missile-2026-10)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Weapons / Propulsion",
+      "sourceUrl": "High-rate SRM manufacturer supplying booster motors for U.S. Army low-cost cruise missiles and naval interceptors.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-26",
+      "name": "Impulse Space",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Mira/Helios orbital transfer vehicles, Electra propulsion & VICTUS SALO rapid-response SDA missions",
+      "stage": "Operational / Scaling / TRL 8",
+      "timeline": "$500M Series D + $308M ext (Jun–Sep 2026); $28M USSF SDA award & NSSL Lane 1 prime (2026); 2027 mission ramp",
+      "linkedScenarios": [
+        "https://www.impulsespace.com/updates"
+      ],
+      "portalUrl": "SC-M16, SC-M41",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Impulse Space official updates (https://www.impulsespace.com/updates)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Space / Orbital Logistics",
+      "sourceUrl": "In-space mobility prime delivering rapid orbital maneuvering, Space Force SDA missions, and commercial GEO/lunar transfer.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-27",
+      "name": "HawkEye 360",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Space-based RF signals intelligence (SIGINT) constellation & AI spectrum analytics",
+      "stage": "Operational / Scaling / TRL 9",
+      "timeline": "FY26 guidance $225M–$227M, $300.3M backlog + $135M post-Q3 awards; Block 3 Kestrel launches Q1 & mid-2027",
+      "linkedScenarios": [
+        "https://www.he360.com/hawkeye-360-and-international-partner-establish-multi-year-data-access-agreement/"
+      ],
+      "portalUrl": "SC-M16, SC-M41",
+      "evidenceGrade": "Watchlist (Public)",
+      "posture": "Documented — HawkEye 360 release (https://www.he360.com/hawkeye-360-and-international-partner-establish-multi-year-data-access-agreement/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Space / ISR / EW",
+      "sourceUrl": "Commercial space-based RF geolocation and SIGINT leader serving U.S., NATO, and allied maritime/defense monitoring.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-28",
+      "name": "Skydio",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Autonomous tactical/ISR UAS (F10 Lightrunner, MegaDock, ISR Command)",
+      "stage": "Operational / Scaling / TRL 9",
+      "timeline": "F10 Lightrunner/MegaDock & ISR Command launched Sep–Oct 2026; Toronto office Nov 2026; 2027 fleet expansion",
+      "linkedScenarios": [
+        "https://www.skydio.com/blog"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — Skydio official blog (https://www.skydio.com/blog)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Aviation / Autonomy",
+      "sourceUrl": "Leading U.S. NDAA-compliant autonomous drone maker deployed across military, public safety, and critical infrastructure.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-29",
+      "name": "BWX Technologies (BWXT)",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Naval nuclear reactor cores/fuel, TRISO fuel & commercial BWRX-300 SMR pressure vessels",
+      "stage": "Production / TRL 9",
+      "timeline": "$1.4B naval contracts (May 2026) + $189M fuel deal (Oct 2026, completes Aug 2027); $8.6B backlog & TRISO expansion Dec 2026",
+      "linkedScenarios": [
+        "https://www.bwxt.com/bwxt-announces-1-4-billion-in-contracts-for-naval-nuclear-propulsion-program/"
+      ],
+      "portalUrl": "SC-M36",
+      "evidenceGrade": "Watchlist (NYSE: BWXT)",
+      "posture": "Documented — BWXT IR May 7 & Oct 1, 2026 (https://www.bwxt.com/bwxt-awarded-189-million-naval-nuclear-fuel-contract/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Enabling Base / Nuclear & SMR",
+      "sourceUrl": "Sole U.S. Navy nuclear reactor/fuel supplier expanding TRISO fuel and commercial SMR components ahead of 2027 demand.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-30",
+      "name": "D-Wave Quantum",
+      "domain": "Dual-Use",
+      "countryCode": "United States / Canada (CP-01)",
+      "project": "Dual-platform annealing (Advantage2) & gate-model quantum computing + Davidson defense unit",
+      "stage": "Commercial / Acquiring / TRL 8",
+      "timeline": "Advantage2 operational at Davidson (Huntsville); agreement to acquire Davidson Technologies Dec 2026; Italy delivery Oct 2026",
+      "linkedScenarios": [
+        "https://www.dwavequantum.com/about"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (NYSE: QBTS)",
+      "posture": "Documented — D-Wave official site (https://www.dwavequantum.com/about)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Enabling Base / Quantum",
+      "sourceUrl": "Commercial quantum computing leader expanding defense logistics/optimization via acquisition of U.S. contractor Davidson.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-31",
+      "name": "PsiQuantum",
+      "domain": "Dual-Use",
+      "countryCode": "United States (CP-01)",
+      "project": "Fault-tolerant photonic quantum computing (DARPA Quantum Benchmarking Initiative)",
+      "stage": "R&D / Contracted / TRL 5–6",
+      "timeline": "Signed $125M DARPA agreement (Jul 2026) ahead of Oct 2026 DoW $350M quantum initiatives; 2027 milestone reviews",
+      "linkedScenarios": [
+        "https://www.war.gov/News/Releases/Release/Article/4622109/department-of-war-announces-350-million-in-quantum-computing-initiatives/"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (Private)",
+      "posture": "Documented — U.S. Department of War release Oct 8, 2026 (https://www.war.gov/News/Releases/Release/Article/4622109/department-of-war-announces-350-million-in-quantum-computing-initiatives/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Enabling Base / Quantum",
+      "sourceUrl": "Photonic quantum computing innovator backed by DARPA to accelerate fault-tolerant national-security compute.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-32",
+      "name": "Quantum Systems",
+      "domain": "Dual-Use",
+      "countryCode": "Germany (CP-39)",
+      "project": "Autonomous ISR UAS, maritime (Seavex/Subvex), C-UAS (STRILA) & Ukraine JV (QFI)",
+      "stage": "Full Production / TRL 9",
+      "timeline": "$11B val Series D ext (Dec 2026, closes Q1 2027); QFI 2027 follow-on contract for Linza/Zoom drones in Ukraine",
+      "linkedScenarios": [
+        "https://quantum-systems.com/news/quantum-systems-series-d-extension-11-billion/"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (Private, DE)",
+      "posture": "Documented — Quantum Systems Dec 21 & Nov 19, 2026 (https://quantum-systems.com/news/drone-support-in-ukraine-2027/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Aviation / Multi-Domain",
+      "sourceUrl": "European autonomous-systems neo-prime scaling battle-proven ISR, maritime, and counter-UAS platforms with Ukraine JV.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-33",
+      "name": "Diehl Defence",
+      "domain": "Defensive",
+      "countryCode": "Germany (CP-39)",
+      "project": "IRIS-T family air-to-air & IRIS-T SLM ground/naval air & missile defense",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "BAAINBw contracts (Feb 2026), €1.5B capacity expansion, German Navy F125 (Oct 2026) & Czech contract (Dec 2026)",
+      "linkedScenarios": [
+        "https://new.diehl.com/defence/en/press-media/news/contracts-for-iris-t-guided-missiles-signed-with-baainbw"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Watchlist (Private, DE)",
+      "posture": "Documented — Diehl Defence official releases Feb/Oct/Dec 2026 (https://new.diehl.com/defence/en/press-media/news/iris-t-slm-for-the-german-navy-agreement-on-adaptation-development-for-the-f125-frigates)",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Air & Missile Defense",
+      "sourceUrl": "European IAMD anchor supplying IRIS-T interceptors and SLM batteries across 14+ nations and NATO naval platforms.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-34",
+      "name": "ARX Robotics",
+      "domain": "Dual-Use",
+      "countryCode": "Germany (CP-39)",
+      "project": "GEREON modular unmanned ground vehicles (UGVs) & Mithra OS land autonomy",
+      "stage": "Production / Export / TRL 8–9",
+      "timeline": "UK manufacturing Apr 2026, Roboneers JV Jun 2026, Poland MoD contract & GDLS Ajax wingman (Sep 2026); 5x fleet ramp",
+      "linkedScenarios": [
+        "https://www.arx-robotics.com/news"
+      ],
+      "portalUrl": "SC-M43",
+      "evidenceGrade": "Watchlist (Private, DE)",
+      "posture": "Documented — ARX Robotics official newsroom (https://www.arx-robotics.com/news)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Land / Autonomy",
+      "sourceUrl": "Software-defined European land-robotics leader fielding modular GEREON UGVs across Germany, UK, Poland, and Ukraine.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-35",
+      "name": "Saab",
+      "domain": "Dual-Use",
+      "countryCode": "Sweden (EU/NATO — No standalone CP-*)",
+      "project": "LoyalEye unmanned AEW radar (MQ-9B), Giraffe 1X, AT4/XM919 & Mythos AI maritime autonomy",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "LoyalEye/MQ-9B flight tests (May & Nov 2026), MDA SHIELD IDIQ (Jan 2026), Mythos AI acquisition (Nov 2026), $291.6M USMC MCTIS (2027–31)",
+      "linkedScenarios": [
+        "https://www.saab.com/markets/united-states/us-newsroom/news-and-press-releases"
+      ],
+      "portalUrl": "SC-M09, SC-M10, SC-M36",
+      "evidenceGrade": "Watchlist (STO: SAAB-B)",
+      "posture": "Documented — Saab official U.S. newsroom (https://www.saab.com/markets/united-states/us-newsroom/news-and-press-releases/2026/saab-selected-by-missile-defense-agency-for-the-shield-program)",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Multi-Domain / ISR / Naval",
+      "sourceUrl": "Swedish defense prime advancing uncrewed AEW sensing, maritime autonomy, and U.S./NATO munitions and radar interoperability.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-36",
+      "name": "Rolls-Royce SMR",
+      "domain": "Dual-Use",
+      "countryCode": "United Kingdom (CP-38)",
+      "project": "Factory-built 470 MWe Small Modular Reactor (SMR) plants (90% factory manufactured)",
+      "stage": "Regulatory / Contracted / TRL 7",
+      "timeline": "Selected for UK Gov SMR, Czech CEZ Group & Sweden nuclear programs (2026); £1.4B UK supply chain bidding into 2027",
+      "linkedScenarios": [
+        "https://www.rolls-royce.com/innovation/small-modular-reactors.aspx"
+      ],
+      "portalUrl": "SC-M36",
+      "evidenceGrade": "Watchlist (LSE: RR.)",
+      "posture": "Documented — Rolls-Royce official SMR portal (https://www.rolls-royce.com/innovation/small-modular-reactors.aspx)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Enabling Base / Nuclear & SMR",
+      "sourceUrl": "UK/allied modular nuclear leader exporting sovereign baseload energy resilience across Europe and supporting defense energy security.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-37",
+      "name": "Hanwha Aerospace",
+      "domain": "Offensive",
+      "countryCode": "South Korea (CP-09)",
+      "project": "Chunmoo MLRS, K9 self-propelled howitzer, Redback IFV & localization co-production",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "Norway $2B Chunmoo contract (Jan/Feb 2026), Finland $635M/112 K9s (Apr 2026), Norway K9 simulators (Dec 2026)",
+      "linkedScenarios": [
+        "https://www.hanwha.com/newsroom/news/press-releases/hanwha-aerospace-secures-first-contract-to-supply-chunmoo-mrls-to-norway.do"
+      ],
+      "portalUrl": "SC-M09",
+      "evidenceGrade": "Watchlist (KRX: 012450)",
+      "posture": "Documented — Hanwha official press releases Feb/Apr/Dec 2026 (https://www.hanwha.com/newsroom/news/press-releases/hanwha-aerospace-secures-follow-on-k9-howitzer-contract-with-finland.do)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Weapons / Land Fires",
+      "sourceUrl": "Indo-Pacific artillery and precision-fires exporter backfilling NATO and allied stockpiles with rapid delivery and local co-production.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-38",
+      "name": "LIG Nex1 / LIG D&A",
+      "domain": "Dual-Use",
+      "countryCode": "South Korea (CP-09)",
+      "project": "TMMR software-defined tactical radios, air defense & autonomous USVs",
+      "stage": "Full Production / TRL 8–9",
+      "timeline": "$190M (KRW 252.4B) DAPA TMMR follow-on production contract (Dec 2026–Dec 2028) incl. handheld frontline version",
+      "linkedScenarios": [
+        "https://envantermedya.com/en/lig-da-190-million-tmmr-tactical-radio-follow-on-production-dapa/"
+      ],
+      "portalUrl": "SC-M10",
+      "evidenceGrade": "Watchlist (KRX: 079550)",
+      "posture": "Strongly reported — Envanter Medya citing company disclosure Dec 15, 2026 (https://envantermedya.com/en/lig-da-190-million-tmmr-tactical-radio-follow-on-production-dapa/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "EW / Comms / Naval",
+      "sourceUrl": "Korean C4ISR and missile house scaling joint network-centric software-defined tactical radios and next-gen maritime autonomy.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-39",
+      "name": "Korea Aerospace Industries (KAI)",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "South Korea (CP-09)",
+      "project": "KF-21 Boramae fighter air-to-ground weapons integration & export platform",
+      "stage": "Flight Test / Early Fielding / TRL 8",
+      "timeline": "KRW 685.9B air-to-ground weapons testing contract; early air-to-ground capability pulled forward to H1 2027",
+      "linkedScenarios": [
+        "https://finance.biggo.com/news/WnGYMpsB_-qFsEgiFbOv"
+      ],
+      "portalUrl": "SC-M09",
+      "evidenceGrade": "Watchlist (KRX: 047810)",
+      "posture": "Strongly reported — BigGo Finance / DAPA contract coverage (https://finance.biggo.com/news/WnGYMpsB_-qFsEgiFbOv)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Aviation",
+      "sourceUrl": "South Korean aerospace prime accelerating KF-21 multirole strike capability into H1 2027 for ROKAF and global export markets.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-40",
+      "name": "Rapidus Corporation",
+      "domain": "Dual-Use",
+      "countryCode": "Japan (CP-08)",
+      "project": "Domestic 2nm logic semiconductor foundry & Japan–U.S. chiplet/advanced packaging",
+      "stage": "Pilot / R&D Scaling / TRL 6–7",
+      "timeline": "¥267.6B ($1.7B) gov/private round (Feb 2026) + NEDO FY2026 approval (Apr 2026); targeting 2nm mass production in 2027",
+      "linkedScenarios": [
+        "https://www.rapidus.inc/en/news_topics/information/rapidus-secures-267-6-billion-yen-in-funding-from-japan-government-and-private-sector-companies/"
+      ],
+      "portalUrl": "SC-02, SC-M18",
+      "evidenceGrade": "Watchlist (Private, JP)",
+      "posture": "Documented — Rapidus official releases Feb & Apr 2026 (https://www.rapidus.inc/en/news_topics/information/nedo-approves-rapidus-fy2026-plan-and-budget-for-2nm-semiconductor-projects/)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Enabling Base / Semiconductors",
+      "sourceUrl": "Japan-U.S. allied 2nm foundry & packaging initiative building non-Taiwan leading-edge chip resilience ahead of 2027 ramp.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-41",
+      "name": "Mitsubishi Heavy Industries (MHI / GCAP)",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "Japan (CP-08)",
+      "project": "Global Combat Air Programme (GCAP) 6th-gen fighter, hypersonics & stand-off missiles",
+      "stage": "Development / Contracting / TRL 6",
+      "timeline": "Sovereign Effects Partners GCAP agreement (Jul 2026); Japan FY2027 draft budget nearly doubles GCAP funding to ¥283B",
+      "linkedScenarios": [
+        "https://www.mhi.com/news"
+      ],
+      "portalUrl": "SC-M09",
+      "evidenceGrade": "Watchlist (TYO: 7011)",
+      "posture": "Documented — MHI official news Jul 23, 2026 (https://www.mhi.com/news)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Aviation / Multi-Domain",
+      "sourceUrl": "Japan's primary defense prime co-leading UK-Italy-Japan GCAP 6th-gen fighter and sovereign stand-off/hypersonic deterrence.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-42",
+      "name": "DroneShield",
+      "domain": "Defensive",
+      "countryCode": "Australia (CP-10)",
+      "project": "RfPatrol Mk2, DroneGun Mk4, DroneSentry-C2 & RfUpdate Kit RF counter-UAS",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "A$261M committed FY26 revenue (Oct 2026); JIATF-401 IOC (Dec 14, 2026); RfUpdate Kit (Dec 20, 2026)",
+      "linkedScenarios": [
+        "https://www.droneshield.com/media/press-releases/category/2026"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Watchlist (ASX: DRO)",
+      "posture": "Documented — DroneShield official 2026 press releases (https://www.droneshield.com/media/press-releases/category/2026)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "EW / Counter-UAS",
+      "sourceUrl": "Allied C-UAS pure play delivering RF detection, defeat, and air-gapped EW updates across ADF, U.S. JIATF-401, and exports.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-43",
+      "name": "Electro Optic Systems (EOS)",
+      "domain": "Defensive",
+      "countryCode": "Australia (CP-10)",
+      "project": "R400 Slinger hard-kill C-UAS, Apollo high-energy laser & NiDAR C2 (MARSS acq.)",
+      "stage": "Production / Export / TRL 8–9",
+      "timeline": "Mission Syracuse A$5.7M (Jul 2026), UAE US$124M Slinger order (Jun 2026), MARSS BAE C2 win & Dec 2026 Autonomous Teaming acq.",
+      "linkedScenarios": [
+        "https://eos-aus.com/news/massive-push-for-autonomous-weapons-and-drones-to-increase-australias-defence-capability/"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Watchlist (ASX: EOS)",
+      "posture": "Documented — EOS official news portal Dec 2026 (https://eos-aus.com/news/massive-push-for-autonomous-weapons-and-drones-to-increase-australias-defence-capability/)",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "EW / Directed Energy / C-UAS",
+      "sourceUrl": "Australian hard-kill and directed-energy C-UAS innovator expanding global exports and autonomous teaming into 2027.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-44",
+      "name": "Thunder Tiger (with Auterion / NCSIST)",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "Taiwan (CP-14)",
+      "project": "Overkill FPV autonomous strike swarm (AuterionOS / Skynode S / Nemyx)",
+      "stage": "Live-Fire Demo / Scaling / TRL 7–8",
+      "timeline": "Coordinated live-fire swarm strikes with NCSIST (Aug 2026); aligned with Taiwan's 2026–2027 domestic non-PRC drone procurement",
+      "linkedScenarios": [
+        "https://auterion.com/auterion-and-thunder-tiger-demonstrate-scalable-swarm-autonomy-for-taiwans-defense/"
+      ],
+      "portalUrl": "SC-M09, SC-M43",
+      "evidenceGrade": "Watchlist (TWSE: 8033)",
+      "posture": "Documented — Auterion official release Dec 2, 2026 (https://auterion.com/auterion-and-thunder-tiger-demonstrate-scalable-swarm-autonomy-for-taiwans-defense/)",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Weapons / Autonomy",
+      "sourceUrl": "Taiwan's asymmetric drone manufacturer demonstrating locally built, non-PRC autonomous strike swarms with U.S./European software.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-45",
+      "name": "Hindustan Aeronautics Ltd (HAL)",
+      "domain": "Offensive & Dual-Use",
+      "countryCode": "India (CP-11)",
+      "project": "Tejas Mk-1A light combat aircraft (180-jet order) & Tejas Mk2 prototype",
+      "stage": "Production / Flight Test / TRL 8–9",
+      "timeline": "Tejas Mk-1A hardware issues resolved; 16–18 deliveries committed by Mar 31, 2027; Tejas Mk2 power-on Dec 2026 for 2027 trials",
+      "linkedScenarios": [
+        "https://defence.economictimes.indiatimes.com/news/manufacturing/hal-promises-tejas-mk-1a-deliveries-by-march-2027/136149447"
+      ],
+      "portalUrl": "SC-M09",
+      "evidenceGrade": "Watchlist (NSE: HAL)",
+      "posture": "Strongly reported — Economic Times Defence Nov 26, 2026 (https://defence.economictimes.indiatimes.com/news/manufacturing/hal-promises-tejas-mk-1a-deliveries-by-march-2027/136149447)",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Aviation",
+      "sourceUrl": "India's flagship aerospace prime driving indigenous fighter fleet modernization with major H1 2027 delivery milestones.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-46",
+      "name": "Bharat Dynamics Ltd (BDL)",
+      "domain": "Offensive",
+      "countryCode": "India (CP-11)",
+      "project": "SAT-SAAW stand-off airfield-denial precision glide bomb & missile systems",
+      "stage": "Production / Contracted / TRL 8",
+      "timeline": "₹810.79 cr MoD SAT-SAAW contract (Sep 2026, 60% indigenous) + ₹1,347.71 cr HAL order (Jun 2026); 2027–29 deliveries",
+      "linkedScenarios": [
+        "https://www.multibagg.ai/market-pulse/articles/bdl-sat-saaw-iaf-contract-cmue4m77r00012oqt8dn0y1w1"
+      ],
+      "portalUrl": "SC-M09",
+      "evidenceGrade": "Watchlist (NSE: BDL)",
+      "posture": "Strongly reported — Multibagg AI Research / MoD filing Sep 23, 2026 (https://www.multibagg.ai/market-pulse/articles/bdl-sat-saaw-iaf-contract-cmue4m77r00012oqt8dn0y1w1)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Weapons / Precision Fires",
+      "sourceUrl": "Indian state-backed missile and precision-munitions prime expanding domestic stand-off strike production for IAF.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-47",
+      "name": "Israel Aerospace Industries (IAI)",
+      "domain": "Defensive & Dual-Use",
+      "countryCode": "Israel (CP-05)",
+      "project": "Arrow 3 exo-atmospheric missile defense, F-35 wings & multi-domain aerospace",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "$3.1B Arrow 3 contract expansion with Germany (Jan 11, 2026); 350th F-35 wing delivered to Lockheed Martin (2026)",
+      "linkedScenarios": [
+        "https://www.iai.co.il/press/israel-aerospace-industries-announces-31-billion-usd-contract-expansion-arrow-3-missile-defence/"
+      ],
+      "portalUrl": "SC-M10, SC-M31",
+      "evidenceGrade": "Watchlist (State-Owned, IL)",
+      "posture": "Documented — IAI official press release Jan 11, 2026 (https://www.iai.co.il/press/israel-aerospace-industries-announces-31-billion-usd-contract-expansion-arrow-3-missile-defence/)",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Air & Missile Defense",
+      "sourceUrl": "Israeli aerospace anchor anchoring European exo-atmospheric ballistic missile defense and global F-35 aerostructure supply.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-48",
+      "name": "Elbit Systems",
+      "domain": "Off & Def / Dual-Use",
+      "countryCode": "Israel (CP-05)",
+      "project": "Multi-domain military modernization, munitions, C4ISR & unmanned defense systems",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "$1.4B 5-yr European modernization deal (May 2026) & ~$500M IMOD deal (Dec 14, 2026); $33.0B backlog as of Sep 30, 2026",
+      "linkedScenarios": [
+        "https://www.elbitsystems.com/news/elbit-systems-awarded-approximately-14-billion-contract-extensive-military-modernization"
+      ],
+      "portalUrl": "SC-M09, SC-M10",
+      "evidenceGrade": "Watchlist (NASDAQ: ESLT)",
+      "posture": "Documented — Elbit Systems official press release May 26, 2026 (https://www.elbitsystems.com/news/elbit-systems-awarded-approximately-14-billion-contract-extensive-military-modernization)",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Multi-Domain",
+      "sourceUrl": "Global defense-electronics and precision-strike leader scaling record $33B backlog across Israel, Europe, and allied militaries.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
+    },
+    {
+      "innId": "INN-49",
+      "name": "SK hynix",
+      "domain": "Dual-Use",
+      "countryCode": "South Korea (CP-09)",
+      "project": "8-High 32GB HBM4E (7th-gen AI memory; >16 Gbps/pin, >20% lower power vs. HBM4, 32Gb 1c DRAM, 12nm base die, Advanced MR-MUF) & Custom HBM",
+      "stage": "Early Mass Production / TRL 8–9",
+      "timeline": "Early mass production started Dec 27, 2026 (ahead of schedule; 12-High 48GB sampled Jun 2026); supplying production-grade units for Big Tech qualification & 2027 AI accelerator launches",
+      "linkedScenarios": [
+        "https://news.skhynix.com/en/mass-production-hbm4e/"
+      ],
+      "portalUrl": "SC-02, SC-M03, SC-M43 (linked to existing HBM row R197 & R37)",
+      "evidenceGrade": "Watchlist (KRX: 000660 / Unlisted in Actors)",
+      "posture": "Documented — SK hynix Newsroom Dec 27, 2026 (https://news.skhynix.com/en/mass-production-hbm4e/) | Chosun Ilbo Dec 27, 2026 (https://www.chosun.com/english/industry-en/2026/12/27/YQFSFU2ZKJFOLDV7R47ADKVT5Y/)",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Semiconductors / AI Compute",
+      "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
+      "lastUpdated": "2026-12-28T11:46:23.712Z"
     }
   ]
 }
