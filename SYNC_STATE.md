@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `32f83c5` (`fix(ui): dock Spot Report & Stream under GeoMap and height-lock Catalyst Calendar rail`; base `8cce7e3`)
+- **Last Synced Commit:** `10e78fb` (`feat(ui): place GeoMap first above Cross-Market Alerts & add translucent Catalyst detail overlay`; base `2947c36`)
 - **Latest Archive Revision:** `ARC-070` (`68` cumulative repo revisions; Sheet `R71` = `65`)
 - **Last Patch ZIP:** `GTRAX-arc070-osint-enhancements-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T22:36:00Z` (`282236Z DEC 26`)
@@ -45,6 +45,8 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `10e78fb` (2026-12-28) — `feat(ui): place GeoMap first above Cross-Market Alerts & add translucent Catalyst detail overlay`
+- `2947c36` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 32f83c5`
 - `32f83c5` (2026-12-28) — `fix(ui): dock Spot Report & Stream under GeoMap and height-lock Catalyst Calendar rail`
 - `8cce7e3` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 5922f11`
 - `5922f11` (2026-12-28) — `feat(arc-070): add BLUF/ICOD tearline, GeoMap 7d/30d/All filter, gps_quality_daily (ODbL 1.0) & sync R112-R120 + OS-276-284`
