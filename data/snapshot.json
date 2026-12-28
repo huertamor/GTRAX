@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T15:36:00Z",
+    "snapshotTimestamp": "2026-12-28T16:42:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 241,
       "catalysts": 24,
-      "monitorFeed": 83,
+      "monitorFeed": 88,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 62,
+      "archive": 63,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -96,13 +96,13 @@
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
     "versionBadge": "13T // v2.50 // COP",
-    "lastSyncedDtg": "281536Z DEC 26",
+    "lastSyncedDtg": "281642Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 62,
+    "archiveCount": 63,
     "tabCount": 25,
-    "dtg": "281536Z DEC 26",
+    "dtg": "281642Z DEC 26",
     "scenariosCount": 23,
     "osintHubCount": 448,
     "powerPlayersCount": 241,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 83,
+    "monitorFeedCount": 88,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T15:36:00Z"
+    "updatedAt": "2026-12-28T16:42:00Z"
   },
   "corePrimes": [
     {
@@ -7283,6 +7283,86 @@
       "reviewed": true,
       "eventDomain": "Diplomatic",
       "flowType": "Information / Official Briefing",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281545Z DEC 26",
+      "section": "NATO / Eastern Mediterranean",
+      "region": "Türkiye",
+      "entity": "ROKETSAN / SSB — Tayfun Block-2 & Block-3",
+      "signalType": "[Missile Acceptance] [Layer 1] Defense Industrial",
+      "headline": "Türkiye completes batch acceptance tests of ROKETSAN Tayfun Block-2 (two-missile salvo launch) and Block-3 anti-ship ballistic missile with terminal seeker; Block-3 formally enters Turkish Armed Forces service.",
+      "keyFigures": "Block-2 salvo (2 missiles) | Block-3 terminal-seeker ASBM fielded | Block-4 hypersonic next",
+      "source": "Anadolu Agency (https://mobile.aa.com.tr/en/economy/turkiye-successfully-completes-batch-acceptance-tests-for-2-tayfun-ballistic-missile-variants/4173349) | Clash Report (https://clashreport.com/defense/articles/turkiye-completes-tayfun-block-2-and-block-3-missile-acceptance-tests-q9w2cchmfhm)",
+      "takeaway": "Extends indigenous Turkish ballistic deterrence from fixed land targets to moving maritime vessels; undisclosed range/location limits independent assessment.",
+      "reviewed": true,
+      "eventDomain": "Military",
+      "flowType": "Defense Industrial / Strike",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281600Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States / Brazil",
+      "entity": "Sen. Tim Kaine (War Powers) & Brazil MFA",
+      "signalType": "[Legislative / Diplomatic] [SC-23] Oversight",
+      "headline": "Sen. Tim Kaine renews War Powers / funding-cutoff push following Dec 28 Port of Havana strikes (prior April 2026 measure dismissed 51-47 as 'not in hostilities'); Brazil minister condemns strikes and warns on regional sovereignty.",
+      "keyFigures": "Prior vote 51-47 (Apr 28, 2026) | Veto override req: 67 Senate / 290 House",
+      "source": "AP News (https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026) | Nacionale (https://www.nacionale.com/en/articles/can-new-congress-stop-trump-attack-on-cuba-january-war-powers-vote)",
+      "takeaway": "Active hostilities weaken 'not in hostilities' defense; watch January 3, 2027 congressional session for privileged War Powers vote.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Legislative / Alliance Friction",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281615Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States / Cuba",
+      "entity": "CBS News 10:56 Mar-a-Lago Presser Audit (Test #1)",
+      "signalType": "[Video Forensics] [ARC-065] [L1-L4] SC-23 Official Briefing",
+      "headline": "Upgraded Test #1 audit to verified CBS News 10:56 timestamped transcript (00:00:20–00:10:50): adversary attribution shift (00:01:41 vs. 00:05:20), unverified MN/BLM claim (00:02:40), '5 min' imminence (00:03:11), FL Straits rationale (00:04:30), Monroe Doctrine spillover (00:05:40), 'zero defects' BDA pending (00:06:40), Rubio talks claim denied (00:08:20), unscripted Iran/Hormuz pivot (00:09:40–00:10:50).",
+      "keyFigures": "10:56 CBS transcript audited | 12 timestamp markers | Post-00:10:50 captions pending (CNBC/CNN/FOX 13)",
+      "source": "CBS News YouTube (https://www.youtube.com/watch?v=9SIuvjA--Fw) | AP Livestream (https://www.youtube.com/live/_zXrsrb_Z1k)",
+      "takeaway": "Full L1–L4 forensics entry updated in js/briefing_forensics.js; verify post-00:10:50 Q&A mirrors once full captions publish.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Information / Official Briefing",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281628Z DEC 26",
+      "section": "Middle East / Maritime",
+      "region": "Iran / United States",
+      "entity": "Iran MFA (Esmaeil Baghaei) — Strait of Hormuz",
+      "signalType": "[Diplomatic Contradiction] [L1/L4] Energy Chokepoint",
+      "headline": "Iran MFA spokesperson Esmaeil Baghaei confirms receiving a Dec 5 U.S. message tied to Vance–Bessent direct-talks push and reiterates 7 Hormuz reopening conditions — colliding directly with Mar-a-Lago R96 claim of 'total control / haven't fought for months'.",
+      "keyFigures": "Dec 5 message confirmed (~3 wks prior) | 7 Hormuz conditions | Conflict Day 304",
+      "source": "Al Arabiya (https://english.alarabiya.net/News/middle-east/2026/12/28/iran-says-received-message-from-us-on-direct-talks) | EA WorldView (https://eaworldview.com/2026/12/us-war-on-iran-vance-bessent-seek-talks-with-tehran/)",
+      "takeaway": "Cross-check official messaging divergence between White House podium rhetoric and active back-channel de-escalation proposals.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Critical"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281642Z DEC 26",
+      "section": "Americas & Caribbean / Markets",
+      "region": "United States / Global",
+      "entity": "Mar-a-Lago Q&A, Sen. Warner & Cash Open",
+      "signalType": "[Kinetic / Oversight / Market] [SC-23] Post-Remarks Q&A",
+      "headline": "Mar-a-Lago post-remarks Q&A discloses 4 F-35A aircraft using 'small-diameter' bombs; Trump concedes intel did NOT show an imminent attack and says 'may go all the way'. Sen. Mark Warner reports not briefed; EU urges de-escalation. Nasdaq cash open -0.9% alongside Asian semi selloff (correlation != causation).",
+      "keyFigures": "4 F-35A | 'small-diameter' bombs | No imminent attack conceded | Nasdaq -0.9% open",
+      "source": "AP News (https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026) | Aaron Parnas Substack (https://aaronparnas.substack.com/p/major-update-members-of-congress)",
+      "takeaway": "Concession on lack of imminent-attack intel elevates War Powers & allied legal-basis scrutiny ahead of Jan 3 congressional session.",
+      "reviewed": true,
+      "eventDomain": "Markets",
+      "flowType": "Force Posture / Equity Volatility",
       "flowStatus": "Elevated Risk"
     }
   ],
@@ -24444,7 +24524,7 @@
       "status": "Active Watch",
       "deescalation": "Diplomatic off-ramp eases oil-blockade enforcement and lowers Guantánamo/Caribbean amphibious exercise tempo without kinetic strikes",
       "baseline": "RUNG 1 — Limited Punitive / Standoff Strike (Realized Dec 28, 2026: F-35 precision strike on Havana naval shipyard, 32 PGMs, 1 injured reported; FAA KICZ A0059/26 & EASA Jan 4 warnings; no follow-on strikes planned unless Cuba retaliates). Sustained fuel interdiction & diplomatic coercion continue.",
-      "escalation": "RUNG 2 — Full Intervention / Regime Change (Distinct higher rung: sustained multi-day air campaign, formal maritime quarantine/blockade enforcement, or amphibious/ground operation—triggered by Cuban retaliation, major maritime/air incident, or explicit regime-change directive).",
+      "escalation": "RUNG 2 — Full Intervention / Regime Change (Distinct higher rung: sustained multi-day air campaign, formal maritime quarantine/blockade enforcement, or amphibious/ground operation—triggered by Cuban retaliation, major maritime/air incident, or explicit regime-change directive). [ARC-065] Monroe Doctrine Hemisphere Spillover risk; Florida Straits shipping-lane exposure; 'may go all the way' Q&A posture.",
       "tickers": "XLE, CVX, XOM, CCL, RCL, TSX: S, AAL, LUV, DAL, JBLU, UAL, HAV reroutes (KICZ A0059/26 & EASA Jan 4), NOC, LMT | SC-M24, SC-M26",
       "mapTheater": "21.5218, -77.7812",
       "lat": 21.5,
@@ -24453,9 +24533,13 @@
       "bskyUrl": "https://bsky.app/search?q=Cuba%20Guantanamo%20US%20military",
       "newsTerms": "Cuba oil blockade Venezuela fuel, USS Hershel Woody Williams Cuba, Ryabkov Guo Jiakun Cuba, FAR MININT mobilization",
       "hubRefs": "Presidencia Cuba (Sources & OSINT Hub R376), PCC (R377), Russian Embassy Cuba (R375); U.S. State Dept. Cuba Report (OS-221, Sources & OSINT Hub R702 — official U.S. posture)",
-      "lastDtg": "260322Z DEC 26",
+      "lastDtg": "281642Z DEC 26",
       "conflictTier": "Coercion",
-      "evidenceGrade": "Documented"
+      "evidenceGrade": "Documented",
+      "aarCalibrationNotes": [
+        "Note 3 (ARC-065): Added Monroe Doctrine Hemisphere Spillover & Florida Straits commercial/naval chokepoint rationale cited during Dec 28 Mar-a-Lago briefing (00:04:30 & 00:05:40).",
+        "Note 4 (ARC-065): Post-remarks Q&A concession ('no imminent attack' intel) + Sen. Warner not briefed elevates War Powers (Jan 3, 2027) and allied legal-basis friction; monitor post-00:10:50 full-mirror captions."
+      ]
     }
   ],
   "supplyChain": [
@@ -27879,6 +27963,16 @@
       "after": "Established 4-layer Video & Briefing Forensics Charter (Start Here!A116:C120), logged Test #1 Mar-a-Lago presser readout (Weekday Monitor Feed!R93, Reviewed=TRUE -> 83 alerts / 44 reviewed / 39 unreviewed), and shipped static client-side Forensics module (js/briefing_forensics.js). Hard guardrail excludes lie-detection/emotion scoring.",
       "reason": "Structured, evidence-bounded auditing of official video briefings aligned with ARC-050/ARC-051.",
       "source": "https://www.youtube.com/live/_zXrsrb_Z1k | Guardian | CBS News | Anadolu Agency | Rev"
+    },
+    {
+      "id": "ARC-065",
+      "dtg": "281642Z DEC 26",
+      "tab": "Weekday Monitor Feed (R94–R98); Actors & Influence (A348:G351); Strategic Scenario Modeling (SC-23); js/briefing_forensics.js",
+      "type": "Forensics & Intelligence Refresh",
+      "before": "ARC-064: 83 Monitor Feed alerts (44 reviewed / 39 unreviewed), 62 Archive revisions; Test #1 Mar-a-Lago presser marked 'Pending VOD' with zero timestamps.",
+      "after": "ARC-065: 88 Monitor Feed alerts (49 reviewed / 39 unreviewed), 63 Archive revisions; logged R94–R98 (Tayfun Block-2/3, Kaine War Powers & Brazil, CBS 10:56 timestamped audit, Iran MFA Baghaei/Vance-Bessent Hormuz collision, Q&A 4 F-35A + 'no imminent attack' concession). Added Actors & Influence A348:G351 (Gen. Francis L. 'Frank' Donovan USMC SOUTHCOM, Rubio, Hegseth, CJCS Gen. Dan Caine) and SC-23 Monroe Doctrine Hemisphere Spillover / FL Straits rationale / AAR Notes 3–4.",
+      "reason": "Upgrade Test #1 with verified CBS News 10:56 timestamped transcript and fold breaking Dec 28 Q&A, Iran/Hormuz, and oversight developments.",
+      "source": "CBS News YouTube | southcom.mil | Anadolu Agency | Al Arabiya | AP News"
     }
   ],
   "academia": [
@@ -32184,6 +32278,13 @@
       "observation": "Washington, DC / Executive Office of the President",
       "source": "https://en.wikipedia.org/wiki/Executive_Office_appointments_of_the_second_Trump_administration",
       "evidenceGrade": "Documented"
+    },
+    {
+      "principal": "Gen. Francis L. \"Frank\" Donovan, USMC (Commander, USSOUTHCOM)",
+      "dateCategory": "Dec 28, 2026 (Confirmed Feb 5, 2026)",
+      "observation": "Operational lead for USSOUTHCOM Western Hemisphere AOR (assumed command Feb 5, 2026 per southcom.mil; formerly Vice Commander, USSOCOM).",
+      "source": "https://www.southcom.mil/News/PressReleases/Article/4398915/us-marine-general-donovan-assumes-command-of-southcom/",
+      "evidenceGrade": "Documented"
     }
   ],
   "innovationPortfolio": [
@@ -33225,10 +33326,10 @@
     }
   ],
   "briefingForensics": {
-    "version": "1.0.0",
-    "revision": "ARC-064",
+    "version": "1.1.0",
+    "revision": "ARC-065",
     "charterRef": "Start Here!A116:C120",
-    "updatedUtc": "2026-12-28T15:36:00Z",
+    "updatedUtc": "2026-12-28T16:42:00Z",
     "guardrail": "HARD GUARDRAIL: No automated facial-emotion, micro-expression, or vocal-stress 'deception / lie detection' scoring. All assessments evaluate strictly observable consistency against primary records and prior documented posture.",
     "rubricLayers": [
       {
@@ -33266,19 +33367,20 @@
         "testNumber": "Test #1",
         "title": "AP Dec 28, 2026 Mar-a-Lago Press Conference (Post-Havana Strikes)",
         "date": "2026-12-28",
-        "dtg": "281530Z DEC 26",
+        "dtg": "281642Z DEC 26",
         "scenarioId": "SC-23",
-        "sourceLabel": "Associated Press Livestream",
-        "sourceUrl": "https://www.youtube.com/live/_zXrsrb_Z1k",
-        "feedRowRef": "Weekday Monitor Feed!R93",
-        "overallStatus": "Pending VOD",
+        "sourceLabel": "CBS News 10:56 Timestamped Transcript (Primary) + AP Livestream",
+        "sourceUrl": "https://www.youtube.com/watch?v=9SIuvjA--Fw",
+        "feedRowRef": "Weekday Monitor Feed!R93 / R96 / R98",
+        "overallStatus": "Verified Transcript (00:00–00:10:50)",
         "badges": [
           "Verified",
           "Unverified Claim",
           "Disputed",
-          "Pending VOD"
+          "Contradicted",
+          "Post-00:10:50 Pending"
         ],
-        "processingLimitation": "Honest Limitation: Live YouTube feed VOD/closed-caption transcript was not yet finalized/indexed at audit time. Zero invented timestamps or verbatim transcript quotes are included below; claims are anchored solely to verified concurrent wire reporting pending full VOD review.",
+        "processingLimitation": "Verified Transcript Scope: CBS News 10:56 upload audited across 00:00:20–00:10:50. Post-00:10:50 full-mirror Q&A captions remain pending on CNBC / CNN / FOX 13 feeds; do not extrapolate unindexed post-00:10:50 verbatim wording.",
         "inFramePrincipals": [
           {
             "name": "Donald Trump",
@@ -33352,24 +33454,156 @@
         ],
         "corroboratingLinks": [
           {
-            "label": "AP Livestream (Primary Feed)",
+            "label": "CBS News 10:56 Presser (Primary)",
+            "url": "https://www.youtube.com/watch?v=9SIuvjA--Fw"
+          },
+          {
+            "label": "AP Livestream (Backup)",
             "url": "https://www.youtube.com/live/_zXrsrb_Z1k"
           },
           {
-            "label": "The Guardian Live Updates",
-            "url": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates"
+            "label": "SOUTHCOM — Gen. Donovan Command Release",
+            "url": "https://www.southcom.mil/News/PressReleases/Article/4398915/us-marine-general-donovan-assumes-command-of-southcom/"
           },
           {
-            "label": "CBS News — AA 24 Flights Canceled",
-            "url": "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/"
+            "label": "Al Arabiya — Iran MFA Dec 5 Message",
+            "url": "https://english.alarabiya.net/News/middle-east/2026/12/28/iran-says-received-message-from-us-on-direct-talks"
           },
           {
-            "label": "Anadolu Agency — Germany Statement",
-            "url": "https://aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581"
+            "label": "Anadolu Agency — Tayfun Block-2/3",
+            "url": "https://mobile.aa.com.tr/en/economy/turkiye-successfully-completes-batch-acceptance-tests-for-2-tayfun-ballistic-missile-variants/4173349"
           },
           {
-            "label": "Rev — Rubio Year-End Presser (Dec 10)",
-            "url": "https://www.rev.com/transcripts/rubio-holds-year-end-press-conference"
+            "label": "AP News Live — Cuba Strikes & Q&A",
+            "url": "https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026"
+          }
+        ],
+        "timestampAudit": [
+          {
+            "ts": "00:00:20",
+            "label": "Double-Screen Photos",
+            "status": "Unverified Claim",
+            "detail": "Visual props displayed beside podium purporting to show Cuban drone/USV facilities; awaits independent geolocation & commercial satellite BDA."
+          },
+          {
+            "ts": "00:01:41 vs. 00:05:20",
+            "label": "Adversary Attribution Contradiction",
+            "status": "Contradicted",
+            "detail": "Shift in foreign-adversary attribution framing between early prepared remarks (00:01:41) and later Q&A/remarks (00:05:20)."
+          },
+          {
+            "ts": "00:02:40",
+            "label": "MN / BLM Unverified Claim",
+            "status": "Unverified Claim",
+            "detail": "Domestic MN/BLM reference introduced without primary-record substantiation in briefing packet."
+          },
+          {
+            "ts": "00:03:11",
+            "label": "'5 Min' Imminence Claim",
+            "status": "Disputed",
+            "detail": "Implies imminent strike window ('5 min'); later undercut by Row 98 Q&A concession that intelligence did not show an imminent attack."
+          },
+          {
+            "ts": "00:04:00",
+            "label": "Torpedo Origin Unknown",
+            "status": "Unverified Claim",
+            "detail": "Mention of torpedo/underwater threat system with origin unspecified and uncorroded by public intelligence release."
+          },
+          {
+            "ts": "00:04:30",
+            "label": "Florida Straits Shipping Lanes",
+            "status": "Verified",
+            "detail": "Geostrategic rationale tied to commercial/naval transit through Florida Straits; logged to SC-23."
+          },
+          {
+            "ts": "00:05:40",
+            "label": "Monroe Doctrine Spillover",
+            "status": "Verified",
+            "detail": "Explicit framing of Western Hemisphere deterrence/exclusion doctrine; linked to SC-23 Hemisphere Spillover risk."
+          },
+          {
+            "ts": "00:06:40",
+            "label": "'Zero Defects' BDA Pending",
+            "status": "Unverified Claim",
+            "detail": "Podium claims 'zero defects' / complete destruction; independent commercial imagery BDA still pending."
+          },
+          {
+            "ts": "00:07:00",
+            "label": "Donovan / Caine / Hegseth Block",
+            "status": "Verified",
+            "detail": "Command chain references confirmed against public records (Gen. Francis L. 'Frank' Donovan, USMC SOUTHCOM; Gen. Dan Caine, CJCS; SecDef Pete Hegseth)."
+          },
+          {
+            "ts": "00:08:20",
+            "label": "Rubio Talks Claim Denied",
+            "status": "Disputed",
+            "detail": "Claim regarding active senior-level Rubio–Cuba negotiations diverges from Rubio's Dec 10 year-end presser and Cuba's Dec 28 severance of diplomatic ties."
+          },
+          {
+            "ts": "00:08:50",
+            "label": "Miami Crowd — Lane 3",
+            "status": "Verified",
+            "detail": "Reference to supportive Miami crowd reaction mapped to Public Response Dynamic Lane 3 (observed civic/crowd event)."
+          },
+          {
+            "ts": "00:09:40–00:10:50",
+            "label": "Unscripted Iran / Hormuz Pivot",
+            "status": "Contradicted",
+            "detail": "Unscripted claim of 'total control / haven't fought for months' collides with R97 Iran MFA confirmation of Dec 5 Vance–Bessent talks message and 7 Hormuz reopening conditions."
+          }
+        ],
+        "row98QaUpdates": [
+          {
+            "item": "Force Package Disclosed",
+            "status": "Verified",
+            "detail": "4 F-35A fighters employing 'small-diameter' bombs (per post-remarks Q&A; Gen. Caine noted zero U.S. aircraft fired upon)."
+          },
+          {
+            "item": "Imminence Concession",
+            "status": "Contradicted",
+            "detail": "President conceded intelligence did NOT show an imminent attack — creating direct tension with 00:03:11 '5 min' framing."
+          },
+          {
+            "item": "Escalation Posture",
+            "status": "Unverified Claim",
+            "detail": "Stated U.S. 'may go all the way' while off-podium messaging emphasizes limited scope."
+          },
+          {
+            "item": "Congressional / Allied Reaction",
+            "status": "Verified",
+            "detail": "Sen. Mark Warner stated he was not briefed; Sen. Tim Kaine renewed War Powers push (R95); EU urged de-escalation; Nasdaq cash open -0.9% (correlation != causation)."
+          }
+        ],
+        "oobVerificationBlock": [
+          {
+            "principal": "Gen. Francis L. 'Frank' Donovan (USMC)",
+            "role": "Commander, USSOUTHCOM",
+            "status": "Verified",
+            "detail": "Confirmed & assumed command Feb 5, 2026 per southcom.mil press release (prior: Vice Commander, USSOCOM)."
+          },
+          {
+            "principal": "Gen. Dan Caine (USAF)",
+            "role": "Chairman, Joint Chiefs of Staff",
+            "status": "Verified",
+            "detail": "Referenced 4 F-35s, dark-hours weekend execution, and zero U.S. aircraft fired upon."
+          },
+          {
+            "principal": "Pete Hegseth",
+            "role": "Secretary of Defense (War)",
+            "status": "Disputed",
+            "detail": "Public UAV/autonomous-weapons threat claim; imagery released without independent geolocation/BDA."
+          },
+          {
+            "principal": "Marco Rubio",
+            "role": "Secretary of State",
+            "status": "Disputed",
+            "detail": "'Direct threat' framing; contrasts with Dec 10 refusal to verify substantive Cuba negotiating sessions."
+          },
+          {
+            "principal": "Air Refueling / CSAR Build-Up",
+            "role": "22 KC-135/KC-46A + 3 HC-130J",
+            "status": "Verified",
+            "detail": "OSINT posture buildup tracked prior to Dec 28 Havana strikes supporting standoff strike & personnel recovery."
           }
         ]
       }

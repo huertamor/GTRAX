@@ -8,7 +8,8 @@ const STATUS_BADGE_CLASS = {
   'Unverified Claim': 'border-[#9E7A38] bg-[#221B10] text-[#D4AD5A]',
   'Disputed': 'border-[#9E3A41] bg-[#1F0F12] text-[#E07A80]',
   'Contradicted': 'border-[#9E3A41] bg-[#2A0D10] text-[#F4D5D7]',
-  'Pending VOD': 'border-[#5D7F9E] bg-[#131D26] text-[#8BB4D9]'
+  'Pending VOD': 'border-[#5D7F9E] bg-[#131D26] text-[#8BB4D9]',
+  'Post-00:10:50 Pending': 'border-[#5D7F9E] bg-[#131D26] text-[#8BB4D9]'
 };
 
 const FALLBACK_DATA = {
@@ -175,6 +176,75 @@ export function renderBriefingForensics() {
           </div>
         </div>
 
+        ${(c.timestampAudit || []).length ? `
+          <div class="border border-[#1E1E24] bg-[#050507] p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-[#8E8E98]">L1 / L3 // CBS News 10:56 Timestamped Transcript Audit (00:00:20–00:10:50)</div>
+              <span class="text-[9px] font-mono uppercase text-[#6E6E7A]">POST-00:10:50 CAPTIONS PENDING (CNBC / CNN / FOX 13)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[10.5px]">
+                <thead>
+                  <tr class="border-b border-[#1E1E24] text-[9px] font-mono uppercase text-[#6E6E7A]">
+                    <th class="py-1.5 pr-2 whitespace-nowrap">Timestamp</th>
+                    <th class="py-1.5 pr-2">Segment / Claim</th>
+                    <th class="py-1.5 pr-2 whitespace-nowrap">Status</th>
+                    <th class="py-1.5">Audit Note</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#16161B]">
+                  ${c.timestampAudit.map(t => `
+                    <tr>
+                      <td class="py-1.5 pr-2 font-mono text-[#8BB4D9] whitespace-nowrap align-top">${esc(t.ts)}</td>
+                      <td class="py-1.5 pr-2 font-semibold text-[#E8E8EC] align-top">${esc(t.label)}</td>
+                      <td class="py-1.5 pr-2 whitespace-nowrap align-top">${badgeHtml(t.status || 'Unverified Claim')}</td>
+                      <td class="py-1.5 text-[#9A9AA6] leading-snug align-top">${esc(t.detail)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${(c.row98QaUpdates || []).length || (c.oobVerificationBlock || []).length ? `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            ${(c.row98QaUpdates || []).length ? `
+              <div class="border border-[#1E1E24] bg-[#050507] p-3 space-y-2">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[#8E8E98]">R98 // Post-Remarks Q&amp;A Updates</div>
+                <div class="space-y-1.5">
+                  ${c.row98QaUpdates.map(q => `
+                    <div class="border border-[#1E1E24] bg-[#0A0A0E] p-2 space-y-1">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="text-[11px] font-semibold text-[#E8E8EC]">${esc(q.item)}</span>
+                        ${badgeHtml(q.status || 'Unverified Claim')}
+                      </div>
+                      <p class="text-[10.5px] text-[#9A9AA6] leading-snug">${esc(q.detail)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${(c.oobVerificationBlock || []).length ? `
+              <div class="border border-[#1E1E24] bg-[#050507] p-3 space-y-2">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-[#8E8E98]">L2 // Generals, Secretaries &amp; Build-Up Verification</div>
+                <div class="space-y-1.5">
+                  ${c.oobVerificationBlock.map(o => `
+                    <div class="border border-[#1E1E24] bg-[#0A0A0E] p-2 space-y-1">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="text-[11px] font-semibold text-[#E8E8EC]">${esc(o.principal)}</span>
+                        ${badgeHtml(o.status || 'Verified')}
+                      </div>
+                      <div class="text-[9.5px] font-mono uppercase text-[#6E6E7A]">${esc(o.role || '')}</div>
+                      <p class="text-[10.5px] text-[#9A9AA6] leading-snug">${esc(o.detail)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
         ${(c.corroboratingLinks || []).length ? `
           <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[#1E1E24]">
             <span class="text-[9px] font-mono uppercase tracking-wider text-[#6E6E7A]">CORROBORATING LINKS:</span>
@@ -192,7 +262,7 @@ export function renderBriefingForensics() {
       <div class="space-y-1 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-semibold uppercase tracking-wider text-[#E8E8EC]">Video &amp; Briefing Forensics</h2>
-          <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#131D26] text-[9px] font-mono uppercase text-[#8BB4D9]">${esc(bf.revision || 'ARC-064')}</span>
+          <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#131D26] text-[9px] font-mono uppercase text-[#8BB4D9]">${esc(bf.revision || 'ARC-065')}</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono uppercase text-[#8E8E98]">STATIC OSINT // CLIENT-SIDE</span>
         </div>
         <p class="text-[11px] text-[#9A9AA6] leading-relaxed">
