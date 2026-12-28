@@ -20,6 +20,21 @@ import {
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
 } from './renderers.js?v=2.54';
 
+function setNavDirectoryOpen(open) {
+  const dir = document.getElementById('gtrax-nav-directory');
+  const btn = document.getElementById('btn-nav-directory');
+  if (!dir || !btn) return;
+  dir.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function updateActiveTabPill(tabId) {
+  const pill = document.getElementById('active-tab-pill');
+  if (!pill) return;
+  const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  pill.textContent = activeBtn ? activeBtn.textContent.trim() : tabId.replace(/_/g, ' ');
+}
+
 function switchTab(tabId, subTab) {
   // Backwards-compatible redirects for consolidated Threats & Cyber tab
   if (tabId === 'threats') {
@@ -40,6 +55,8 @@ function switchTab(tabId, subTab) {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
   });
+  updateActiveTabPill(tabId);
+  setNavDirectoryOpen(false);
   const mobSel = document.getElementById('mobile-nav-select');
   if (mobSel && mobSel.value !== tabId) mobSel.value = tabId;
   document.querySelectorAll('.tab-panel').forEach(panel => {
@@ -182,10 +199,25 @@ async function init() {
     btn.addEventListener('click', () => setPerspectiveLens(btn.dataset.lens));
   });
 
+  // Collapsible GTRAX Logo Navigation Directory
+  document.getElementById('btn-nav-directory')?.addEventListener('click', e => {
+    e.stopPropagation();
+    const dir = document.getElementById('gtrax-nav-directory');
+    setNavDirectoryOpen(dir ? dir.classList.contains('hidden') : false);
+  });
+  document.getElementById('btn-nav-directory-close')?.addEventListener('click', () => setNavDirectoryOpen(false));
+  document.addEventListener('click', e => {
+    const dir = document.getElementById('gtrax-nav-directory');
+    const btn = document.getElementById('btn-nav-directory');
+    if (!dir || dir.classList.contains('hidden')) return;
+    if (!dir.contains(e.target) && !btn?.contains(e.target)) setNavDirectoryOpen(false);
+  });
+
   // Tab navigation
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+  updateActiveTabPill(state.activeTab || 'overview');
 
   // Sync button & settings modal
   document.getElementById('btn-sync')?.addEventListener('click', () => syncLiveSheet(false));
@@ -199,7 +231,7 @@ async function init() {
   document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
   document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeDrawer(); closeSyncModal(); }
+    if (e.key === 'Escape') { closeDrawer(); closeSyncModal(); setNavDirectoryOpen(false); }
   });
 
   // Save sync settings strictly in browser localStorage

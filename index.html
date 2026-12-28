@@ -37,19 +37,21 @@
     .leaflet-container { background: #050507; }
     .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%); }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=2.54" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.55" />
 </head>
 <body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
 
   <header class="sticky top-0 z-30 border-b border-[#1E1E24] bg-[#08080A]">
-    <div class="max-w-[1640px] mx-auto px-3 lg:px-5 pt-2">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2">
-        <div class="flex items-center gap-2.5">
-          <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
-          <div class="flex items-center gap-2">
-            <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC]">GTRAX</h1>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">13T // v2.54 // COP</span>
-          </div>
+    <div class="relative max-w-[1640px] mx-auto px-3 lg:px-5 py-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="btn-nav-directory" type="button" aria-expanded="false" aria-controls="gtrax-nav-directory" title="Toggle GTRAX Navigation Directory" class="group inline-flex items-center gap-2 px-2 py-1 -ml-2 border border-transparent hover:border-[#2A2A32] hover:bg-[#0D0D10] transition cursor-pointer">
+            <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
+            <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC] group-hover:text-white">GTRAX</h1>
+            <span id="active-tab-pill" class="px-1.5 py-0.5 border border-[#2A3342] bg-[#0D1118] text-[9.5px] font-mono uppercase tracking-wider text-[#9EB8D4]">Overview</span>
+            <svg id="nav-dir-chevron" class="w-3 h-3 text-[#8E8E98] group-hover:text-[#E8E8EC] transition-transform duration-150" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25"/></svg>
+          </button>
+          <span class="hidden sm:inline-block px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">13T // v2.54 // COP</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
@@ -70,59 +72,52 @@
         </div>
       </div>
 
-      <div id="mobile-nav-wrap" class="border-t border-[#1E1E24] py-2">
-        <select id="mobile-nav-select" aria-label="Select dashboard view" class="w-full bg-[#0D0D10] border border-[#2A2A32] px-3 py-2 font-mono text-[#E8E8EC]">
-          <optgroup label="Command &amp; Markets">
-            <option value="overview">Overview — Geostrategic COP Map</option>
-            <option value="pdb">PDB — Executive Brief (Daily)</option>
-            <option value="markets">Markets &amp; Equity Deep-Dive</option>
-            <option value="catalysts">DTG Calendar</option>
-            <option value="monitor">Weekday Feed</option>
-            <option value="forensics">Video &amp; Briefing Forensics</option>
-          </optgroup>
-          <optgroup label="Intelligence &amp; Cyber">
-            <option value="players">Power Players</option>
-            <option value="sources">Unified Hub</option>
-            <option value="nuclear">Nuclear</option>
-            <option value="ai_ic">AI / IC</option>
-          </optgroup>
-          <optgroup label="Strategic &amp; Global">
-            <option value="scenarios">Scenarios</option>
-            <option value="supply">Supply Chain</option>
-            <option value="forecasts">Forecast Audit</option>
-            <option value="countries">Countries</option>
-            <option value="cross_cultural">Cross-Cultural</option>
-            <option value="autonomous_systems">Autonomous Systems</option>
-            <option value="archive">Archive</option>
-            <option value="academia">Academia &amp; Think Tanks</option>
-            <option value="lobbying">Lobbying &amp; Influence</option>
-            <option value="threats_cyber">Threats &amp; Cyber</option>
-            <option value="nexus">Grants, Robotics &amp; Labs</option>
-          </optgroup>
-        </select>
-      </div>
-      <nav class="mobile-nav-desktop flex items-center gap-1 overflow-x-auto overflow-y-hidden no-scrollbar border-t border-[#1E1E24]" aria-label="Dashboard sections">
-        <button type="button" data-tab="overview" class="tab-btn whitespace-nowrap active">Overview</button>
-        <button type="button" data-tab="pdb" class="tab-btn whitespace-nowrap">PDB</button>
-        <button type="button" data-tab="markets" class="tab-btn whitespace-nowrap">Markets</button>
-        <button type="button" data-tab="catalysts" class="tab-btn whitespace-nowrap">DTG Calendar</button>
-        <button type="button" data-tab="monitor" class="tab-btn whitespace-nowrap">Weekday Feed</button>
-        <button type="button" data-tab="forensics" class="tab-btn whitespace-nowrap">Forensics</button>
-        <button type="button" data-tab="players" class="tab-btn whitespace-nowrap">Power Players</button>
-        <button type="button" data-tab="threats_cyber" class="tab-btn whitespace-nowrap">Threats &amp; Cyber</button>
-        <button type="button" data-tab="sources" class="tab-btn whitespace-nowrap">Unified Hub</button>
-        <button type="button" data-tab="nuclear" class="tab-btn whitespace-nowrap">Nuclear</button>
-        <button type="button" data-tab="ai_ic" class="tab-btn whitespace-nowrap">AI / IC</button>
-        <button type="button" data-tab="scenarios" class="tab-btn whitespace-nowrap">Scenarios</button>
-        <button type="button" data-tab="supply" class="tab-btn whitespace-nowrap">Supply Chain</button>
-        <button type="button" data-tab="forecasts" class="tab-btn whitespace-nowrap">Forecast Audit</button>
-        <button type="button" data-tab="countries" class="tab-btn whitespace-nowrap">Countries</button>
-        <button type="button" data-tab="cross_cultural" class="tab-btn whitespace-nowrap">Cross-Cultural</button>
-        <button type="button" data-tab="autonomous_systems" class="tab-btn whitespace-nowrap">Autonomous Systems</button>
-        <button type="button" data-tab="archive" class="tab-btn whitespace-nowrap">Archive</button>
-        <button type="button" data-tab="academia" class="tab-btn whitespace-nowrap">Academia</button>
-        <button type="button" data-tab="lobbying" class="tab-btn whitespace-nowrap">Lobbying</button>
-        <button type="button" data-tab="nexus" class="tab-btn whitespace-nowrap">Nexus</button>
+      <!-- Collapsible GTRAX Navigation Directory (toggled by GTRAX logo button) -->
+      <nav id="gtrax-nav-directory" class="hidden absolute left-0 right-0 top-full z-40 border-b border-x border-[#2A2A32] bg-[#08090D]/95 backdrop-blur-md shadow-[0_20px_48px_rgba(0,0,0,0.85)] max-h-[75vh] overflow-y-auto thin-scroll" aria-label="GTRAX Navigation Directory">
+        <div class="px-3 lg:px-5 py-3 space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#1E1E24] font-mono text-[9.5px] uppercase tracking-wider text-[#6E7F96]">
+            <span>GTRAX Directory // 21 Intelligence Views</span>
+            <button id="btn-nav-directory-close" type="button" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]">ESC / ✕</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="space-y-1.5">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-[#5D7F9E] px-1">Command &amp; Markets</div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" data-tab="overview" class="tab-btn active">Overview</button>
+                <button type="button" data-tab="pdb" class="tab-btn">PDB</button>
+                <button type="button" data-tab="markets" class="tab-btn">Markets</button>
+                <button type="button" data-tab="catalysts" class="tab-btn">DTG Calendar</button>
+                <button type="button" data-tab="monitor" class="tab-btn">Weekday Feed</button>
+                <button type="button" data-tab="forensics" class="tab-btn">Forensics</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-[#9E7A38] px-1">Intelligence &amp; Threats</div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" data-tab="players" class="tab-btn">Power Players</button>
+                <button type="button" data-tab="threats_cyber" class="tab-btn">Threats &amp; Cyber</button>
+                <button type="button" data-tab="sources" class="tab-btn">Unified Hub</button>
+                <button type="button" data-tab="nuclear" class="tab-btn">Nuclear</button>
+                <button type="button" data-tab="ai_ic" class="tab-btn">AI / IC</button>
+                <button type="button" data-tab="nexus" class="tab-btn">Nexus</button>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[9px] uppercase tracking-widest text-[#2F7D57] px-1">Strategic &amp; Global</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-1">
+                <button type="button" data-tab="scenarios" class="tab-btn">Scenarios</button>
+                <button type="button" data-tab="supply" class="tab-btn">Supply Chain</button>
+                <button type="button" data-tab="forecasts" class="tab-btn">Forecast Audit</button>
+                <button type="button" data-tab="countries" class="tab-btn">Countries</button>
+                <button type="button" data-tab="cross_cultural" class="tab-btn">Cross-Cultural</button>
+                <button type="button" data-tab="autonomous_systems" class="tab-btn">Autonomous Systems</button>
+                <button type="button" data-tab="archive" class="tab-btn">Archive</button>
+                <button type="button" data-tab="academia" class="tab-btn">Academia</button>
+                <button type="button" data-tab="lobbying" class="tab-btn">Lobbying</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -238,6 +233,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 left-3 sm:left-auto z-[60] flex flex-col gap-1.5 pointer-events-none sm:max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=2.54"></script>
+  <script type="module" src="./js/app.js?v=2.55"></script>
 </body>
 </html>

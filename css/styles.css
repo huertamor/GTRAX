@@ -205,11 +205,42 @@ th.sortable:hover { color: var(--fg-primary) !important; }
   .gm-arc-anim, .gm-pulse { animation: none !important; }
 }
 
-/* GTRAX v2.2 — Compact nav bar so all 15 tabs fit cleanly at 1265px */
-.tab-btn {
-  padding: 0.45rem 0.36rem !important;
+/* Collapsible GTRAX Logo Navigation Directory */
+#btn-nav-directory[aria-expanded="true"] {
+  border-color: #3B4C62 !important;
+  background: #0D1118 !important;
+}
+#btn-nav-directory[aria-expanded="true"] #nav-dir-chevron {
+  transform: rotate(180deg);
+  color: #00d4ff;
+}
+#gtrax-nav-directory .tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 0.42rem 0.6rem !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10px !important;
   letter-spacing: 0.04em !important;
+  border: 1px solid #1E1E24 !important;
+  border-bottom: 1px solid #1E1E24 !important;
+  background: #0D0D10 !important;
+  color: #B4B8C4 !important;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+#gtrax-nav-directory .tab-btn:hover {
+  background: #141822 !important;
+  border-color: #3B4C62 !important;
+  color: #FFFFFF !important;
+}
+#gtrax-nav-directory .tab-btn.active {
+  background: #0D1824 !important;
+  border-color: #5D7F9E !important;
+  border-left: 2px solid #00d4ff !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
 }
 
 /* =========================================================================
