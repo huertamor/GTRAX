@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T17:28:00Z",
+    "snapshotTimestamp": "2026-12-28T18:40:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,14 +17,14 @@
       "contracts": 14,
       "powerPlayersUnique": 241,
       "catalysts": 24,
-      "monitorFeed": 88,
+      "monitorFeed": 101,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
       "precedents": 34,
       "cisaFeeds": 4,
       "cisaAdvisories": 6,
-      "unifiedHub": 448,
+      "unifiedHub": 451,
       "blueprintUnique": 56,
       "telegramUnique": 121,
       "nuclearEntities": 34,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 66,
+      "archive": 67,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -62,7 +62,7 @@
       "pdbWatchlist": 10,
       "cyberTotal": 74,
       "sources": 248,
-      "osintHub": 448,
+      "osintHub": 451,
       "cyberIncidents": 12,
       "cyberFeeds": 4,
       "cyberAdvisories": 6,
@@ -96,15 +96,15 @@
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
     "versionBadge": "13T // v2.50 // COP",
-    "lastSyncedDtg": "281728Z DEC 26",
+    "lastSyncedDtg": "281840Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 66,
+    "archiveCount": 67,
     "tabCount": 25,
-    "dtg": "281728Z DEC 26",
+    "dtg": "281840Z DEC 26",
     "scenariosCount": 23,
-    "osintHubCount": 448,
+    "osintHubCount": 451,
     "powerPlayersCount": 241,
     "sourcesCount": 248,
     "powerPlayersAlignments": {
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 88,
+    "monitorFeedCount": 101,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T17:28:00Z"
+    "updatedAt": "2026-12-28T18:40:00Z"
   },
   "corePrimes": [
     {
@@ -7364,6 +7364,214 @@
       "eventDomain": "Markets",
       "flowType": "Force Posture / Equity Volatility",
       "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281745Z DEC 26",
+      "section": "Middle East / Macro",
+      "region": "Israel",
+      "entity": "Bank of Israel (Gov. Amir Yaron)",
+      "signalType": "[Central Bank] [Layer 2] Macro Risk",
+      "headline": "Bank of Israel Governor Amir Yaron announces early resignation (leaving by March 2027 after 8-year tenure), warning government not to take economic resilience for granted.",
+      "keyFigures": "Departure by Mar 2027 | 8-yr tenure | ~2 yrs early",
+      "source": "Times of Israel (https://www.timesofisrael.com/bank-of-israel-head-steps-down-early-warns-of-economic-challenges-facing-government/)",
+      "takeaway": "Watch ILS/sovereign-spread volatility and successor selection amid fiscal pressures.",
+      "reviewed": true,
+      "eventDomain": "Markets",
+      "flowType": "Macro / Monetary Policy",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281750Z DEC 26",
+      "section": "Defense Tech / Dual-Use",
+      "region": "United States / Israel",
+      "entity": "Rafael Advanced Defense Systems & Anduril",
+      "signalType": "[Defense Industrial] [INN-06/INN-21] CCA",
+      "headline": "Rafael in talks with Anduril on U.S. combat-drone / Loyal Wingman production venture tied to USAF Collaborative Combat Aircraft (FQ-44 Fury; FY27 request $1.4B R&D + $1.0B procurement).",
+      "keyFigures": "$1.4B R&D + $1.0B proc. (FY27 req) | ~$30M target/unit",
+      "source": "Globes (https://en.globes.co.il/en/article-rafael-in-talks-on-huge-anduril-deal-to-produce-drones-in-us-1001569194) | JPost (https://www.jpost.com/defense-and-tech/article-919556)",
+      "takeaway": "Cross-linked to INN-06 and INN-21; reinforces U.S.–Israel autonomy supply-chain convergence.",
+      "reviewed": true,
+      "eventDomain": "Tech",
+      "flowType": "Defense Industrial / Autonomy",
+      "flowStatus": "Monitoring"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281755Z DEC 26",
+      "section": "Global Tax / Policy",
+      "region": "Global / OECD",
+      "entity": "OECD Pillar Two — QDMTT Implementation Watch",
+      "signalType": "[Policy Catalyst] [Layer 2] Fiscal",
+      "headline": "Upcoming QDMTT / Pillar Two minimum-tax transition checkpoints flagged for multinational defense/semiconductor capital-allocation tracking.",
+      "keyFigures": "QDMTT catalyst logged",
+      "source": "GTRAX Sheet (R101)",
+      "takeaway": "Track effective-tax-rate guidance across primes and foundry partners.",
+      "reviewed": true,
+      "eventDomain": "Policy",
+      "flowType": "Regulatory / Tax",
+      "flowStatus": "Monitoring"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281800Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "Global / UN",
+      "entity": "UN Security Council Emergency Session (SC-23)",
+      "signalType": "[Diplomatic Catalyst] [SC-23] UNSC",
+      "headline": "Emergency UN Security Council session catalyst logged following Cuba FM Bruno Rodríguez request after Dec 28 Port of Havana strikes.",
+      "keyFigures": "UNSC/UNGA session requested",
+      "source": "AP News (https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026)",
+      "takeaway": "Monitor draft resolution language, U.S. veto posture, and allied abstentions.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Diplomatic / Multilateral",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281805Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States / Cuba",
+      "entity": "AP Photo Principals Check (Alex Brandon)",
+      "signalType": "[Video Forensics] [ARC-069] L2 Principals",
+      "headline": "AP photo (Alex Brandon, Dec 28 Mar-a-Lago presser) confirms CIA Director John Ratcliffe and DNI Jay Clayton standing behind Trump alongside Pete Hegseth and CJCS Gen. Dan Caine.",
+      "keyFigures": "6 principals documented in frame",
+      "source": "AP News (https://apnews.com/live/trump-says-us-has-launched-strikes-on-cuba-12-28-2026)",
+      "takeaway": "Added Ratcliffe and Clayton to js/briefing_forensics.js Test #1 L2 in-frame principals.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Information / Official Briefing",
+      "flowStatus": "Monitoring"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281810Z DEC 26",
+      "section": "Sources & OSINT Hub",
+      "region": "Global",
+      "entity": "OS-273–OS-275 Source Expansion",
+      "signalType": "[OSINT Hub] [ARC-069] Source Verification",
+      "headline": "Added OS-273 (FAA us_restrictions), OS-274 (Flightradar24 Airspace Restrictions Blog), and OS-275 (Globes Israel) -> 451 Unified / 699 Total OSINT sources.",
+      "keyFigures": "451 Unified / 699 Total OSINT",
+      "source": "FAA (https://www.faa.gov/air_traffic/publications/us_restrictions) | FR24 | Globes",
+      "takeaway": "Direct authoritative anchoring for NOTAM replacements and Israeli defense-tech.",
+      "reviewed": true,
+      "eventDomain": "Tech",
+      "flowType": "OSINT Infrastructure",
+      "flowStatus": "Monitoring"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281815Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States",
+      "entity": "FAA KICZ A0060/26 (Replaces A0059/26)",
+      "signalType": "[Airspace NOTAM] [SC-23] FLASH",
+      "headline": "FAA issues KICZ A0060/26 (NOTAMR A0059/26), extending Havana FIR (MUFH) all-altitude U.S. prohibition 19h from 14:35Z Dec 28 to 14:00Z Dec 29 (09:00 EST). Fixes tessaron_news '09:00 UTC' timezone error.",
+      "keyFigures": "SFC–UNL | 281435Z–291400Z DEC 26 | NOTAMR A0059/26",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/) | FAA (https://www.faa.gov/air_traffic/publications/us_restrictions)",
+      "takeaway": "Primary NOTAM A0059/26 marked superseded in GeoMap; A0060/26 live.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Critical"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281820Z DEC 26",
+      "section": "Americas & Caribbean / Europe",
+      "region": "United Kingdom",
+      "entity": "UK NOTAM V0040/26 (MUFH)",
+      "signalType": "[Allied NOTAM] [SC-23] Advisory",
+      "headline": "UK issues V0040/26 recommending UK-registered operators avoid Havana FIR (MUFH) thru Jan 4, 2027 09:00Z citing anti-aircraft weaponry & heightened military activity.",
+      "keyFigures": "SFC–UNL | thru 040900Z JAN 27",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/)",
+      "takeaway": "Plotted on GTRAX GeoMap Restrictions overlay.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281825Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "Canada",
+      "entity": "Canada NOTAM H8300/26 (MUFH)",
+      "signalType": "[Allied NOTAM] [SC-23] Advisory",
+      "headline": "Canada issues H8300/26 risk advisory for Havana FIR (MUFH) valid thru Dec 31, 2026 23:59Z.",
+      "keyFigures": "SFC–UNL | thru 312359Z DEC 26",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/)",
+      "takeaway": "Plotted on GTRAX GeoMap Restrictions overlay.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281830Z DEC 26",
+      "section": "Americas & Caribbean / Europe",
+      "region": "France",
+      "entity": "France NOTAM F2654/26 (MUFH)",
+      "signalType": "[Allied NOTAM] [SC-23] Advisory",
+      "headline": "France issues F2654/26 advising avoidance of Havana FIR (MUFH) thru Jan 4, 2027 23:59Z (aligned with EASA CZIB-2026-10).",
+      "keyFigures": "SFC–UNL | thru 042359Z JAN 27",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/)",
+      "takeaway": "Plotted on GTRAX GeoMap Restrictions overlay.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281835Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "Mexico",
+      "entity": "Mexico NOTAM B6241/26 (MUFH)",
+      "signalType": "[Regional NOTAM] [SC-23] Advisory",
+      "headline": "Mexico issues B6241/26 advisory telling crews to consult current NOTAMs and assess operational risks for MUFH (valid thru 19:00Z Dec 28).",
+      "keyFigures": "SFC–UNL | thru 281900Z DEC 26",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/)",
+      "takeaway": "Plotted on GTRAX GeoMap Restrictions overlay.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281838Z DEC 26",
+      "section": "Catalysts & Forecasts",
+      "region": "Global",
+      "entity": "QDMTT & UNSC Dated Catalysts",
+      "signalType": "[Catalyst Sync] [ARC-069] R110",
+      "headline": "Synchronized OECD Pillar Two QDMTT transition and UNSC emergency session catalysts into ARC-069 snapshot.",
+      "keyFigures": "26 total catalysts",
+      "source": "GTRAX Sheet (R110)",
+      "takeaway": "Watch Jan 2027 calendar cluster alongside War Powers vote.",
+      "reviewed": true,
+      "eventDomain": "Policy",
+      "flowType": "Catalyst / Deadline",
+      "flowStatus": "Monitoring"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281840Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States / Allied",
+      "entity": "R111 Consolidated Allied NOTAM Summary",
+      "signalType": "[Airspace NOTAM] [ARC-069] R111",
+      "headline": "Coordinated MUFH restriction stack verified live: FAA A0060/26 (replaces A0059/26), EASA CZIB-2026-10, UK V0040/26, CA H8300/26, FR F2654/26, MX B6241/26. Cuban authorities have imposed zero self-closures as of 14:35Z.",
+      "keyFigures": "6 active/advisory notices | 1 superseded (A0059/26)",
+      "source": "Flightradar24 (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/)",
+      "takeaway": "Urgent pre-19:00Z sync complete so GeoMap remains accurate when A0059/26 lapses.",
+      "reviewed": true,
+      "eventDomain": "Aviation",
+      "flowType": "Airspace Restriction",
+      "flowStatus": "Critical"
     }
   ],
   "sources": [
@@ -20631,6 +20839,27 @@
       "notes": "Official PRC patent filing registry; B/2 reliability reflecting state-administered disclosure norms.",
       "reliability": "B",
       "credibility": "2"
+    },
+    {
+      "id": "OS-273",
+      "name": "FAA Prohibitions, Restrictions & Notices (us_restrictions)",
+      "category": "Aviation / NOTAM",
+      "url": "https://www.faa.gov/air_traffic/publications/us_restrictions",
+      "notes": "Authoritative FAA KICZ security NOTAM index (A0060/26 MUFH)."
+    },
+    {
+      "id": "OS-274",
+      "name": "Flightradar24 Blog — Global Airspace Restrictions Tracker",
+      "category": "Commercial Telemetry / Aviation",
+      "url": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+      "notes": "Tracks coordinated FAA/EASA/UK/CA/FR/MX NOTAM text & live overflight impact."
+    },
+    {
+      "id": "OS-275",
+      "name": "Globes Israel — Defense & Macro Primary Reporting",
+      "category": "Defense Industrial / Macro",
+      "url": "https://en.globes.co.il/en/article-rafael-in-talks-on-huge-anduril-deal-to-produce-drones-in-us-1001569194",
+      "notes": "Israeli defense-tech (Rafael/Anduril CCA) & Bank of Israel policy reporting."
     }
   ],
   "intelBlueprint": [
@@ -28003,6 +28232,16 @@
       "after": "Added clean-room pure-ESM Node 22+ adapters (nasa_firms.mjs, opensanctions.mjs, opensky.mjs, noaa_swpc.mjs), Promise.allSettled() orchestrator (scripts/run_osint_sweep.mjs) with Crucix-style sweepDelta & FLASH/PRIORITY/ROUTINE dedup, standalone .github/workflows/osint-feeds.yml, honest seeded data/osint_feeds.json & data/api_manifest.json, and compact js/sweep_delta.js strip hooked into js/pulse_strip.js. Zero AGPL code copied; zero secrets.",
       "reason": "Automated multi-feed OSINT telemetry & strike/sanctions verification with fault isolation and transparent feed health.",
       "source": "NASA FIRMS | OpenSanctions | OpenSky Network | NOAA SWPC"
+    },
+    {
+      "id": "ARC-069",
+      "dtg": "281840Z DEC 26",
+      "tab": "data/snapshot.json (restrictionsOverlay, R99–R111, OS-273–OS-275, INN-06/INN-21); js/briefing_forensics.js; js/tactical_map.js",
+      "type": "Urgent NOTAM & Sheet Sync",
+      "before": "KICZ A0059/26 active (expiring 281900Z); unverified 'Dec 29, 09:00 UTC' extension badge; 448 Unified / 696 Total OSINT; 4 principals listed on Test #1.",
+      "after": "Marked KICZ A0059/26 superseded; removed unverified extension (EST/UTC error); added active KICZ A0060/26 (281435Z–291400Z) + UK V0040/26, CA H8300/26, FR F2654/26, MX B6241/26. Synced R99–R111 (BoI/Yaron resignation, Rafael–Anduril INN-06/INN-21, QDMTT/UNSC, OS-273–OS-275 -> 451 Unified / 699 Total OSINT). Added CIA Dir. John Ratcliffe & DNI Jay Clayton (AP Alex Brandon Dec 28 photo) to Test #1.",
+      "reason": "Urgent pre-19:00Z sync to prevent MUFH dropping off the GeoMap when A0059/26 expires.",
+      "source": "Flightradar24 | FAA | Times of Israel | Globes | AP News (Alex Brandon)"
     }
   ],
   "academia": [
@@ -33431,6 +33670,16 @@
             "name": "Gen. Dan Caine",
             "role": "Chairman of the Joint Chiefs of Staff",
             "protocolNote": "Uniformed military chain of command; noted weekend/dark-hours timing to minimize civilian risk"
+          },
+          {
+            "name": "John Ratcliffe",
+            "role": "Director of the Central Intelligence Agency (CIA)",
+            "protocolNote": "Confirmed standing behind Trump in AP photo (Alex Brandon, Dec 28, 2026) alongside Hegseth & CJCS Gen. Dan Caine."
+          },
+          {
+            "name": "Jay Clayton",
+            "role": "Director of National Intelligence (DNI)",
+            "protocolNote": "Confirmed standing behind Trump in AP photo (Alex Brandon, Dec 28, 2026) alongside Ratcliffe, Hegseth & CJCS Gen. Dan Caine."
           }
         ],
         "primaryRecordAnchors": [
@@ -33640,18 +33889,18 @@
     ]
   },
   "restrictionsOverlay": {
-    "version": "1.0.0",
-    "revision": "ARC-066",
-    "updatedUtc": "2026-12-28T17:00:00Z",
+    "version": "1.1.0",
+    "revision": "ARC-069",
+    "updatedUtc": "2026-12-28T18:40:00Z",
     "disclaimer": "APPROXIMATE OSINT ZONES — NOT FOR NAVIGATION OR FLIGHT DISPATCH. Verify against live official NOTAMs (notams.aim.faa.gov) and NAVAREA IV (msi.nga.mil/NAVWARNINGS).",
     "items": [
       {
         "id": "mufh-kicz-a0059-26",
         "domain": "aviation",
         "geometryType": "polygon",
-        "title": "Havana FIR (MUFH) — FAA KICZ A0059/26",
+        "title": "Havana FIR (MUFH) — FAA KICZ A0059/26 (SUPERSEDED)",
         "code": "KICZ A0059/26",
-        "status": "active",
+        "status": "superseded",
         "altitudeOrScope": "SFC–UNL (All altitudes) · U.S. operators, FAA-certified pilots & covered aircraft (~506,000 km²)",
         "validFromUtc": "2026-12-28T07:00:00Z",
         "validUntilUtc": "2026-12-28T19:00:00Z",
@@ -33710,27 +33959,7 @@
           "Air Europa: Dec 28–29 MAD–HAV departures canceled",
           "EASA CZIB-2026-10: recommends EU operators avoid MUFH thru Jan 4, 2027"
         ],
-        "notes": "Confirmed primary FAA prohibition. Auto-removes from live map after 2026-12-28T19:00:00Z unless renewed via official NOTAM."
-      },
-      {
-        "id": "mufh-kicz-a0059-26-ext-unverified",
-        "domain": "aviation",
-        "geometryType": "marker",
-        "title": "Reported KICZ A0059/26 Extension (Unverified)",
-        "code": "UNVERIFIED EXT",
-        "status": "unverified_extension",
-        "isExtensionWarningOnly": true,
-        "altitudeOrScope": "SFC–UNL · Reported by tessaron_news; NOT yet confirmed on notams.aim.faa.gov",
-        "validFromUtc": "2026-12-28T19:00:00Z",
-        "validUntilUtc": "2026-12-29T09:00:00Z",
-        "windowLabel": "Reported thru Dec 29, 09:00 UTC (UNVERIFIED)",
-        "sourceUrl": "https://notams.aim.faa.gov/notamSearch/",
-        "sourceLabel": "Verify on notams.aim.faa.gov",
-        "approximateZone": true,
-        "color": "#f5c542",
-        "lat": 22.85,
-        "lon": -82.1,
-        "notes": "HARD GATE: Never auto-extends the expired primary NOTAM. Toggle 'Show unverified ext' explicitly to display this warning badge."
+        "notes": "SUPERSEDED by official FAA KICZ A0060/26 (effective 14:35 UTC Dec 28 – 14:00 UTC Dec 29, 2026). Note: earlier tessaron_news 'Dec 29, 09:00 UTC' extension badge confused 09:00 EST (14:00 UTC) with UTC."
       },
       {
         "id": "mufh-easa-czib-2026-10",
@@ -33883,6 +34112,149 @@
           ]
         ],
         "notes": "Iranian shipping restrictions & U.S. naval counter-blockade context (R97 confirms Dec 5 Vance–Bessent message & 7 reopening conditions)."
+      },
+      {
+        "id": "mufh-kicz-a0060-26",
+        "domain": "aviation",
+        "geometryType": "polygon",
+        "title": "Havana FIR (MUFH) — FAA KICZ A0060/26 (NOTAMR A0059/26)",
+        "code": "KICZ A0060/26",
+        "status": "active",
+        "altitudeOrScope": "SFC–UNL (All altitudes) · U.S. operators, FAA-certified pilots & covered aircraft (~506,000 km²)",
+        "validFromUtc": "2026-12-28T14:35:00Z",
+        "validUntilUtc": "2026-12-29T14:00:00Z",
+        "windowLabel": "14:35 UTC Dec 28 – 14:00 UTC Dec 29, 2026 (09:00 EST)",
+        "sourceUrl": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+        "sourceLabel": "Flightradar24 / FAA KICZ A0060/26",
+        "approximateZone": true,
+        "color": "#ff5a5f",
+        "dashArray": "6,4",
+        "fillOpacity": 0.14,
+        "coords": [
+          [
+            24.0,
+            -86.5
+          ],
+          [
+            24.0,
+            -80.4
+          ],
+          [
+            23.3,
+            -78.5
+          ],
+          [
+            22.0,
+            -76.5
+          ],
+          [
+            20.2,
+            -73.8
+          ],
+          [
+            19.2,
+            -74.5
+          ],
+          [
+            19.5,
+            -77.5
+          ],
+          [
+            19.8,
+            -81.0
+          ],
+          [
+            20.6,
+            -84.2
+          ],
+          [
+            21.6,
+            -86.5
+          ]
+        ],
+        "carrierStatus": [
+          "American Airlines: 24 Dec 28 flights canceled (fee waivers issued)",
+          "Lufthansa Group (LH/LX/OS): >=24h Cuba overflight suspension",
+          "Air Europa: Dec 28–29 MAD–HAV departures canceled",
+          "Coordinated allied notices: EASA CZIB-2026-10, UK V0040/26, CA H8300/26, FR F2654/26, MX B6241/26"
+        ],
+        "notes": "Replaces KICZ A0059/26 (NOTAMR A0059/26). Extends MUFH prohibition 19h to 2026-12-29T14:00:00Z (09:00 EST / Havana time)."
+      },
+      {
+        "id": "mufh-uk-v0040-26",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "UK NOTAM V0040/26 — Havana FIR (MUFH)",
+        "code": "UK V0040/26",
+        "status": "advisory",
+        "altitudeOrScope": "SFC–UNL · UK-registered air operators recommended not to enter MUFH",
+        "validFromUtc": "2026-12-28T09:00:00Z",
+        "validUntilUtc": "2027-01-04T09:00:00Z",
+        "windowLabel": "Dec 28 09:00Z – Jan 4, 2027 09:00Z",
+        "sourceUrl": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+        "sourceLabel": "Flightradar24 / UK NOTAM V0040/26",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "lat": 22.7,
+        "lon": -84.0,
+        "notes": "Cites potential risk from anti-aircraft weaponry and heightened military activity (AR-2026-11894/01)."
+      },
+      {
+        "id": "mufh-ca-h8300-26",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "Canada NOTAM H8300/26 — Havana FIR (MUFH)",
+        "code": "CA H8300/26",
+        "status": "advisory",
+        "altitudeOrScope": "SFC–UNL · Canadian air operators risk advisory for MUFH",
+        "validFromUtc": "2026-12-28T09:00:00Z",
+        "validUntilUtc": "2026-12-31T23:59:00Z",
+        "windowLabel": "Dec 28 – Dec 31, 2026 23:59Z",
+        "sourceUrl": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+        "sourceLabel": "Flightradar24 / Canada NOTAM H8300/26",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "lat": 22.9,
+        "lon": -80.4,
+        "notes": "Coordinated Transport Canada advisory following Dec 28 strikes."
+      },
+      {
+        "id": "mufh-fr-f2654-26",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "France NOTAM F2654/26 — Havana FIR (MUFH)",
+        "code": "FR F2654/26",
+        "status": "advisory",
+        "altitudeOrScope": "SFC–UNL · French air operators avoidance recommendation for MUFH",
+        "validFromUtc": "2026-12-28T09:00:00Z",
+        "validUntilUtc": "2027-01-04T23:59:00Z",
+        "windowLabel": "Dec 28 – Jan 4, 2027 23:59Z",
+        "sourceUrl": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+        "sourceLabel": "Flightradar24 / France NOTAM F2654/26",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "lat": 20.65,
+        "lon": -76.5,
+        "notes": "Coordinated DGAC France advisory aligned with EASA CZIB-2026-10."
+      },
+      {
+        "id": "mufh-mx-b6241-26",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "Mexico NOTAM B6241/26 — Havana FIR (MUFH)",
+        "code": "MX B6241/26",
+        "status": "advisory",
+        "altitudeOrScope": "SFC–UNL · Advises Mexican operators to consult NOTAMs & assess risks",
+        "validFromUtc": "2026-12-28T09:00:00Z",
+        "validUntilUtc": "2026-12-28T19:00:00Z",
+        "windowLabel": "Dec 28 09:00Z – 19:00Z (advisory)",
+        "sourceUrl": "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/",
+        "sourceLabel": "Flightradar24 / Mexico NOTAM B6241/26",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "lat": 21.15,
+        "lon": -85.15,
+        "notes": "Advisory notice for Mexican crews operating near/within MUFH."
       }
     ],
     "corridors": [

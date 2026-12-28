@@ -764,7 +764,7 @@ function renderRestrictionsLayer() {
     const ev = evaluateRestrictionState(item, nowMs);
     if (ev.bucket === 'inactive' && !tmState.layers.showInactiveRestrictions) return;
     if (ev.bucket === 'unverified_ext' && !tmState.layers.showUnverifiedExtensions) return;
-    if (item.id === 'mufh-kicz-a0059-26') mufhVisible = true;
+    if (item.id === 'mufh-kicz-a0060-26' || item.id === 'mufh-kicz-a0059-26') mufhVisible = true;
 
     const strokeColor =
       ev.bucket === 'inactive' ? '#6E6E7A' :

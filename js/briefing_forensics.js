@@ -262,7 +262,7 @@ export function renderBriefingForensics() {
       <div class="space-y-1 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-semibold uppercase tracking-wider text-[#E8E8EC]">Video &amp; Briefing Forensics</h2>
-          <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#131D26] text-[9px] font-mono uppercase text-[#8BB4D9]">${esc(bf.revision || 'ARC-065')}</span>
+          <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#131D26] text-[9px] font-mono uppercase text-[#8BB4D9]">${esc(bf.revision || 'ARC-069')}</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono uppercase text-[#8E8E98]">STATIC OSINT // CLIENT-SIDE</span>
         </div>
         <p class="text-[11px] text-[#9A9AA6] leading-relaxed">
