@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T15:06:00Z",
+    "snapshotTimestamp": "2026-12-28T15:36:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 241,
       "catalysts": 24,
-      "monitorFeed": 82,
+      "monitorFeed": 83,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 61,
+      "archive": 62,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -96,13 +96,13 @@
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
     "versionBadge": "13T // v2.50 // COP",
-    "lastSyncedDtg": "281506Z DEC 26",
+    "lastSyncedDtg": "281536Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 61,
+    "archiveCount": 62,
     "tabCount": 25,
-    "dtg": "281506Z DEC 26",
+    "dtg": "281536Z DEC 26",
     "scenariosCount": 23,
     "osintHubCount": 448,
     "powerPlayersCount": 241,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 82,
+    "monitorFeedCount": 83,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T15:06:00Z"
+    "updatedAt": "2026-12-28T15:36:00Z"
   },
   "corePrimes": [
     {
@@ -7268,6 +7268,22 @@
       "eventDomain": "Diplomatic",
       "flowType": "Diplomatic / Consular",
       "flowStatus": "Critical"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281530Z DEC 26",
+      "section": "Americas & Caribbean",
+      "region": "United States / Cuba",
+      "entity": "White House Mar-a-Lago Briefing (Test #1 — Briefing Forensics)",
+      "signalType": "[Video Forensics] [ARC-064] [Layer 1/2/4] SC-23 Official Briefing",
+      "headline": "AP Dec 28 Mar-a-Lago presser audited under 4-layer Video & Briefing Forensics rubric (Test #1, Pending VOD): Trump, Rubio, Hegseth & CJCS Gen. Dan Caine in frame; claims 'complete success' / 'destroyed all targeted buildings' cross-checked against SOUTHCOM 32 PGMs, FAA KICZ A0059/26, EASA CZIB-2026-10 & AA 24 flights canceled; consistency shifts flagged.",
+      "keyFigures": "4 principals in frame | 32 PGMs (SOUTHCOM) | AA 24 flights canceled | EASA thru Jan 4 | VOD pending",
+      "source": "AP Livestream (https://www.youtube.com/live/_zXrsrb_Z1k) | The Guardian (https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates) | CBS News (https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/) | Anadolu Agency (https://aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581)",
+      "takeaway": "Pending full VOD/caption transcript for timestamped speaker diarization. Track Rubio pre-strike talks divergence, warning vs. de-escalation posture tension, and Germany's request for legal-basis explanation.",
+      "reviewed": true,
+      "eventDomain": "Diplomatic",
+      "flowType": "Information / Official Briefing",
+      "flowStatus": "Elevated Risk"
     }
   ],
   "sources": [
@@ -27853,6 +27869,16 @@
       "after": "Added OS-263–OS-272 (USPTO ODP noting Mar 20, 2026 PatentsView migration, WIPO PATENTSCOPE, EPO Espacenet, SBIR.gov, NATO DIANA, ARPA-E, DTIC, JPO/J-PlatPat, KIPO/KIPRIS, CNIPA B/2) -> 448 Unified / 696 Total. Tech, AI & Supply Chain!A239 noted for upstream IP/R&D early warning (INN-01–INN-49 intact).",
       "reason": "Expand upstream patent/IP and early-stage defense R&D sensing.",
       "source": "data.uspto.gov | WIPO | EPO | SBIR.gov | NATO DIANA | DTIC"
+    },
+    {
+      "id": "ARC-064",
+      "dtg": "281536Z DEC 26",
+      "tab": "Start Here (A116:C120); Weekday Monitor Feed (R93); Web App (js/briefing_forensics.js)",
+      "type": "Methodology & Module",
+      "before": "No standardized Video & Briefing Forensics rubric or dedicated UI module in GTRAX.",
+      "after": "Established 4-layer Video & Briefing Forensics Charter (Start Here!A116:C120), logged Test #1 Mar-a-Lago presser readout (Weekday Monitor Feed!R93, Reviewed=TRUE -> 83 alerts / 44 reviewed / 39 unreviewed), and shipped static client-side Forensics module (js/briefing_forensics.js). Hard guardrail excludes lie-detection/emotion scoring.",
+      "reason": "Structured, evidence-bounded auditing of official video briefings aligned with ARC-050/ARC-051.",
+      "source": "https://www.youtube.com/live/_zXrsrb_Z1k | Guardian | CBS News | Anadolu Agency | Rev"
     }
   ],
   "academia": [
@@ -33197,5 +33223,156 @@
       "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
       "lastUpdated": "2026-12-28T13:51:55.995Z"
     }
-  ]
+  ],
+  "briefingForensics": {
+    "version": "1.0.0",
+    "revision": "ARC-064",
+    "charterRef": "Start Here!A116:C120",
+    "updatedUtc": "2026-12-28T15:36:00Z",
+    "guardrail": "HARD GUARDRAIL: No automated facial-emotion, micro-expression, or vocal-stress 'deception / lie detection' scoring. All assessments evaluate strictly observable consistency against primary records and prior documented posture.",
+    "rubricLayers": [
+      {
+        "layer": 1,
+        "code": "L1",
+        "title": "Transcript & Claim Audit",
+        "tag": "ARC-050 / ARC-051",
+        "summary": "Timestamped transcription + speaker diarization. Cross-check every concrete claim, number, unit, and timeframe against primary records (NOTAMs, treaty/legal texts, official readouts, wire flashes, imagery). Tag each as Verified, Unverified Claim, Disputed, or Contradicted."
+      },
+      {
+        "layer": 2,
+        "code": "L2",
+        "title": "In-Frame Presence & Protocol Signals",
+        "tag": "Public Principals Only",
+        "summary": "Document who is physically in frame, who is notably absent, standing/seating order, uniforms/ranks, and visual props (maps, briefing boards, teleprompter vs. unscripted Q&A). Focus strictly on verifiable institutional signaling."
+      },
+      {
+        "layer": 3,
+        "code": "L3",
+        "title": "Audio/Visual Integrity & Provenance",
+        "tag": "Chain of Custody",
+        "summary": "Verify original source/feed, check for jump-cuts, audio splices, lip-sync anomalies, lighting/reflection mismatches, or cropped/staged backdrops. Explicitly note when livestream VOD or captions are incomplete or unavailable."
+      },
+      {
+        "layer": 4,
+        "code": "L4",
+        "title": "Observable Delivery & Consistency Shifts",
+        "tag": "Posture Delta",
+        "summary": "Track hedging language, topic pivots, unscripted deviations from prepared remarks, and direct wording divergences across co-officials in the same briefing or prior official posture."
+      }
+    ],
+    "cases": [
+      {
+        "id": "VBF-001",
+        "testNumber": "Test #1",
+        "title": "AP Dec 28, 2026 Mar-a-Lago Press Conference (Post-Havana Strikes)",
+        "date": "2026-12-28",
+        "dtg": "281530Z DEC 26",
+        "scenarioId": "SC-23",
+        "sourceLabel": "Associated Press Livestream",
+        "sourceUrl": "https://www.youtube.com/live/_zXrsrb_Z1k",
+        "feedRowRef": "Weekday Monitor Feed!R93",
+        "overallStatus": "Pending VOD",
+        "badges": [
+          "Verified",
+          "Unverified Claim",
+          "Disputed",
+          "Pending VOD"
+        ],
+        "processingLimitation": "Honest Limitation: Live YouTube feed VOD/closed-caption transcript was not yet finalized/indexed at audit time. Zero invented timestamps or verbatim transcript quotes are included below; claims are anchored solely to verified concurrent wire reporting pending full VOD review.",
+        "inFramePrincipals": [
+          {
+            "name": "Donald Trump",
+            "role": "President of the United States",
+            "protocolNote": "Delivered prepared remarks at Mar-a-Lago podium + took press questions"
+          },
+          {
+            "name": "Marco Rubio",
+            "role": "Secretary of State",
+            "protocolNote": "Standing alongside; reinforced diplomatic/change-process framing"
+          },
+          {
+            "name": "Pete Hegseth",
+            "role": "Secretary of Defense (War)",
+            "protocolNote": "Standing alongside; public operational posture anchor (F-35 / SOUTHCOM)"
+          },
+          {
+            "name": "Gen. Dan Caine",
+            "role": "Chairman of the Joint Chiefs of Staff",
+            "protocolNote": "Uniformed military chain of command; noted weekend/dark-hours timing to minimize civilian risk"
+          }
+        ],
+        "primaryRecordAnchors": [
+          {
+            "label": "U.S. SOUTHCOM Strike Claim",
+            "detail": "32 precision-guided munitions (PGMs) cited in initial official/reporting readout; F-35 standoff strike fighters",
+            "status": "Verified"
+          },
+          {
+            "label": "FAA NOTAM KICZ A0059/26",
+            "detail": "Emergency prohibition across Havana FIR (MUFH), SFC–UNL, 07:00–19:00 UTC Dec 28, 2026",
+            "status": "Verified"
+          },
+          {
+            "label": "EASA CZIB-2026-10",
+            "detail": "EU aviation conflict-zone bulletin restricting Cuban airspace overflights through Jan 4, 2027",
+            "status": "Verified"
+          },
+          {
+            "label": "American Airlines Schedule Impact",
+            "detail": "24 Dec 28 flights to/from Cuba canceled with fee waivers; Lufthansa Group suspended overflights 24h",
+            "status": "Verified"
+          },
+          {
+            "label": "Cuba Drone / Missile Threat Severity",
+            "detail": "U.S. claim that targeted Havana shipyard housed 'unbelievably sophisticated' offensive drones/missiles; rejected by Cuban FM Bruno Rodríguez",
+            "status": "Disputed"
+          },
+          {
+            "label": "'Destroyed All Targeted Buildings' / BDA",
+            "detail": "Podium characterization ('complete success in every facet'); awaits independent commercial satellite BDA verification",
+            "status": "Unverified Claim"
+          }
+        ],
+        "consistencyShifts": [
+          {
+            "title": "Rubio Pre-Strike Talks Contradiction",
+            "status": "Disputed",
+            "detail": "Trump told reporters Rubio has 'major' conversations scheduled Mon–Tue with senior Cuban officials and claimed prior 'respectful' talks; contrast with Rubio's Dec 10 year-end presser declining to confirm substantive negotiating sessions ('I just can't') and Cuba's Dec 28 severance of diplomatic ties."
+          },
+          {
+            "title": "Warning vs. Off-Podium De-Escalation Tension",
+            "status": "Unverified Claim",
+            "detail": "Public podium/social warnings cite 'crippling, devastating' follow-on strikes if Cuba retaliates and 'there could be more' (NBC), while off-podium remarks to WSJ/officials relay 'no immediate further strikes' and prior warning intended to convey limited scope."
+          },
+          {
+            "title": "Germany & Allied Legal-Basis Explanation Demand",
+            "status": "Verified",
+            "detail": "German government spokesperson Stefan Kornelius stated Berlin currently 'lacks sufficient evidence to justify military intervention' under international law and expects Washington to explain the strike to partners (paralleling Macron/UNSG criticism)."
+          }
+        ],
+        "corroboratingLinks": [
+          {
+            "label": "AP Livestream (Primary Feed)",
+            "url": "https://www.youtube.com/live/_zXrsrb_Z1k"
+          },
+          {
+            "label": "The Guardian Live Updates",
+            "url": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates"
+          },
+          {
+            "label": "CBS News — AA 24 Flights Canceled",
+            "url": "https://www.cbsnews.com/news/american-airlines-cuba-flights-canceled-faa-airspace-ban/"
+          },
+          {
+            "label": "Anadolu Agency — Germany Statement",
+            "url": "https://aa.com.tr/en/world/germany-says-it-lacks-sufficient-evidence-to-justify-us-strikes-against-cuba/4173581"
+          },
+          {
+            "label": "Rev — Rubio Year-End Presser (Dec 10)",
+            "url": "https://www.rev.com/transcripts/rubio-holds-year-end-press-conference"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,7 @@
 import { renderAutonomousSystems } from './autonomous_systems.js?v=2.54';
 import { renderCrossCultural } from './cross_cultural.js?v=2.54';
 import { initBriefLab } from './brief_lab.js?v=2.54';
+import { renderBriefingForensics } from './briefing_forensics.js?v=2.54';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,
@@ -56,6 +57,7 @@ function renderActiveTab() {
     case 'markets': renderMarkets(); break;
     case 'catalysts': renderCatalysts(); break;
     case 'monitor': renderMonitorFeed(); break;
+    case 'forensics': renderBriefingForensics(); break;
     case 'players': renderPlayers(); break;
     case 'threats_cyber': renderThreats(); break;
     case 'sources': renderSources(); break;
@@ -83,9 +85,9 @@ registerSyncCallback(renderActiveTab);
 
 const LENS_PRIORITY_TABS = {
   all: [],
-  policymaker: ['pdb', 'lobbying', 'academia', 'cross_cultural', 'nuclear', 'countries', 'scenarios'],
+  policymaker: ['pdb', 'forensics', 'lobbying', 'academia', 'cross_cultural', 'nuclear', 'countries', 'scenarios'],
   capital: ['markets', 'players', 'autonomous_systems', 'supply', 'nexus', 'overview'],
-  military: ['overview', 'pdb', 'monitor', 'threats_cyber', 'autonomous_systems', 'cross_cultural', 'nuclear'],
+  military: ['overview', 'pdb', 'monitor', 'forensics', 'threats_cyber', 'autonomous_systems', 'cross_cultural', 'nuclear'],
 };
 
 function applyLensUI() {
