@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit (base):** `aaccecb` (`chore(sync): update SYNC_STATE.md with 7f40dbc`)
+- **Last Synced Commit:** `97962b6` (`fix(arc-066/067): fix GeoMap toggle reset bug, add restrictions overlay & SC-23 BDA inset`; base `aaccecb`)
 - **Latest Archive Revision:** `ARC-067` (65 total Archive revisions; cumulative with `ARC-066`)
 - **Last Patch ZIP:** `GTRAX-sc23-bda-mapfix-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T17:06:00Z` (`281706Z DEC 26`)
@@ -44,6 +44,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `97962b6` (2026-12-28) — `fix(arc-066/067): fix GeoMap toggle reset bug, add restrictions overlay & SC-23 BDA inset`
 - `aaccecb` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 7f40dbc`
 - `7f40dbc` (2026-12-28) — `feat(arc-065): refresh Forensics Test #1 (CBS 10:56 + R98 Q&A) & sync snapshot R94–R98`
 - `971af86` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 5ab77a4`
