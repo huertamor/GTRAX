@@ -42,6 +42,7 @@ const tmState = {
     showUnverifiedExtensions: false,
     showLegend: false,
   },
+  timeWindow: 'all', // '7d' | '30d' | 'all'
   activeScenarioId: 'SC-23',
   activeDossier: null,
   airGroup: null,
@@ -426,13 +427,32 @@ export function focusAircraftOnTacticalMap(hex) {
   return true;
 }
 
+function passesTimeWindow(rawTs, nowMs = Date.now()) {
+  const tw = tmState.timeWindow || 'all';
+  if (tw === 'all') return true;
+  if (!rawTs) return true;
+  const dt = new Date(rawTs);
+  if (Number.isNaN(dt.getTime())) return true;
+  const days = tw === '7d' ? 7 : 30;
+  return (nowMs - dt.getTime()) <= days * 86400000;
+}
+
+function applyTmWindowButtonStyles(host) {
+  host.querySelectorAll('[data-tm-window]').forEach(b => {
+    const active = b.dataset.tmWindow === tmState.timeWindow;
+    b.className = `px-1.5 py-0.5 border text-[9px] font-mono uppercase transition ${active ? 'border-[#00d4ff] bg-[#07161C] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+  });
+}
+
 function renderGroundLayer() {
   if (!tmState.map || !tmState.groundGroup) return;
   tmState.groundGroup.clearLayers();
   if (!tmState.layers.ground) return;
 
   const events = parseEventSymbols(state.data || {});
+  const _twNow = Date.now();
   events.forEach(ev => {
+    if (!passesTimeWindow(ev.date || ev.dtg || ev.timestamp, _twNow)) return;
     if (!Number.isFinite(ev.lat) || !Number.isFinite(ev.lon)) return;
     const col = ev.color || '#E09F3E';
     const url = safeUrl(ev.source || '');
@@ -763,6 +783,7 @@ function renderRestrictionsLayer() {
   items.forEach(item => {
     const ev = evaluateRestrictionState(item, nowMs);
     if (ev.bucket === 'inactive' && !tmState.layers.showInactiveRestrictions) return;
+    if (ev.bucket === 'inactive' && !passesTimeWindow(item.validUntilUtc || item.validFromUtc, nowMs)) return;
     if (ev.bucket === 'unverified_ext' && !tmState.layers.showUnverifiedExtensions) return;
     if (item.id === 'mufh-kicz-a0060-26' || item.id === 'mufh-kicz-a0059-26') mufhVisible = true;
 
@@ -951,6 +972,13 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="showInactiveRestrictions" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.showInactiveRestrictions ? 'border-[#8E8E98] bg-[#1A1A20] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'}" title="Show expired, inactive, or superseded historical restrictions">SHOW INACTIVE / EXPIRED (${restrCounts.inactive})</button>
           <button type="button" data-tm-layer="showUnverifiedExtensions" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.showUnverifiedExtensions ? 'border-[#f5c542] bg-[#221B10] text-[#f5c542]' : 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'}" title="Display unverified extension warnings without auto-extending expired primary NOTAMs">UNVERIFIED EXT (${restrCounts.unverifiedExt})</button>
           <button type="button" id="tm-legend-btn" class="px-2 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono uppercase text-[#43d98a]">2525 / JP 5-0</button>
+          <span class="ml-1 inline-flex items-center gap-0.5 border-l border-[#2A2A32] pl-1.5" role="group" aria-label="Rolling Time Window">
+            <span class="text-[8.5px] font-mono uppercase text-[#6E6E7A] mr-0.5">WIN:</span>
+            <button type="button" data-tm-window="7d" class="px-1.5 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.timeWindow === '7d' ? 'border-[#00d4ff] bg-[#07161C] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">7d</button>
+            <button type="button" data-tm-window="30d" class="px-1.5 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.timeWindow === '30d' ? 'border-[#00d4ff] bg-[#07161C] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">30d</button>
+            <button type="button" data-tm-window="all" class="px-1.5 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.timeWindow === 'all' ? 'border-[#00d4ff] bg-[#07161C] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">All</button>
+          </span>
+          <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[8.5px] font-mono uppercase text-[#6E6E7A]" title="FAA Boundary_Airspace &amp; MIRTA layers are opt-in and defaulted OFF (deferred) to keep initial load fast.">FAA/MIRTA: OFF</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-mono">
           <button type="button" id="tm-follow-btn" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${snap.followMapView ? 'border-[#54A47D] bg-[#102019] text-[#54A47D]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}" title="Auto-fetch live ADS-B traffic for the currently viewed map area">${snap.followMapView ? 'FOLLOW VIEW: ON' : 'FOLLOW VIEW: OFF'}</button>
@@ -1008,6 +1036,14 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
         syncMaritimeToViewport(tmState.map.getBounds(), { label: tmState.viewportLabel || 'Observed Map Area', force: false });
       }
     }
+  }));
+  host.querySelectorAll('[data-tm-window]').forEach(btn => btn.addEventListener('click', () => {
+    const win = btn.dataset.tmWindow;
+    if (!win || win === tmState.timeWindow) return;
+    tmState.timeWindow = win;
+    applyTmWindowButtonStyles(host);
+    renderGroundLayer();
+    renderRestrictionsLayer();
   }));
   document.getElementById('tm-follow-btn')?.addEventListener('click', () => {
     const next = !getFollowMapView();

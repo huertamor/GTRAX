@@ -3,28 +3,29 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `8ac6c65` (`feat(arc-069): supersede KICZ A0059/26 with A0060/26, add allied NOTAMs & sync snapshot (R99-R111)`; base `462b457`)
-- **Latest Archive Revision:** `ARC-069` (67 total Archive revisions)
-- **Last Patch ZIP:** `GTRAX-arc069-notam-sync-patch.zip`
-- **Last Updated (UTC):** `2026-12-28T18:42:00Z` (`281842Z DEC 26`)
+- **Last Synced Commit:** `761c698` (`chore(sync): update SYNC_STATE.md with 8ac6c65`; `ARC-069` already live)
+- **Latest Archive Revision:** `ARC-070` (`68` cumulative repo revisions; Sheet `R71` = `65`)
+- **Last Patch ZIP:** `GTRAX-arc070-osint-enhancements-patch.zip`
+- **Last Updated (UTC):** `2026-12-28T22:36:00Z` (`282236Z DEC 26`)
 - **Live Site:** https://huertamor.github.io/GTRAX/
 
 ## Dataset Snapshot Counts
 - **Backing Tabs:** `13` (private Google Sheet; ID redacted)
-- **Weekday Monitor Feed:** `101` alerts (synced through `R111` NOTAMs & `ARC-069`)
-- **Innovation Portfolio (`INN-*`):** `49` entries (`INN-01`–`INN-49`, incl. `INN-06`/`INN-21` Rafael–Anduril notes)
-- **OSINT Sources:** `451` Unified Hub / `248` Sources / `699` Total (`451` + `248`; incl. `OS-273`–`OS-275`)
-- **Archive Revisions:** `67` (`ARC-001`–`ARC-069`)
+- **Weekday Monitor Feed:** `110` alerts (synced through `R112–R120`, incl. S2 Underground audit `R120`)
+- **Catalysts & Forecasts:** `26` entries (incl. `R62` UNSC Cuba `291500Z DEC 26`, `R63` FAA `KICZ A0060/26`)
+- **Innovation Portfolio (`INN-*`):** `49` in snapshot (`50` in Sheet incl. `INN-50` CX2 Inc.)
+- **OSINT Sources:** `460` Unified Hub / `248` Sources / `708` Total (`OS-276` S2 Underground `C/4`; `OS-277`–`OS-284` incl. `adsb.lol` ODbL 1.0)
+- **Archive Revisions:** `68` cumulative in repo (`ARC-070`; Sheet `R71` = `65`)
 - **Strategic Scenarios:** `23` (`SC-01`–`SC-23`)
-- **Restrictions Overlay:** `12` entries (`KICZ A0059/26` marked `superseded`; `KICZ A0060/26` `active` thru `2026-12-29T14:00:00Z`; UK `V0040/26`, Canada `H8300/26`, France `F2654/26`, Mexico `B6241/26` `advisory`)
-- **Forensics Test #1 Principals:** `6` (AP photo confirmation adds CIA Director John Ratcliffe & DNI Jay Clayton)
-- **Markets Directory:** `119` public instruments (`111` Allied/Global, `8` Benchmark-Only)
-- **OSINT Sweep Pipeline:** `4` pure-ESM adapters (`nasa_firms`, `opensanctions`, `opensky`, `noaa_swpc`) via standalone `.github/workflows/osint-feeds.yml`
+- **Restrictions Overlay:** `12` entries (`KICZ A0059/26` `superseded`; `KICZ A0060/26` `active` thru `2026-12-29T14:00:00Z`; allied advisories active; `FAA Boundary_Airspace` / `MIRTA` documented as deferred opt-in OFF)
+- **OSINT Sweep Pipeline:** `5` pure-ESM adapters (`nasa_firms`, `opensanctions`, `opensky`, `noaa_swpc`, `gps_quality_daily` ODbL 1.0) via standalone `.github/workflows/osint-feeds.yml`
 
-## Modified Files in `GTRAX-arc069-notam-sync-patch.zip`
-- `data/snapshot.json` (`ARC-069` archive entry; `monitorFeed=101`, `unifiedHub=451`, `sources=248` / `total=699`, `archive=67`, `restrictions=12` with `KICZ A0059/26` superseded & `A0060/26` + allied NOTAMs added, unverified `Dec 29, 09:00 UTC` badge removed noting `09:00 EST` vs `UTC` confusion, `principals=6`; `meta.spreadsheetId` redacted)
-- `js/tactical_map.js` (1-line update so MUFH corridor polylines trigger on `mufh-kicz-a0060-26 || mufh-kicz-a0059-26`)
-- `js/briefing_forensics.js` (default revision tag bumped to `ARC-069`)
+## Modified / Added Files in `GTRAX-arc070-osint-enhancements-patch.zip`
+- `data/snapshot.json` (synced `R112–R120`, `Catalysts!R62–R63`, `OS-276` `C/4`, `OS-277`–`OS-284` -> `460` Unified / `708` Total, `blufTearline` + `ICOD`, `deferredLayers`, `ARC-070`; `meta.spreadsheetId` redacted)
+- `js/pulse_strip.js` (added `UNCLASSIFIED // OSINT` `BLUF // TEARLINE` bar + `ICOD` staleness badge tied to `generatedAtUtc` / `icodUtc`)
+- `js/tactical_map.js` (added viewport-preserving rolling `7d / 30d / All` time-window gating + `FAA/MIRTA: OFF` deferred opt-in badge)
+- `scripts/sources/gps_quality_daily.mjs` (new — pure-ESM `adsb.lol` ODbL 1.0 adapter implementing all 5 verified `OS-284` noise-filtering rules & non-attributive spoofing candidate flags)
+- `scripts/run_osint_sweep.mjs` (registered `gps_quality_daily` under `Promise.allSettled()`; bumped revision to `ARC-070`)
 - `SYNC_STATE.md` (updated — this file)
 
 ## Active Merge-Conflict Hotspots
@@ -32,7 +33,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
 - `.github/workflows/sync-snapshot.yml` (untouched here)
 - `js/renderers.js` (untouched here)
 - `js/dossiers.js` (untouched here)
-- `js/tactical_map.js` (modified — 1-line corridor ID check)
+- `js/tactical_map.js` (modified — rolling `7d/30d/All` window gating, in-place)
 - `index.html` (untouched here)
 - `js/app.js` (untouched here)
 - `data/snapshot.json` (modified)
@@ -44,10 +45,9 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `761c698` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 8ac6c65`
 - `8ac6c65` (2026-12-28) — `feat(arc-069): supersede KICZ A0059/26 with A0060/26, add allied NOTAMs & sync snapshot (R99-R111)`
 - `462b457` (2026-12-28) — `chore(osint): automated sweep update`
 - `fd5274d` (2026-12-28) — `feat(arc-068): add pure-ESM OSINT feed pipeline, osint-feeds workflow & Sweep Delta strip`
 - `acd1df8` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 97962b6`
 - `97962b6` (2026-12-28) — `fix(arc-066/067): fix GeoMap toggle reset bug, add restrictions overlay & SC-23 BDA inset`
-- `aaccecb` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 7f40dbc`
-- `7f40dbc` (2026-12-28) — `feat(arc-065): refresh Forensics Test #1 (CBS 10:56 + R98 Q&A) & sync snapshot R94–R98`

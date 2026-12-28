@@ -11,6 +11,7 @@ import { fetchNasaFirms } from './sources/nasa_firms.mjs';
 import { fetchOpenSanctions } from './sources/opensanctions.mjs';
 import { fetchOpenSky } from './sources/opensky.mjs';
 import { fetchNoaaSwpc } from './sources/noaa_swpc.mjs';
+import { fetchGpsQualityDaily } from './sources/gps_quality_daily.mjs';
 
 const ROOT = resolve(process.cwd());
 const FEEDS_PATH = resolve(ROOT, 'data/osint_feeds.json');
@@ -48,6 +49,7 @@ async function runSweep() {
     ['opensanctions', 'OpenSanctions (OFAC SDN)', () => fetchOpenSanctions()],
     ['opensky', 'OpenSky Watch-Box', () => fetchOpenSky()],
     ['noaa_swpc', 'NOAA SWPC Alerts', () => fetchNoaaSwpc()],
+    ['gps_quality_daily', 'GNSS Integrity (adsb.lol, ODbL 1.0)', () => fetchGpsQualityDaily()],
   ];
 
   const settled = await Promise.allSettled(adapters.map(([, , fn]) => fn()));
@@ -119,7 +121,7 @@ async function runSweep() {
 
   const payload = {
     schema: 'gtrax.osint_feeds.v1',
-    revision: 'ARC-068',
+    revision: 'ARC-070',
     classification: 'UNCLASSIFIED // OSINT',
     generatedAtUtc,
     sweepDelta: {
@@ -149,7 +151,7 @@ async function runSweep() {
       '/data/snapshot.json': { get: { summary: 'Consolidated 13-tab GTRAX snapshot (redacted Sheet ID)' } },
       '/data/osint_feeds.json': { get: { summary: 'Latest isolated OSINT adapter sweep with sweepDelta and feedHealth' } },
       '/data/markets_directory.json': { get: { summary: '119-instrument international cross-market corollary directory' } },
-      '/data/innovation_portfolio.json': { get: { summary: '49 INN-* dual-use national-security innovation entries' } },
+      '/data/innovation_portfolio.json': { get: { summary: '50 INN-* dual-use national-security innovation entries' } },
       '/data/risk_matrix.json': { get: { summary: '23 strategic scenario risk scores and country posture cues' } },
     },
   };

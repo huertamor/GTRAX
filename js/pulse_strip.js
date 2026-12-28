@@ -50,6 +50,25 @@ function getLensCue(lens) {
   };
 }
 
+
+function computeIcodBadge(meta, nowMs) {
+  const bluf = meta?.blufTearline || {};
+  const rawTs = bluf.icodUtc || meta?.generatedAtUtc || meta?.snapshotTimestamp || meta?.updatedAt || '';
+  const dt = rawTs ? new Date(rawTs) : null;
+  if (!dt || Number.isNaN(dt.getTime())) {
+    return { label: 'ICOD UNKNOWN', cls: 'border-[#5E5E68] bg-[#141418] text-[#8E8E98]', dtg: bluf.icodDtg || '—' };
+  }
+  const ageHrs = Math.max(0, (nowMs - dt.getTime()) / 3600000);
+  const dtg = bluf.icodDtg || `${String(dt.getUTCDate()).padStart(2,'0')}${String(dt.getUTCHours()).padStart(2,'0')}${String(dt.getUTCMinutes()).padStart(2,'0')}Z`;
+  if (ageHrs <= 6) {
+    return { label: `ICOD FRESH · ${ageHrs.toFixed(1)}h`, cls: 'border-[#2F7D57]/80 bg-[#0D1E16] text-[#43d98a]', dtg };
+  }
+  if (ageHrs <= 24) {
+    return { label: `ICOD AGING · ${Math.round(ageHrs)}h`, cls: 'border-[#f5c542]/70 bg-[#1D1808] text-[#f5c542]', dtg };
+  }
+  return { label: `ICOD STALE · ${Math.round(ageHrs / 24)}d`, cls: 'border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e]', dtg };
+}
+
 export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now()) {
   if (!data) return '';
   const meta = data.meta || {};
@@ -87,6 +106,8 @@ export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now(
   const topCats = upcoming.slice(0, 4);
 
   const lensCue = getLensCue(activeLens);
+  const icod = computeIcodBadge(meta, nowMs);
+  const blufText = meta.blufTearline?.text || '';
 
   setTimeout(hydrateSweepDeltaSlot, 0);
   return `
@@ -95,6 +116,7 @@ export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now(
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-mono text-[10px] font-semibold uppercase tracking-wider ${lensCue.text}">● PULSE: WHAT CHANGED &amp; NEXT 30/90D</span>
           ${freshnessBadgeHtml(snapTs, { prefix: 'SNAPSHOT', nowMs })}
+          <span class="px-1.5 py-0.5 border font-mono text-[8.5px] uppercase ${icod.cls}" title="Information Cut-Off Date tied to snapshot generatedAtUtc">${esc(icod.label)} · ${esc(icod.dtg)}</span>
           <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[8.5px] uppercase text-[#8E8E98]">UNCLASSIFIED // OSINT · ARC-050/051</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 font-mono text-[9px] text-[#8E8E98]">
@@ -103,6 +125,11 @@ export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now(
         </div>
       </div>
 
+      ${blufText ? `
+      <div id="gtrax-bluf-tearline" class="bg-[#0B0D12] border-l-2 border-[#00d4ff]/80 border-y border-r border-[#1E1E24] px-2.5 py-1.5 flex flex-wrap sm:flex-nowrap items-start gap-2" role="note" aria-label="Unclassified BLUF Tearline">
+        <span class="shrink-0 px-1.5 py-0.5 border border-[#00d4ff]/50 bg-[#07161C] font-mono text-[8.5px] font-semibold uppercase tracking-wider text-[#00d4ff]">BLUF // TEARLINE</span>
+        <p class="text-[10.5px] leading-snug text-[#D8D8E0]">${esc(blufText)}</p>
+      </div>` : ''}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch">
         <!-- What Changed (24h / 7d Deltas) -->
         <div class="lg:col-span-4 bg-[#0D0D10] border border-[#1E1E24] p-2.5 flex flex-col justify-between gap-1.5">
