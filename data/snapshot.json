@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T11:46:23.712Z",
+    "snapshotTimestamp": "2026-12-28T13:51:55.995Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 21,
-      "monitorFeed": 69,
+      "catalysts": 23,
+      "monitorFeed": 77,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 57,
+      "archive": 58,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 57,
+    "archiveCount": 58,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 69,
+    "monitorFeedCount": 77,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T11:46:23.712Z"
+    "updatedAt": "2026-12-28T13:51:55.995Z"
   },
   "corePrimes": [
     {
@@ -6008,6 +6008,30 @@
       "sourceUrl": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
       "status": "Confirmed",
       "reviewed": false
+    },
+    {
+      "dtg": "281900Z DEC 26",
+      "localPT": "Mon Dec 28, 2026, 11:00 AM PST (2:00 PM EST)",
+      "date": "2026-12-28",
+      "event": "FAA Cuban Airspace Prohibition Expiration / Extension Decision — Scheduled expiry of 12-hour FAA ban barring U.S. airlines and U.S.-registered civil aircraft from all Cuban airspace due to military-activity risks (HAV closure & MIA/TPA–Caribbean reroutes; foreign carriers exempt). Extension would signal elevated follow-on strike/retaliation risk.",
+      "affected": "[Layer 1] / [Layer 2] Aviation & Caribbean Corridors (AAL, LUV, DAL, JBLU, UAL, HAV)",
+      "volatility": "High / Aviation & Military Escalation Signal",
+      "sourceText": "The Independent | Defence Blog | AirLive",
+      "sourceUrl": "https://www.the-independent.com/travel/news-and-advice/faa-cuba-airspace-flying-ban-b3109021.html",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "042359Z JAN 27",
+      "localPT": "Mon Jan 4, 2027 (thru end of advisory window)",
+      "date": "2027-01-04",
+      "event": "EASA Havana FIR Airspace Safety Warning Expiry / Review (SC-23) — EU airlines advised to avoid Cuban airspace at all altitudes through Jan 4, 2027 following Dec 28 U.S. strike (corroborated by Spain AESA)",
+      "affected": "Aviation / Caribbean & EU–Cuba Air Routes (AAL, LUV, DAL, JBLU, UAL, HAV reroutes; SC-23)",
+      "volatility": "Medium-High / Aviation Safety & Escalation Signal",
+      "sourceText": "Anadolu Agency EASA/AESA | AeroCorner",
+      "sourceUrl": "https://aa.com.tr/en/europe/european-airlines-face-cuba-flight-disruption-risk-after-reported-us-strikes/4173602",
+      "status": "Confirmed",
+      "reviewed": false
     }
   ],
   "monitorFeed": [
@@ -7032,6 +7056,126 @@
       "eventDomain": "Cyber / Financial",
       "flowType": "Capital / Cyber-Financial",
       "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281202Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Americas / Caribbean (Cuba) & U.S. Domestic Oversight",
+      "entity": "Cuban Pres. Miguel Díaz-Canel / FAR / Sec. Marco Rubio / Sec. Pete Hegseth / CJCS Gen. Dan Caine / Sen. Mike Lee / UN / Brazil",
+      "signalType": "[Cross-Domain] First Official Casualty Confirmation, Combat Readiness & Principals Posture (Follow-up to Rows 72, 73, 76, 78)",
+      "headline": "Cuban President Miguel Díaz-Canel confirmed on X that one person was injured and infrastructure of a Revolutionary Armed Forces business-system facility was damaged in the Port of Havana strike, calling it a \"limited but completely unjustified attack\" while denying Cuba developed offensive weapons to target U.S. territory. He placed Cuba's armed forces at \"full combat readiness\" and called on the UN to help prevent further conflict. Separately, CBS News reported Sec. of State Marco Rubio, Defense Sec. Pete Hegseth, and CJCS Gen. Dan Caine were with President Trump at Mar-a-Lago, FL during the operation; Sen. Mike Lee requested a congressional briefing on why no AUMF was sought. Brazil's minister condemned the strike as an attack on Latin American sovereignty.",
+      "keyFigures": "1 injured (first official Cuban casualty figure); 1 FAR business-system facility damaged; full combat readiness declared; 3 senior U.S. national-security principals publicly reported at Mar-a-Lago during strike.",
+      "source": "CBS News (https://www.cbsnews.com/news/cuba-us-military-strikes/) | ANI News (https://www.aninews.in/news/world/others/treacherously-attacked-us-limited-strike-hits-cuban-military-linked-facility-injures-one-says-president-d237az-canel20261228173230/) | en.philenews / Reuters (https://en.philenews.com/international/cuba-us-strike-one-injured-diaz-canel-lufthansa-flights/) | China Daily [PRC State Media] (https://www.chinadaily.com.cn/a/202612/28/WS6b325446e4b03ebf851a4d47.html) | AP [ARC-050] (https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1)",
+      "takeaway": "Alignment: U.S. vs. Cuba (Primary) & Brazil/regional critics (split per ARC-029). Conflict Tier: Gray-Zone Warfare -> Kinetic Strike / Escalation Containment. Evidence Grade: Documented (official Cuban presidential confirmation corroborated by Reuters/CBS/AP; PRC China Daily framing separated per ARC-050/ARC-051). Administration Principals public official activity: Sec. Rubio, Sec. Hegseth, and CJCS Gen. Caine publicly reported with President Trump at Mar-a-Lago, FL during Dec 28 strike execution (zero private data). Minimal reported casualty count (1 injured) reinforces official U.S. framing of a localized warning strike, lowering near-term odds of major retaliation if backchannel holds.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281140Z DEC 26",
+      "section": "[Layer 1] / [Layer 2]",
+      "region": "Americas / Caribbean (Cuban Airspace / Florida Straits / Guantánamo)",
+      "entity": "FAA / AAL / LUV / DAL / JBLU / UAL / José Martí Intl (HAV)",
+      "signalType": "[Cross-Domain] Non-Routine National-Defense/Security FAA Airspace Prohibition (Mar-a-Lago VIP Filter Applied)",
+      "headline": "The Federal Aviation Administration barred U.S. airlines and U-S.-registered civil aircraft from all Cuban airspace at all altitudes from 02:00 EST (07:00 UTC) through 14:00 EST (19:00 UTC, Dec 28), citing \"safety-of-flight risks associated with ongoing military activity.\" The order closes José Martí International Airport (HAV) to U.S. carriers (American, Southwest, Delta, JetBlue, United) and forces Florida–Caribbean/northern South America routes to divert around Cuba; foreign-registered non-U.S. carriers are exempted. Separately, Cuban aviation authorities reserved a small airspace block ~14 miles (22 km) from Guantánamo Bay Naval Base runway (surface–10,000 ft) for two windows Dec 28.",
+      "keyFigures": "12-hour U.S. civil airspace prohibition (07:00–19:00 UTC Dec 28); all altitudes; HAV closed to U.S. carriers; 14 mi (22 km) Cuban airspace reservation near GTMO runway (SFC–10,000 ft).",
+      "source": "The Independent (https://www.the-independent.com/travel/news-and-advice/faa-cuba-airspace-flying-ban-b3109021.html) | Defence Blog (https://defence-blog.com/faa-closes-cuban-airspace-to-u-s-flights-after-airstrikes/) | AirLive (https://airlive.net/news/2026/12/28/faa-bans-us-aircraft-from-all-cuban-airspace-after-us-strike-on-havana-port/) | Times of India (https://timesofindia.indiatimes.com/world/us/faa-bars-us-airlines-from-cuban-airspace-cites-risks-from-ongoing-military-activity/articleshow/137106797.cms) | WGCU (https://www.wgcu.org/top-story/2026-12-28/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months)",
+      "takeaway": "Alignment: U.S. vs. Cuba (split per ARC-029). Conflict Tier: Gray-Zone Warfare -> Active Military Airspace Hazard. Evidence Grade: Documented (non-routine national-defense FAA prohibition; Mar-a-Lago VIP TFR noise filter applied — verified separate military-activity restriction). Watch 19:00 UTC expiry for extension vs. lifting signal on follow-on strike risk. Commercial aviation note: rerouting adds flight time and fuel burn on MIA/TPA–Caribbean corridors.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281303Z DEC 26",
+      "section": "[Layer 1] / [Layer 2]",
+      "region": "Americas / Caribbean (Cuba / Florida Critical Infra) & Global Diplomatic Response (China / Mexico / France / EU)",
+      "entity": "PRC MFA / U.S. UN Amb. Mike Waltz / Mexico / France (Emmanuel Macron) / EU / FAA NOTAM KICZ A0059/26",
+      "signalType": "[Cross-Domain] Official PRC MFA Condemnation, \"Donroe Doctrine\" Critical-Infra Rationale & NOTAM ID (Follow-up to Rows 76, 80, 81)",
+      "headline": "China's Foreign Ministry issued an official condemnation of the U.S. strike on Cuba (upgrading from Xinhua amplification in Row 76), saying Washington \"has once again used force against a sovereign country,\" violated international law, and \"threatens peace and security in Latin America and the Caribbean, as well as globally.\" Mexico and French President Emmanuel Macron / EU states also issued condemnations or expressions of concern. Separately, U.S. Ambassador to the UN Mike Waltz stated on X that the strike \"eliminated a potential threat to critical infrastructure\" in Florida — including \"nuclear and military facilities\" — calling it consistent with the \"Donroe Doctrine.\" The FAA emergency NOTAM covering the Havana Flight Information Region was identified as KICZ A0059/26 (Row 81).",
+      "keyFigures": "1st official PRC MFA post-strike condemnation (beyond Xinhua); 1st explicit U.S. official naming of Florida \"nuclear and military facilities\" as threatened critical infrastructure; FAA NOTAM KICZ A0059/26 (Havana FIR, all altitudes, 07:00–19:00 UTC Dec 28).",
+      "source": "AFP (https://www.afp.com/en/us-strikes-cuba-warns-against-retaliation) | The Guardian (https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates) | NevisPages (https://www.nevispages.com/261064-2/)",
+      "takeaway": "Alignment: U.S. vs. Cuba (Primary), China (PRC MFA Official — split per ARC-029; no kinetic/material pledge), Mexico (Condemnation), France/EU (Concern/Condemnation). Conflict Tier: Gray-Zone Warfare -> Kinetic Strike / Multilateral Diplomatic Escalation. Evidence Grade: Documented (official statements via AFP/Guardian; Florida nuclear/military threat claim is U.S. official assertion without publicly released targeting evidence). Administration Principals public official activity: U.S. UN Amb. Mike Waltz posted official strike justification on X (Dec 28, 2026; zero private data).",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281335Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Global / Americas / Europe / Caribbean",
+      "entity": "Argentina (Milei) / Colombia (de la Espriella) / UK / Italy / Switzerland / Spain (Health Min.) / Iran / CARICOM",
+      "signalType": "[Official Statements] [Layer 2] Diplomatic Reactions & CARICOM Split (SC-23)",
+      "headline": "[Public Response — Lane 1: Official Statements] Following Dec 28 U.S. strike on Havana shipyard: Argentine Pres. Javier Milei backed strikes (\"EXCELLENT\" on X); Colombian Pres. Abelardo de la Espriella celebrated/supported strikes (ties severed mid-Dec; ex-Pres. Petro called for Bogota protest). UK denied involvement & urged international law; Italy (\"concern\") and Switzerland (FDFA de-escalation/restraint) issued cautious statements; Iran condemned via MFA spokesperson Baghaei; Spain Health Min. Mónica García condemned individually (unified gov stance unconfirmed). Prior day (Dec 27), CARICOM majority offered mediation; Guyana reserved position; Trinidad & Tobago disassociated.",
+      "keyFigures": "Unverified tessaron_news aggregate \"10 condemned / 2 supported / 6 concern\" & Dec 28 claims for Belgium/Uruguay/Germany/Poland/SA NOT corroborated in Tier 1 outputs (SA expressed pre-strike solidarity Dec 27 per Al Jazeera).",
+      "source": "Reuters/KELO (https://kelo.com/2026/12/28/britain-voices-concern-over-us-strikes-on-cuba-urges-respect-for-international-law/) | Reuters/Internazionale (https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/factbox-us-strikes-on-cuba-what-we-know-so-far) | Anadolu Agency (https://www.aa.com.tr/en/americas/argentine-president-backs-us-strikes-on-cuba-calls-them-excellent/4173564) | Demócrata (https://www.democrata.es/en/international/de-la-espriella-backs-the-united-states-attack-against-cuba-and-calls-for-support-for-democracies/) | Al Jazeera (https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba) | AP CARICOM (https://apnews.com/article/cuba-caricom-us-military-intervention-guyana-trininidad-276cb60ce690e4b05964f61d926bd9dd) | CNN (https://edition.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk?post-id=cmy768gzd005c3b6u80e6tjey)",
+      "takeaway": "Evidence Grade: Documented (individual verified statements) / Unverified (fixed 10/2/6 tally & Belgium/Uruguay/Germany/Poland/Dec-28 SA claims). Supplements R76/R80/R82 without duplication.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281335Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Americas / Caribbean & Europe",
+      "entity": "U.S. Embassy Havana / Global Affairs Canada / EASA / Spain AESA",
+      "signalType": "[Official Statements — Consular & Aviation] [Layer 2] Airspace & Citizen Safety Advisories (SC-23)",
+      "headline": "[Public Response — Lane 1: Official Consular/Aviation] U.S. Embassy Havana ordered all U.S. citizens in Cuba to \"shelter in place and remain out of visibility\" and suspended routine consular services Dec 28–29 (and through Jan 1 holiday). Global Affairs Canada updated its Dec 28 advisory to \"Avoid nonessential travel. Shelter in place if already there.\" EASA advised European airlines to avoid Cuba's Havana FIR at all altitudes through Jan 4, 2027 (corroborated by Spain's AESA on X).",
+      "keyFigures": "Routine U.S. consular halt thru Jan 1, 2027; EASA Havana FIR risk warning thru Jan 4, 2027 (paired w/ FAA KICZ A0059/26 in R81).",
+      "source": "U.S. Embassy Havana (https://cu.usembassy.gov/security-alert-u-s-embassy-havana-december-28-2026/) | Anadolu Agency EASA/AESA (https://aa.com.tr/en/europe/european-airlines-face-cuba-flight-disruption-risk-after-reported-us-strikes/4173602) | AeroCorner (https://aerocorner.com/news/easa-cuba-airspace-advisory-january-4/) | FTNNEWS/GAC (https://ftnnews.com/travel-news/other-news/cuba-travel-warnings-us-military-strikes-2026/) | CBC (https://www.cbc.ca/news/world/trump-us-cuba-9.7475509)",
+      "takeaway": "Evidence Grade: Documented (primary embassy alert + AESA/EASA corroborated advisories). EASA Jan 4 window logged as SC-23 catalyst in Catalysts & Forecasts R58.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281335Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Americas / Cuba",
+      "entity": "Government of Cuba (Díaz-Canel / National Defense Council)",
+      "signalType": "[Mobilization Signal — State-Organized] [Layer 2] Official Mobilization Appeal (SC-23)",
+      "headline": "[Public Response — Lane 4: Mobilization Signal / STATE-ORGANIZED] Complementing R80 (1 injured, offensive-weapons denial), Havana urged Cubans living abroad—especially in the United States—to \"mobilize in defense of peace\" and activated National/local defense councils. Separately, aggregator claim of \"protests scheduled across Cuba's 15 provinces\" is UNVERIFIED in Tier 1 reporting; AP/WLRN reported Havana streets unusually quiet early Monday.",
+      "keyFigures": "State mobilization appeal (NOT organic consensus); \"15 provinces\" protests = Unverified Claim.",
+      "source": "CBS News Miami (https://www.cbsnews.com/miami/news/us-cuba-strike-official-responses-12-28-2026/) | KSL/AP (https://www.ksl.com/article/51654964/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months) | WLRN (https://www.wlrn.org/americas/2026-12-28/trump-says-u-s-bombs-struck-cuba-military-facilities-housing-offensive-threat)",
+      "takeaway": "Evidence Grade: Documented (state mobilization appeal) / Unverified Claim (\"15 provinces\" scheduled protests). Tagged State-Organized per ARC-060 4-lane charter.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281335Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "U.S. / South Florida (Miami-Dade)",
+      "entity": "Miami Little Havana (Café Versailles) / Rep. Carlos Giménez / Rep. Mario Díaz-Balart / Rep. María Elvira Salazar",
+      "signalType": "[Observed Crowd Event + Legislative] [Layer 1/2] Diaspora Reaction (SC-23)",
+      "headline": "[Public Response — Lane 3: Observed Crowd Event (Organic) + Lane 1: Legislative] Hundreds of Cuban Americans celebrated outside Café Versailles / Calle Ocho in Miami's Little Havana (streets closed by police). Separately, FL GOP Reps. Carlos Giménez (\"150%\" support), Mario Díaz-Balart (\"poses a threat to our national security\"), and María Elvira Salazar (\"national security is non-negotiable\") endorsed the strikes; Democrats & GOP Sen. Mike Lee questioned lack of AUMF.",
+      "keyFigures": "Hundreds observed at Versailles/Calle Ocho (AP/CNN/Reuters photos); 3 FL GOP reps endorsed.",
+      "source": "CNN (https://www.cnn.com/2026/12/28/politics/live-news/us-cuba-trump-strike-intl-hnk) | CBS News (https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/) | AP/Bozeman Daily Chronicle (https://www.bozemandailychronicle.com/wire/news/hundreds-celebrate-us-strikes-on-cuba-in-miami-s-little-havana-neighborhood/article_2673c5eb-dcf7-5297-9e91-5d7932defab9.html)",
+      "takeaway": "Evidence Grade: Documented (Tier 1 on-scene/wire coverage). Scoped strictly as localized South Florida diaspora/legislative reaction—distinct from U.S. national or island Cuban public opinion.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "281335Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "U.S. / South Florida (Miami-Dade)",
+      "entity": "FIU Cuba Poll (Oct 2026, Grenier & Lai)",
+      "signalType": "[Verified Polling] [Layer 1/2] Bounded Diaspora Baseline (SC-23)",
+      "headline": "[Public Response — Lane 2: Verified Polling] Primary FIU 2026 Cuba Poll PDF confirms among adult Cuban Americans in Miami-Dade (n=1,004, Oct 2026): 73% support U.S. military action to overthrow Cuba's government (among respondents expressing an opinion; ~72% incl. undecided), 77% favor maximum pressure, and 65% favor oil-import blockade—while simultaneously 74% back U.S. aid to Cuba's private sector, 73% unrestricted medicine sales, 70% food sales, and 76% oppose increased deportations of non-criminal Cubans.",
+      "keyFigures": "n=1,004; 73% military action | 77% max pressure | 65% oil blockade | 74% private-sector aid | 76% oppose non-criminal deportations",
+      "source": "FIU Cuba Poll 2026 PDF (https://ics.fiu.edu/research/fiu-cuba-poll/2026_cuba_poll.pdf) | CubaHeadlines (https://www.cubaheadlines.com/articles/344008)",
+      "takeaway": "Evidence Grade: Documented (primary university PDF). STRICT SCOPE LIMIT: Miami-Dade Cuban-American adults ONLY—NOT U.S. national public opinion and NOT island Cuban residents.",
+      "reviewed": true,
+      "eventDomain": "Maritime",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
     }
   ],
   "sources": [
@@ -24001,9 +24145,9 @@
       "primaryLens": "Cross-Lens",
       "status": "Active Watch",
       "deescalation": "Diplomatic off-ramp eases oil-blockade enforcement and lowers Guantánamo/Caribbean amphibious exercise tempo without kinetic strikes",
-      "baseline": "Sustained coercive pressure (fuel interdiction, surveillance flights, C-130/C-17 logistics surge, secondary sanctions on PRC electronics suppliers) with Russia/China offering diplomatic & limited material support",
-      "escalation": "U.S. launches targeted military/amphibious operation or formal maritime quarantine against Cuba, triggering asymmetric Cuban resistance, migration/refugee surge, Caribbean shipping/aviation disruption, and retaliatory Russia–China diplomatic/sanctions moves",
-      "tickers": "XLE, CVX, XOM, CCL, RCL, AAL, UAL, NOC, LMT | SC-M24, SC-M26",
+      "baseline": "RUNG 1 — Limited Punitive / Standoff Strike (Realized Dec 28, 2026: F-35 precision strike on Havana naval shipyard, 32 PGMs, 1 injured reported; FAA KICZ A0059/26 & EASA Jan 4 warnings; no follow-on strikes planned unless Cuba retaliates). Sustained fuel interdiction & diplomatic coercion continue.",
+      "escalation": "RUNG 2 — Full Intervention / Regime Change (Distinct higher rung: sustained multi-day air campaign, formal maritime quarantine/blockade enforcement, or amphibious/ground operation—triggered by Cuban retaliation, major maritime/air incident, or explicit regime-change directive).",
+      "tickers": "XLE, CVX, XOM, CCL, RCL, TSX: S, AAL, LUV, DAL, JBLU, UAL, HAV reroutes (KICZ A0059/26 & EASA Jan 4), NOC, LMT | SC-M24, SC-M26",
       "mapTheater": "21.5218, -77.7812",
       "lat": 21.5,
       "lon": -78.5,
@@ -27386,6 +27530,16 @@
       "before": "Innovation Portfolio capped at INN-48 (R288); Weekday Monitor Feed max_row=74 (Start Here!G17 capped at A11:A66=56); Archive count=56 (ARC-058).",
       "after": "INN-49 (SK hynix HBM4E) added at R289 (L239=49); Weekday Monitor Feed R75 logged (formulas & Start Here!G17 synced to A11:A75=65); Archive count=57 (ARC-059).",
       "reason": "Auto-logged verified SK hynix 8-High 32GB HBM4E early mass production (>16 Gbps/pin, >20% lower power vs. HBM4) as INN-49 (after dedup check vs. INN-01–INN-48) and Weekday Monitor Feed R75 (Reviewed = TRUE); caught up Start Here!G17 to 65 alerts.",
+      "source": ""
+    },
+    {
+      "id": "ARC-060",
+      "dtg": "281345Z DEC 26",
+      "tab": "Start Here (G17, K17, N17, A108:C114); Weekday Monitor Feed (B5:B7, F5:F7, J5:J7, A83:K87); Catalysts & Forecasts (B3:D3, A58:I58, shifted Sec 3); Strategic Scenario Modeling (N30:P30, A32:B33)",
+      "type": "Structural",
+      "before": "Start Here ended R106 (no Public Response Dynamic charter); Weekday Monitor Feed max_row=82 (72 alerts); Catalysts ended R57; SC-23 lumped standoff strike & full intervention and omitted KICZ airlines/TSX: S.",
+      "after": "Public Response Dynamic 4-lane charter added at Start Here!A108:C113 (+A114 staging note); R83:R87 logged (77 alerts, 38 reviewed); EASA Jan 4 catalyst at Catalysts R58; SC-23 AAR calibration edits (two-rung split, tanker/CSAR weight, AAL/LUV/DAL/JBLU/UAL/HAV/TSX: S) applied.",
+      "reason": "Fact-checked Dec 28 tessaron_news screenshot (verified Macron/Milei/de la Espriella/UK/Italy/Switzerland/CARICOM/U.S. Embassy/Canada/EASA Jan 4/Díaz-Canel mobilization/Versailles+FL GOP/FIU Oct 2026 PDF; flagged 10/2/6 tally, Belgium/Uruguay/Germany/Poland/Dec-28 SA & \"15 provinces\" protests as unverified) and applied 3 user-approved SC-23 AAR calibration edits.",
       "source": ""
     }
   ],
@@ -31716,7 +31870,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-02",
@@ -31737,7 +31891,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-03",
@@ -31758,7 +31912,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-04",
@@ -31779,7 +31933,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-05",
@@ -31800,7 +31954,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-06",
@@ -31821,7 +31975,7 @@
       ],
       "briefDescription": "Multi-Domain / Autonomy",
       "sourceUrl": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-07",
@@ -31842,7 +31996,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-08",
@@ -31863,7 +32017,7 @@
       ],
       "briefDescription": "Naval / Autonomy",
       "sourceUrl": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-09",
@@ -31884,7 +32038,7 @@
       ],
       "briefDescription": "EW / Directed Energy",
       "sourceUrl": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-10",
@@ -31905,7 +32059,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-11",
@@ -31926,7 +32080,7 @@
       ],
       "briefDescription": "Land / Autonomy / AI",
       "sourceUrl": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-12",
@@ -31947,7 +32101,7 @@
       ],
       "briefDescription": "Space / ISR",
       "sourceUrl": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-13",
@@ -31968,7 +32122,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-14",
@@ -31989,7 +32143,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-15",
@@ -32010,7 +32164,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-16",
@@ -32031,7 +32185,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-17",
@@ -32052,7 +32206,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-18",
@@ -32073,7 +32227,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-19",
@@ -32094,7 +32248,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-20",
@@ -32115,7 +32269,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-21",
@@ -32136,7 +32290,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-22",
@@ -32157,7 +32311,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-23",
@@ -32178,7 +32332,7 @@
       ],
       "briefDescription": "Enabling Base / Manufacturing",
       "sourceUrl": "Autonomous defense/aerospace parts manufacturer eliminating CNC/foundry bottlenecks for missiles, spacecraft, and submarines.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-24",
@@ -32199,7 +32353,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "Rapidly scalable solid rocket motor and hypersonic propulsion supplier breaking prime-contractor munitions bottlenecks.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-25",
@@ -32220,7 +32374,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "High-rate SRM manufacturer supplying booster motors for U.S. Army low-cost cruise missiles and naval interceptors.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-26",
@@ -32241,7 +32395,7 @@
       ],
       "briefDescription": "Space / Orbital Logistics",
       "sourceUrl": "In-space mobility prime delivering rapid orbital maneuvering, Space Force SDA missions, and commercial GEO/lunar transfer.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-27",
@@ -32262,7 +32416,7 @@
       ],
       "briefDescription": "Space / ISR / EW",
       "sourceUrl": "Commercial space-based RF geolocation and SIGINT leader serving U.S., NATO, and allied maritime/defense monitoring.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-28",
@@ -32283,7 +32437,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Leading U.S. NDAA-compliant autonomous drone maker deployed across military, public safety, and critical infrastructure.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-29",
@@ -32304,7 +32458,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "Sole U.S. Navy nuclear reactor/fuel supplier expanding TRISO fuel and commercial SMR components ahead of 2027 demand.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-30",
@@ -32325,7 +32479,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Commercial quantum computing leader expanding defense logistics/optimization via acquisition of U.S. contractor Davidson.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-31",
@@ -32346,7 +32500,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Photonic quantum computing innovator backed by DARPA to accelerate fault-tolerant national-security compute.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-32",
@@ -32367,7 +32521,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "European autonomous-systems neo-prime scaling battle-proven ISR, maritime, and counter-UAS platforms with Ukraine JV.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-33",
@@ -32389,7 +32543,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "European IAMD anchor supplying IRIS-T interceptors and SLM batteries across 14+ nations and NATO naval platforms.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-34",
@@ -32410,7 +32564,7 @@
       ],
       "briefDescription": "Land / Autonomy",
       "sourceUrl": "Software-defined European land-robotics leader fielding modular GEREON UGVs across Germany, UK, Poland, and Ukraine.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-35",
@@ -32432,7 +32586,7 @@
       ],
       "briefDescription": "Multi-Domain / ISR / Naval",
       "sourceUrl": "Swedish defense prime advancing uncrewed AEW sensing, maritime autonomy, and U.S./NATO munitions and radar interoperability.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-36",
@@ -32453,7 +32607,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "UK/allied modular nuclear leader exporting sovereign baseload energy resilience across Europe and supporting defense energy security.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-37",
@@ -32474,7 +32628,7 @@
       ],
       "briefDescription": "Weapons / Land Fires",
       "sourceUrl": "Indo-Pacific artillery and precision-fires exporter backfilling NATO and allied stockpiles with rapid delivery and local co-production.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-38",
@@ -32495,7 +32649,7 @@
       ],
       "briefDescription": "EW / Comms / Naval",
       "sourceUrl": "Korean C4ISR and missile house scaling joint network-centric software-defined tactical radios and next-gen maritime autonomy.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-39",
@@ -32516,7 +32670,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "South Korean aerospace prime accelerating KF-21 multirole strike capability into H1 2027 for ROKAF and global export markets.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-40",
@@ -32537,7 +32691,7 @@
       ],
       "briefDescription": "Enabling Base / Semiconductors",
       "sourceUrl": "Japan-U.S. allied 2nm foundry & packaging initiative building non-Taiwan leading-edge chip resilience ahead of 2027 ramp.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-41",
@@ -32558,7 +32712,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "Japan's primary defense prime co-leading UK-Italy-Japan GCAP 6th-gen fighter and sovereign stand-off/hypersonic deterrence.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-42",
@@ -32579,7 +32733,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Allied C-UAS pure play delivering RF detection, defeat, and air-gapped EW updates across ADF, U.S. JIATF-401, and exports.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-43",
@@ -32601,7 +32755,7 @@
       ],
       "briefDescription": "EW / Directed Energy / C-UAS",
       "sourceUrl": "Australian hard-kill and directed-energy C-UAS innovator expanding global exports and autonomous teaming into 2027.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-44",
@@ -32623,7 +32777,7 @@
       ],
       "briefDescription": "Weapons / Autonomy",
       "sourceUrl": "Taiwan's asymmetric drone manufacturer demonstrating locally built, non-PRC autonomous strike swarms with U.S./European software.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-45",
@@ -32644,7 +32798,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "India's flagship aerospace prime driving indigenous fighter fleet modernization with major H1 2027 delivery milestones.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-46",
@@ -32665,7 +32819,7 @@
       ],
       "briefDescription": "Weapons / Precision Fires",
       "sourceUrl": "Indian state-backed missile and precision-munitions prime expanding domestic stand-off strike production for IAF.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-47",
@@ -32687,7 +32841,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "Israeli aerospace anchor anchoring European exo-atmospheric ballistic missile defense and global F-35 aerostructure supply.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-48",
@@ -32708,7 +32862,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Global defense-electronics and precision-strike leader scaling record $33B backlog across Israel, Europe, and allied militaries.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     },
     {
       "innId": "INN-49",
@@ -32729,7 +32883,7 @@
       ],
       "briefDescription": "Semiconductors / AI Compute",
       "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "lastUpdated": "2026-12-28T13:51:55.995Z"
     }
   ]
 }
