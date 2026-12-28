@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit (base):** `b3b5e35` (`chore(data): sync GTRAX 13-tab snapshot`)
+- **Last Synced Commit:** `670412a` (`chore(sync): ARC-061–063 snapshot update & add SYNC_STATE.md`; base `b3b5e35`)
 - **Latest Archive Revision:** `ARC-063` (61 total Archive revisions)
 - **Last Patch ZIP:** `GTRAX-arc063-sync-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T15:06:00Z` (`281506Z DEC 26`)
@@ -41,6 +41,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `670412a` (2026-12-28) — `chore(sync): ARC-061–063 snapshot update & add SYNC_STATE.md`
 - `b3b5e35` (2026-12-28) — `chore(data): sync GTRAX 13-tab snapshot`
 - `19d81fb` (2026-12-28) — `feat(arc-059/060): INN-49 SK hynix HBM4E, SC-23 4-lane public response, KICZ A0059/26 & AAR calibration`
 - `c53bca8` (2026-12-28) — `feat(sc-23): Dec 28 Port of Havana strike map, casualty tracker & OSINT OOB`
