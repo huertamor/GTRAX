@@ -3,7 +3,7 @@
   "info": {
     "title": "GTRAX Public Static OSINT Feeds Manifest",
     "version": "1.0.0",
-    "description": "Read-only static JSON endpoint descriptor for GTRAX (UNCLASSIFIED // OSINT). Zero secrets, zero live server backend required. Inspired by open-source API manifest concepts only (zero AGPL code)."
+    "description": "Read-only static JSON endpoint descriptor for GTRAX (UNCLASSIFIED // OSINT). Zero secrets, zero live server backend required."
   },
   "paths": {
     "/data/snapshot.json": {
