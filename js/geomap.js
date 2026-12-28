@@ -1148,8 +1148,9 @@ export function renderGeoMapCommand() {
 
   host.innerHTML = `${buildAlertRailHtml()}
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
-      <!-- LEFT: Animated Geostrategic World Map (~70%) -->
-      <div class="xl:col-span-8 bg-[#050507] border border-[#1E1E24] flex flex-col">
+      <!-- LEFT: Animated Geostrategic World Map + Docked Spot Report & Stream (~67%) -->
+      <div class="xl:col-span-8 flex flex-col gap-2 min-w-0">
+      <div class="bg-[#050507] border border-[#1E1E24] flex flex-col">
         <!-- Tactical Top Bar -->
         <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 border-b border-[#1E1E24] bg-[#08080A]">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1253,16 +1254,35 @@ export function renderGeoMapCommand() {
         ${geoState.showAirspace || geoState.showTacticalMap ? `<div id="airspace-monitor-root" class="border-t border-[#1E1E24]"></div>` : ''}
       </div>
 
-      <!-- RIGHT: Docked Live Catalyst DTG Calendar Rail (~30%) -->
-      <aside class="xl:col-span-4 bg-[#0D0D10] border border-[#1E1E24] flex flex-col max-h-[540px] xl:max-h-none">
-        <div class="flex items-center justify-between px-3 py-2 border-b border-[#1E1E24] bg-[#08080A]">
+      <!-- Docked Spot-Report Inspector Panel -->
+      <div id="gm-spot-report" class="${geoState.selected ? 'gm-spot-open' : ''}">${buildSpotReportHtml(geoState.selected)}</div>
+
+      <!-- Docked Compact Live Catalyst Stream Bar -->
+      <div class="border border-[#1E1E24] bg-[#08080A] px-3 py-1.5 flex items-center gap-3 overflow-x-auto no-scrollbar text-[10px] font-mono">
+        <span class="text-[#9E7A38] shrink-0 font-semibold">STREAM:</span>
+        <span class="text-[#E8E8EC] shrink-0">24 DEC // S. 6088 Veto Reversed</span>
+        <span class="text-[#5E5E68] shrink-0">|</span>
+        <span class="text-[#E8E8EC] shrink-0">24 DEC // BD/CATIC J-10CE (Est. ~$2.3B unconfirmed)</span>
+        <span class="text-[#5E5E68] shrink-0">|</span>
+        <span class="text-[#9E3A41] shrink-0">262359Z // BOD 26-04 Remediation Due</span>
+        <span class="text-[#5E5E68] shrink-0">|</span>
+        <span class="text-[#9E7A38] shrink-0">010500Z JAN 27 // DoW RE Magnet Ban</span>
+        <span class="text-[#5E5E68] shrink-0">|</span>
+        <span class="text-[#9E7A38] shrink-0">100001Z JAN 27 // PRC RE Truce Expiry</span>
+      </div>
+      </div>
+
+      <!-- RIGHT: Height-Locked Live Catalyst DTG Calendar Rail (~33%) -->
+      <div class="xl:col-span-4 xl:relative min-w-0">
+      <aside class="bg-[#0D0D10] border border-[#1E1E24] flex flex-col max-h-[540px] xl:max-h-none xl:absolute xl:inset-0">
+        <div class="flex items-center justify-between px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] shrink-0">
           <div>
-            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8EC]">Catalyst DTG Calendar</h2>
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8EC]">Catalyst DTG Calendar <span class="font-mono text-[9px] text-[#5E5E68] font-normal">(${calItems.length})</span></h2>
             <p class="text-[9px] font-mono text-[#5E5E68]">Click any DTG → Pan Map + Spot Report</p>
           </div>
           <button type="button" id="gm-open-full-cal" class="text-[10px] font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline whitespace-nowrap">Full Calendar →</button>
         </div>
-        <div class="flex-1 overflow-y-auto thin-scroll divide-y divide-[#1E1E24]">
+        <div class="flex-1 min-h-0 overflow-y-auto thin-scroll divide-y divide-[#1E1E24]">
           ${calItems.map(it => {
             const cd = formatCountdown(it.ts);
             const dotCol = /critical/i.test(it.sev) ? 'bg-[#9E3A41]' : (/high/i.test(it.sev) ? 'bg-[#9E7A38]' : 'bg-[#5D7F9E]');
@@ -1285,23 +1305,7 @@ export function renderGeoMapCommand() {
           }).join('')}
         </div>
       </aside>
-    </div>
-
-    <!-- Spot-Report Inspector Panel -->
-    <div id="gm-spot-report" class="mt-2.5 ${geoState.selected ? 'gm-spot-open' : ''}">${buildSpotReportHtml(geoState.selected)}</div>
-
-    <!-- Compact Live Catalyst Stream Bar -->
-    <div class="mt-2 border border-[#1E1E24] bg-[#08080A] px-3 py-1.5 flex items-center gap-3 overflow-x-auto no-scrollbar text-[10px] font-mono">
-      <span class="text-[#9E7A38] shrink-0 font-semibold">STREAM:</span>
-      <span class="text-[#E8E8EC] shrink-0">24 DEC // S. 6088 Veto Reversed</span>
-      <span class="text-[#5E5E68] shrink-0">|</span>
-      <span class="text-[#E8E8EC] shrink-0">24 DEC // BD/CATIC J-10CE (Est. ~$2.3B unconfirmed)</span>
-      <span class="text-[#5E5E68] shrink-0">|</span>
-      <span class="text-[#9E3A41] shrink-0">262359Z // BOD 26-04 Remediation Due</span>
-      <span class="text-[#5E5E68] shrink-0">|</span>
-      <span class="text-[#9E7A38] shrink-0">010500Z JAN 27 // DoW RE Magnet Ban</span>
-      <span class="text-[#5E5E68] shrink-0">|</span>
-      <span class="text-[#9E7A38] shrink-0">100001Z JAN 27 // PRC RE Truce Expiry</span>
+      </div>
     </div>
   `;
 
