@@ -1,0 +1,35 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GTRAX Public Static OSINT Feeds Manifest",
+    "version": "1.0.0",
+    "description": "Read-only static JSON endpoint descriptor for GTRAX (UNCLASSIFIED // OSINT). Zero secrets, zero live server backend required. Inspired by open-source API manifest concepts only (zero AGPL code)."
+  },
+  "paths": {
+    "/data/snapshot.json": {
+      "get": {
+        "summary": "Consolidated 13-tab GTRAX snapshot (redacted Sheet ID)"
+      }
+    },
+    "/data/osint_feeds.json": {
+      "get": {
+        "summary": "Latest isolated OSINT adapter sweep with sweepDelta and feedHealth"
+      }
+    },
+    "/data/markets_directory.json": {
+      "get": {
+        "summary": "119-instrument international cross-market corollary directory"
+      }
+    },
+    "/data/innovation_portfolio.json": {
+      "get": {
+        "summary": "49 INN-* dual-use national-security innovation entries"
+      }
+    },
+    "/data/risk_matrix.json": {
+      "get": {
+        "summary": "23 strategic scenario risk scores and country posture cues"
+      }
+    }
+  }
+}

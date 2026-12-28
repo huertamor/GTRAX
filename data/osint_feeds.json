@@ -1,0 +1,58 @@
+{
+  "schema": "gtrax.osint_feeds.v1",
+  "revision": "ARC-068",
+  "classification": "UNCLASSIFIED // OSINT",
+  "generatedAtUtc": "2026-12-28T17:28:00Z",
+  "sweepDelta": {
+    "newItems": 0,
+    "escalated": 0,
+    "deescalated": 0,
+    "unchangedCount": 0,
+    "tierCounts": {
+      "FLASH": 0,
+      "PRIORITY": 0,
+      "ROUTINE": 0
+    },
+    "generatedAtUtc": "2026-12-28T17:28:00Z"
+  },
+  "feedHealth": [
+    {
+      "sourceId": "nasa_firms",
+      "label": "NASA FIRMS",
+      "status": "pending_key",
+      "configured": false,
+      "itemCount": 0,
+      "note": "FIRMS_MAP_KEY not configured — pending key (no live feed yet).",
+      "checkedAtUtc": "2026-12-28T17:28:00Z"
+    },
+    {
+      "sourceId": "opensanctions",
+      "label": "OpenSanctions (OFAC SDN)",
+      "status": "not_run",
+      "configured": false,
+      "itemCount": 0,
+      "note": "No live feed yet — awaiting first osint-feeds.yml workflow run.",
+      "checkedAtUtc": "2026-12-28T17:28:00Z"
+    },
+    {
+      "sourceId": "opensky",
+      "label": "OpenSky Watch-Box",
+      "status": "not_run",
+      "configured": true,
+      "itemCount": 0,
+      "note": "No live feed yet — awaiting first osint-feeds.yml workflow run.",
+      "checkedAtUtc": "2026-12-28T17:28:00Z"
+    },
+    {
+      "sourceId": "noaa_swpc",
+      "label": "NOAA SWPC Alerts",
+      "status": "not_run",
+      "configured": true,
+      "itemCount": 0,
+      "note": "No live feed yet — awaiting first osint-feeds.yml workflow run.",
+      "checkedAtUtc": "2026-12-28T17:28:00Z"
+    }
+  ],
+  "items": [],
+  "disclaimer": "Public keyless / optional-key OSINT feeds only. Zero fake live readings. Absence != clear."
+}

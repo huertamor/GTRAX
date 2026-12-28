@@ -3,6 +3,7 @@
 // ARC-050/ARC-051 framing cue, and Role-Based Lens emphasis (ALL | MILITARY | CAPITAL | POLICY).
 import { esc } from './utils.js?v=2.54';
 import { computeDeltaCounts, freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.55';
+import { hydrateSweepDeltaSlot } from './sweep_delta.js?v=2.55';
 
 function inferMomentum(text) {
   const s = String(text || '').toLowerCase();
@@ -87,6 +88,7 @@ export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now(
 
   const lensCue = getLensCue(activeLens);
 
+  setTimeout(hydrateSweepDeltaSlot, 0);
   return `
     <section id="workspace-pulse-strip" class="bg-[#08080A] border ${lensCue.border} px-3 py-2.5 space-y-2" aria-label="Decision-Workspace Pulse Strip">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-2">
@@ -150,6 +152,7 @@ export function renderPulseStripHtml(data, activeLens = 'all', nowMs = Date.now(
           </div>
         </div>
       </div>
+      <div id="sweep-delta-slot"></div>
     </section>
   `;
 }

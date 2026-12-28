@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T17:06:00Z",
+    "snapshotTimestamp": "2026-12-28T17:28:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 65,
+      "archive": 66,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -96,13 +96,13 @@
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
     "versionBadge": "13T // v2.50 // COP",
-    "lastSyncedDtg": "281706Z DEC 26",
+    "lastSyncedDtg": "281728Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 65,
+    "archiveCount": 66,
     "tabCount": 25,
-    "dtg": "281706Z DEC 26",
+    "dtg": "281728Z DEC 26",
     "scenariosCount": 23,
     "osintHubCount": 448,
     "powerPlayersCount": 241,
@@ -119,7 +119,7 @@
     },
     "monitorFeedCount": 88,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T17:06:00Z"
+    "updatedAt": "2026-12-28T17:28:00Z"
   },
   "corePrimes": [
     {
@@ -27993,6 +27993,16 @@
       "after": "Fixed Map Toggle Reset Bug via in-place button/legend/panel updates and persisted lastCenter/lastZoom (never calls setView on layer toggle or 60s auto-gating tick). Embedded UNCLASSIFIED // OSINT schematic Port of Havana Strike & BDA Inset Map + BDA Status Callout Card + 'Open Full Cuba View on GeoMap →' button inside SC-23 dossier (cumulative with ARC-066).",
       "reason": "Eliminate viewport loss on layer toggles and provide immediate SC-23 strike/BDA context inside the dossier drawer.",
       "source": "Live repo audit (huertamor/GTRAX aaccecb) | SC-23 OSINT"
+    },
+    {
+      "id": "ARC-068",
+      "dtg": "281728Z DEC 26",
+      "tab": "Pipeline (scripts/sources/*.mjs, scripts/run_osint_sweep.mjs, .github/workflows/osint-feeds.yml); Web App (js/sweep_delta.js, js/pulse_strip.js)",
+      "type": "OSINT Feed Pipeline",
+      "before": "No isolated pure-ESM external OSINT adapters, sweepDelta engine, or standalone GitHub Actions feed workflow.",
+      "after": "Added clean-room pure-ESM Node 22+ adapters (nasa_firms.mjs, opensanctions.mjs, opensky.mjs, noaa_swpc.mjs), Promise.allSettled() orchestrator (scripts/run_osint_sweep.mjs) with Crucix-style sweepDelta & FLASH/PRIORITY/ROUTINE dedup, standalone .github/workflows/osint-feeds.yml, honest seeded data/osint_feeds.json & data/api_manifest.json, and compact js/sweep_delta.js strip hooked into js/pulse_strip.js. Zero AGPL code copied; zero secrets.",
+      "reason": "Automated multi-feed OSINT telemetry & strike/sanctions verification with fault isolation and transparent feed health.",
+      "source": "NASA FIRMS | OpenSanctions | OpenSky Network | NOAA SWPC"
     }
   ],
   "academia": [
