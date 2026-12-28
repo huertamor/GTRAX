@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `462b457` (`chore(osint): automated sweep update`; base for `ARC-069` patch)
+- **Last Synced Commit:** `8ac6c65` (`feat(arc-069): supersede KICZ A0059/26 with A0060/26, add allied NOTAMs & sync snapshot (R99-R111)`; base `462b457`)
 - **Latest Archive Revision:** `ARC-069` (67 total Archive revisions)
 - **Last Patch ZIP:** `GTRAX-arc069-notam-sync-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T18:42:00Z` (`281842Z DEC 26`)
@@ -44,6 +44,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `8ac6c65` (2026-12-28) — `feat(arc-069): supersede KICZ A0059/26 with A0060/26, add allied NOTAMs & sync snapshot (R99-R111)`
 - `462b457` (2026-12-28) — `chore(osint): automated sweep update`
 - `fd5274d` (2026-12-28) — `feat(arc-068): add pure-ESM OSINT feed pipeline, osint-feeds workflow & Sweep Delta strip`
 - `acd1df8` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 97962b6`
