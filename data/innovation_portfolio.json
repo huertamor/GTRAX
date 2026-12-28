@@ -1,17 +1,32 @@
 {
-  "schemaVersion": "1.0.0",
-  "asOfDtg": "280122Z DEC 26",
-  "sourceNote": "Read-only export of INN-01 through INN-12 public corporate/IR records. Zero personal emails, phones, or private sheet IDs.",
+  "schemaVersion": "2.0.0",
+  "arcRef": "ARC-057",
+  "asOfDtg": "280316Z DEC 26",
+  "sourceNote": "Read-only export of INN-01 through INN-22 public corporate/IR records (ARC-057). Zero personal emails, phones, or private sheet IDs.",
   "domains": [
-    "CRITICAL MINERALS",
-    "AUTONOMY / C-UAS",
-    "SPACE / ALLIED"
+    "Air & Missile Defense",
+    "Aviation",
+    "Aviation / Autonomy",
+    "Critical Minerals",
+    "EW / Directed Energy",
+    "Land / Autonomy / AI",
+    "Multi-Domain",
+    "Multi-Domain / Autonomy",
+    "Naval",
+    "Naval / Autonomy",
+    "Space",
+    "Space / ISR"
   ],
   "items": [
     {
       "innId": "INN-01",
       "name": "MP Materials",
-      "domain": "CRITICAL MINERALS",
+      "domain": "Critical Minerals",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -19,7 +34,11 @@
       "stage": "Commercial Qualification / TRL 8–9",
       "timeline": "Commercial equipment online Dec 2025; scaling toward 10,000 tpa U.S. capacity (10X milestones through 2028)",
       "portalUrl": "https://mpmaterials.com/",
-      "linkedScenarios": ["SC-02", "SC-M01", "SC-M18"],
+      "linkedScenarios": [
+        "SC-02",
+        "SC-M01",
+        "SC-M18"
+      ],
       "ppRef": "Actors R216 (NYSE: MP)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://investors.mpmaterials.com/investor-news/news-details/2025/MP-Materials-Restores-U.S.-Rare-Earth-Magnet-Production/default.aspx"
@@ -27,7 +46,12 @@
     {
       "innId": "INN-02",
       "name": "USA Rare Earth",
-      "domain": "CRITICAL MINERALS",
+      "domain": "Critical Minerals",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -35,7 +59,11 @@
       "stage": "Commercial Commissioning / TRL 8",
       "timeline": "Phase 1a ramping to 600 mtpa end-Q4 2026; Phase 1b 1,200 mtpa Q1 2027; Serra Verde Stage 2 ~6,400 tpa TREO late 2027",
       "portalUrl": "https://investors.usare.com/",
-      "linkedScenarios": ["SC-02", "SC-M01", "SC-M18"],
+      "linkedScenarios": [
+        "SC-02",
+        "SC-M01",
+        "SC-M18"
+      ],
       "ppRef": "Watchlist (Unlisted in Actors)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-achieves-major-operational-and-strategic"
@@ -43,7 +71,12 @@
     {
       "innId": "INN-03",
       "name": "Noveon Magnetics",
-      "domain": "CRITICAL MINERALS",
+      "domain": "Critical Minerals",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -51,7 +84,10 @@
       "stage": "Commercial Production / TRL 9",
       "timeline": "Active domestic sintered NdFeB supplier aligned with Jan 1, 2027 DoD magnet ban",
       "portalUrl": "https://noveon.co/",
-      "linkedScenarios": ["SC-02", "SC-M01"],
+      "linkedScenarios": [
+        "SC-02",
+        "SC-M01"
+      ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://noveon.co/"
@@ -59,7 +95,12 @@
     {
       "innId": "INN-04",
       "name": "Energy Fuels",
-      "domain": "CRITICAL MINERALS",
+      "domain": "Critical Minerals",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -67,7 +108,11 @@
       "stage": "Pre-Commissioning / TRL 7",
       "timeline": "Major gov financing milestone Oct 2026; Phase 1 targets ~9,000 tpa REEC feeding White Mesa downstream magnetics",
       "portalUrl": "https://investors.energyfuels.com/",
-      "linkedScenarios": ["SC-02", "SC-M01", "SC-M18"],
+      "linkedScenarios": [
+        "SC-02",
+        "SC-M01",
+        "SC-M18"
+      ],
       "ppRef": "Watchlist (Public)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://investors.energyfuels.com/2026-10-26-Donald-Rare-Earth-and-Mineral-Sands-Project-Achieves-Major-Government-Financing-Milestone"
@@ -75,7 +120,12 @@
     {
       "innId": "INN-05",
       "name": "Lynas Rare Earths",
-      "domain": "CRITICAL MINERALS",
+      "domain": "Critical Minerals",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
       "countryCode": "AU",
       "countryLabel": "Australia",
       "cpId": "CP-10",
@@ -83,7 +133,11 @@
       "stage": "Permitting / Development / TRL 6–7",
       "timeline": "Ongoing U.S. project permitting & community outreach (Dec 2026 Open House); commercial ramp post-construction",
       "portalUrl": "https://lynasrareearths.com/us-project-updates/",
-      "linkedScenarios": ["SC-02", "SC-M01", "SC-M18"],
+      "linkedScenarios": [
+        "SC-02",
+        "SC-M01",
+        "SC-M18"
+      ],
       "ppRef": "Actors R217 (ASX: LYC)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://lynasrareearths.com/us-project-updates/"
@@ -91,7 +145,14 @@
     {
       "innId": "INN-06",
       "name": "Anduril Industries",
-      "domain": "AUTONOMY / C-UAS",
+      "domain": "Multi-Domain / Autonomy",
+      "posture": "Off & Def / Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -99,7 +160,10 @@
       "stage": "LRIP / Scaling / TRL 8–9",
       "timeline": "$900M+ / 5M+ sq ft Arsenal-1 buildout; $5B Series H (May 2026); multi-year fielding across 2026–2030",
       "portalUrl": "https://www.anduril.com/arsenal/arsenal-1",
-      "linkedScenarios": ["SC-M09", "SC-M10"],
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M10"
+      ],
       "ppRef": "Actors R51 (Private)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://www.anduril.com/arsenal/arsenal-1"
@@ -107,7 +171,14 @@
     {
       "innId": "INN-07",
       "name": "Shield AI",
-      "domain": "AUTONOMY / C-UAS",
+      "domain": "Aviation / Autonomy",
+      "posture": "Off & Def / Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -115,7 +186,9 @@
       "stage": "Prototype / Flight Test / TRL 7–8",
       "timeline": "First X-BAT prototype completed 12 mo post-unveil; $2.25B raised at $12.7B val (Apr 2026); USAF CCA pathway",
       "portalUrl": "https://shield.ai/x-bat/",
-      "linkedScenarios": ["SC-M43"],
+      "linkedScenarios": [
+        "SC-M43"
+      ],
       "ppRef": "Actors R52 (Private)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://shield.ai/shield-ais-x-bat-named-official-autonomous-aircraft-of-the-army-navy-game/"
@@ -123,7 +196,12 @@
     {
       "innId": "INN-08",
       "name": "Saronic Technologies",
-      "domain": "AUTONOMY / C-UAS",
+      "domain": "Naval / Autonomy",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -131,7 +209,10 @@
       "stage": "Production Contract / TRL 8–9",
       "timeline": "U.S. Navy production contract for Marauder; Corsair Hormuz downed-pilot rescue first (2026); Port Alpha scaling",
       "portalUrl": "https://www.saronic.com/",
-      "linkedScenarios": ["SC-M10", "SC-M36"],
+      "linkedScenarios": [
+        "SC-M10",
+        "SC-M36"
+      ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://www.saronic.com/"
@@ -139,7 +220,12 @@
     {
       "innId": "INN-09",
       "name": "Epirus",
-      "domain": "AUTONOMY / C-UAS",
+      "domain": "EW / Directed Energy",
+      "posture": "Defensive",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -147,7 +233,10 @@
       "stage": "Production / Fielding / TRL 8",
       "timeline": "IFPC-HPM Gen II ($43.5M Army), USMC HAVOC ($11M Aug 2026), $17M Army (Aug 2026), DoW Directed Energy Pilot (Oct 2026)",
       "portalUrl": "https://www.epirusinc.com/electronic-warfare",
-      "linkedScenarios": ["SC-M10", "SC-M31"],
+      "linkedScenarios": [
+        "SC-M10",
+        "SC-M31"
+      ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://www.epirusinc.com/electronic-warfare"
@@ -155,7 +244,12 @@
     {
       "innId": "INN-10",
       "name": "Rocket Lab",
-      "domain": "SPACE / ALLIED",
+      "domain": "Space",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
       "countryCode": "US",
       "countryLabel": "United States",
       "cpId": "CP-01",
@@ -163,7 +257,10 @@
       "stage": "Integration & Test / TRL 7–8",
       "timeline": "Neutron debut launch targeted NET 2027 (LC-3 Wallops); 16-mission backlog ($515M+ Q3 2026 deals, $70M base price)",
       "portalUrl": "https://investors.rocketlabcorp.com/",
-      "linkedScenarios": ["SC-M16", "SC-M36"],
+      "linkedScenarios": [
+        "SC-M16",
+        "SC-M36"
+      ],
       "ppRef": "Actors R49 (NASDAQ: RKLB)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://investors.rocketlabcorp.com/node/13501/pdf"
@@ -171,7 +268,13 @@
     {
       "innId": "INN-11",
       "name": "Helsing",
-      "domain": "SPACE / ALLIED",
+      "domain": "Land / Autonomy / AI",
+      "posture": "Offensive / Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
       "countryCode": "DE",
       "countryLabel": "Germany",
       "cpId": "CP-39",
@@ -179,7 +282,9 @@
       "stage": "Full Production / Delivery / TRL 9",
       "timeline": "Bundeswehr deliveries started Dec 2026 (~4,300 initial call-off); U.S. Martinsburg WV plant ($50M, Jul 2026) delivering to U.S. SOF",
       "portalUrl": "https://helsing.ai/hx-2",
-      "linkedScenarios": ["SC-M43"],
+      "linkedScenarios": [
+        "SC-M43"
+      ],
       "ppRef": "Watchlist (Private, DE)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://dronefront.com/helsing-hx-2-germanys-ai-strike-drone-explained/"
@@ -187,7 +292,12 @@
     {
       "innId": "INN-12",
       "name": "ICEYE",
-      "domain": "SPACE / ALLIED",
+      "domain": "Space / ISR",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
       "countryCode": "FI",
       "countryLabel": "Finland",
       "cpId": "",
@@ -195,10 +305,258 @@
       "stage": "Operational / Scaling / TRL 9",
       "timeline": "Scaling from 50 to 100 satellites/yr in 2027; operational sovereign deliveries to Finland, Poland (POLSARIS), Germany (RISS/SPOCK 1) & Portugal",
       "portalUrl": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further",
-      "linkedScenarios": ["SC-M16", "SC-M41"],
+      "linkedScenarios": [
+        "SC-M16",
+        "SC-M41"
+      ],
       "ppRef": "Actors R239 (Private, FI)",
       "evidenceGrade": "Documented",
       "sourceUrl": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further"
+    },
+    {
+      "innId": "INN-13",
+      "name": "General Atomics Aeronautical Systems (GA-ASI)",
+      "domain": "Aviation",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "YFQ-42A Dark Merlin Collaborative Combat Aircraft (USAF CCA Increment 1)",
+      "stage": "Flight Test / Weapons Shot / TRL 7–8",
+      "timeline": "Announced Feb 23, 2026; completed weapons shot Nov 2026; USAF CCA fielding pathway",
+      "portalUrl": "https://www.ga-asi.com/ga-asi-announces-yfq-42a-dark-merlin",
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M43"
+      ],
+      "ppRef": "Watchlist (Private)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.ga-asi.com/ga-asi-and-usaf-complete-weapons-shot-using-yfq-42-cca"
+    },
+    {
+      "innId": "INN-14",
+      "name": "Hermeus",
+      "domain": "Aviation",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Quarterhorse Mk 1/2 high-Mach uncrewed aircraft, Ramjet-X & Darkhorse hypersonic concept (DIU HyCAT)",
+      "stage": "Flight Test / Prototype / TRL 6–7",
+      "timeline": "Quarterhorse Mk 1 flown at Edwards AFB; DIU contract expanded to $1.15B ceiling (from $219M May 2026) for high-Mach flight/payload tests",
+      "portalUrl": "https://www.hermeus.com/article/diu-expansion",
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M16"
+      ],
+      "ppRef": "Watchlist (Private)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.hermeus.com/article/diu-expansion"
+    },
+    {
+      "innId": "INN-15",
+      "name": "Saildrone",
+      "domain": "Naval",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Autonomous USVs (Explorer, Voyager, Surveyor) for persistent Maritime Domain Awareness (MDA)",
+      "stage": "Operational / Commercial / TRL 9",
+      "timeline": "Active deployments with U.S. Navy, USCG & international navies; dual-use oceanography & chokepoint monitoring",
+      "portalUrl": "https://www.saildrone.com/capabilities/maritime-domain-awareness",
+      "linkedScenarios": [
+        "SC-M10",
+        "SC-M36"
+      ],
+      "ppRef": "Watchlist (Private)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.saildrone.com/capabilities/maritime-domain-awareness"
+    },
+    {
+      "innId": "INN-16",
+      "name": "Huntington Ingalls Industries (HII)",
+      "domain": "Naval",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "REMUS 620 medium-class UUV (600 m depth, 110 hr endurance, Odyssey autonomy)",
+      "stage": "Production / Commercial / TRL 9",
+      "timeline": "Active allied navy & commercial subsea deliveries for MCM, seabed warfare, and hydrography",
+      "portalUrl": "https://hii.com/products/remus-620-uuvs",
+      "linkedScenarios": [
+        "SC-M10",
+        "SC-M36"
+      ],
+      "ppRef": "Actors R28 (NYSE: HII)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://hii.com/products/remus-620-uuvs"
+    },
+    {
+      "innId": "INN-17",
+      "name": "SpaceX / Starshield",
+      "domain": "Space",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Starshield sovereign satellite network (Earth observation, secure comms, hosted payloads)",
+      "stage": "Operational / Scaling / TRL 9",
+      "timeline": "Active DoD/government SDN constellation launches accelerating through 2026–2027 alongside Starlink commercial scale",
+      "portalUrl": "https://www.spacex.com/starshield",
+      "linkedScenarios": [
+        "SC-M16",
+        "SC-M41"
+      ],
+      "ppRef": "Actors R53 (Private / Starlink-Starshield)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.spacex.com/starshield"
+    },
+    {
+      "innId": "INN-18",
+      "name": "True Anomaly",
+      "domain": "Space",
+      "posture": "Defensive & Offensive",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Jackal multirole RPO spacecraft (LEO/GEO/Cislunar) & Mosaic AI space-control C2 software",
+      "stage": "On-Orbit Demo / Scaling / TRL 7–8",
+      "timeline": "First GEO & Cislunar missions targeted for 2026+; high-rate spacecraft manufacturing & Mosaic operator software",
+      "portalUrl": "https://www.trueanomaly.space/",
+      "linkedScenarios": [
+        "SC-M16",
+        "SC-M41"
+      ],
+      "ppRef": "Watchlist (Private)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.trueanomaly.space/newsroom/jackal-for-geosynchronous-orbit-and-cislunar-space"
+    },
+    {
+      "innId": "INN-19",
+      "name": "Castelion",
+      "domain": "Multi-Domain",
+      "posture": "Offensive",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Blackbeard low-cost mass-producible hypersonic strike weapon (Project Ranger)",
+      "stage": "Development / Contracted / TRL 6–7",
+      "timeline": "Scaling U.S. defense hypersonic strike manufacturing under Navy EOC / DoD rapid-production pathways",
+      "portalUrl": "https://www.castelion.com/",
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M16"
+      ],
+      "ppRef": "Watchlist (Private)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.castelion.com/"
+    },
+    {
+      "innId": "INN-20",
+      "name": "AeroVironment",
+      "domain": "Multi-Domain",
+      "posture": "Offensive & Defensive",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Switchblade loitering munitions + BlueHalo acquisition (C-UAS, directed energy, space)",
+      "stage": "Full Production / Integrated / TRL 9",
+      "timeline": "BlueHalo acquisition approved/closed 2025; expanded FY2026 global defense portfolio across UAS, C-UAS & space",
+      "portalUrl": "https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo",
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M10"
+      ],
+      "ppRef": "Actors R48 (NASDAQ: AVAV)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo"
+    },
+    {
+      "innId": "INN-21",
+      "name": "Rafael Advanced Defense Systems",
+      "domain": "Air & Missile Defense",
+      "posture": "Defensive",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
+      "countryCode": "IL",
+      "countryLabel": "Israel",
+      "cpId": "CP-05",
+      "project": "IRON BEAM / IRON BEAM-M / NAVAL IRON BEAM / LITE BEAM high-energy laser weapon systems",
+      "stage": "Operational / Fielding / TRL 8–9",
+      "timeline": "Integrated into multi-tier air/missile defense architecture; naval & mobile variants advancing international interest",
+      "portalUrl": "https://www.rafael.co.il/system/iron-beam/",
+      "linkedScenarios": [
+        "SC-M10",
+        "SC-M31"
+      ],
+      "ppRef": "Actors R81 (State-Owned, IL)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.rafael.co.il/system/iron-beam/"
+    },
+    {
+      "innId": "INN-22",
+      "name": "Kongsberg Gruppen",
+      "domain": "Multi-Domain",
+      "posture": "Defensive & Offensive",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
+      "countryCode": "NO",
+      "countryLabel": "Norway",
+      "cpId": "",
+      "project": "NASAMS air defense, NSM/JSM strike missiles, C-UAS & PROTECTOR remote weapon stations",
+      "stage": "Full Production / Export / TRL 9",
+      "timeline": "Active NATO & global multi-domain backlog spanning air defense, anti-ship/strike missiles, and subsea-to-space systems",
+      "portalUrl": "https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/",
+      "linkedScenarios": [
+        "SC-M09",
+        "SC-M10",
+        "SC-M36"
+      ],
+      "ppRef": "Actors R69 (OB: KOG)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/"
     }
   ]
 }
