@@ -292,6 +292,8 @@ const geoState = {
   showEvents: true,
   eventRecency: 'ALL',
   popupItem: null,
+  selectedCalendarItem: null,
+  calScrollTop: 0,
   // Live feed runtime caches (zero fake tracks)
   aisStatus: 'CORRIDOR', // CORRIDOR | CONNECTING | LIVE AIS | FALLBACK
   aisVessels: new Map(), // mmsi -> { mmsi, name, lon, lat, cog, sog, navStatus, ts }
@@ -564,48 +566,188 @@ function symbolSvg(n, selectedId) {
 
 // Match calendar items to nearest geolocated node for bidirectional jump
 function matchNodeForCalendarItem(item) {
-  const txt = `${item.event || ''} ${item.title || ''} ${item.domain || ''} ${item.dtg || ''} ${item.raw || ''}`.toLowerCase();
-  if (/hormuz|iran|gulf/.test(txt)) return 'EV-IR';
+  const txt = `${item.event || ''} ${item.title || ''} ${item.domain || ''} ${item.dtg || ''} ${item.affected || ''} ${item.raw || ''}`.toLowerCase();
+  if (/cuba|havana|mufh|a0060|a0059|guantanamo|caribbean/.test(txt)) return 'EV-CU-HAV';
+  if (/finland|kh-101|gulf of finland/.test(txt)) return 'EV-FI-KH101';
+  if (/hormuz|iran|gulf|oman|khasab|kumzar/.test(txt)) return 'EV-IR';
   if (/red sea|bab el|houthi/.test(txt)) return 'CP-BM';
+  if (/singapore|megaspeed|malacca/.test(txt)) return 'CP-ML';
   if (/taiwan|tsmc|strait/.test(txt)) return 'EV-TW';
-  if (/ukraine|russia|ceasefire|truce/.test(txt)) return 'EV-UA';
+  if (/ukraine|russia|ceasefire|truce|serbia|balkan|osce/.test(txt)) return 'EV-UA';
   if (/bangladesh|j-10|catic/.test(txt)) return 'EV-BD';
   if (/baltic|cable|estlink/.test(txt)) return 'EV-BS';
   if (/noc|northrop/.test(txt)) return 'IN-NOC';
   if (/c-uas|w912ch|army/.test(txt)) return 'EV-CSO';
-  if (/magnet|ndfeb|rare-earth|baotou/.test(txt)) return 'IN-CN-RE';
-  if (/bods|bod 26|s\.\s*6088|cisa|kev|early close|live u\.s\. open|market|fomc/.test(txt)) return 'EV-DC';
+  if (/magnet|ndfeb|rare-earth|baotou|mofcom/.test(txt)) return 'IN-CN-RE';
+  if (/bods|bod 26|s\.\s*6088|cisa|kev|early close|live u\.s\. open|market|fomc|papercut/.test(txt)) return 'EV-DC';
   return 'EV-DC';
+}
+
+function inferCatalystSeverity(c) {
+  if (c.severity || c.impact) return c.severity || c.impact;
+  const blob = `${c.volatility || ''} ${c.event || ''} ${c.title || ''}`.toLowerCase();
+  if (/critical|binary|emergency|zero-day|prohibition|unsc|ban|bod 26-04/.test(blob)) return 'Critical';
+  if (/high|gap risk|structural|re-pricing|election/.test(blob)) return 'High';
+  return 'Moderate';
 }
 
 function getUnifiedCalendarItems(d) {
   const items = [];
-  (d.catalysts || []).forEach(c => {
+  (d.catalysts || []).forEach((c, idx) => {
+    const title = c.catalyst || c.event || c.title || c.description || 'Catalyst Event';
+    const dtg = c.dtg || c.date || '';
     items.push({
-      dtg: c.dtg || c.date || '',
-      title: c.catalyst || c.event || c.title || c.description || 'Catalyst Event',
+      calKey: `${dtg}::${idx}`,
+      dtg,
+      localPT: c.localPT || '',
+      date: c.date || '',
+      title,
       domain: c.domain || c.category || 'Cross-Domain',
-      sev: c.severity || c.impact || 'High',
+      sev: inferCatalystSeverity(c),
+      affected: c.affected || '',
+      volatility: c.volatility || '',
+      sourceText: c.sourceText || '',
+      sourceUrl: c.sourceUrl || '',
+      status: c.status || 'Confirmed',
       nodeId: matchNodeForCalendarItem(c),
     });
   });
   // Ensure key Dec 23–Jan 27 items are always present & sorted
   const core = [
-    { dtg: '241800Z DEC 26', title: 'U.S. Equities Early Close (Christmas Eve)', domain: 'Markets', sev: 'Moderate', nodeId: 'EV-DC' },
-    { dtg: '242340Z DEC 26', title: 'S. 6088 Veto Reversed / BD J-10CE Deal', domain: 'Policy', sev: 'Critical', nodeId: 'EV-DC' },
-    { dtg: '262359Z DEC 26', title: 'CISA KEV / BOD 26-04 Remediation Due', domain: 'Cyber', sev: 'Critical', nodeId: 'EV-DC' },
-    { dtg: '010500Z JAN 27', title: 'Pentagon Chinese Rare-Earth Magnet Ban', domain: 'Supply', sev: 'Critical', nodeId: 'IN-CN-RE' },
-    { dtg: '041430Z JAN 27', title: 'First Live U.S. Market Open (2027)', domain: 'Markets', sev: 'Moderate', nodeId: 'EV-DC' },
-    { dtg: '082100Z JAN 27', title: 'Army Non-Kinetic C-UAS CSO Deadline', domain: 'Territorial', sev: 'High', nodeId: 'EV-CSO' },
-    { dtg: '100001Z JAN 27', title: 'China Heavy-RE Export Truce Expiry', domain: 'Supply', sev: 'Critical', nodeId: 'EV-TW' },
-    { dtg: '261430Z JAN 27', title: 'NOC Q4 / FY26 Earnings Release', domain: 'Capital', sev: 'High', nodeId: 'IN-NOC' },
+    { dtg: '241800Z DEC 26', title: 'U.S. Equities Early Close (Christmas Eve)', domain: 'Markets', sev: 'Moderate', affected: 'Broad Market / Defense ETFs', volatility: 'Low Liquidity / Execution Risk', sourceText: 'NYSE / Nasdaq Calendar', status: 'Confirmed', nodeId: 'EV-DC' },
+    { dtg: '242340Z DEC 26', title: 'S. 6088 Veto Reversed / BD J-10CE Deal', domain: 'Policy', sev: 'Critical', affected: 'LMT, RTX, NVDA, REMX, AVIC/CATIC', volatility: 'High / Policy & Export Controls', sourceText: 'Congress / CBS News / SIPRI', status: 'Confirmed', nodeId: 'EV-DC' },
+    { dtg: '262359Z DEC 26', title: 'CISA KEV / BOD 26-04 Remediation Due', domain: 'Cyber', sev: 'Critical', affected: 'CIBR, PANW, CRWD, NET, ZS, LDOS', volatility: 'Critical / Federal Cyber Mandate', sourceText: 'CISA BOD 26-04', status: 'Confirmed', nodeId: 'EV-DC' },
+    { dtg: '010500Z JAN 27', title: 'Pentagon Chinese Rare-Earth Magnet Ban', domain: 'Supply', sev: 'Critical', affected: 'REMX, MP, LMT, RTX, NOC', volatility: 'High / Structural Supply-Chain', sourceText: 'Pentagon / DFARS', status: 'Confirmed', nodeId: 'IN-CN-RE' },
+    { dtg: '041430Z JAN 27', title: 'First Live U.S. Market Open (2027)', domain: 'Markets', sev: 'Moderate', affected: 'REMX, MP, LMT, RTX, NOC, GD', volatility: 'High / Catalyst Re-pricing', sourceText: 'NYSE / Nasdaq Open', status: 'Confirmed', nodeId: 'EV-DC' },
+    { dtg: '082100Z JAN 27', title: 'Army Non-Kinetic C-UAS CSO Deadline', domain: 'Territorial', sev: 'High', affected: 'AVAV, KTOS, LHX, RTX', volatility: 'Moderate / Award Catalyst', sourceText: 'SAM.gov W912CH26S0001', status: 'Confirmed', nodeId: 'EV-CSO' },
+    { dtg: '100001Z JAN 27', title: 'China Heavy-RE Export Truce Expiry', domain: 'Supply', sev: 'Critical', affected: 'REMX, MP, RTX, LMT, NOC', volatility: 'High / Binary Geopolitical', sourceText: 'China MOFCOM / S&P Global', status: 'Confirmed', nodeId: 'EV-TW' },
+    { dtg: '261430Z JAN 27', title: 'NOC Q4 / FY26 Earnings Release', domain: 'Capital', sev: 'High', affected: 'NOC, LMT, RTX', volatility: 'High / Prime Earnings', sourceText: 'Northrop Grumman IR', status: 'Confirmed', nodeId: 'IN-NOC' },
   ];
   const seen = new Set(items.map(i => (i.dtg || '').trim().toUpperCase()));
-  core.forEach(c => { if (!seen.has(c.dtg)) items.push(c); });
+  core.forEach((c, idx) => {
+    if (!seen.has(c.dtg)) items.push({ calKey: `${c.dtg}::core-${idx}`, localPT: '', date: '', sourceUrl: '', ...c });
+  });
   return items
     .map(it => ({ ...it, ts: parseDtgUtc(it.dtg) }))
     .sort((a, b) => (a.ts || 9e15) - (b.ts || 9e15))
     .slice(0, 12);
+}
+
+function findRelatedCatalystIntel(calItem, data) {
+  if (!calItem || !data) return [];
+  const txt = `${calItem.title || ''} ${calItem.affected || ''} ${calItem.sourceText || ''}`;
+  const codes = [...new Set((txt.match(/\b(?:SC-\d+|SC-M\d+|TH-\d+|FA-\d+|R\d{2,3}|A00\d+\/\d+|BOD\s*26-\d+|S\.\s*6088)\b/gi) || []).map(x => x.toUpperCase()))];
+  const keywords = (txt.toLowerCase().match(/\b(?:cuba|mufh|unsc|serbia|singapore|megaspeed|papercut|hormuz|rare-earth|magnet|truce|ukraine|finland|northrop|fomc)\b/g) || []);
+  const hits = [];
+  const seen = new Set();
+  const feed = data.monitorFeed || [];
+  for (let i = feed.length - 1; i >= 0 && hits.length < 2; i--) {
+    const row = feed[i];
+    const blob = `${row.id || ''} ${row.title || ''} ${row.summary || ''} ${row.event || ''} ${row.headline || ''} ${row.links || ''}`;
+    const blobUp = blob.toUpperCase();
+    const blobLow = blob.toLowerCase();
+    const matched = codes.some(c => blobUp.includes(c)) || keywords.some(k => blobLow.includes(k));
+    if (matched) {
+      const label = row.title || row.headline || row.event || row.summary || '';
+      const key = `MF:${row.id || i}`;
+      if (label && !seen.has(key)) {
+        seen.add(key);
+        hits.push({
+          tag: row.id || `FEED #${i + 1}`,
+          dtg: row.dtg || row.date || '',
+          text: String(label).slice(0, 160),
+          tab: 'monitor',
+        });
+      }
+    }
+  }
+  return hits;
+}
+
+function renderCalendarOverlayHtml() {
+  const it = geoState.selectedCalendarItem;
+  if (!it) return '';
+  const cd = formatCountdown(it.ts);
+  const node = MAP_NODES.find(x => x.id === it.nodeId);
+  const sevUpper = String(it.sev || 'High').toUpperCase();
+  const sevCls = /CRITICAL/.test(sevUpper)
+    ? 'border-[#9E3A41] bg-[#1F0C0E] text-[#ff8a8e]'
+    : (/HIGH/.test(sevUpper)
+      ? 'border-[#9E7A38] bg-[#1D1508] text-[#f5c542]'
+      : 'border-[#5D7F9E] bg-[#0D1824] text-[#9EB8D4]');
+  const tickerChips = extractTickerChipsHtml(`${it.affected || ''} ${it.title || ''} ${node?.links || ''}`);
+  const related = findRelatedCatalystIntel(it, state.data);
+  const locText = node ? `${node.id} · ${node.label} (${fmtCoord(node.lon, node.lat)})` : (it.nodeId || 'GLOBAL');
+  return `
+    <div id="gm-cal-overlay-backdrop" class="absolute inset-0 z-[1000] bg-[#050507]/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4 select-text" role="dialog" aria-modal="true" aria-label="Catalyst Intelligence Detail">
+      <div id="gm-cal-overlay" class="w-full max-w-2xl max-h-full overflow-y-auto thin-scroll bg-[#090C12]/92 backdrop-blur-md border border-[#3B4C62] shadow-[0_20px_55px_rgba(0,0,0,0.85)] p-3.5 sm:p-4 space-y-2.5 text-xs">
+        <div class="flex items-start justify-between gap-2 border-b border-[#1E2530] pb-2">
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px]">
+            <span class="px-1.5 py-0.5 border border-[#00d4ff]/60 bg-[#07161C] text-[#00d4ff] font-semibold uppercase tracking-wider">CATALYST DTG BRIEF</span>
+            <span class="px-1.5 py-0.5 border ${sevCls} font-semibold uppercase">${esc(sevUpper)}</span>
+            <span class="px-1.5 py-0.5 border border-[#2A3342] bg-[#0D1118] text-[#B8C4D4] uppercase">${esc(it.domain || 'Cross-Domain')}</span>
+            ${it.status ? `<span class="px-1.5 py-0.5 border border-[#2F7D57]/60 bg-[#0B1912] text-[#43d98a] uppercase">${esc(it.status)}</span>` : ''}
+          </div>
+          <button type="button" id="gm-cal-overlay-close" class="shrink-0 px-2 py-0.5 border border-[#2A3342] bg-[#0D1118] font-mono text-[10px] text-[#9AA6B8] hover:text-white hover:border-[#5D7F9E]" title="Close overlay (Esc)">ESC / ✕</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] bg-[#06080C]/80 border border-[#1B222D] px-2.5 py-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-white font-semibold tabular-nums">${esc(it.dtg || 'N/A')}</span>
+            ${it.localPT ? `<span class="text-[#8E9EB3]">· ${esc(it.localPT)}</span>` : ''}
+          </div>
+          <span class="dtg-countdown font-semibold tabular-nums ${cd.tone}" data-dtg="${esc(it.dtg)}">${esc(cd.label)}</span>
+        </div>
+
+        <div class="text-[13px] text-[#F2F4F8] font-medium leading-relaxed bg-[#0D1118]/75 border border-[#1E2530] px-3 py-2.5">
+          ${esc(it.title)}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+          <div class="bg-[#0B0F16]/85 border border-[#1E2530] p-2.5 space-y-1">
+            <div class="font-mono text-[9.5px] uppercase tracking-wider text-[#6E7F96]">Affected Markets / Exposure</div>
+            <div class="text-[#E4E8F0] leading-snug">${esc(it.affected || node?.links || 'Cross-domain defense & macro watch')}</div>
+            ${tickerChips ? `<div class="pt-1">${tickerChips}</div>` : ''}
+          </div>
+          <div class="bg-[#0B0F16]/85 border border-[#1E2530] p-2.5 space-y-1">
+            <div class="font-mono text-[9.5px] uppercase tracking-wider text-[#6E7F96]">Volatility Regime &amp; Provenance</div>
+            <div class="text-[#f5c542] font-mono text-[10.5px]">${esc(it.volatility || `${sevUpper} Catalyst Event`)}</div>
+            <div class="text-[#9AA6B8] text-[10.5px] flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span>Source: ${esc(it.sourceText || 'GTRAX Snapshot Catalyst Ledger')}</span>
+              ${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] underline text-[#5D9CE6] hover:text-white">VERIFY ↗</a>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#0B0F16]/80 border border-[#1E2530] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+          <span class="text-[#6E7F96]">MAPPED NODE: <span class="text-[#D4DDE8]">${esc(locText)}</span></span>
+          ${node?.name ? `<span class="text-[#8E9EB3] truncate max-w-[320px]">${esc(node.name)}</span>` : ''}
+        </div>
+
+        ${related.length ? `
+        <div class="bg-[#0B0F16]/80 border border-[#1E2530] p-2.5 space-y-1">
+          <div class="font-mono text-[9.5px] uppercase tracking-wider text-[#6E7F96]">Linked Monitor Feed Intelligence</div>
+          ${related.map(r => `
+            <div class="flex items-start justify-between gap-2 text-[10.5px] border-t border-[#171D27] pt-1 first:border-t-0 first:pt-0">
+              <div class="min-w-0">
+                <span class="font-mono text-[9.5px] text-[#00d4ff] mr-1.5">${esc(r.tag)}</span>
+                <span class="text-[#C8D0DC]">${esc(r.text)}</span>
+              </div>
+              <button type="button" class="gm-cal-rel-jump shrink-0 font-mono text-[9.5px] text-[#5D9CE6] hover:text-white underline" data-tab="${esc(r.tab)}">OPEN →</button>
+            </div>
+          `).join('')}
+        </div>` : ''}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#1E2530] font-mono text-[10px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="gm-cal-overlay-copy" class="px-2.5 py-1 border border-[#2F7D57] bg-[#0C1D15] text-[#43d98a] hover:bg-[#132E21] uppercase">Copy Brief</button>
+            <button type="button" id="gm-cal-overlay-pan" class="px-2.5 py-1 border border-[#5D7F9E] bg-[#0D1824] text-[#9EB8D4] hover:text-white uppercase">Focus Map Node</button>
+          </div>
+          <button type="button" id="gm-cal-overlay-full" class="px-2.5 py-1 border border-[#2A3342] bg-[#0D1118] text-[#B8C4D4] hover:text-white uppercase">Full DTG Calendar →</button>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function buildSpotReportHtml(item) {
@@ -1042,7 +1184,7 @@ function buildAlertRailHtml() {
   const critCount = CROSS_MARKET_ALERTS.filter(a => a.sev === 'CRITICAL').length;
   const assets = ['all', 'Equities/ETFs', 'Exchanges', 'FX', 'Commodities', 'Macro'];
   return `
-    <div id="gm-alert-rail" class="mb-2.5 bg-[#0D0D10] border border-[#1E1E24] p-2.5 space-y-2">
+    <div id="gm-alert-rail" class="mt-2.5 bg-[#0D0D10] border border-[#1E1E24] p-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="text-[10px] font-mono uppercase tracking-[0.12em] font-semibold text-[#E8E8EC]">Cross-Market Impact Alerts</span>
@@ -1146,7 +1288,7 @@ export function renderGeoMapCommand() {
   const zoomScale = (1000 / geoState.vb[2]).toFixed(1);
   const activeLayerCount = geoState.layer === 'all' ? 4 : 1;
 
-  host.innerHTML = `${buildAlertRailHtml()}
+  host.innerHTML = `
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
       <!-- LEFT: Animated Geostrategic World Map + Docked Spot Report & Stream (~67%) -->
       <div class="xl:col-span-8 flex flex-col gap-2 min-w-0">
@@ -1237,6 +1379,7 @@ export function renderGeoMapCommand() {
             <span><span class="text-[#5D7F9E]">⬡</span> Policy</span>
           </div>
           `}
+          ${renderCalendarOverlayHtml()}
         </div>
 
         <!-- Slim Bottom DTG Timeline Scrubber (Military Summary feel) -->
@@ -1278,20 +1421,21 @@ export function renderGeoMapCommand() {
         <div class="flex items-center justify-between px-3 py-2 border-b border-[#1E1E24] bg-[#08080A] shrink-0">
           <div>
             <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8EC]">Catalyst DTG Calendar <span class="font-mono text-[9px] text-[#5E5E68] font-normal">(${calItems.length})</span></h2>
-            <p class="text-[9px] font-mono text-[#5E5E68]">Click any DTG → Pan Map + Spot Report</p>
+            <p class="text-[9px] font-mono text-[#5E5E68]">Click any DTG → Intel Overlay + Map Pan</p>
           </div>
           <button type="button" id="gm-open-full-cal" class="text-[10px] font-mono uppercase text-[#5D7F9E] hover:text-[#E8E8EC] underline whitespace-nowrap">Full Calendar →</button>
         </div>
-        <div class="flex-1 min-h-0 overflow-y-auto thin-scroll divide-y divide-[#1E1E24]">
+        <div id="gm-cal-scroll" class="flex-1 min-h-0 overflow-y-auto thin-scroll divide-y divide-[#1E1E24]">
           ${calItems.map(it => {
             const cd = formatCountdown(it.ts);
             const dotCol = /critical/i.test(it.sev) ? 'bg-[#9E3A41]' : (/high/i.test(it.sev) ? 'bg-[#9E7A38]' : 'bg-[#5D7F9E]');
+            const isCalSel = geoState.selectedCalendarItem?.calKey === it.calKey;
             return `
-              <button type="button" class="w-full text-left px-3 py-2 hover:bg-[#121216] transition-none gm-cal-item" data-nid="${esc(it.nodeId)}" data-dtg="${esc(it.dtg)}">
+              <button type="button" class="w-full text-left px-3 py-2 transition-none gm-cal-item ${isCalSel ? 'bg-[#121923] border-l-2 border-l-[#00d4ff]' : 'hover:bg-[#121216]'}" data-cal-key="${esc(it.calKey)}" data-nid="${esc(it.nodeId)}" data-dtg="${esc(it.dtg)}">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <span class="w-1.5 h-1.5 shrink-0 ${dotCol}"></span>
-                    <span class="font-mono text-[10px] text-[#E8E8EC] tabular-nums truncate">${esc(it.dtg)}</span>
+                    <span class="font-mono text-[10px] ${isCalSel ? 'text-[#00d4ff] font-semibold' : 'text-[#E8E8EC]'} tabular-nums truncate">${esc(it.dtg)}</span>
                   </div>
                   <span class="font-mono text-[10px] tabular-nums dtg-countdown shrink-0 ${cd.tone}" data-dtg="${esc(it.dtg)}">${esc(cd.label)}</span>
                 </div>
@@ -1307,9 +1451,15 @@ export function renderGeoMapCommand() {
       </aside>
       </div>
     </div>
+    ${buildAlertRailHtml()}
   `;
 
-  bindGeoMapEvents(host);
+  const calScrollEl = document.getElementById('gm-cal-scroll');
+  if (calScrollEl && geoState.calScrollTop > 0) {
+    calScrollEl.scrollTop = geoState.calScrollTop;
+  }
+
+  bindGeoMapEvents(host, calItems);
   bindAlertEvents(host);
 }
 
@@ -1327,7 +1477,19 @@ function focusNode(nodeId) {
   renderGeoMapCommand();
 }
 
-function bindGeoMapEvents(host) {
+let calEscBound = false;
+function bindGeoMapEvents(host, calItems = []) {
+  if (!calEscBound) {
+    calEscBound = true;
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && geoState.selectedCalendarItem) {
+        const sc = document.getElementById('gm-cal-scroll');
+        if (sc) geoState.calScrollTop = sc.scrollTop;
+        geoState.selectedCalendarItem = null;
+        renderGeoMapCommand();
+      }
+    });
+  }
   host.querySelectorAll('.gm-theater-btn').forEach(btn => btn.addEventListener('click', () => {
     trackEvent('theater', btn.dataset.theater);
     const t = THEATERS.find(x => x.id === btn.dataset.theater);
@@ -1728,11 +1890,95 @@ function bindGeoMapEvents(host) {
     if (a) { geoState.selected = a; renderGeoMapCommand(); }
   }));
 
-  // Bidirectional Calendar → Map jump
+  // Bidirectional Calendar → Translucent Intel Overlay + Map Pan
   host.querySelectorAll('.gm-cal-item').forEach(el => el.addEventListener('click', () => {
     trackEvent('calendar', el.dataset.nid || 'item');
-    focusNode(el.dataset.nid);
+    const sc = document.getElementById('gm-cal-scroll');
+    if (sc) geoState.calScrollTop = sc.scrollTop;
+    const calItem = calItems.find(x => x.calKey === el.dataset.calKey) || calItems.find(x => x.dtg === el.dataset.dtg);
+    if (!calItem) {
+      focusNode(el.dataset.nid);
+      return;
+    }
+    geoState.selectedCalendarItem = calItem;
+    const node = MAP_NODES.find(x => x.id === calItem.nodeId);
+    if (node) {
+      const preset = THEATERS.find(t => t.id === node.theater);
+      if (preset) {
+        geoState.theater = preset.id;
+        geoState.vb = [...preset.vb];
+      }
+    }
+    geoState.selected = {
+      id: calItem.dtg || 'CATALYST',
+      name: calItem.title,
+      lon: node?.lon ?? -77.04,
+      lat: node?.lat ?? 38.90,
+      dtg: calItem.dtg,
+      layer: `CATALYST / ${calItem.domain || 'Cross-Domain'}`,
+      confidence: `${calItem.status || 'Confirmed'} (${calItem.sev || 'High'})`,
+      flow: calItem.affected || node?.flow || 'Cross-domain defense & market watch',
+      impact: calItem.volatility || node?.impact || 'Scheduled catalyst risk window',
+      links: calItem.affected || node?.links || calItem.nodeId,
+      pillars: node?.pillars,
+      source: calItem.sourceUrl || node?.source || '',
+    };
+    renderGeoMapCommand();
   }));
+
+  // Translucent Catalyst Overlay interactions
+  const closeCalOverlay = () => {
+    const sc = document.getElementById('gm-cal-scroll');
+    if (sc) geoState.calScrollTop = sc.scrollTop;
+    geoState.selectedCalendarItem = null;
+    renderGeoMapCommand();
+  };
+  document.getElementById('gm-cal-overlay-close')?.addEventListener('click', closeCalOverlay);
+  document.getElementById('gm-cal-overlay-backdrop')?.addEventListener('click', e => {
+    if (e.target && e.target.id === 'gm-cal-overlay-backdrop') closeCalOverlay();
+  });
+  document.getElementById('gm-cal-overlay-copy')?.addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    const it = geoState.selectedCalendarItem;
+    if (!it) return;
+    const brief = [
+      `GTRAX CATALYST BRIEF // ${it.dtg || 'N/A'}${it.localPT ? ` (${it.localPT})` : ''}`,
+      `Status: ${it.status || 'Confirmed'} | Severity: ${it.sev || 'High'} | Domain: ${it.domain || 'Cross-Domain'}`,
+      `Event: ${it.title}`,
+      it.affected ? `Affected: ${it.affected}` : '',
+      it.volatility ? `Volatility: ${it.volatility}` : '',
+      it.sourceText || it.sourceUrl ? `Source: ${[it.sourceText, it.sourceUrl].filter(Boolean).join(' — ')}` : '',
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(brief);
+      btn.textContent = 'COPIED ✓';
+      setTimeout(() => { if (btn) btn.textContent = 'COPY BRIEF'; }, 1600);
+    } catch {
+      btn.textContent = 'SELECT TEXT TO COPY';
+      setTimeout(() => { if (btn) btn.textContent = 'COPY BRIEF'; }, 1600);
+    }
+  });
+  document.getElementById('gm-cal-overlay-pan')?.addEventListener('click', () => {
+    const it = geoState.selectedCalendarItem;
+    const sc = document.getElementById('gm-cal-scroll');
+    if (sc) geoState.calScrollTop = sc.scrollTop;
+    geoState.selectedCalendarItem = null;
+    if (it?.nodeId) focusNode(it.nodeId);
+    else renderGeoMapCommand();
+  });
+  document.getElementById('gm-cal-overlay-full')?.addEventListener('click', () => {
+    geoState.selectedCalendarItem = null;
+    if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('catalysts');
+  });
+  host.querySelectorAll('#gm-cal-overlay [data-eq-chip]').forEach(btn => {
+    btn.addEventListener('click', () => openEquityDeepDive(btn.dataset.eqChip));
+  });
+  host.querySelectorAll('.gm-cal-rel-jump').forEach(btn => {
+    btn.addEventListener('click', () => {
+      geoState.selectedCalendarItem = null;
+      if (window.__gtraxSwitchTab && btn.dataset.tab) window.__gtraxSwitchTab(btn.dataset.tab);
+    });
+  });
 
   // Mouse pan/zoom & live Lat/Lon coordinate HUD
   const svg = document.getElementById('gm-svg');
