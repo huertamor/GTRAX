@@ -1,7 +1,7 @@
 {
   "id": "SC-23",
   "title": "U.S.–Cuba Coercive Oil Blockade, Military Option & Russia–China Backing",
-  "asOfDtg": "271655Z DEC 26",
+  "asOfDtg": "280051Z DEC 26",
   "horizon": "0–30D",
   "evidenceGrade": "Documented / Mixed",
   "admiralty": "B-2 (Core signals) / D-4 (Chatter)",
@@ -49,6 +49,18 @@
       "grade": "Unverified Claim",
       "admiralty": "D-4",
       "tab": "narrativeFraming"
+    },
+    {
+      "signal": "Gen. Roberto Legrá Sotolongo (Dec 17, 2026 National Assembly): revised airstrike plans, 1,700+ territorial exercises (one tally 1,760+), reinforced Zonas de Defensa/BPD, nationwide weapons redistribution & intensified firing drills",
+      "grade": "Documented",
+      "admiralty": "B-2",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "Resident accounts near Guantánamo Bay (WSJ / Clash Report, Dec 25, 2026): camouflaged rocket launchers reported ~10 miles from NSGB",
+      "grade": "Strongly Reported",
+      "admiralty": "C-3",
+      "tab": "defenseTerrain"
     }
   ],
   "mapFocus": {
@@ -158,6 +170,25 @@
             "ground",
             "operational"
           ]
+        },
+        {
+          "item": "Civil-Defense Mobilization (Dec 17, 2026 Assembly)",
+          "detail": "First Deputy Minister / Chief of General Staff Gen. Roberto Legrá Sotolongo reported Cuba revised emergency plans for possible U.S. airstrikes, held 1,700+ local territorial defense exercises in 2026 (one tally cited 1,760+), reinforced Zonas de Defensa, reserves, and Brigadas de Producción y Defensa (BPD) workplace brigades, redistributed weapons nationwide, and intensified firing drills with precision rifles, rocket launchers, and machine guns. Note: References to \"Moncada 2026\" are flagged Unverified Claim pending primary Cuban readout and are not asserted as fact. Sources: https://mlq.ai/news/cuba-says-it-revised-defense-plans-for-possible-us-air-strikes/ | https://jang.com.pk/en/77823-cuba-boosts-military-defenses-after-surge-in-us-spy-flights-news",
+          "grade": "Documented (B-2)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "item": "Guantánamo Perimeter Resident Reports (Dec 25, 2026)",
+          "detail": "Resident accounts cited via WSJ / Clash Report describe camouflaged rocket launchers positioned ~10 miles from Naval Station Guantánamo Bay (NSGB). Unconfirmed by official government statement or open commercial imagery; treat as corroborative ground-friction reporting only. Source: https://clashreport.com/defense/articles/camouflaged-rocket-launchers-reported-10-miles-from-u-s-base-at-guant-namo-8xxrbsu3g9r",
+          "grade": "Strongly Reported (C-3)",
+          "echelon": [
+            "operational",
+            "ground"
+          ]
         }
       ],
       "caveat": "No tactical assault routes, force packages, or targeting instructions are modeled. Analysis tracks strategic-level balance and documented force constraints only."
@@ -226,6 +257,16 @@
           "echelon": [
             "strategic",
             "operational"
+          ]
+        },
+        {
+          "check": "5. Dual-Messaging Check (Dec 17 Assembly · ARC-051)",
+          "usAllied": "Highlights defense-plan revisions and nationwide weapon redistribution as escalation indicators while watching whether the accompanying dialogue offer reflects diplomatic off-ramp intent or domestic crisis management.",
+          "cubaPrcRus": "Havana's National Assembly declaration paired maximal deterrence rhetoric (\"full response\" / heavy losses on both sides) with a simultaneous call for \"sincere and responsible dialogue.\" Note: Do NOT assert \"Moncada 2026\" as verified fact (Unverified Claim pending primary Cuban readout).",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
           ]
         }
       ],
