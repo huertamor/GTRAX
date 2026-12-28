@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit (base):** `acd1df8` (`chore(sync): update SYNC_STATE.md with 97962b6`)
+- **Last Synced Commit:** `fd5274d` (`feat(arc-068): add pure-ESM OSINT feed pipeline, osint-feeds workflow & Sweep Delta strip`; base `acd1df8`)
 - **Latest Archive Revision:** `ARC-068` (66 total Archive revisions)
 - **Last Patch ZIP:** `GTRAX-osint-pipeline-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T17:28:00Z` (`281728Z DEC 26`)
@@ -50,6 +50,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `fd5274d` (2026-12-28) — `feat(arc-068): add pure-ESM OSINT feed pipeline, osint-feeds workflow & Sweep Delta strip`
 - `acd1df8` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 97962b6`
 - `97962b6` (2026-12-28) — `fix(arc-066/067): fix GeoMap toggle reset bug, add restrictions overlay & SC-23 BDA inset`
 - `aaccecb` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 7f40dbc`
