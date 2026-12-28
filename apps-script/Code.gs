@@ -448,7 +448,43 @@ function buildSnapshotPayload_(ss) {
     adminPrincipals: adminPrincipals,
     pdbDomains: pdbDomains,
     pdbCoas: pdbCoas,
-    pdbWatchlist: pdbWatchlist
+    pdbWatchlist: pdbWatchlist,
+    innovationPortfolio: (function () {
+      try {
+        const items = [];
+        readTabRows_(ss, 'Tech, AI & Supply Chain').forEach(function (r) {
+          const id = cleanStr_(r[0]);
+          if (!/^INN-\d+/i.test(id)) return;
+          const posture = cleanStr_(r[9]);
+          const postureTags = [];
+          const pl = posture.toLowerCase();
+          if (pl.indexOf('off') !== -1) postureTags.push('OFFENSIVE');
+          if (pl.indexOf('def') !== -1) postureTags.push('DEFENSIVE');
+          if (pl.indexOf('dual') !== -1 || !postureTags.length) postureTags.push('DUAL-USE');
+          const scRaw = cleanStr_(r[6]);
+          items.push({
+            innId: id.toUpperCase(),
+            name: cleanStr_(r[1]),
+            domain: cleanStr_(r[10]) || cleanStr_(r[2]),
+            countryCode: cleanStr_(r[2]),
+            project: cleanStr_(r[3]),
+            stage: cleanStr_(r[4]),
+            timeline: cleanStr_(r[5]),
+            linkedScenarios: scRaw ? scRaw.split(/[,;\s]+/).filter(Boolean) : [],
+            portalUrl: cleanStr_(r[7]),
+            evidenceGrade: cleanStr_(r[8]) || 'Documented',
+            posture: posture || 'Dual-Use',
+            postureTags: postureTags,
+            briefDescription: cleanStr_(r[11]),
+            sourceUrl: cleanStr_(r[12]) || cleanStr_(r[7]),
+            lastUpdated: nowIso
+          });
+        });
+        return items;
+      } catch (e) {
+        return [];
+      }
+    })()
   };
 }
 

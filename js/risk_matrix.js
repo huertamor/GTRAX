@@ -1,6 +1,7 @@
 // GTRAX Risk-Calculus & Dossier Priority Matrix (SC-01..SC-23)
 // Pure inline SVG quadrant scatter plot (zero external chart library), mobile-light & read-only.
-import { esc } from './utils.js?v=2.54';
+import { state, esc } from './utils.js?v=2.54';
+import { freshnessBadgeHtml } from './freshness.js?v=2.55';
 import { openScenarioDossier } from './dossiers.js?v=2.54';
 
 const TIER_META = {
@@ -32,10 +33,20 @@ const rmState = {
   showAllRows: false,
 };
 
+function hydrateFromLiveSnapshot() {
+  const live = state.data?.riskMatrix;
+  if (!live || !Array.isArray(live.scenarios) || !live.scenarios.length) return false;
+  rmState.data = live;
+  rmState.loaded = true;
+  rmState.error = '';
+  return true;
+}
+
 function ensureLoaded(hostId) {
+  if (hydrateFromLiveSnapshot()) return;
   if (rmState.loaded || rmState.loading) return;
   rmState.loading = true;
-  fetch('./data/risk_matrix.json?v=2.54', { cache: 'no-cache' })
+  fetch('./data/risk_matrix.json?v=2.55', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -93,21 +104,16 @@ function buildQuadrantSvg(scenarios, selectedId) {
   }).join('');
 
   return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto bg-[#06070A] border border-[#1E1E24]" role="img" aria-label="Dossier Priority Quadrant Scatter Plot">
-    <!-- Subtle quadrant shading -->
     <rect x="${midX}" y="${padT}" width="${padL + pw - midX}" height="${midY - padT}" fill="#00d4ff" fill-opacity="0.035"/>
     <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="#1E1E24" stroke-width="1"/>
-    <!-- Grid / Crosshairs -->
     <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${padT + ph}" stroke="#2D3542" stroke-width="1" stroke-dasharray="4 4"/>
     <line x1="${padL}" y1="${midY}" x2="${padL + pw}" y2="${midY}" stroke="#2D3542" stroke-width="1" stroke-dasharray="4 4"/>
-    <!-- Quadrant Labels -->
     <text x="${padL + pw - 8}" y="${padT + 14}" text-anchor="end" fill="#00d4ff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" opacity="0.85">BUILD NEXT</text>
     <text x="${padL + 8}" y="${padT + 14}" text-anchor="start" fill="#f5c542" font-family="JetBrains Mono, monospace" font-size="9" opacity="0.72">QUICK TACTICAL</text>
     <text x="${padL + pw - 8}" y="${padT + ph - 8}" text-anchor="end" fill="#9AA8BC" font-family="JetBrains Mono, monospace" font-size="9" opacity="0.72">MONITOR / HIGH IMPACT</text>
     <text x="${padL + 8}" y="${padT + ph - 8}" text-anchor="start" fill="#6b7a90" font-family="JetBrains Mono, monospace" font-size="9" opacity="0.75">DEFER</text>
-    <!-- Axis Titles -->
     <text x="${padL + pw / 2}" y="${H - 10}" text-anchor="middle" fill="#8E8E98" font-family="JetBrains Mono, monospace" font-size="9.5">CAPITAL IMPACT &amp; TRADEABILITY →</text>
     <text x="14" y="${padT + ph / 2}" text-anchor="middle" fill="#8E8E98" font-family="JetBrains Mono, monospace" font-size="9.5" transform="rotate(-90 14 ${padT + ph / 2})">PROB.-WEIGHTED URGENCY / CATALYST →</text>
-    <!-- Axis Ticks -->
     <text x="${padL}" y="${padT + ph + 13}" text-anchor="start" fill="#5E5E68" font-family="JetBrains Mono, monospace" font-size="8">Low</text>
     <text x="${padL + pw}" y="${padT + ph + 13}" text-anchor="end" fill="#5E5E68" font-family="JetBrains Mono, monospace" font-size="8">High</text>
     <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="#5E5E68" font-family="JetBrains Mono, monospace" font-size="8">High</text>
@@ -119,6 +125,7 @@ function buildQuadrantSvg(scenarios, selectedId) {
 export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
   const host = document.getElementById(hostId);
   if (!host) return;
+  hydrateFromLiveSnapshot();
   if (!rmState.loaded) {
     host.innerHTML = `<div class="bg-[#0D0D10] border border-[#1E1E24] p-3 text-[10px] font-mono text-[#8E8E98]">Loading Dossier Priority &amp; Risk-Calculus Matrix…</div>`;
     ensureLoaded(hostId);
@@ -136,6 +143,8 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
   const visibleRows = rmState.showAllRows ? filtered : filtered.slice(0, 6);
   const selected = all.find(s => s.scId === rmState.selectedId) || filtered[0] || all[0];
   const selMeta = selected ? (TIER_META[selected.tier] || TIER_META['TIER 3']) : TIER_META['TIER 3'];
+  const lens = state.lens || 'all';
+  const freshBadge = freshnessBadgeHtml(rmState.data.generatedAt || rmState.data.asOfDtg);
 
   const counts = {
     ALL: all.length,
@@ -152,6 +161,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
             <span>${rmState.collapsed ? '▸' : '▾'}</span>
             <span>Dossier Priority &amp; Risk-Calculus Matrix (${all.length})</span>
           </button>
+          ${freshBadge}
           <span class="px-1.5 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono text-[#43d98a]">TOP: SC-02 (95) · SC-16 (93) · SC-03 (90)</span>
         </div>
         <div class="flex flex-wrap items-center gap-1 text-[9px] font-mono">
@@ -164,7 +174,6 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
       ${rmState.collapsed ? '' : `
         <div class="p-3 space-y-3">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-            <!-- SVG Quadrant Scatter -->
             <div class="lg:col-span-7 space-y-1.5">
               ${buildQuadrantSvg(filtered, selected?.scId)}
               <div class="flex flex-wrap items-center gap-3 text-[9px] font-mono text-[#8E8E98]">
@@ -172,17 +181,16 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                 <span><span class="inline-block w-2 h-2 rounded-full bg-[#00d4ff] mr-1 align-middle"></span>Tier 1 — Build Next</span>
                 <span><span class="inline-block w-2 h-2 rounded-full bg-[#f5c542] mr-1 align-middle"></span>Tier 2 — Watch / Q1</span>
                 <span><span class="inline-block w-2 h-2 rounded-full bg-[#6b7a90] mr-1 align-middle"></span>Tier 3 — Defer</span>
-                <span class="ml-auto text-[#5E5E68]">Click dot or row to inspect</span>
+                <span class="ml-auto text-[#5E5E68]">ARC-050/051 framed · Click dot or row</span>
               </div>
             </div>
 
-            <!-- Selected Detail Card -->
             <div class="lg:col-span-5 bg-[#08080A] border border-[#1E1E24] p-3 text-[10px] font-mono space-y-2">
               ${selected ? `
                 <div class="flex items-start justify-between gap-2 border-b border-[#1E1E24] pb-2">
                   <div>
                     <div class="text-xs font-semibold text-[#E8E8EC]">${esc(selected.scId)} — ${esc(selected.title)}</div>
-                    <div class="text-[9px] text-[#8E8E98] mt-0.5">${esc(selected.probability)} · ${esc(selected.horizon)} · Evidence: ${esc(selected.evidenceGrade)}</div>
+                    <div class="text-[9px] text-[#8E8E98] mt-0.5">${esc(selected.probability)} · ${esc(selected.horizon)} · Evidence: <span class="${lens === 'policymaker' ? 'text-[#A9B4DF] font-semibold' : ''}">${esc(selected.evidenceGrade)}</span></div>
                   </div>
                   <div class="text-right shrink-0">
                     <div class="text-base font-bold leading-none" style="color:${selMeta.color};">${selected.totalScore}</div>
@@ -194,23 +202,22 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                   ${selected.dossierBuilt ? `<button type="button" id="rm-open-dossier-btn" class="px-2 py-0.5 border border-[#43d98a] bg-[#0D1E16] text-[#43d98a] hover:text-[#FFFFFF] text-[9px]">Open Dossier →</button>` : ''}
                 </div>
                 <div class="grid grid-cols-3 gap-1.5 text-[9px]">
-                  <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Cap Impact (25%)</span><strong class="text-[#E8E8EC]">${selected.subScores.capitalImpact}/5</strong></div>
-                  <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Tradeable (20%)</span><strong class="text-[#E8E8EC]">${selected.subScores.tradeActionability}/5</strong></div>
+                  <div class="bg-[#0D0D10] border ${lens === 'capital' ? 'border-[#2F7D57]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">Cap Impact (25%)</span><strong class="text-[#E8E8EC]">${selected.subScores.capitalImpact}/5</strong></div>
+                  <div class="bg-[#0D0D10] border ${lens === 'capital' ? 'border-[#2F7D57]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">Tradeable (20%)</span><strong class="text-[#E8E8EC]">${selected.subScores.tradeActionability}/5</strong></div>
                   <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Buyer Pull (20%)</span><strong class="text-[#E8E8EC]">${selected.subScores.buyerPull}/5</strong></div>
-                  <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Catalyst (15%)</span><strong class="text-[#E8E8EC]">${selected.subScores.nearTermCatalyst}/5</strong></div>
-                  <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">OSINT Edge (10%)</span><strong class="text-[#E8E8EC]">${selected.subScores.osintEdge}/5</strong></div>
+                  <div class="bg-[#0D0D10] border ${lens === 'military' ? 'border-[#9E7A38]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">Catalyst (15%)</span><strong class="text-[#E8E8EC]">${selected.subScores.nearTermCatalyst}/5</strong></div>
+                  <div class="bg-[#0D0D10] border ${lens === 'policymaker' ? 'border-[#5D7F9E]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">OSINT Edge (10%)</span><strong class="text-[#E8E8EC]">${selected.subScores.osintEdge}/5</strong></div>
                   <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Build Eff. (10%)</span><strong class="text-[#E8E8EC]">${selected.subScores.buildEfficiency}/5</strong></div>
                 </div>
                 <div class="space-y-1 text-[9.5px] leading-relaxed">
-                  <div><span class="text-[#5E5E68]">Key DTG:</span> <span class="text-[#E6C987]">${esc(selected.keyDtg)}</span></div>
-                  <div><span class="text-[#5E5E68]">Tickers:</span> <span class="text-[#A9B4DF]">${esc(selected.primaryTickers)}</span></div>
-                  <div><span class="text-[#5E5E68]">Buyer Hook:</span> <span class="text-[#C7C7CF]">${esc(selected.buyerHook)}</span></div>
+                  <div><span class="text-[#5E5E68]">Key DTG:</span> <span class="${lens === 'military' ? 'text-[#E6C987] font-semibold' : 'text-[#E6C987]'}">${esc(selected.keyDtg)}</span></div>
+                  <div><span class="text-[#5E5E68]">Tickers:</span> <span class="${lens === 'capital' ? 'text-[#7ee8b2] font-semibold' : 'text-[#A9B4DF]'}">${esc(selected.primaryTickers)}</span></div>
+                  <div><span class="text-[#5E5E68]">Buyer Hook:</span> <span class="${lens === 'policymaker' ? 'text-[#E8E8EC] font-semibold' : 'text-[#C7C7CF]'}">${esc(selected.buyerHook)}</span></div>
                 </div>
               ` : ''}
             </div>
           </div>
 
-          <!-- Compact Ranked Table (Top 6 by default) -->
           <div class="overflow-x-auto border border-[#1E1E24]">
             <table class="w-full text-left font-mono text-[10px] border-collapse">
               <thead class="bg-[#08080A] text-[#8E8E98] uppercase text-[9px] border-b border-[#1E1E24]">

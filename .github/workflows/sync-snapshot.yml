@@ -204,6 +204,32 @@ jobs:
               print("No substantive data changes detected (timestamps only) — leaving data/snapshot.json unchanged.")
               sys.exit(0)
 
+          # Auto-regenerate sidecar JSON files from live Sheet payload (zero static drift)
+          inn_in = incoming.get("innovationPortfolio")
+          if isinstance(inn_in, list) and len(inn_in) > 0:
+              inn_path = "data/innovation_portfolio.json"
+              try:
+                  with open(inn_path, "r", encoding="utf-8") as _f:
+                      inn_doc = json.load(_f)
+              except FileNotFoundError:
+                  inn_doc = {"schemaVersion": "1.1.0", "arcRef": "ARC-058"}
+              inn_doc["generatedAt"] = merged["meta"].get("updatedAt") or merged["meta"].get("snapshotTimestamp")
+              inn_doc["items"] = inn_in
+              inn_doc["domains"] = sorted({x.get("domain") for x in inn_in if isinstance(x, dict) and x.get("domain")})
+              with open(inn_path, "w", encoding="utf-8") as _f:
+                  json.dump(inn_doc, _f, ensure_ascii=False, indent=2)
+                  _f.write("\n")
+              print(f"Auto-synced {inn_path}: {len(inn_in)} INN-* entries")
+
+          rm_in = incoming.get("riskMatrix")
+          if isinstance(rm_in, dict) and isinstance(rm_in.get("scenarios"), list) and len(rm_in["scenarios"]) > 0:
+              rm_path = "data/risk_matrix.json"
+              rm_in["generatedAt"] = merged["meta"].get("updatedAt") or merged["meta"].get("snapshotTimestamp")
+              with open(rm_path, "w", encoding="utf-8") as _f:
+                  json.dump(rm_in, _f, ensure_ascii=False, indent=2)
+                  _f.write("\n")
+              print(f"Auto-synced {rm_path}: {len(rm_in['scenarios'])} scenarios")
+
           with open(target_path, "w", encoding="utf-8") as f:
               json.dump(merged, f, ensure_ascii=False, indent=2)
               f.write("\n")
@@ -316,13 +342,13 @@ jobs:
 
       - name: Commit and push only if snapshot changed
         run: |
-          if git diff --quiet data/snapshot.json; then
-            echo "No changes in data/snapshot.json — skipping commit."
+          if git diff --quiet data/snapshot.json data/innovation_portfolio.json data/risk_matrix.json; then
+            echo "No changes in data/*.json — skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json
+          git add data/snapshot.json data/innovation_portfolio.json data/risk_matrix.json
           git commit -m "chore(data): sync GTRAX 13-tab snapshot"
           git pull --rebase --autostash origin main
           git push

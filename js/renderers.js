@@ -1,4 +1,5 @@
 import { renderGeoMapCommand } from './geomap.js?v=2.54';
+import { renderPulseStripHtml } from './pulse_strip.js?v=2.55';
 import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=2.54';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
@@ -131,6 +132,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
 
       el.innerHTML = `
         ${lensStripHtml}
+        ${renderPulseStripHtml(d, state.lens)}
         <!-- KPI Strip -->
         <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
           ${kpiCard('Tracked Entities', d.powerPlayers.length, `${ds.corePrimesMerged || 8} primes + ${ds.globalTechMerged || 14} global merged`, 'sky')}

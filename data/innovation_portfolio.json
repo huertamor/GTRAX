@@ -1,21 +1,37 @@
 {
   "schemaVersion": "2.0.0",
-  "arcRef": "ARC-057",
-  "asOfDtg": "280316Z DEC 26",
-  "sourceNote": "Read-only export of INN-01 through INN-22 public corporate/IR records (ARC-057). Zero personal emails, phones, or private sheet IDs.",
+  "arcRef": "ARC-058",
+  "asOfDtg": "280352Z DEC 26",
+  "sourceNote": "Expanded 48-entry Innovation Portfolio (INN-01–INN-48 · ARC-058) synced from GTRAX Tech, AI & Supply Chain!A239:M288. Public corporate and IR portals only; zero private contact info.",
   "domains": [
     "Air & Missile Defense",
     "Aviation",
     "Aviation / Autonomy",
+    "Aviation / Multi-Domain",
     "Critical Minerals",
+    "EW / Comms / Naval",
+    "EW / Counter-UAS",
     "EW / Directed Energy",
+    "EW / Directed Energy / C-UAS",
+    "Enabling Base / Manufacturing",
+    "Enabling Base / Nuclear & SMR",
+    "Enabling Base / Quantum",
+    "Enabling Base / Semiconductors",
+    "Land / Autonomy",
     "Land / Autonomy / AI",
     "Multi-Domain",
     "Multi-Domain / Autonomy",
+    "Multi-Domain / ISR / Naval",
     "Naval",
     "Naval / Autonomy",
     "Space",
-    "Space / ISR"
+    "Space / ISR",
+    "Space / ISR / EW",
+    "Space / Orbital Logistics",
+    "Weapons / Autonomy",
+    "Weapons / Land Fires",
+    "Weapons / Precision Fires",
+    "Weapons / Propulsion"
   ],
   "items": [
     {
@@ -41,7 +57,8 @@
       ],
       "ppRef": "Actors R216 (NYSE: MP)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://investors.mpmaterials.com/investor-news/news-details/2025/MP-Materials-Restores-U.S.-Rare-Earth-Magnet-Production/default.aspx"
+      "sourceUrl": "https://investors.mpmaterials.com/investor-news/news-details/2025/MP-Materials-Restores-U.S.-Rare-Earth-Magnet-Production/default.aspx",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-02",
@@ -66,7 +83,8 @@
       ],
       "ppRef": "Watchlist (Unlisted in Actors)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-achieves-major-operational-and-strategic"
+      "sourceUrl": "https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-achieves-major-operational-and-strategic",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-03",
@@ -90,7 +108,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://noveon.co/"
+      "sourceUrl": "https://noveon.co/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-04",
@@ -115,7 +134,8 @@
       ],
       "ppRef": "Watchlist (Public)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://investors.energyfuels.com/2026-10-26-Donald-Rare-Earth-and-Mineral-Sands-Project-Achieves-Major-Government-Financing-Milestone"
+      "sourceUrl": "https://investors.energyfuels.com/2026-10-26-Donald-Rare-Earth-and-Mineral-Sands-Project-Achieves-Major-Government-Financing-Milestone",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-05",
@@ -140,7 +160,8 @@
       ],
       "ppRef": "Actors R217 (ASX: LYC)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://lynasrareearths.com/us-project-updates/"
+      "sourceUrl": "https://lynasrareearths.com/us-project-updates/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-06",
@@ -166,7 +187,8 @@
       ],
       "ppRef": "Actors R51 (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.anduril.com/arsenal/arsenal-1"
+      "sourceUrl": "https://www.anduril.com/arsenal/arsenal-1",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-07",
@@ -191,7 +213,8 @@
       ],
       "ppRef": "Actors R52 (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://shield.ai/shield-ais-x-bat-named-official-autonomous-aircraft-of-the-army-navy-game/"
+      "sourceUrl": "https://shield.ai/shield-ais-x-bat-named-official-autonomous-aircraft-of-the-army-navy-game/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-08",
@@ -215,7 +238,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.saronic.com/"
+      "sourceUrl": "https://www.saronic.com/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-09",
@@ -239,7 +263,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.epirusinc.com/electronic-warfare"
+      "sourceUrl": "https://www.epirusinc.com/electronic-warfare",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-10",
@@ -263,7 +288,8 @@
       ],
       "ppRef": "Actors R49 (NASDAQ: RKLB)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://investors.rocketlabcorp.com/node/13501/pdf"
+      "sourceUrl": "https://investors.rocketlabcorp.com/node/13501/pdf",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-11",
@@ -287,7 +313,8 @@
       ],
       "ppRef": "Watchlist (Private, DE)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://dronefront.com/helsing-hx-2-germanys-ai-strike-drone-explained/"
+      "sourceUrl": "https://dronefront.com/helsing-hx-2-germanys-ai-strike-drone-explained/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-12",
@@ -311,7 +338,8 @@
       ],
       "ppRef": "Actors R239 (Private, FI)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further"
+      "sourceUrl": "https://www.iceye.com/blog/iceye-in-2026-moving-fast-scaling-further",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-13",
@@ -335,7 +363,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.ga-asi.com/ga-asi-and-usaf-complete-weapons-shot-using-yfq-42-cca"
+      "sourceUrl": "https://www.ga-asi.com/ga-asi-and-usaf-complete-weapons-shot-using-yfq-42-cca",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-14",
@@ -360,7 +389,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.hermeus.com/article/diu-expansion"
+      "sourceUrl": "https://www.hermeus.com/article/diu-expansion",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-15",
@@ -384,7 +414,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.saildrone.com/capabilities/maritime-domain-awareness"
+      "sourceUrl": "https://www.saildrone.com/capabilities/maritime-domain-awareness",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-16",
@@ -408,7 +439,8 @@
       ],
       "ppRef": "Actors R28 (NYSE: HII)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://hii.com/products/remus-620-uuvs"
+      "sourceUrl": "https://hii.com/products/remus-620-uuvs",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-17",
@@ -432,7 +464,8 @@
       ],
       "ppRef": "Actors R53 (Private / Starlink-Starshield)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.spacex.com/starshield"
+      "sourceUrl": "https://www.spacex.com/starshield",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-18",
@@ -457,7 +490,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.trueanomaly.space/newsroom/jackal-for-geosynchronous-orbit-and-cislunar-space"
+      "sourceUrl": "https://www.trueanomaly.space/newsroom/jackal-for-geosynchronous-orbit-and-cislunar-space",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-19",
@@ -481,7 +515,8 @@
       ],
       "ppRef": "Watchlist (Private)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.castelion.com/"
+      "sourceUrl": "https://www.castelion.com/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-20",
@@ -506,7 +541,8 @@
       ],
       "ppRef": "Actors R48 (NASDAQ: AVAV)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo"
+      "sourceUrl": "https://investor.avinc.com/news-releases/news-release-details/aerovironment-stockholders-approve-acquisition-bluehalo",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-21",
@@ -530,7 +566,8 @@
       ],
       "ppRef": "Actors R81 (State-Owned, IL)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.rafael.co.il/system/iron-beam/"
+      "sourceUrl": "https://www.rafael.co.il/system/iron-beam/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
     },
     {
       "innId": "INN-22",
@@ -556,7 +593,663 @@
       ],
       "ppRef": "Actors R69 (OB: KOG)",
       "evidenceGrade": "Documented",
-      "sourceUrl": "https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/"
+      "sourceUrl": "https://www.kongsberg.com/news/news-archive/2026/kongsberg-protecting-people-and-planet--from-deep-sea-to-space/",
+      "lastUpdated": "2026-12-27T21:00:00Z"
+    },
+    {
+      "innId": "INN-23",
+      "name": "Hadrian",
+      "domain": "Enabling Base / Manufacturing",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Automated precision-machining factories scaling rapid defense and aerospace parts production.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "AI-automated defense & aerospace precision factories ($1.37B Series D expansion)",
+      "stage": "Commercial Scaling / TRL 8–9",
+      "timeline": "2026–2028 multi-factory U.S. capacity rollout",
+      "portalUrl": "https://www.hadrian.co/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-16"
+      ],
+      "ppRef": "Private Defense-Industrial",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.hadrian.co/press",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-24",
+      "name": "Ursa Major",
+      "domain": "Weapons / Propulsion",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "U.S. solid rocket motor (SRM) and hypersonic propulsion supplier breaking prime bottlenecks.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "HAVOC hypersonic & scalable solid rocket motors (SRMs); SPAC listing targeted Q1 2027",
+      "stage": "Production Ramp / TRL 7–8",
+      "timeline": "Q1 2027 public listing target; SRM deliveries scaling 2026–2028",
+      "portalUrl": "https://ursamajor.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-16"
+      ],
+      "ppRef": "SPAC Q1 2027 Target",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://ursamajor.com/media/press-release/ursa-major-to-go-public/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-25",
+      "name": "X-Bow Systems",
+      "domain": "Weapons / Propulsion",
+      "posture": "Offensive & Defensive",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Additively manufactured solid rocket motors for low-cost cruise missiles and tactical fires.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "2,100+ additive-manufactured SRMs incl. Leidos U.S. Army low-cost cruise missile selection",
+      "stage": "Production Contract / TRL 8",
+      "timeline": "2026–2027 Army cruise missile motor deliveries",
+      "portalUrl": "https://www.xbowsystems.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "Private Propulsion (Leidos partner)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.nasdaq.com/press-release/leidos-selects-x-bow-provide-rocket-motors-us-armys-low-cost-cruise-missile-2026-10",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-26",
+      "name": "Impulse Space",
+      "domain": "Space / Orbital Logistics",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "High-delta-V orbital transfer vehicles supporting responsive defense and commercial space maneuvering.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Mira orbital transfer vehicle & Helios high-energy kick stage",
+      "stage": "Flight Proven / TRL 8–9",
+      "timeline": "Ongoing Mira flights; Helios missions scaling 2026–2027",
+      "portalUrl": "https://www.impulsespace.com/",
+      "linkedScenarios": [
+        "SC-16"
+      ],
+      "ppRef": "Private Space Logistics",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.impulsespace.com/updates",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-27",
+      "name": "HawkEye 360",
+      "domain": "Space / ISR / EW",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Commercial RF geolocation satellite constellation tracking dark vessels, air-defense emitters, and jamming.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "Block 3 Kestrel RF geolocation constellation & allied multi-year data access agreements",
+      "stage": "Operational / TRL 9",
+      "timeline": "2026–2027 Block 3 expansion",
+      "portalUrl": "https://www.he360.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20",
+        "SC-23"
+      ],
+      "ppRef": "Private Commercial RF ISR",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.he360.com/hawkeye-360-and-international-partner-establish-multi-year-data-access-agreement/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-28",
+      "name": "Skydio",
+      "domain": "Aviation / Autonomy",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "NDAA-compliant autonomous reconnaissance drones fielded by U.S./allied units and infrastructure operators.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "F10 Lightrunner & X10D autonomous tactical sUAS fleet",
+      "stage": "Operational / TRL 9",
+      "timeline": "2026–2027 NDAA fleet deliveries",
+      "portalUrl": "https://www.skydio.com/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-23"
+      ],
+      "ppRef": "Private Autonomy (NDAA)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.skydio.com/blog",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-29",
+      "name": "BWX Technologies",
+      "domain": "Enabling Base / Nuclear & SMR",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Sole-source U.S. naval nuclear reactor manufacturer expanding into microreactors and HALEU/TRISO fuel.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "$1.4B naval nuclear propulsion contracts + $189M specialized defense fuel programs",
+      "stage": "Operational / TRL 9",
+      "timeline": "Multi-year naval backlog through 2030+",
+      "portalUrl": "https://www.bwxt.com/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-03"
+      ],
+      "ppRef": "NYSE: BWXT",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.bwxt.com/bwxt-announces-1-4-billion-in-contracts-for-naval-nuclear-propulsion-program/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-30",
+      "name": "D-Wave Quantum",
+      "domain": "Enabling Base / Quantum",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Commercial annealing quantum computing supplier targeting defense logistics, optimization, and Davidson integration.",
+      "countryCode": "US/CA",
+      "countryLabel": "United States / Canada",
+      "cpId": "CP-01",
+      "project": "Advantage2 quantum system & Davidson Technologies defense integration",
+      "stage": "Commercial / TRL 7–8",
+      "timeline": "2026–2027 defense optimization deployments",
+      "portalUrl": "https://www.dwavequantum.com/",
+      "linkedScenarios": [
+        "SC-16",
+        "SC-21"
+      ],
+      "ppRef": "NYSE: QBTS",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.dwavequantum.com/about",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-31",
+      "name": "PsiQuantum",
+      "domain": "Enabling Base / Quantum",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Photonic fault-tolerant quantum computing developer backed by DARPA/DoW utility-scale contracts.",
+      "countryCode": "US",
+      "countryLabel": "United States",
+      "cpId": "CP-01",
+      "project": "$125M DARPA Quantum Benchmarking / DoW $350M quantum computing initiative",
+      "stage": "Utility-Scale R&D / TRL 5–6",
+      "timeline": "Late-2020s utility-scale milestone target",
+      "portalUrl": "https://www.psiquantum.com/",
+      "linkedScenarios": [
+        "SC-16",
+        "SC-21"
+      ],
+      "ppRef": "Private Quantum Computing",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.war.gov/News/Releases/Release/Article/4622109/department-of-war-announces-350-million-in-quantum-computing-initiatives/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-32",
+      "name": "Quantum Systems",
+      "domain": "Aviation / Multi-Domain",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "European dual-use eVTOL ISR drone leader scaling multi-domain production after $11B Series D extension.",
+      "countryCode": "DE",
+      "countryLabel": "Germany",
+      "cpId": "CP-39",
+      "project": "Vector/Trinity AI-enabled ISR eVTOL drones ($11B valuation Series D extension)",
+      "stage": "Commercial Scaling / TRL 9",
+      "timeline": "2026–2028 EU/NATO & commercial expansion",
+      "portalUrl": "https://quantum-systems.com/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-20"
+      ],
+      "ppRef": "Private EU Defense-Tech",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://quantum-systems.com/news/quantum-systems-series-d-extension-11-billion/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-33",
+      "name": "Diehl Defence",
+      "domain": "Air & Missile Defense",
+      "posture": "Defensive",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "European air-defense prime producing IRIS-T SLM/SLS interceptors for NATO/ESSI shields.",
+      "countryCode": "DE",
+      "countryLabel": "Germany",
+      "cpId": "CP-39",
+      "project": "IRIS-T SLM guided missiles & multi-nation BAAINBw procurement contracts",
+      "stage": "Serial Production / TRL 9",
+      "timeline": "2026–2030 ESSI deliveries",
+      "portalUrl": "https://www.diehl.com/defence/en/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "Private EU Prime",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://new.diehl.com/defence/en/press-media/news/contracts-for-iris-t-guided-missiles-signed-with-baainbw",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-34",
+      "name": "ARX Robotics",
+      "domain": "Land / Autonomy",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Modular unmanned ground vehicles (GEREON UGVs) and operating software for allied land forces.",
+      "countryCode": "DE",
+      "countryLabel": "Germany",
+      "cpId": "CP-39",
+      "project": "GEREON modular UGV family & Mithra OS autonomy retrofits",
+      "stage": "Fielded / TRL 8–9",
+      "timeline": "2026–2027 European fleet scaling",
+      "portalUrl": "https://www.arx-robotics.com/",
+      "linkedScenarios": [
+        "SC-20"
+      ],
+      "ppRef": "Private EU Robotics",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.arx-robotics.com/news",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-35",
+      "name": "Saab",
+      "domain": "Multi-Domain / ISR / Naval",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Nordic defense prime supplying compact radar, airborne ISR, naval systems, and autonomous sensing.",
+      "countryCode": "SE",
+      "countryLabel": "Sweden",
+      "cpId": "",
+      "project": "LoyalEye autonomous sensor & Giraffe 1X compact air-defense radar",
+      "stage": "Operational / TRL 9",
+      "timeline": "Ongoing NATO/Nordic deliveries 2026–2028",
+      "portalUrl": "https://www.saab.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "STO: SAAB-B",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.saab.com/markets/united-states/us-newsroom/news-and-press-releases",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-36",
+      "name": "Rolls-Royce SMR",
+      "domain": "Enabling Base / Nuclear & SMR",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "470 MWe modular nuclear power reactor consortium supporting sovereign grid resilience and industrial power.",
+      "countryCode": "UK",
+      "countryLabel": "United Kingdom",
+      "cpId": "CP-38",
+      "project": "470 MWe Small Modular Reactor (SMR) standardized factory buildout",
+      "stage": "Regulatory / GDA Progression",
+      "timeline": "Late-2020s FID & early-2030s deployment",
+      "portalUrl": "https://www.rolls-royce-smr.com/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-03"
+      ],
+      "ppRef": "LON: RR. (Consortium)",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.rolls-royce.com/innovation/small-modular-reactors.aspx",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-37",
+      "name": "Hanwha Aerospace",
+      "domain": "Weapons / Land Fires",
+      "posture": "Offensive",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Leading allied artillery and rocket-artillery exporter fulfilling high-volume European deterrence orders.",
+      "countryCode": "KR",
+      "countryLabel": "South Korea",
+      "cpId": "CP-09",
+      "project": "$2B Norway Chunmoo MRLS contract & Finland K9 self-propelled howitzer deliveries",
+      "stage": "Serial Production / TRL 9",
+      "timeline": "2026–2030 NATO/European export backlog",
+      "portalUrl": "https://www.hanwhaaerospace.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "KRX: 012450",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.hanwha.com/newsroom/news/press-releases/hanwha-aerospace-secures-first-contract-to-supply-chunmoo-mrls-to-norway.do",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-38",
+      "name": "LIG Nex1 / LIG D&A",
+      "domain": "EW / Comms / Naval",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Korean precision-guided, electronic warfare, and tactical radio leader scaling allied interoperability.",
+      "countryCode": "KR",
+      "countryLabel": "South Korea",
+      "cpId": "CP-09",
+      "project": "$190M TMMR tactical multi-band multi-role radio follow-on DAPA production",
+      "stage": "Serial Production / TRL 9",
+      "timeline": "2026–2028 DAPA deliveries",
+      "portalUrl": "https://www.lignex1.com/",
+      "linkedScenarios": [
+        "SC-16"
+      ],
+      "ppRef": "KRX: 079550",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://envantermedya.com/en/lig-da-190-million-tmmr-tactical-radio-follow-on-production-dapa/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-39",
+      "name": "Korea Aerospace Industries",
+      "domain": "Aviation",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Korean airframe prime bringing KF-21 Boramae 4.5-gen fighter into domestic and export production.",
+      "countryCode": "KR",
+      "countryLabel": "South Korea",
+      "cpId": "CP-09",
+      "project": "KF-21 Boramae supersonic multirole fighter production & export pipeline",
+      "stage": "Low-Rate Production / TRL 8",
+      "timeline": "2026–2028 Block I/II deliveries",
+      "portalUrl": "https://www.koreaaero.com/",
+      "linkedScenarios": [
+        "SC-16"
+      ],
+      "ppRef": "KRX: 047810",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://finance.biggo.com/news/WnGYMpsB_-qFsEgiFbOv",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-40",
+      "name": "Rapidus Corporation",
+      "domain": "Enabling Base / Semiconductors",
+      "posture": "Dual-Use",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Japan's sovereign 2nm leading-edge foundry diversifying advanced AI/defense silicon away from Taiwan concentration.",
+      "countryCode": "JP",
+      "countryLabel": "Japan",
+      "cpId": "CP-08",
+      "project": "2nm Hokkaido foundry (¥267.6B+ public-private funding round)",
+      "stage": "Pilot Line / TRL 6–7",
+      "timeline": "2027 mass-production target",
+      "portalUrl": "https://www.rapidus.inc/en/",
+      "linkedScenarios": [
+        "SC-16",
+        "SC-21"
+      ],
+      "ppRef": "Public-Private Consortium",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.rapidus.inc/en/news_topics/information/rapidus-secures-267-6-billion-yen-in-funding-from-japan-government-and-private-sector-companies/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-41",
+      "name": "Mitsubishi Heavy Industries",
+      "domain": "Aviation / Multi-Domain",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Japan's flagship defense prime anchoring next-gen GCAP fighter development and standoff missile capacity.",
+      "countryCode": "JP",
+      "countryLabel": "Japan",
+      "cpId": "CP-08",
+      "project": "GCAP 6th-gen fighter program (¥283B allocation) & multi-domain deterrence",
+      "stage": "Development / TRL 6–7",
+      "timeline": "Late-2020s demonstrator; 2035 IOC target",
+      "portalUrl": "https://www.mhi.com/",
+      "linkedScenarios": [
+        "SC-16"
+      ],
+      "ppRef": "TYO: 7011",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.mhi.com/news",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-42",
+      "name": "DroneShield",
+      "domain": "EW / Counter-UAS",
+      "posture": "Defensive",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Allied counter-UAS sensor and RF mitigation supplier scaling rapid global defense orders.",
+      "countryCode": "AU",
+      "countryLabel": "Australia",
+      "cpId": "CP-10",
+      "project": "AI-driven RF C-UAS systems (A$261M FY26 milestone revenue/orders)",
+      "stage": "Commercial Scaling / TRL 9",
+      "timeline": "2026–2027 global C-UAS deliveries",
+      "portalUrl": "https://www.droneshield.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20",
+        "SC-23"
+      ],
+      "ppRef": "ASX: DRO",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.droneshield.com/media/press-releases/category/2026",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-43",
+      "name": "Electro Optic Systems",
+      "domain": "EW / Directed Energy / C-UAS",
+      "posture": "Defensive",
+      "postureTags": [
+        "DEFENSIVE"
+      ],
+      "briefDescription": "Australian remote weapon station and directed-energy counter-drone systems supplier.",
+      "countryCode": "AU",
+      "countryLabel": "Australia",
+      "cpId": "CP-10",
+      "project": "Slinger kinetic C-UAS & Apollo high-energy laser counter-drone systems",
+      "stage": "Fielded / Production Ramp",
+      "timeline": "2026–2028 AU & export contracts",
+      "portalUrl": "https://www.eos-aus.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "ASX: EOS",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://eos-aus.com/news/massive-push-for-autonomous-weapons-and-drones-to-increase-australias-defence-capability/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-44",
+      "name": "Thunder Tiger",
+      "domain": "Weapons / Autonomy",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Taiwanese autonomous drone maker partnering with Auterion on scalable FPV swarm deterrence.",
+      "countryCode": "TW",
+      "countryLabel": "Taiwan",
+      "cpId": "CP-14",
+      "project": "Overkill FPV swarm autonomy demonstration & non-PRC drone supply chain",
+      "stage": "Operational Demo / TRL 7–8",
+      "timeline": "2026–2027 asymmetric deterrence ramp",
+      "portalUrl": "https://www.thundertiger.com/",
+      "linkedScenarios": [
+        "SC-02",
+        "SC-16"
+      ],
+      "ppRef": "TPE: 8033",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://auterion.com/auterion-and-thunder-tiger-demonstrate-scalable-swarm-autonomy-for-taiwans-defense/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-45",
+      "name": "HAL",
+      "domain": "Aviation",
+      "posture": "Offensive & Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "India's state aerospace prime ramping indigenous Tejas Mk-1A/Mk2 light combat aircraft production.",
+      "countryCode": "IN",
+      "countryLabel": "India",
+      "cpId": "CP-11",
+      "project": "Tejas Mk-1A/Mk2 fighter deliveries & GE F404/F414 engine integration",
+      "stage": "Serial Production / TRL 8–9",
+      "timeline": "Deliveries targeted by March 2027",
+      "portalUrl": "https://hal-india.co.in/",
+      "linkedScenarios": [
+        "SC-02"
+      ],
+      "ppRef": "NSE: HAL",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://defence.economictimes.indiatimes.com/news/manufacturing/hal-promises-tejas-mk-1a-deliveries-by-march-2027/136149447",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-46",
+      "name": "Bharat Dynamics Ltd",
+      "domain": "Weapons / Precision Fires",
+      "posture": "Offensive",
+      "postureTags": [
+        "OFFENSIVE"
+      ],
+      "briefDescription": "Indian state munitions supplier scaling precision-guided standoff weapons and smart anti-airfield munitions.",
+      "countryCode": "IN",
+      "countryLabel": "India",
+      "cpId": "CP-11",
+      "project": "SAT-SAAW smart anti-airfield weapon & IAF precision-fires contract",
+      "stage": "Production Contract / TRL 8–9",
+      "timeline": "2026–2028 IAF induction",
+      "portalUrl": "https://bdl-india.in/",
+      "linkedScenarios": [
+        "SC-02"
+      ],
+      "ppRef": "NSE: BDL",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.multibagg.ai/market-pulse/articles/bdl-sat-saaw-iaf-contract-cmue4m77r00012oqt8dn0y1w1",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-47",
+      "name": "IAI",
+      "domain": "Air & Missile Defense",
+      "posture": "Defensive & Dual-Use",
+      "postureTags": [
+        "DEFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Exoatmospheric missile-defense prime executing multi-billion-dollar Arrow 3 expansion for allied buyers.",
+      "countryCode": "IL",
+      "countryLabel": "Israel",
+      "cpId": "CP-05",
+      "project": "$3.1B Arrow 3 missile-defense contract expansion (Israel / Germany ESSI)",
+      "stage": "Operational / TRL 9",
+      "timeline": "Multi-year deliveries through 2030",
+      "portalUrl": "https://www.iai.co.il/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "State-Owned Defense Prime",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.iai.co.il/press/israel-aerospace-industries-announces-31-billion-usd-contract-expansion-arrow-3-missile-defence/",
+      "lastUpdated": "2026-12-28T03:52:00Z"
+    },
+    {
+      "innId": "INN-48",
+      "name": "Elbit Systems",
+      "domain": "Multi-Domain",
+      "posture": "Off & Def / Dual-Use",
+      "postureTags": [
+        "OFFENSIVE",
+        "DEFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Global multi-domain defense electronics, artillery, UAS, and EW prime carrying a $33.0B backlog.",
+      "countryCode": "IL",
+      "countryLabel": "Israel",
+      "cpId": "CP-05",
+      "project": "$33.0B backlog incl. ~$1.4B military modernization contract award",
+      "stage": "Operational / TRL 9",
+      "timeline": "2026–2030 global modernization backlog",
+      "portalUrl": "https://www.elbitsystems.com/",
+      "linkedScenarios": [
+        "SC-03",
+        "SC-20"
+      ],
+      "ppRef": "NASDAQ: ESLT",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://www.elbitsystems.com/news/elbit-systems-awarded-approximately-14-billion-contract-extensive-military-modernization",
+      "lastUpdated": "2026-12-28T03:52:00Z"
     }
-  ]
+  ],
+  "generatedAt": "2026-12-28T03:52:00Z"
 }
