@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T02:54:23.001Z",
+    "snapshotTimestamp": "2026-12-28T03:28:34.915Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 18,
-      "monitorFeed": 54,
+      "catalysts": 19,
+      "monitorFeed": 56,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 54,
+      "archive": 55,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 54,
+    "archiveCount": 55,
     "tabCount": 25,
     "dtg": "261955Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 54,
+    "monitorFeedCount": 56,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T02:54:23.001Z"
+    "updatedAt": "2026-12-28T03:28:34.915Z"
   },
   "corePrimes": [
     {
@@ -5972,6 +5972,18 @@
       "sourceUrl": "https://www.turkiyetoday.com/world/faa-reroutes-florida-flights-for-special-operations-as-us-warship-nears-cuba-3235261",
       "status": "Confirmed",
       "reviewed": false
+    },
+    {
+      "dtg": "220100Z FEB 27",
+      "localPT": "Mon Feb 22, 2027, 9:00 AM SGT (Sun Feb 21, 5:00 PM PST)",
+      "date": "2027-02-22",
+      "event": "Singapore vs. Megaspeed International — Next Court Hearing (2 CDSA charges; >$210.4M alleged Nvidia-chip server transfer conspiracy with Aperia International to Superphi; linked to SC-21)",
+      "affected": "AI / Export-Control Enforcement, Semiconductors (NVDA, SC-21)",
+      "volatility": "Medium-High / Legal & Export Enforcement",
+      "sourceText": "SPF | Straits Times",
+      "sourceUrl": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+      "status": "Confirmed",
+      "reviewed": false
     }
   ],
   "monitorFeed": [
@@ -6780,6 +6792,34 @@
       "takeaway": "Evidence Grade: Documented (Beqaa/Nabi Chit strikes); Unverified Claim / Disputed (alleged Dahiyeh strikes early Dec. 28). Conflict Tier: All-Out War. ARC-029 Alignment: China (N/A); Russia (N/A). Consecutive-day strikes following the Dec. 26 killing of Hezbollah chief of staff Bilal Abu Issa strain the June ceasefire framework and compound Lebanon's domestic weapons-disarmament crisis. Cross-check: https://www.timesofisrael.com/day-after-killing-hezbollah-military-chief-idf-carries-out-wave-of-strikes-in-east-lebanon/ ; https://www.jpost.com/israel-news/defense-news/article-919538",
       "reviewed": true,
       "eventDomain": "Kinetic / Military"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "280100Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "Indo-Pacific / Singapore & China",
+      "entity": "Megaspeed International / Aperia International / Superphi / NVDA",
+      "signalType": "[Cross-Domain] [Layer 2] Export Enforcement / Legal Action (SC-21)",
+      "headline": "Singapore formally handed Megaspeed International two CDSA charges for allegedly conspiring with Aperia International to illegally transfer Nvidia-chip servers to Superphi (7th company charged; next hearing Feb 22, 2027, 9:00 AM SGT).",
+      "keyFigures": ">$210.4M alleged crime benefits; 2 CDSA charges; 7th company charged; next hearing 22 Feb 2027 09:00 SGT",
+      "source": "SPF (https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct) | Straits Times (https://www.straitstimes.com/singapore/courts-crime/megaspeed-handed-2-charges-over-crime-benefits-involving-more-than-210-4-million) | Business Times (https://www.businesstimes.com.sg/singapore/megaspeed-charged-conspiring-illegally-transfer-nvidia-chip-servers)",
+      "takeaway": "Evidence Grade: Documented (official SPF charge release & court docket). Direct SC-21 export-control enforcement outcome confirming multi-entity transshipment prosecution involving controlled Nvidia AI server hardware.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-27",
+      "dtg": "272330Z DEC 26",
+      "section": "International & Defense-Tech",
+      "region": "U.S. / China / Taiwan / Indo-Pacific",
+      "entity": "U.S. White House / GOP Lawmakers / NVDA",
+      "signalType": "[Cross-Domain] [Layer 2] Narrative / Policy Priming (ARC-051 context for R62)",
+      "headline": "Axios obtained a holiday message sent on President Trump's behalf telling GOP lawmakers that the Export Controls Modernization Act makes a Chinese attack on Taiwan \"inevitable\" and risks \"World War III\" (ARC-051 framing context for Row 62).",
+      "keyFigures": "Message references unanimous Export Controls Modernization Act (effective Jan 1, 2027; see R62)",
+      "source": "Axios (https://www.axios.com/2026/12/27/trump-china-taiwan-invasion)",
+      "takeaway": "Evidence Grade: Documented (Axios-obtained holiday message text). ARC-051 Check: frames statutory chip-control override as acute escalation risk to build GOP resistance ahead of Jan 1, 2027 effective date.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
     }
   ],
   "sources": [
@@ -27105,6 +27145,16 @@
       "after": "Sources & OSINT Hub!B741:V743 populated (OS-260 FT, OS-261 AP News, OS-262 Axios); A295, B3:G3, B301:Q301 & Start Here!F17=438 (H3=686); 54 archive revisions (ARC-056); Start Here!N17=54; 13 tabs intact; 0 formula errors",
       "reason": "Appended OS-260 (Financial Times), OS-261 (Associated Press, cross-linked to Section 1 R197), and OS-262 (Axios, cross-linked to Section 1 R196) to Sources & OSINT Hub!B741:V743 with T741:T743 Admiralty formulas, updated A295 to 438, extended B3:G3 and B301:Q301 through Row 743 (B3=438, H3=686), logged ARC-056, and extended Archive summary formulas A4:E4 through Row 60.",
       "source": "Financial Times (ft.com), Associated Press (apnews.com), Axios (axios.com), Global Source Directory R196–R197"
+    },
+    {
+      "id": "ARC-057",
+      "dtg": "280305Z DEC 26",
+      "tab": "Weekday Monitor Feed (B5:B7, F5:F7, J5:J7, A65:K66); Catalysts & Forecasts (B3:D3, A54:I54, shifted Sec 3); Tech, AI & Supply Chain (A239:M262); Start Here (G17, K17, N17, A105:C106)",
+      "type": "Structural",
+      "before": "Weekday Monitor Feed formulas capped at R61 (R62–R64 uncounted); Catalyst Calendar ended R53; INN-* covered INN-01–INN-12 without Posture/Domain/Brief Description columns.",
+      "after": "Weekday Monitor Feed R65:R66 logged (formulas through R66 = 56 alerts); Feb 22, 2027 Megaspeed hearing added at Catalysts R54; INN-* expanded to INN-01–INN-22 with Posture/Domain/Brief Description & verified public URLs (L239=22); Start Here!A105:C106 charter addendum added.",
+      "reason": "Logged Megaspeed CDSA charges (SC-21) & Axios White House chip-bill warning (ARC-051 context for R62), scheduled Feb 22, 2027 hearing, expanded Innovation Portfolio mandate across offensive/defensive weapons systems and added INN-13–INN-22 (plus K:M backfill on INN-01–INN-12).",
+      "source": "SPF, Straits Times, Business Times, Axios, GA-ASI, Hermeus, Saildrone, HII, SpaceX, True Anomaly, Castelion, AeroVironment, Rafael, Kongsberg"
     }
   ],
   "academia": [
