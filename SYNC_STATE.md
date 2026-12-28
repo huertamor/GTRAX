@@ -3,7 +3,7 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit (base):** `971af86` (`chore(sync): update SYNC_STATE.md with 5ab77a4`)
+- **Last Synced Commit:** `7f40dbc` (`feat(arc-065): refresh Forensics Test #1 (CBS 10:56 + R98 Q&A) & sync snapshot R94–R98`; base `971af86`)
 - **Latest Archive Revision:** `ARC-065` (63 total Archive revisions)
 - **Last Patch ZIP:** `GTRAX-arc065-forensics-refresh-patch.zip`
 - **Last Updated (UTC):** `2026-12-28T16:42:00Z` (`281642Z DEC 26`)
@@ -42,6 +42,7 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `7f40dbc` (2026-12-28) — `feat(arc-065): refresh Forensics Test #1 (CBS 10:56 + R98 Q&A) & sync snapshot R94–R98`
 - `971af86` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 5ab77a4`
 - `5ab77a4` (2026-12-28) — `feat(arc-064): add Video & Briefing Forensics module & sync snapshot`
 - `89c77b4` (2026-12-28) — `chore(sync): update SYNC_STATE.md with 670412a`
