@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-28T16:42:00Z",
+    "snapshotTimestamp": "2026-12-28T17:06:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 63,
+      "archive": 65,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -96,13 +96,13 @@
     "contractsSummaryRollupB": 846.7,
     "contractsItemCount": 12,
     "versionBadge": "13T // v2.50 // COP",
-    "lastSyncedDtg": "281642Z DEC 26",
+    "lastSyncedDtg": "281706Z DEC 26",
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 63,
+    "archiveCount": 65,
     "tabCount": 25,
-    "dtg": "281642Z DEC 26",
+    "dtg": "281706Z DEC 26",
     "scenariosCount": 23,
     "osintHubCount": 448,
     "powerPlayersCount": 241,
@@ -119,7 +119,7 @@
     },
     "monitorFeedCount": 88,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-28T16:42:00Z"
+    "updatedAt": "2026-12-28T17:06:00Z"
   },
   "corePrimes": [
     {
@@ -27973,6 +27973,26 @@
       "after": "ARC-065: 88 Monitor Feed alerts (49 reviewed / 39 unreviewed), 63 Archive revisions; logged R94–R98 (Tayfun Block-2/3, Kaine War Powers & Brazil, CBS 10:56 timestamped audit, Iran MFA Baghaei/Vance-Bessent Hormuz collision, Q&A 4 F-35A + 'no imminent attack' concession). Added Actors & Influence A348:G351 (Gen. Francis L. 'Frank' Donovan USMC SOUTHCOM, Rubio, Hegseth, CJCS Gen. Dan Caine) and SC-23 Monroe Doctrine Hemisphere Spillover / FL Straits rationale / AAR Notes 3–4.",
       "reason": "Upgrade Test #1 with verified CBS News 10:56 timestamped transcript and fold breaking Dec 28 Q&A, Iran/Hormuz, and oversight developments.",
       "source": "CBS News YouTube | southcom.mil | Anadolu Agency | Al Arabiya | AP News"
+    },
+    {
+      "id": "ARC-066",
+      "dtg": "281700Z DEC 26",
+      "tab": "Web App GeoMap (js/tactical_map.js); data/snapshot.json (restrictionsOverlay)",
+      "type": "GeoMap Layer Upgrade",
+      "before": "No toggleable Airspace & Maritime Restrictions overlay or ISO-8601 UTC auto-gating in js/tactical_map.js.",
+      "after": "Added toggleable Airspace & Maritime Restrictions layer synced from data/snapshot.json restrictionsOverlay (Havana FIR MUFH / KICZ A0059/26, W-174C, NSGB 14 mi block, NAVAREA IV portal, USS Hershel 'Woody' Williams historical sighting, Strait of Hormuz UKMTO). Enforced live active/inactive ISO-8601 UTC auto-gating (60s re-evaluation), off-by-default 'Show inactive / expired' toggle, and separate 'Show unverified ext' warning badge toggle.",
+      "reason": "Operational live map accuracy: prevent expired NOTAMs or unverified extensions from persisting as active airspace closures.",
+      "source": "notams.aim.faa.gov | easa.europa.eu | msi.nga.mil | ukmto.org | Al Jazeera Sanad"
+    },
+    {
+      "id": "ARC-067",
+      "dtg": "281706Z DEC 26",
+      "tab": "Web App GeoMap (js/tactical_map.js); SC-23 Dossier (js/dossiers.js)",
+      "type": "UX Bugfix & BDA Visual",
+      "before": "Layer/legend toggles destroyed and re-initialized Leaflet map (snapping center/zoom back to default sector); SC-23 dossier lacked inline Port of Havana Strike & BDA visual.",
+      "after": "Fixed Map Toggle Reset Bug via in-place button/legend/panel updates and persisted lastCenter/lastZoom (never calls setView on layer toggle or 60s auto-gating tick). Embedded UNCLASSIFIED // OSINT schematic Port of Havana Strike & BDA Inset Map + BDA Status Callout Card + 'Open Full Cuba View on GeoMap →' button inside SC-23 dossier (cumulative with ARC-066).",
+      "reason": "Eliminate viewport loss on layer toggles and provide immediate SC-23 strike/BDA context inside the dossier drawer.",
+      "source": "Live repo audit (huertamor/GTRAX aaccecb) | SC-23 OSINT"
     }
   ],
   "academia": [
@@ -33605,6 +33625,395 @@
             "status": "Verified",
             "detail": "OSINT posture buildup tracked prior to Dec 28 Havana strikes supporting standoff strike & personnel recovery."
           }
+        ]
+      }
+    ]
+  },
+  "restrictionsOverlay": {
+    "version": "1.0.0",
+    "revision": "ARC-066",
+    "updatedUtc": "2026-12-28T17:00:00Z",
+    "disclaimer": "APPROXIMATE OSINT ZONES — NOT FOR NAVIGATION OR FLIGHT DISPATCH. Verify against live official NOTAMs (notams.aim.faa.gov) and NAVAREA IV (msi.nga.mil/NAVWARNINGS).",
+    "items": [
+      {
+        "id": "mufh-kicz-a0059-26",
+        "domain": "aviation",
+        "geometryType": "polygon",
+        "title": "Havana FIR (MUFH) — FAA KICZ A0059/26",
+        "code": "KICZ A0059/26",
+        "status": "active",
+        "altitudeOrScope": "SFC–UNL (All altitudes) · U.S. operators, FAA-certified pilots & covered aircraft (~506,000 km²)",
+        "validFromUtc": "2026-12-28T07:00:00Z",
+        "validUntilUtc": "2026-12-28T19:00:00Z",
+        "windowLabel": "07:00–19:00 UTC Dec 28, 2026 (confirmed primary)",
+        "sourceUrl": "https://notams.aim.faa.gov/notamSearch/",
+        "sourceLabel": "FAA NOTAM Search (KICZ A0059/26)",
+        "approximateZone": true,
+        "color": "#ff5a5f",
+        "dashArray": "6,4",
+        "fillOpacity": 0.14,
+        "coords": [
+          [
+            24.0,
+            -86.5
+          ],
+          [
+            24.0,
+            -80.4
+          ],
+          [
+            23.3,
+            -78.5
+          ],
+          [
+            22.0,
+            -76.5
+          ],
+          [
+            20.2,
+            -73.8
+          ],
+          [
+            19.2,
+            -74.5
+          ],
+          [
+            19.5,
+            -77.5
+          ],
+          [
+            19.8,
+            -81.0
+          ],
+          [
+            20.6,
+            -84.2
+          ],
+          [
+            21.6,
+            -86.5
+          ]
+        ],
+        "carrierStatus": [
+          "American Airlines: 24 Dec 28 flights canceled (fee waivers issued)",
+          "Lufthansa Group (LH/LX/OS): >=24h Cuba overflight suspension",
+          "Air Europa: Dec 28–29 MAD–HAV departures canceled",
+          "EASA CZIB-2026-10: recommends EU operators avoid MUFH thru Jan 4, 2027"
+        ],
+        "notes": "Confirmed primary FAA prohibition. Auto-removes from live map after 2026-12-28T19:00:00Z unless renewed via official NOTAM."
+      },
+      {
+        "id": "mufh-kicz-a0059-26-ext-unverified",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "Reported KICZ A0059/26 Extension (Unverified)",
+        "code": "UNVERIFIED EXT",
+        "status": "unverified_extension",
+        "isExtensionWarningOnly": true,
+        "altitudeOrScope": "SFC–UNL · Reported by tessaron_news; NOT yet confirmed on notams.aim.faa.gov",
+        "validFromUtc": "2026-12-28T19:00:00Z",
+        "validUntilUtc": "2026-12-29T09:00:00Z",
+        "windowLabel": "Reported thru Dec 29, 09:00 UTC (UNVERIFIED)",
+        "sourceUrl": "https://notams.aim.faa.gov/notamSearch/",
+        "sourceLabel": "Verify on notams.aim.faa.gov",
+        "approximateZone": true,
+        "color": "#f5c542",
+        "lat": 22.85,
+        "lon": -82.1,
+        "notes": "HARD GATE: Never auto-extends the expired primary NOTAM. Toggle 'Show unverified ext' explicitly to display this warning badge."
+      },
+      {
+        "id": "mufh-easa-czib-2026-10",
+        "domain": "aviation",
+        "geometryType": "marker",
+        "title": "EASA CZIB-2026-10 — Cuba Airspace Advisory",
+        "code": "CZIB-2026-10",
+        "status": "advisory",
+        "altitudeOrScope": "All altitudes · Recommends EU operators avoid MUFH (not a blanket ban on all foreign airlines)",
+        "validFromUtc": "2026-12-28T09:00:00Z",
+        "validUntilUtc": "2027-01-04T23:59:59Z",
+        "windowLabel": "Dec 28, 2026 – Jan 4, 2027 (reviewable earlier)",
+        "sourceUrl": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
+        "sourceLabel": "EASA CZIB Portal",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "lat": 21.55,
+        "lon": -78.95,
+        "notes": "EU conflict-zone information bulletin citing risk of weapons/air-defense activity in MUFH."
+      },
+      {
+        "id": "w-174c-florida-straits",
+        "domain": "aviation",
+        "geometryType": "polygon",
+        "title": "Warning Area W-174C (Florida Straits)",
+        "code": "W-174C",
+        "status": "warning_area",
+        "altitudeOrScope": "5,000 ft–FL350 (~35,000 ft) · Hazardous ops caution (NOT a civil closure)",
+        "validFromUtc": "2026-12-25T04:01:00Z",
+        "validUntilUtc": "2026-12-28T11:59:00Z",
+        "windowLabel": "Dec 25–28, 2026 (3 consecutive nights; 3rd window ended 11:59 UTC Dec 28)",
+        "sourceUrl": "https://aa.com.tr/en/americas/us-activates-military-warning-area-amid-mounting-tensions-with-cuba/4172673",
+        "sourceLabel": "Anadolu Agency / FAA W-174C",
+        "approximateZone": true,
+        "color": "#f5c542",
+        "dashArray": "4,4",
+        "fillOpacity": 0.14,
+        "coords": [
+          [
+            24.45,
+            -82.65
+          ],
+          [
+            24.45,
+            -81.45
+          ],
+          [
+            23.95,
+            -81.45
+          ],
+          [
+            23.95,
+            -82.65
+          ]
+        ],
+        "notes": "Key West <-> Havana corridor (~60 mi N of Havana, outside Cuban airspace). Auto-gated as expired after 2026-12-28T11:59:00Z; view under 'Show inactive / expired'."
+      },
+      {
+        "id": "gtmo-14mi-cuba-block",
+        "domain": "aviation",
+        "geometryType": "circle",
+        "title": "Guantánamo ~14 mi Cuban Airspace Block",
+        "code": "NSGB 14MI",
+        "status": "active",
+        "altitudeOrScope": "SFC–10,000 ft · Reserved Cuban airspace ring near NSGB",
+        "validFromUtc": "2026-12-28T00:00:00Z",
+        "validUntilUtc": null,
+        "windowLabel": "Open-ended until rescinded (Dec 28, 2026)",
+        "sourceUrl": "https://en.cibercuba.com/noticias/2026-12-28-u1-e129488-s27061-nid349321-faa-prohibe-aerolineas-estadounidenses-volar-cuba",
+        "sourceLabel": "Cuba NOTAM / CiberCuba Report",
+        "approximateZone": true,
+        "color": "#ff5a5f",
+        "fillOpacity": 0.18,
+        "lat": 19.9,
+        "lon": -75.15,
+        "radiusMeters": 22530,
+        "notes": "Approximate 14-statute-mile (~22.5 km) radius centered near Guantánamo Bay (NSGB)."
+      },
+      {
+        "id": "navarea-iv-fl-straits",
+        "domain": "maritime",
+        "geometryType": "marker",
+        "title": "Florida Straits / NAVAREA IV & USCG RCF Miami Outage",
+        "code": "NAVAREA IV",
+        "status": "advisory",
+        "altitudeOrScope": "Surface / Maritime · Live NGA NAVAREA IV notice portal",
+        "validFromUtc": "2026-12-08T16:25:00Z",
+        "validUntilUtc": null,
+        "windowLabel": "Active portal · Check live MSI feed",
+        "sourceUrl": "https://msi.nga.mil/NAVWARNINGS",
+        "sourceLabel": "NGA MSI NAVWARNINGS",
+        "approximateZone": true,
+        "color": "#4aa3ff",
+        "lat": 24.3,
+        "lon": -80.25,
+        "notes": "Live NAVAREA IV link. Verification note: NAVAREA IV 1188/26 on SeaLagom covers M/V NORMAND SAMSON North Atlantic underwater ops thru Dec 31, 2026 (not the USCG RCF Miami/Bermuda NAVTEX/HF off-air outage); verify active station outage ID on msi.nga.mil."
+      },
+      {
+        "id": "uss-hershel-woody-williams-dec24",
+        "domain": "maritime",
+        "geometryType": "marker",
+        "title": "USS Hershel 'Woody' Williams (Dec 24 Sighting)",
+        "code": "ESB-4 HIST",
+        "status": "inactive",
+        "altitudeOrScope": "Surface Vessel · ~12 km off Cuba / Camagüey coast (AIS dark 10:11Z Dec 25 ~90 km from NSGB)",
+        "validFromUtc": "2026-12-24T14:46:00Z",
+        "validUntilUtc": "2026-12-25T10:11:00Z",
+        "windowLabel": "Dec 24 14:46Z – Dec 25 10:11Z (historical sighting)",
+        "sourceUrl": "https://www.aljazeera.com/news/2026/12/27/tracking-the-us-warship-spotted-off-cuba",
+        "sourceLabel": "Al Jazeera Sanad / Reuters / Sentinel-2",
+        "approximateZone": true,
+        "color": "#4aa3ff",
+        "lat": 21.85,
+        "lon": -77.1,
+        "notes": "Historical sighting verified by Sentinel-2 satellite imagery & cruise-ship video. Hidden by default; toggle 'Show inactive / expired' to inspect."
+      },
+      {
+        "id": "strait-of-hormuz-ukmto",
+        "domain": "maritime",
+        "geometryType": "polygon",
+        "title": "Strait of Hormuz — UKMTO / Blockade Context",
+        "code": "UKMTO HORMUZ",
+        "status": "active",
+        "altitudeOrScope": "Surface / Maritime Chokepoint · Linked to R88 / R97 flow-compromise alerts",
+        "validFromUtc": "2026-02-28T00:00:00Z",
+        "validUntilUtc": null,
+        "windowLabel": "Ongoing (linked to R88/R97 — 7 reopening conditions)",
+        "sourceUrl": "https://www.ukmto.org/",
+        "sourceLabel": "UKMTO Maritime Portal",
+        "approximateZone": true,
+        "color": "#e09f3e",
+        "dashArray": "5,5",
+        "fillOpacity": 0.14,
+        "coords": [
+          [
+            27.05,
+            55.65
+          ],
+          [
+            27.0,
+            56.65
+          ],
+          [
+            26.15,
+            56.85
+          ],
+          [
+            26.05,
+            55.8
+          ]
+        ],
+        "notes": "Iranian shipping restrictions & U.S. naval counter-blockade context (R97 confirms Dec 5 Vance–Bessent message & 7 reopening conditions)."
+      }
+    ],
+    "corridors": [
+      {
+        "name": "MIA–CUN (Mexico Overflight)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            21.04,
+            -86.87
+          ]
+        ]
+      },
+      {
+        "name": "MIA–TQO (Tulum Overflight)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            20.22,
+            -87.64
+          ]
+        ]
+      },
+      {
+        "name": "MIA–GCM (Cayman Overflight)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            19.29,
+            -81.36
+          ]
+        ]
+      },
+      {
+        "name": "MIA–MBJ (Jamaica Overflight)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            18.5,
+            -77.91
+          ]
+        ]
+      },
+      {
+        "name": "MIA–KIN (Kingston Overflight)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            17.94,
+            -76.79
+          ]
+        ]
+      },
+      {
+        "name": "MIA–PTY (Panama Corridor)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            17.5,
+            -79.4
+          ]
+        ]
+      },
+      {
+        "name": "MIA–CTG/BOG (Colombia Corridor)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            17.5,
+            -76.2
+          ]
+        ]
+      },
+      {
+        "name": "MIA–MAR/CCS (Venezuela Corridor)",
+        "type": "overflight",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            17.5,
+            -73.8
+          ]
+        ]
+      },
+      {
+        "name": "MIA–HAV (U.S.–Cuba Direct)",
+        "type": "direct",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            22.99,
+            -82.41
+          ]
+        ]
+      },
+      {
+        "name": "MIA–VRA/SNU/SCU (U.S.–Cuba Direct)",
+        "type": "direct",
+        "coords": [
+          [
+            25.79,
+            -80.29
+          ],
+          [
+            20.0,
+            -75.84
+          ]
         ]
       }
     ]

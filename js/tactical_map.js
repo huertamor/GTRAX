@@ -37,6 +37,9 @@ const tmState = {
     hqs: false,
     maritime: false,
     scenario: true,
+    restrictions: true,
+    showInactiveRestrictions: false,
+    showUnverifiedExtensions: false,
     showLegend: false,
   },
   activeScenarioId: 'SC-23',
@@ -48,8 +51,12 @@ const tmState = {
   groundGroup: null,
   hqGroup: null,
   scenarioGroup: null,
+  restrictionsGroup: null,
+  restrictionsTimerId: null,
   sectorCircle: null,
   lastCenterKey: '',
+  lastCenter: null,
+  lastZoom: null,
   listenerBound: false,
   maritimeListenerBound: false,
   moveDebounceId: null,
@@ -668,6 +675,155 @@ function renderHqsLayer() {
   });
 }
 
+
+const INACTIVE_RESTRICTION_STATUSES = new Set(['inactive', 'expired', 'superseded']);
+
+function evaluateRestrictionState(item, nowMs = Date.now()) {
+  if (!item) return { bucket: 'inactive', label: 'Inactive' };
+  const st = String(item.status || '').toLowerCase();
+  if (st === 'unverified_extension' || item.isExtensionWarningOnly) {
+    return { bucket: 'unverified_ext', label: 'Unverified Extension' };
+  }
+  if (INACTIVE_RESTRICTION_STATUSES.has(st)) {
+    return { bucket: 'inactive', label: st.toUpperCase() };
+  }
+  const fromMs = item.validFromUtc ? Date.parse(item.validFromUtc) : NaN;
+  const untilMs = item.validUntilUtc ? Date.parse(item.validUntilUtc) : NaN;
+  if (Number.isFinite(fromMs) && nowMs < fromMs) {
+    return { bucket: 'inactive', label: 'SCHEDULED / NOT YET ACTIVE' };
+  }
+  if (Number.isFinite(untilMs) && nowMs > untilMs) {
+    return { bucket: 'inactive', label: 'EXPIRED' };
+  }
+  const labelMap = {
+    active: 'ACTIVE',
+    advisory: 'ADVISORY',
+    warning_area: 'WARNING AREA',
+  };
+  return { bucket: 'active', label: labelMap[st] || 'ACTIVE' };
+}
+
+function getRestrictionsOverlayCounts(nowMs = Date.now()) {
+  const ov = state.data?.restrictionsOverlay;
+  const items = Array.isArray(ov?.items) ? ov.items : [];
+  let active = 0, inactive = 0, unverifiedExt = 0;
+  items.forEach(item => {
+    const ev = evaluateRestrictionState(item, nowMs);
+    if (ev.bucket === 'active') active += 1;
+    else if (ev.bucket === 'unverified_ext') unverifiedExt += 1;
+    else inactive += 1;
+  });
+  return { active, inactive, unverifiedExt, total: items.length };
+}
+
+function buildRestrictionPopupHtml(item, evalState, disclaimer) {
+  const srcHref = safeUrl(item.sourceUrl || '');
+  const badgeColor =
+    evalState.bucket === 'unverified_ext' ? '#f5c542' :
+    evalState.bucket === 'inactive' ? '#8E8E98' :
+    item.status === 'advisory' ? '#e09f3e' :
+    item.status === 'warning_area' ? '#f5c542' : '#ff5a5f';
+  const carriers = Array.isArray(item.carrierStatus) && item.carrierStatus.length
+    ? `<div class="mt-1.5 pt-1 border-t border-[#1E1E24]"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Carrier / Operator Impact</div><ul class="mt-0.5 space-y-0.5 text-[10px] text-[#C7C7CF] list-disc pl-3.5">${item.carrierStatus.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`
+    : '';
+  return `
+    <div class="font-sans text-[11px] leading-snug max-w-[300px]">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 border" style="border-color:${badgeColor};color:${badgeColor}">${esc(evalState.label)}</span>
+        <span class="font-mono text-[9px] text-[#6E6E7A] uppercase">${esc(item.domain || 'overlay')}</span>
+      </div>
+      <div class="font-semibold text-[#E8E8EC] mb-1">${esc(item.title || item.code || 'Restriction')}</div>
+      <div class="text-[10px] text-[#A0A0AC] space-y-0.5">
+        <div><strong class="text-[#8E8E98]">Scope / Alt:</strong> ${esc(item.altitudeOrScope || 'N/A')}</div>
+        <div><strong class="text-[#8E8E98]">Valid Window:</strong> ${esc(item.windowLabel || `${item.validFromUtc || '?'} → ${item.validUntilUtc || 'Open-ended'}`)}</div>
+        <div class="font-mono text-[9px] text-[#6E6E7A]">UTC: ${esc(item.validFromUtc || '—')} → ${esc(item.validUntilUtc || 'OPEN')}</div>
+      </div>
+      ${item.notes ? `<div class="mt-1.5 text-[10px] text-[#C7C7CF]">${esc(item.notes)}</div>` : ''}
+      ${carriers}
+      ${srcHref ? `<div class="mt-1.5"><a href="${esc(srcHref)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] text-[#8BB4D9] underline">Primary Source: ${esc(item.sourceLabel || srcHref)} ↗</a></div>` : ''}
+      <div class="mt-1.5 pt-1 border-t border-[#1E1E24] font-mono text-[8.5px] uppercase text-[#9E7A38]">Approximate OSINT Zone — ${esc(disclaimer || 'Not for navigation')}</div>
+    </div>
+  `;
+}
+
+function renderRestrictionsLayer() {
+  if (!tmState.map || !tmState.restrictionsGroup) return;
+  tmState.restrictionsGroup.clearLayers();
+  const countEl = document.getElementById('tm-restr-count');
+  const nowMs = Date.now();
+  const counts = getRestrictionsOverlayCounts(nowMs);
+  if (countEl) countEl.textContent = String(counts.active);
+  if (!tmState.layers.restrictions) return;
+
+  const ov = state.data?.restrictionsOverlay;
+  const items = Array.isArray(ov?.items) ? ov.items : [];
+  const disclaimer = ov?.disclaimer || 'NOT FOR NAVIGATION';
+  let mufhVisible = false;
+
+  items.forEach(item => {
+    const ev = evaluateRestrictionState(item, nowMs);
+    if (ev.bucket === 'inactive' && !tmState.layers.showInactiveRestrictions) return;
+    if (ev.bucket === 'unverified_ext' && !tmState.layers.showUnverifiedExtensions) return;
+    if (item.id === 'mufh-kicz-a0059-26') mufhVisible = true;
+
+    const strokeColor =
+      ev.bucket === 'inactive' ? '#6E6E7A' :
+      ev.bucket === 'unverified_ext' ? '#f5c542' :
+      (item.color || '#ff5a5f');
+    const dash =
+      ev.bucket === 'inactive' ? '3,5' :
+      ev.bucket === 'unverified_ext' ? '4,4' :
+      (item.dashArray || '6,4');
+    const fillOp = ev.bucket === 'inactive' ? 0.06 : (item.fillOpacity ?? 0.14);
+    const popupHtml = buildRestrictionPopupHtml(item, ev, disclaimer);
+
+    let layer = null;
+    if (item.geometryType === 'polygon' && Array.isArray(item.coords) && item.coords.length >= 3) {
+      layer = window.L.polygon(item.coords, {
+        color: strokeColor,
+        weight: ev.bucket === 'inactive' ? 1 : 1.75,
+        dashArray: dash,
+        fillColor: strokeColor,
+        fillOpacity: fillOp,
+      });
+    } else if (item.geometryType === 'circle' && Number.isFinite(item.lat) && Number.isFinite(item.lon)) {
+      layer = window.L.circle([item.lat, item.lon], {
+        radius: item.radiusMeters || 22530,
+        color: strokeColor,
+        weight: ev.bucket === 'inactive' ? 1 : 1.5,
+        dashArray: dash,
+        fillColor: strokeColor,
+        fillOpacity: fillOp,
+      });
+    } else if (Number.isFinite(item.lat) && Number.isFinite(item.lon)) {
+      const icon = window.L.divIcon({
+        className: 'gtrax-tm-plane-icon',
+        html: `<div style="display:inline-flex;align-items:center;gap:4px;padding:1px 5px;border:1px ${ev.bucket === 'unverified_ext' ? 'dashed' : 'solid'} ${strokeColor};background:rgba(13,13,16,0.92);color:${strokeColor};font-family:'JetBrains Mono',monospace;font-size:8.5px;white-space:nowrap;">${esc(item.code || 'NOTE')}</div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      layer = window.L.marker([item.lat, item.lon], { icon });
+    }
+    if (layer) {
+      layer.bindPopup(popupHtml, { className: 'gtrax-tm-popup', maxWidth: 320 });
+      layer.addTo(tmState.restrictionsGroup);
+    }
+  });
+
+  if (mufhVisible && Array.isArray(ov?.corridors)) {
+    ov.corridors.forEach(cor => {
+      if (!Array.isArray(cor.coords) || cor.coords.length < 2) return;
+      const isDirect = cor.type === 'direct';
+      window.L.polyline(cor.coords, {
+        color: isDirect ? '#4aa3ff' : '#f5c542',
+        weight: isDirect ? 1.2 : 1.0,
+        opacity: isDirect ? 0.65 : 0.45,
+        dashArray: isDirect ? '4,4' : '2,5',
+      }).bindTooltip(`${cor.name} (approx. OSINT corridor)`, { sticky: true }).addTo(tmState.restrictionsGroup);
+    });
+  }
+}
+
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderAirLayer();
@@ -675,6 +831,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderGroundLayer();
   renderHqsLayer();
   renderScenarioNodesLayer();
+  renderRestrictionsLayer();
   if (panToSector) {
     const snap = getAirspaceLayerSnapshot();
     if (Number.isFinite(snap.lat) && Number.isFinite(snap.lon)) {
@@ -694,7 +851,17 @@ export function destroyTacticalMap() {
     clearTimeout(tmState.maritimeMoveDebounceId);
     tmState.maritimeMoveDebounceId = null;
   }
+  if (tmState.restrictionsTimerId) {
+    clearInterval(tmState.restrictionsTimerId);
+    tmState.restrictionsTimerId = null;
+  }
   if (tmState.map) {
+    try {
+      const c = tmState.map.getCenter();
+      if (c && Number.isFinite(c.lat) && Number.isFinite(c.lng)) tmState.lastCenter = [c.lat, c.lng];
+      const z = tmState.map.getZoom();
+      if (Number.isFinite(z)) tmState.lastZoom = z;
+    } catch (_) {}
     try { tmState.map.remove(); } catch (_) {}
     tmState.map = null;
     tmState.containerEl = null;
@@ -703,6 +870,7 @@ export function destroyTacticalMap() {
     tmState.groundGroup = null;
     tmState.hqGroup = null;
     tmState.scenarioGroup = null;
+    tmState.restrictionsGroup = null;
   }
 }
 
@@ -718,11 +886,49 @@ export function panTacticalMapToTheater(lat, lon, zoom = 6, label = '') {
   return true;
 }
 
+
+function applyTmLayerButtonStyles(host) {
+  const styles = {
+    air: ['border-[#54A47D] bg-[#102019] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    ground: ['border-[#E09F3E] bg-[#1D1508] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    hqs: ['border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    maritime: ['border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    scenario: ['border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    restrictions: ['border-[#ff5a5f] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    showInactiveRestrictions: ['border-[#8E8E98] bg-[#1A1A20] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'],
+    showUnverifiedExtensions: ['border-[#f5c542] bg-[#221B10] text-[#f5c542]', 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'],
+  };
+  host.querySelectorAll('[data-tm-layer]').forEach(btn => {
+    const k = btn.dataset.tmLayer;
+    if (!k || !styles[k]) return;
+    const [onCls, offCls] = styles[k];
+    const base = 'px-2 py-0.5 border text-[9px] font-mono uppercase transition ';
+    btn.className = base + (tmState.layers[k] ? onCls : offCls);
+    btn.setAttribute('aria-pressed', String(Boolean(tmState.layers[k])));
+  });
+}
+
+function updateTmLegendVisibility(host) {
+  const legendEl = host.querySelector('#tm-legend-bar');
+  if (legendEl) legendEl.classList.toggle('hidden', !tmState.layers.showLegend);
+}
+
+function updateTmAuxPanels(host) {
+  const advEl = host.querySelector('#tm-ground-advisories');
+  if (advEl) advEl.classList.toggle('hidden', !tmState.layers.ground);
+  const mmEl = host.querySelector('#maritime-monitor-root');
+  if (mmEl) {
+    mmEl.classList.toggle('hidden', !tmState.layers.maritime);
+    if (tmState.layers.maritime) mountMaritimeMonitorPanel();
+  }
+}
+
 export function renderTacticalMap(hostId = 'tactical-map-root') {
   const host = document.getElementById(hostId);
   if (!host) return;
 
   const snap = getAirspaceLayerSnapshot();
+  const restrCounts = getRestrictionsOverlayCounts();
   const isDc = isDcSectorPublic();
   const advLinks = getGroundAdvisoryLinks(isDc);
   const latStr = (snap.lat || 33.92).toFixed(2);
@@ -741,6 +947,9 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="hqs" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.hqs ? 'border-[#C47E2C] bg-[#1A1208] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">INTEL HQs (${INTEL_HQ_NODES.length})</button>
           <button type="button" data-tm-layer="maritime" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.maritime ? 'border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">MARITIME (AIS) <span id="tm-ais-count" class="ml-0.5 text-[#4aa3ff]">${getMaritimeLayerSnapshot().filtered.length}</span></button>
           <button type="button" data-tm-layer="scenario" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.scenario ? 'border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">SCENARIO NODES <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
+          <button type="button" data-tm-layer="restrictions" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.restrictions ? 'border-[#ff5a5f] bg-[#1F0F12] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'}">RESTRICTIONS <span id="tm-restr-count" class="ml-0.5 text-[#ff5a5f]">${restrCounts.active}</span></button>
+          <button type="button" data-tm-layer="showInactiveRestrictions" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.showInactiveRestrictions ? 'border-[#8E8E98] bg-[#1A1A20] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'}" title="Show expired, inactive, or superseded historical restrictions">SHOW INACTIVE / EXPIRED (${restrCounts.inactive})</button>
+          <button type="button" data-tm-layer="showUnverifiedExtensions" class="px-2 py-0.5 border text-[9px] font-mono uppercase transition ${tmState.layers.showUnverifiedExtensions ? 'border-[#f5c542] bg-[#221B10] text-[#f5c542]' : 'border-[#2A2A32] bg-[#08080A] text-[#6E6E7A]'}" title="Display unverified extension warnings without auto-extending expired primary NOTAMs">UNVERIFIED EXT (${restrCounts.unverifiedExt})</button>
           <button type="button" id="tm-legend-btn" class="px-2 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[9px] font-mono uppercase text-[#43d98a]">2525 / JP 5-0</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 text-[9px] font-mono">
@@ -750,8 +959,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
         </div>
       </div>
 
-      ${tmState.layers.showLegend ? `
-        <div class="px-3 py-1 border-b border-[#1E1E24] bg-[#07080C] flex flex-wrap items-center gap-3 font-mono text-[9px] text-[#C7C7CF]">
+        <div id="tm-legend-bar" class="${tmState.layers.showLegend ? '' : 'hidden '}px-3 py-1 border-b border-[#1E1E24] bg-[#07080C] flex flex-wrap items-center gap-3 font-mono text-[9px] text-[#C7C7CF]">
           <span class="text-[#43d98a] font-semibold">UNCLASSIFIED // OSINT</span>
           <span><span class="inline-block w-2.5 h-2 rounded-[2px] border border-[#4aa3ff] bg-[#4aa3ff]/25 mr-1 align-middle"></span>Friendly / Partner (US)</span>
           <span><span class="inline-block w-2 h-2 rotate-45 border border-[#ff5a5f] bg-[#ff5a5f]/25 mr-1 align-middle"></span>Hostile / Target Infra</span>
@@ -759,7 +967,6 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <span><span class="inline-block w-2 h-2 rounded-full border border-dashed border-[#f5c542] bg-[#f5c542]/25 mr-1 align-middle"></span>Unknown / Unverified</span>
           <span class="text-[#5E5E68] ml-auto">AO / AI (dashed) · COG · NAI · SLOC · DIME / PMESII-PT</span>
         </div>
-      ` : ''}
       <!-- Leaflet Map Container -->
       <div class="w-full flex-1 min-h-[340px] bg-[#050507] relative">
         <div id="tm-leaflet-canvas" class="w-full h-full min-h-[340px] bg-[#050507]"></div>
@@ -770,29 +977,36 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       </div>
 
       <!-- Ground / Public-Safety Advisory Quick-Links -->
-      ${tmState.layers.ground ? `
-        <div class="px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1E24] bg-[#0A0B0F] text-[9px] font-mono">
+        <div id="tm-ground-advisories" class="${tmState.layers.ground ? '' : 'hidden '}px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1E24] bg-[#0A0B0F] text-[9px] font-mono">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[#54A47D] uppercase tracking-wider">Official Public-Safety Advisories:</span>
             ${advLinks.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(l.label)}</a>`).join('')}
           </div>
           <span class="text-[#5E5E68]">Zoom ≥11 auto-shows callsign &amp; altitude pills • Official advisories only (no LE scanners)</span>
         </div>
-      ` : ''}
 
       <!-- Live Maritime (AIS) Monitor Panel -->
-      ${tmState.layers.maritime ? `<div id="maritime-monitor-root"></div>` : ''}
+      <div id="maritime-monitor-root" class="${tmState.layers.maritime ? '' : 'hidden'}"></div>
     </div>
   `;
 
-  // Wire buttons
+  // Wire buttons (IN-PLACE updates — NEVER destroy map or reset center/zoom on toggle)
   host.querySelectorAll('[data-tm-layer]').forEach(btn => btn.addEventListener('click', () => {
     const k = btn.dataset.tmLayer;
     if (!k) return;
     tmState.layers[k] = !tmState.layers[k];
-    renderTacticalMap(hostId);
-    if (k === 'maritime' && tmState.layers.maritime && tmState.map) {
-      syncMaritimeToViewport(tmState.map.getBounds(), { label: tmState.viewportLabel || 'Observed Map Area', force: false });
+    applyTmLayerButtonStyles(host);
+    if (k === 'air') renderAirLayer();
+    else if (k === 'ground') { renderGroundLayer(); updateTmAuxPanels(host); }
+    else if (k === 'hqs') renderHqsLayer();
+    else if (k === 'scenario') renderScenarioNodesLayer();
+    else if (k === 'restrictions' || k === 'showInactiveRestrictions' || k === 'showUnverifiedExtensions') renderRestrictionsLayer();
+    else if (k === 'maritime') {
+      renderMaritimeLayer();
+      updateTmAuxPanels(host);
+      if (tmState.layers.maritime && tmState.map) {
+        syncMaritimeToViewport(tmState.map.getBounds(), { label: tmState.viewportLabel || 'Observed Map Area', force: false });
+      }
     }
   }));
   document.getElementById('tm-follow-btn')?.addEventListener('click', () => {
@@ -809,7 +1023,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   });
   document.getElementById('tm-legend-btn')?.addEventListener('click', () => {
     tmState.layers.showLegend = !tmState.layers.showLegend;
-    renderTacticalMap(hostId);
+    updateTmLegendVisibility(host);
   });
   document.getElementById('tm-refresh-btn')?.addEventListener('click', () => {
     if (getFollowMapView() && tmState.map) {
@@ -835,9 +1049,10 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   }
 
   destroyTacticalMap();
-  const initialZoom = snap.dist <= 20 ? 11 : snap.dist <= 40 ? 10 : 9;
+  const initialCenter = Array.isArray(tmState.lastCenter) ? tmState.lastCenter : [snap.lat || 33.92, snap.lon || -118.35];
+  const initialZoom = Number.isFinite(tmState.lastZoom) ? tmState.lastZoom : (snap.dist <= 20 ? 11 : snap.dist <= 40 ? 10 : 9);
   const map = window.L.map(canvasEl, {
-    center: [snap.lat || 33.92, snap.lon || -118.35],
+    center: initialCenter,
     zoom: initialZoom,
     maxZoom: 19,
     minZoom: 2,
@@ -857,12 +1072,23 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.groundGroup = window.L.layerGroup().addTo(map);
   tmState.hqGroup = window.L.layerGroup().addTo(map);
   tmState.scenarioGroup = window.L.layerGroup().addTo(map);
+  tmState.restrictionsGroup = window.L.layerGroup().addTo(map);
+  if (tmState.restrictionsTimerId) clearInterval(tmState.restrictionsTimerId);
+  tmState.restrictionsTimerId = setInterval(() => {
+    try { renderRestrictionsLayer(); } catch (_) {}
+  }, 60000);
 
   map.on('zoomend', () => {
+    try { tmState.lastZoom = map.getZoom(); } catch (_) {}
     renderAirLayer();
     renderMaritimeLayer();
   });
   map.on('moveend', () => {
+    try {
+      const c = map.getCenter();
+      if (c && Number.isFinite(c.lat) && Number.isFinite(c.lng)) tmState.lastCenter = [c.lat, c.lng];
+      tmState.lastZoom = map.getZoom();
+    } catch (_) {}
     renderAirLayer();
     renderMaritimeLayer();
     tmState.viewportLabel = 'Observed Map Area';
@@ -912,6 +1138,7 @@ export async function focusTacticalMapOnDossier(scId) {
   tmState.activeDossier = dossier;
   tmState.layers.scenario = true;
   tmState.layers.air = true;
+  tmState.layers.restrictions = true;
   if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
   if (window.__gtraxEnterTacticalZoom) window.__gtraxEnterTacticalZoom();
   activateAirspaceLayer({ skipIpDetect: true, panToSector: false });
@@ -922,6 +1149,7 @@ export async function focusTacticalMapOnDossier(scId) {
       tmState.suppressMoveSyncUntil = Date.now() + 900;
       tmState.map.setView([dossier.mapFocus.lat, dossier.mapFocus.lon], dossier.mapFocus.zoom || 6, { animate: true });
       renderScenarioNodesLayer();
+      renderRestrictionsLayer();
       setTimeout(() => {
         scheduleViewportAirSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });
         scheduleViewportMaritimeSync({ label: tmState.viewportLabel, force: true, delayMs: 0 });

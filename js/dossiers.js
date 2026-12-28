@@ -236,6 +236,80 @@ function renderTabContent(d, tabKey) {
   return '';
 }
 
+
+function renderSc23BdaInsetHtml() {
+  return `
+    <div class="border-b border-[#1E1E24] bg-[#06070A] px-4 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] uppercase">
+          <span class="px-1.5 py-0.5 border border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e] font-semibold">SC-23 Strike &amp; BDA Inset</span>
+          <span class="text-[#8E8E98]">Port of Havana Naval Shipyard · 280700Z DEC 26</span>
+        </div>
+        <span class="px-1.5 py-0.5 border border-[#9E7A38]/70 bg-[#1B1508] font-mono text-[8.5px] uppercase text-[#E6C987]">UNCLASSIFIED // OSINT · APPROX. ZONE</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+        <div class="md:col-span-6 border border-[#1E1E24] bg-[#050507] p-2 flex flex-col gap-1">
+          <svg viewBox="0 0 360 205" class="w-full h-auto block bg-[#07090F] border border-[#1A1E28]" role="img" aria-label="Approximate OSINT schematic map of Havana Bay and MUFH restrictions">
+            <rect x="0" y="0" width="360" height="205" fill="#07090F" />
+            <!-- MUFH FIR context box (schematic) -->
+            <rect x="14" y="16" width="332" height="173" fill="none" stroke="#ff5a5f" stroke-width="1" stroke-dasharray="5,4" opacity="0.45" />
+            <text x="20" y="28" fill="#ff8a8e" font-family="JetBrains Mono, monospace" font-size="7.5">MUFH FIR BAN (KICZ A0059/26 · EASA CZIB-2026-10)</text>
+            <!-- Florida Straits / North water -->
+            <text x="20" y="48" fill="#5D7F9E" font-family="JetBrains Mono, monospace" font-size="7">FLORIDA STRAITS · 22 USAF TANKERS (MacDill/Cecil) + 3 HC-130J</text>
+            <!-- Stylized Cuba coastline & Havana Bay channel (schematic, non-navigational) -->
+            <path d="M 14 92 Q 95 82 142 96 L 146 112 Q 126 116 122 132 Q 120 154 148 164 Q 186 174 206 154 Q 218 138 202 122 Q 186 110 176 106 L 182 94 Q 250 86 346 98 L 346 189 L 14 189 Z" fill="#11141C" stroke="#2D3648" stroke-width="1.2" />
+            <!-- Havana Bay water interior -->
+            <path d="M 146 100 L 176 102 Q 188 118 202 126 Q 212 140 198 154 Q 178 168 148 158 Q 128 148 130 130 Q 134 114 146 100 Z" fill="#09131F" stroke="#24384F" stroke-width="0.9" />
+            <text x="143" y="138" fill="#4aa3ff" font-family="JetBrains Mono, monospace" font-size="7">HAVANA BAY</text>
+            <!-- Approximate Strike Zone (4 warehouse units) -->
+            <ellipse cx="176" cy="146" rx="22" ry="13" fill="#ff5a5f" fill-opacity="0.22" stroke="#ff5a5f" stroke-width="1.4" stroke-dasharray="3,2" />
+            <circle cx="171" cy="145" r="2.2" fill="#ff5a5f" />
+            <circle cx="177" cy="143" r="2.2" fill="#ff5a5f" />
+            <circle cx="182" cy="147" r="2.2" fill="#ff5a5f" />
+            <circle cx="176" cy="150" r="2.2" fill="#ff5a5f" />
+            <line x1="196" y1="149" x2="228" y2="158" stroke="#ff5a5f" stroke-width="0.9" />
+            <text x="231" y="156" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="bold">PORT OF HAVANA</text>
+            <text x="231" y="165" fill="#ff8a8e" font-family="JetBrains Mono, monospace" font-size="6.8">~4 warehouses targeted</text>
+            <text x="231" y="173" fill="#9A9AA6" font-family="JetBrains Mono, monospace" font-size="6.5">280700Z DEC 26 (approx.)</text>
+            <!-- Historical USS Hershel "Woody" Williams marker -->
+            <polygon points="274,64 281,71 274,78 267,71" fill="#4aa3ff" fill-opacity="0.25" stroke="#4aa3ff" stroke-width="1" stroke-dasharray="2,2" />
+            <text x="206" y="70" fill="#8BB4D9" font-family="JetBrains Mono, monospace" font-size="6.5">ESB-4 (~12 km off Cuba,</text>
+            <text x="206" y="78" fill="#8BB4D9" font-family="JetBrains Mono, monospace" font-size="6.5">Dec 24 historical sighting)</text>
+            <!-- El Malecon label -->
+            <text x="48" y="106" fill="#6E6E7A" font-family="JetBrains Mono, monospace" font-size="6.5">El Malecón</text>
+            <!-- Disclaimer footer inside SVG -->
+            <text x="180" y="199" text-anchor="middle" fill="#9E7A38" font-family="JetBrains Mono, monospace" font-size="6.4">SCHEMATIC ONLY · APPROXIMATE OSINT ZONE — NOT FOR NAVIGATION / TARGETING</text>
+          </svg>
+        </div>
+
+        <div class="md:col-span-6 border border-[#1E1E24] bg-[#08080A] p-2.5 flex flex-col justify-between gap-2 text-[9.5px] leading-snug">
+          <div class="space-y-1.5">
+            <div class="font-mono text-[9px] uppercase tracking-wider text-[#E6C987]">BDA Status &amp; Dual-Claim Audit</div>
+            <div class="border-l-2 border-[#4aa3ff] pl-2">
+              <strong class="text-[#8BB4D9]">U.S. Claim:</strong> 4 F-35A (<em>"small-diameter"</em> bombs / 32 PGMs reported); <em>"every single weapon hit / zero defects"</em>
+              <span class="ml-1 px-1 border border-[#f5c542]/70 bg-[#1D1808] font-mono text-[8px] text-[#f5c542]">Unverified BDA</span>
+              <span class="block text-[8.5px] text-[#8E8E98]">Independent commercial satellite imagery BDA pending.</span>
+            </div>
+            <div class="border-l-2 border-[#ff5a5f] pl-2">
+              <strong class="text-[#ff8a8e]">Cuban Claim:</strong> <strong>1 injured · 0 killed reported</strong> (as of <code>281202Z DEC 26</code>, pending independent verification).
+            </div>
+            <div class="border-l-2 border-[#9E7A38] pl-2">
+              <strong class="text-[#E6C987]">Workshop-vs-Fleet Caveat:</strong> <code>@deptofwar</code> slides 1–4/4 consistent with prototype/target craft; operational range remains unverified.
+            </div>
+            <div class="text-[8.5px] text-[#8E8E98] pt-1 border-t border-[#1E1E24]">
+              <strong>Context:</strong> MUFH ban (<code>KICZ A0059/26</code>) · <code>EASA CZIB-2026-10</code> · ESB-4 Dec 24 sighting (~12 km off Cuba, historical) · 22 tankers (MacDill/Cecil) + 3 HC-130J (Moody → FL Keys).
+            </div>
+          </div>
+          <button type="button" id="dossier-open-cuba-geomap-btn" class="w-full px-2.5 py-1.5 border border-[#54A47D]/70 bg-[#102019] hover:bg-[#162D23] font-mono text-[9.5px] uppercase tracking-wider text-[#54A47D] hover:text-[#E8E8EC] transition">
+            Open Full Cuba View on GeoMap →
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderActiveDrawer() {
   if (!_activeDossier) return;
   const d = _activeDossier;
@@ -281,6 +355,8 @@ function renderActiveDrawer() {
           </div>
         </div>
       ` : ''}
+
+      ${d.id === 'SC-23' ? renderSc23BdaInsetHtml() : ''}
 
       ${(d.strikeTimeline || []).length ? `
         <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
@@ -398,6 +474,10 @@ function renderActiveDrawer() {
   document.getElementById('dossier-focus-map-btn')?.addEventListener('click', () => {
     closeScenarioDossier();
     if (window.__gtraxFocusScenarioMap) window.__gtraxFocusScenarioMap(d.id);
+  });
+  document.getElementById('dossier-open-cuba-geomap-btn')?.addEventListener('click', () => {
+    closeScenarioDossier();
+    if (window.__gtraxFocusScenarioMap) window.__gtraxFocusScenarioMap('SC-23');
   });
   root.querySelectorAll('[data-dossier-tab]').forEach(btn => btn.addEventListener('click', () => {
     _activeTab = btn.dataset.dossierTab || 'defenseTerrain';
