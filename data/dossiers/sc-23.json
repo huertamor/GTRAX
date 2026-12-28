@@ -985,7 +985,7 @@
     ]
   ],
   "aoLabel": "AI // SC-23 CUBA & CARIBBEAN SLOCs // UNCLASSIFIED",
-  "lastUpdated": "2026-12-28T12:02:00Z",
+  "lastUpdated": "2026-12-28T13:48:00Z",
   "casualtyStatus": {
     "killed": "0 reported",
     "injured": "1 reported (Cuban official statement)",
@@ -1072,6 +1072,17 @@
         "operational"
       ],
       "sources": "FAA Emergency Order / AirLive"
+    },
+    {
+      "dtg": "042359Z JAN 27",
+      "event": "CATALYST: EASA Conflict Zone Information Bulletin CZIB-2026-10 expiry — advises EU airlines to avoid Havana FIR (MUFH) at all altitudes following Dec 28 strikes.",
+      "grade": "Scheduled Catalyst (Primary Aviation)",
+      "admiralty": "A-1",
+      "echelon": [
+        "strategic",
+        "operational"
+      ],
+      "sources": "EASA CZIB-2026-10 / Aviacionline / AeroCorner"
     }
   ],
   "strikeZones": [
@@ -1098,12 +1109,12 @@
     {
       "id": "FIR-MUFH-BAN",
       "type": "polygon",
-      "name": "Havana FIR (MUFH) — FAA Emergency Prohibition",
+      "name": "Havana FIR (MUFH) — FAA KICZ A0059/26 & EASA CZIB-2026-10",
       "status": "ACTIVE UNTIL 281900Z DEC 26",
       "altitude": "SFC – UNL (All Altitudes)",
-      "window": "07:00–19:00 UTC Dec 28, 2026 (02:00–14:00 EST)",
+      "window": "FAA KICZ A0059/26: 07:00–19:00 UTC Dec 28, 2026 | EASA CZIB-2026-10: thru Jan 4, 2027",
       "expiryIso": "2026-12-28T19:00:00Z",
-      "appliesTo": "U.S. air carriers & U.S.-registered aircraft barred (AAL, LUV, DAL, JBLU, UAL). Foreign carriers exempt.",
+      "appliesTo": "FAA KICZ A0059/26 bars U.S. carriers/aircraft (AAL, LUV, DAL, JBLU, UAL); foreign exempt. EASA CZIB-2026-10 advises EU carriers to avoid MUFH at all altitudes thru Jan 4, 2027 (Lufthansa paused overflights ≥24h).",
       "grade": "Documented (Primary A-1)",
       "color": "#ff5a5f",
       "coords": [
@@ -1136,7 +1147,9 @@
           -85.5
         ]
       ],
-      "tab": "marketsTickers"
+      "tab": "marketsTickers",
+      "notamId": "KICZ A0059/26",
+      "easaBulletin": "CZIB-2026-10 (valid thru 04 Jan 2027)"
     },
     {
       "id": "NOTAM-NSGB-BLK",
@@ -1224,5 +1237,55 @@
         "grade": "Undisclosed / Unresolved"
       }
     ]
+  },
+  "arcRef": "ARC-060",
+  "publicResponseDynamic": {
+    "asOfDtg": "281348Z DEC 26",
+    "arcRef": "ARC-060",
+    "officialStatements": [
+      "Diplomatic / CARICOM split: Regional mediation appeals contrast with condemnations from Cuba, PRC MFA, Kremlin (Ushakov 'blatant aggression' + 'Not for now'), and French Pres. Macron; UN Security Council appeal signaled.",
+      "U.S. rationale: National Security Advisor Mike Waltz / administration framing invokes 'Donroe Doctrine' homeland-defense deterrence against alleged Cuban drone/missile threat; Sen. Mike Lee & House Armed Services leaders press for AUMF briefing."
+    ],
+    "verifiedPolling": {
+      "source": "2026 FIU Cuba Poll (Oct 2026 PDF, n=1,004)",
+      "url": "https://ics.fiu.edu/research/fiu-cuba-poll/2026_cuba_poll.pdf",
+      "scopeDisclaimer": "Miami-Dade County, South Florida Cuban Americans ONLY — NOT Cuba's domestic population and NOT a U.S. national electorate sample.",
+      "findings": "73% favor U.S. military action to overthrow Cuban gov (43% prefer clandestine), 65% favor oil-import blockade, 69% favor policies improving Cuban people's economic well-being, 48% favor negotiating/mediation."
+    },
+    "observedCrowdEvents": [
+      "Miami diaspora (Café Versailles / Little Havana): Observed celebratory gatherings with Florida GOP representatives following Dec 28 strike announcement (organic + political amplification)."
+    ],
+    "mobilizationAndConsular": [
+      "U.S. Embassy Havana Dec 28 security alert; Canada shelter-in-place / caution advisory; Denmark & Ireland advisories avoiding non-essential travel.",
+      "EASA CZIB-2026-10 aviation warning for Havana FIR (MUFH) valid through Jan 4, 2027 (Lufthansa Group suspended overflights ≥24h).",
+      "Havana state mobilization appeal: Pres. Díaz-Canel ordered full combat readiness and invoked territorial defense / UN appeal (state-organized)."
+    ],
+    "unverifiedClaimsFlagged": [
+      "UNVERIFIED: '10/2/6' casualty/facility tally — NOT corroborated; official baseline remains 1 injured · 0 killed reported (pending independent verification).",
+      "UNVERIFIED: Post-strike protest claims across Belgium, Uruguay, Germany, Poland, or South Africa — uncorroborated by AP/Reuters/AFP.",
+      "UNVERIFIED: Viral social claims of protests in '15 Cuban provinces' — NOT verified by independent wire reporting."
+    ]
+  },
+  "aarCalibration": {
+    "escalationLadder": {
+      "rung1": "Rung 1 — Limited Punitive / Standoff Strike (ACTIVE, Dec 28): Localized F-35 standoff strike on 4 Port of Havana warehouse units; U.S. officials signal no further strikes planned absent Cuban retaliation.",
+      "rung2": "Rung 2 — Full Intervention / Regime Change (NOT TRIGGERED): Would require sustained air-defense suppression, amphibious/airborne lodgment, and prolonged stabilization against Guerra de Todo el Pueblo doctrine."
+    },
+    "stagingWeightIndicator": {
+      "label": "24–72h Tanker / CSAR Staging Weight",
+      "status": "ELEVATED (22 KC-135/KC-46A + 3 HC-130J)",
+      "note": "Repositioning 22 tankers (MacDill AFB / Cecil Airport) & 3 HC-130Js supports surge flexibility for Rung 1 follow-on or signaling — NOT by itself proof of Rung 2 commitment."
+    },
+    "airlineAndSectorExposure": {
+      "carriers": [
+        "AAL",
+        "LUV",
+        "DAL",
+        "JBLU",
+        "UAL"
+      ],
+      "airport": "HAV (José Martí Intl.)",
+      "note": "FAA KICZ A0059/26 halts U.S. carriers into HAV & forces Caribbean reroutes; EASA CZIB-2026-10 warns EU carriers thru Jan 4, 2027. Monitor alongside cruise operators, critical-minerals/nickel mining (Sherritt Moa Bay), and defense primes (correlation ≠ causation)."
+    }
   }
 }

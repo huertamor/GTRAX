@@ -1,13 +1,14 @@
 {
   "schemaVersion": "2.0.0",
-  "arcRef": "ARC-058",
-  "asOfDtg": "280352Z DEC 26",
-  "sourceNote": "Expanded 48-entry Innovation Portfolio (INN-01–INN-48 · ARC-058) synced from GTRAX Tech, AI & Supply Chain!A239:M288. Public corporate and IR portals only; zero private contact info.",
+  "arcRef": "ARC-059",
+  "asOfDtg": "281348Z DEC 26",
+  "sourceNote": "Expanded 49-entry Innovation Portfolio (INN-01–INN-49 · ARC-059) synced from GTRAX Tech, AI & Supply Chain!A239:M289. Public corporate and IR portals only; zero private contact info.",
   "domains": [
     "Defensive",
     "Defensive & Dual-Use",
     "Defensive & Offensive",
     "Dual-Use",
+    "Enabling Base / Semiconductors",
     "Off & Def / Dual-Use",
     "Offensive",
     "Offensive & Defensive",
@@ -1033,24 +1034,28 @@
     {
       "innId": "INN-49",
       "name": "SK hynix",
-      "domain": "Dual-Use",
-      "countryCode": "South Korea (CP-09)",
-      "project": "8-High 32GB HBM4E (7th-gen AI memory; >16 Gbps/pin, >20% lower power vs. HBM4, 32Gb 1c DRAM, 12nm base die, Advanced MR-MUF) & Custom HBM",
-      "stage": "Early Mass Production / TRL 8–9",
-      "timeline": "Early mass production started Dec 27, 2026 (ahead of schedule; 12-High 48GB sampled Jun 2026); supplying production-grade units for Big Tech qualification & 2027 AI accelerator launches",
-      "linkedScenarios": [
-        "https://news.skhynix.com/en/mass-production-hbm4e/"
-      ],
-      "portalUrl": "SC-02, SC-M03, SC-M43 (linked to existing HBM row R197 & R37)",
-      "evidenceGrade": "Watchlist (KRX: 000660 / Unlisted in Actors)",
-      "posture": "Documented — SK hynix Newsroom Dec 27, 2026 (https://news.skhynix.com/en/mass-production-hbm4e/) | Chosun Ilbo Dec 27, 2026 (https://www.chosun.com/english/industry-en/2026/12/27/YQFSFU2ZKJFOLDV7R47ADKVT5Y/)",
+      "domain": "Enabling Base / Semiconductors",
+      "posture": "Dual-Use",
       "postureTags": [
         "DUAL-USE"
       ],
-      "briefDescription": "Semiconductors / AI Compute",
-      "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
-      "lastUpdated": "2026-12-28T11:46:23.712Z"
+      "briefDescription": "World-leading AI high-bandwidth memory supplier launching early mass production of 8-High 32GB HBM4E (>16 Gbps/pin, >20% lower power).",
+      "countryCode": "KR",
+      "countryLabel": "South Korea",
+      "cpId": "CP-09",
+      "project": "HBM4E 8-High 32GB mass production (1c DRAM, 12nm base die, Advanced MR-MUF) for next-gen AI accelerators",
+      "stage": "Mass Production Start / TRL 9",
+      "timeline": "Announced Dec 27, 2026 (qualification shipments underway; volume ramp 2027)",
+      "portalUrl": "https://www.skhynix.com/",
+      "linkedScenarios": [
+        "SC-16",
+        "SC-21"
+      ],
+      "ppRef": "KRX: 000660",
+      "evidenceGrade": "Documented",
+      "sourceUrl": "https://news.skhynix.com/en/mass-production-hbm4e/",
+      "lastUpdated": "2026-12-28T13:48:00Z"
     }
   ],
-  "generatedAt": "2026-12-28T11:46:23.712Z"
+  "generatedAt": "2026-12-28T13:48:00Z"
 }

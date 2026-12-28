@@ -553,6 +553,8 @@ function renderScenarioNodesLayer() {
       <div style="color:${col};font-weight:700;border-bottom:1px solid #2A2A32;padding-bottom:3px;margin-bottom:3px;">${esc(ar.name)}</div>
       <div><span style="color:#5E5E68;">Status:</span> <strong style="color:${col};">${esc(ar.status || '')}</strong></div>
       ${cdStr ? `<div><span style="color:#5E5E68;">Countdown:</span> <span style="color:#f5c542;">${esc(cdStr)}</span></div>` : ''}
+      ${ar.notamId ? `<div><span style="color:#5E5E68;">NOTAM:</span> <strong style="color:#00d4ff;">${esc(ar.notamId)}</strong></div>` : ''}
+      ${ar.easaBulletin ? `<div><span style="color:#5E5E68;">EASA:</span> <span style="color:#f5c542;">${esc(ar.easaBulletin)}</span></div>` : ''}
       <div><span style="color:#5E5E68;">Altitude:</span> ${esc(ar.altitude || '—')}</div>
       <div><span style="color:#5E5E68;">Window:</span> ${esc(ar.window || '—')}</div>
       <div style="color:#C7C7CF;margin-top:3px;">${esc(ar.appliesTo || '')}</div>
