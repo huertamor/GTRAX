@@ -2,6 +2,8 @@
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
 import { state, esc, safeUrl } from './utils.js?v=2.54';
 import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.54';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.54';
+import { renderInnovationPanel } from './innovation.js?v=2.54';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -669,6 +671,7 @@ export function renderScenarios() {
   const lensLabel = activeLens === 'all' ? 'ALL LENSES' : `LENS: ${activeLens.toUpperCase()}`;
 
   el.innerHTML = `
+    <div id="dossier-risk-matrix-panel" class="mb-3"></div>
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Total</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Critical / Severe</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${critSevCount}</div></div>
@@ -839,6 +842,7 @@ export function renderScenarios() {
     </div>
   `;
 
+  renderRiskMatrixPanel('dossier-risk-matrix-panel');
   document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-sev')?.addEventListener('change', e => { state.v2ScMinSev = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-theater')?.addEventListener('change', e => { state.v2ScTheater = e.target.value; renderScenarios(); });
@@ -888,6 +892,7 @@ export function renderSupplyChain() {
   });
 
   el.innerHTML = `
+    <div id="innovation-portfolio-panel" class="mb-3"></div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Tracked Materials</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Critical Vuln (4–5)</div><div class="text-lg font-mono tabular-nums text-[#9E3A41]">${rows.filter(r => Number(r.vulnerability) >= 4).length}</div></div>
@@ -937,6 +942,7 @@ export function renderSupplyChain() {
       </div>
     </div>
   `;
+  renderInnovationPanel('innovation-portfolio-panel');
   document.getElementById('v2-sup-search')?.addEventListener('input', e => { state.v2SupSearch = e.target.value; renderSupplyChain(); });
   document.getElementById('v2-sup-cat')?.addEventListener('change', e => { state.v2SupCat = e.target.value; renderSupplyChain(); });
   el.querySelectorAll('.v2-sup-row').forEach(tr => tr.addEventListener('click', () => {
