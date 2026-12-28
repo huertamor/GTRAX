@@ -17,6 +17,7 @@ import {
 import { parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.54';
 import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.54';
 import { fetchDossier, openScenarioDossier } from './dossiers.js?v=2.54';
+import { freshnessBadgeHtml } from './freshness.js?v=2.55';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -530,6 +531,90 @@ function renderScenarioNodesLayer() {
       <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(d.id)}','${esc(fl.tab || 'marketsTickers')}')" style="margin-top:5px;color:#4aa3ff;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:10px;">Jump to Dossier →</button>
     </div>`, { className: 'gtrax-tm-popup' });
     line.addTo(tmState.scenarioGroup);
+  });
+
+  // Airspace Restrictions: Havana FIR (MUFH) FAA Prohibition + NSGB Reserved Block (UNCLASSIFIED // OSINT)
+  (d.airspaceRestrictions || []).forEach(ar => {
+    const col = ar.color || '#ff5a5f';
+    let cdStr = '';
+    if (ar.expiryIso) {
+      const diffMs = Date.parse(ar.expiryIso) - Date.now();
+      if (Number.isFinite(diffMs)) {
+        if (diffMs > 0) {
+          const hrs = Math.floor(diffMs / 3600000);
+          const mins = Math.floor((diffMs % 3600000) / 60000);
+          cdStr = `T-${hrs}h ${mins}m remaining`;
+        } else {
+          cdStr = 'WINDOW EXPIRED — CHECK FOR EXTENSION';
+        }
+      }
+    }
+    const popupHtml = `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E8E8EC;max-width:270px;line-height:1.45;">
+      <div style="color:${col};font-weight:700;border-bottom:1px solid #2A2A32;padding-bottom:3px;margin-bottom:3px;">${esc(ar.name)}</div>
+      <div><span style="color:#5E5E68;">Status:</span> <strong style="color:${col};">${esc(ar.status || '')}</strong></div>
+      ${cdStr ? `<div><span style="color:#5E5E68;">Countdown:</span> <span style="color:#f5c542;">${esc(cdStr)}</span></div>` : ''}
+      <div><span style="color:#5E5E68;">Altitude:</span> ${esc(ar.altitude || '—')}</div>
+      <div><span style="color:#5E5E68;">Window:</span> ${esc(ar.window || '—')}</div>
+      <div style="color:#C7C7CF;margin-top:3px;">${esc(ar.appliesTo || '')}</div>
+      <div style="margin-top:5px;padding-top:4px;border-top:1px solid #1E1E24;display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#43d98a;font-size:8.5px;">${esc(ar.grade || 'A-1')} · OSINT</span>
+        <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(d.id)}','${esc(ar.tab || 'marketsTickers')}')" style="color:#4aa3ff;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:9.5px;">Dossier →</button>
+      </div>
+    </div>`;
+    let layer = null;
+    if (ar.type === 'polygon' && Array.isArray(ar.coords) && ar.coords.length >= 3) {
+      layer = window.L.polygon(ar.coords, {
+        color: col, weight: 1.8, opacity: 0.85, fillColor: col, fillOpacity: 0.08, dashArray: '6 4',
+      });
+    } else if (ar.type === 'circle' && Number.isFinite(ar.lat) && Number.isFinite(ar.lon)) {
+      layer = window.L.circle([ar.lat, ar.lon], {
+        radius: ar.radiusMeters || 22500, color: col, weight: 1.8, opacity: 0.9, fillColor: col, fillOpacity: 0.10, dashArray: '4 3',
+      });
+    }
+    if (layer) {
+      layer.bindTooltip(`${esc(ar.name)}${cdStr ? ` · ${esc(cdStr)}` : ''}`, { sticky: true });
+      layer.bindPopup(popupHtml, { className: 'gtrax-tm-popup', maxWidth: 300 });
+      layer.addTo(tmState.scenarioGroup);
+    }
+  });
+
+  // Approximate OSINT Strike Zones (with Prominent Confirmed Casualty Count + BDA status)
+  (d.strikeZones || []).forEach(sz => {
+    if (!Number.isFinite(sz.lat) || !Number.isFinite(sz.lon)) return;
+    const zoneCircle = window.L.circle([sz.lat, sz.lon], {
+      radius: sz.radiusMeters || 1200,
+      color: '#ff5a5f',
+      weight: 2.2,
+      opacity: 0.95,
+      fillColor: '#ff5a5f',
+      fillOpacity: 0.22,
+      dashArray: '4 3',
+    });
+    const freshBadge = freshnessBadgeHtml(sz.lastUpdated || sz.strikeDtg, { compact: true });
+    const szPopup = `<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#E8E8EC;min-width:250px;max-width:300px;line-height:1.45;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #ff5a5f;padding-bottom:3px;margin-bottom:4px;">
+        <strong style="color:#ff8a8e;">${esc(sz.name)}</strong>
+        ${freshBadge}
+      </div>
+      <div style="background:#241013;border:1px solid rgba(255,90,95,0.75);padding:5px 6px;margin-bottom:5px;">
+        <div style="color:#ff8a8e;font-size:8.5px;font-weight:700;letter-spacing:0.04em;">CONFIRMED CASUALTY COUNT</div>
+        <div style="color:#FFFFFF;font-size:11px;font-weight:700;margin:1px 0;">${esc(sz.casualtyHeadline || 'Pending official count')}</div>
+        <div style="color:#f5c542;font-size:8px;font-weight:600;">${esc(sz.casualtyBanner || 'PENDING INDEPENDENT VERIFICATION')}</div>
+        <div style="color:#C7C7CF;font-size:8px;margin-top:2px;">${esc(sz.casualtySource || '')}</div>
+      </div>
+      <div style="color:#f5c542;font-size:8.5px;margin-bottom:3px;">⚠ ${esc(sz.precisionLabel || 'APPROX. OSINT ZONE')}</div>
+      <div style="color:#C7C7CF;margin-bottom:3px;">${esc(sz.detail || '')}</div>
+      <div><span style="color:#5E5E68;">BDA:</span> <span style="color:#E6C987;">${esc(sz.bdaStatus || 'Pending BDA')}</span></div>
+      ${sz.oobSummary ? `<div style="margin-top:2px;"><span style="color:#5E5E68;">OOB (OSINT):</span> <span style="color:#A9B4DF;">${esc(sz.oobSummary)}</span></div>` : ''}
+      <div><span style="color:#5E5E68;">Strike DTG:</span> <span>${esc(sz.strikeDtg || '—')}</span> · <span style="color:#54A47D;">${esc(sz.evidenceGrade || '—')}</span></div>
+      <div style="margin-top:6px;padding-top:4px;border-top:1px solid #1E1E24;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <button type="button" onclick="window.__gtraxZoomHavana && window.__gtraxZoomHavana()" style="color:#00d4ff;background:#071A21;border:1px solid rgba(0,212,255,0.55);padding:2px 6px;cursor:pointer;font-family:inherit;font-size:9px;">Zoom Havana</button>
+        <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(d.id)}','${esc(sz.tab || 'defenseTerrain')}')" style="color:#4aa3ff;text-decoration:underline;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:9.5px;">Open SC-23 →</button>
+      </div>
+    </div>`;
+    zoneCircle.bindTooltip(`STRIKE ZONE (APPROX. OSINT) · ${esc(sz.casualtyHeadline || '')} · ${esc(sz.casualtyBanner || '')}`, { sticky: true });
+    zoneCircle.bindPopup(szPopup, { className: 'gtrax-tm-popup', maxWidth: 320 });
+    zoneCircle.addTo(tmState.scenarioGroup);
   });
 
   // MIL-STD-2525D/E-inspired nodes

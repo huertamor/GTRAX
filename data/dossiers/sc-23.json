@@ -1,13 +1,43 @@
 {
   "id": "SC-23",
-  "title": "U.S.–Cuba Coercive Oil Blockade, Military Option & Russia–China Backing",
-  "asOfDtg": "280051Z DEC 26",
+  "title": "U.S.–Cuba Dec 28 Port of Havana Strikes, Oil Blockade & Russia–China Framing",
+  "asOfDtg": "281202Z DEC 26",
   "horizon": "0–30D",
-  "evidenceGrade": "Documented / Mixed",
-  "admiralty": "B-2 (Core signals) / D-4 (Chatter)",
+  "evidenceGrade": "Documented (Strikes/FAA/Statements) / Pending BDA (Casualties, Munition Count, Internal Damage)",
+  "admiralty": "A-1 (FAA/Official) / B-2 (AFP/Reuters/AP/CBS) / C-3 (BDA/Casualty Unverified)",
   "disclaimer": "Strictly unclassified open-source analysis for informational research only — not investment advice. Market relationships reflect correlation ≠ causation; no tactical targeting or assault guidance is included.",
-  "summary": "Washington maintains a coercive maritime interdiction and fuel-pressure posture around Cuba alongside staged air-refueling mobility, while Havana pairs internal territorial-defense messaging with diplomatic dialogue offers and PRC/Russian political framing.",
+  "summary": "On Dec 28, 2026 (~07:00 UTC), U.S. SOUTHCOM F-35s operating from outside Cuban airspace struck 4 warehouse units at a Cuban naval shipyard/military facility in the Port of Havana (near El Malecón / Casablanca). As of 281202Z DEC 26, Pres. Díaz-Canel reported 1 injured and 0 killed (pending independent verification). The FAA barred U.S. carriers from Havana FIR (MUFH) 07:00–19:00 UTC Dec 28; Cuba reserved ~14 mi airspace near NSGB.",
   "keySignals": [
+    {
+      "signal": "CASUALTY COUNT: 1 injured · 0 killed reported (AS OF 281202Z DEC 26 · PENDING INDEPENDENT VERIFICATION)",
+      "grade": "Official Claim / Pending Independent BDA",
+      "admiralty": "C-3",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "280700Z DEC 26: SOUTHCOM F-35 standoff strikes hit 4 Port of Havana naval shipyard warehouses (near El Malecón / Casablanca)",
+      "grade": "Documented (Strike & Smoke) / Pending BDA (Drones/32 bombs)",
+      "admiralty": "B-2 / C-3",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "281140Z DEC 26: FAA MUFH ban (07:00–19:00 UTC Dec 28, SFC–UNL) bars U.S. carriers (AAL, LUV, DAL, JBLU, UAL); foreign exempt",
+      "grade": "Documented (Primary)",
+      "admiralty": "A-1",
+      "tab": "marketsTickers"
+    },
+    {
+      "signal": "Cuba reserves ~14 mi (22 km) airspace block near NSGB Guantánamo (SFC–10,000 ft, two Dec 28 windows)",
+      "grade": "Documented (Primary NOTAM)",
+      "admiralty": "A-1",
+      "tab": "defenseTerrain"
+    },
+    {
+      "signal": "22 USAF tankers (KC-135 / KC-46A) confirmed at MacDill AFB (Tampa) & Cecil Airport (Jacksonville) — AFP/ADS-B",
+      "grade": "Documented (AFP / Tracking)",
+      "admiralty": "B-2",
+      "tab": "contingencies"
+    },
     {
       "signal": "USS Hershel \"Woody\" Williams positioned off Playa Covarrubias / southeast Cuba",
       "grade": "Documented",
@@ -74,6 +104,26 @@
       "label": "Defense & Terrain",
       "netBalance": "Conventional asymmetry favors U.S. air-sea superiority, but Cuba's coercive durability rests on economic endurance, decentralized territorial-defense doctrine, and cohesive internal security rather than peer conventional platforms.",
       "metrics": [
+        {
+          "item": "CONFIRMED CASUALTY COUNT (AS OF 281202Z DEC 26)",
+          "detail": "1 injured · 0 killed reported — AS OF 281202Z DEC 26 · PENDING INDEPENDENT VERIFICATION. Source: Cuban Pres. Miguel Díaz-Canel statement; Reuters states no independent confirmation of casualties or full damage scale.",
+          "grade": "Official Statement / Pending Independent BDA (C-3)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        },
+        {
+          "item": "Dec 28 Port of Havana Strike & BDA Split",
+          "detail": "280700Z DEC 26: U.S. SOUTHCOM F-35s operating outside Cuban airspace struck 4 warehouse units at a Cuban naval shipyard near El Malecón / Casablanca. Smoke confirmed via AFP/Getty; 32-bomb count & internal drone-destruction claims remain Pending BDA.",
+          "grade": "Documented (B-2) / Pending BDA (C-3)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ]
+        },
         {
           "item": "Economic Baseline",
           "detail": "~12% contraction since 2019; acute fuel shortages and rolling electrical-grid collapse constraining mechanized readiness.",
@@ -315,6 +365,28 @@
             "strategic"
           ]
         }
+      ],
+      "dec28FramingSplit": [
+        {
+          "actor": "U.S. (White House / DoW)",
+          "frame": "Limited precision strike neutralizing 'offensive drone/missile program'; warns against retaliation; Rubio direct channel reported.",
+          "grade": "Documented (A-2) / Drone BDA Pending (C-3)"
+        },
+        {
+          "actor": "Cuba (Díaz-Canel / MINREX)",
+          "frame": "Unlawful aggression against sovereignty; 1 injured, FAR facility damaged; full combat readiness & UN appeal; denies offensive threat.",
+          "grade": "Documented (A-2) / Casualties Pending Indep. BDA (C-3)"
+        },
+        {
+          "actor": "Russia (Kremlin / Ushakov)",
+          "frame": "'Blatant aggression' paired with 'Not for now' caveat on immediate talks — signals rhetorical backing without direct intervention.",
+          "grade": "Documented (B-2)"
+        },
+        {
+          "actor": "PRC (Xinhua / China Daily)",
+          "frame": "Amplifies condemnation of unilateral coercion & U.S. domestic AUMF criticism (Sen. Mike Lee / congressional pushback).",
+          "grade": "Documented (B-2)"
+        }
       ]
     },
     "marketsTickers": {
@@ -397,7 +469,8 @@
             "strategic"
           ]
         }
-      ]
+      ],
+      "dec28Note": "Dec 28 thin holiday move (correlation ≠ causation): S&P -0.6%, KOSPI -2.1%, Hang Seng -1.4%, WTI +0.1% ($80.96), Brent >$72. U.S. carriers halted into HAV during MUFH ban: AAL, LUV, DAL, JBLU, UAL; monitor Caribbean marine/aviation war-risk insurance."
     },
     "contingencies": {
       "label": "Doctrinal Contingencies",
@@ -791,6 +864,60 @@
       "dime": "E",
       "dtg": "271655Z DEC 26",
       "echelonBadge": "OPS"
+    },
+    {
+      "id": "HAV-AIRPORT",
+      "name": "HAV — José Martí Intl. Airport",
+      "kind": "airport",
+      "role": "Closed to U.S. carriers (AAL, LUV, DAL, JBLU, UAL) during FAA MUFH ban; foreign carriers exempt",
+      "status": "U.S. Carriers Halted",
+      "grade": "Documented (A-1)",
+      "lat": 22.989,
+      "lon": -82.409,
+      "tab": "marketsTickers",
+      "affiliation": "neutral",
+      "jpTag": "SLOC/AIR",
+      "pmesii": "E/I",
+      "dime": "D/E",
+      "dtg": "281140Z DEC 26",
+      "lastUpdated": "2026-12-28T12:02:00Z",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "USAF-MACDILL",
+      "name": "MacDill AFB (Tampa, FL) — Tanker Staging",
+      "kind": "airbase",
+      "role": "Part of 22 USAF tankers (KC-135 / KC-46A) repositioned to Florida (AFP / ADS-B)",
+      "status": "Staging Active",
+      "grade": "Documented (B-2)",
+      "lat": 27.849,
+      "lon": -82.521,
+      "tab": "contingencies",
+      "affiliation": "friendly",
+      "jpTag": "APOD",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "280852Z DEC 26",
+      "lastUpdated": "2026-12-28T12:02:00Z",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "USAF-CECIL",
+      "name": "Cecil Airport (Jacksonville, FL) — Tanker Staging",
+      "kind": "airbase",
+      "role": "Part of 22 USAF tankers (KC-135 / KC-46A) repositioned to Florida (AFP / ADS-B)",
+      "status": "Staging Active",
+      "grade": "Documented (B-2)",
+      "lat": 30.219,
+      "lon": -81.877,
+      "tab": "contingencies",
+      "affiliation": "friendly",
+      "jpTag": "APOD",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "280852Z DEC 26",
+      "lastUpdated": "2026-12-28T12:02:00Z",
+      "echelonBadge": "OPS"
     }
   ],
   "flowAlerts": [
@@ -827,6 +954,22 @@
       ],
       "grade": "Documented (B-2)",
       "tab": "marketsTickers"
+    },
+    {
+      "label": "Florida Straits Air Reroute (MIA/TPA → Caribbean around MUFH)",
+      "status": "COMPROMISED — 281900Z EXPIRY",
+      "flowType": "Civil Aviation / FAA MUFH Ban",
+      "grade": "Documented (A-1)",
+      "color": "#f5c542",
+      "from": [
+        -80.29,
+        25.79
+      ],
+      "to": [
+        -72.0,
+        21.5
+      ],
+      "tab": "marketsTickers"
     }
   ],
   "classificationBanner": "UNCLASSIFIED // OSINT",
@@ -841,5 +984,245 @@
       -69.5
     ]
   ],
-  "aoLabel": "AI // SC-23 CUBA & CARIBBEAN SLOCs // UNCLASSIFIED"
+  "aoLabel": "AI // SC-23 CUBA & CARIBBEAN SLOCs // UNCLASSIFIED",
+  "lastUpdated": "2026-12-28T12:02:00Z",
+  "casualtyStatus": {
+    "killed": "0 reported",
+    "injured": "1 reported (Cuban official statement)",
+    "headline": "1 injured · 0 killed reported",
+    "banner": "AS OF 281202Z DEC 26 · PENDING INDEPENDENT VERIFICATION",
+    "source": "Cuban Pres. Miguel Díaz-Canel statement (281202Z DEC 26); Reuters reports no independent confirmation of casualties or full damage scale.",
+    "evidenceGrade": "Documented (Official Statement) / Pending Independent Verification (C-3)",
+    "asOfDtg": "281202Z DEC 26",
+    "lastUpdated": "2026-12-28T12:02:00Z"
+  },
+  "strikeTimeline": [
+    {
+      "dtg": "280700Z DEC 26",
+      "event": "U.S. SOUTHCOM F-35 standoff strikes from outside Cuban airspace hit 4 warehouse units allegedly housing amphibious/underwater & aerial attack drones at the Port of Havana naval shipyard.",
+      "grade": "Documented (Strike) / Pending BDA (Drone Destruction)",
+      "admiralty": "B-2 / C-3",
+      "echelon": [
+        "strategic",
+        "operational",
+        "ground"
+      ],
+      "sources": "AP, CBS News, JPost"
+    },
+    {
+      "dtg": "280852Z DEC 26",
+      "event": "AFP Havana reporter hears 6 explosions; AFP/Getty imagery (Adalberto Roque / Yamil Lage) confirms smoke billowing from Cuban naval base warehouse near El Malecón / Casablanca. 22 USAF tankers (KC-135 / KC-46A) confirmed repositioned to MacDill AFB (Tampa) & Cecil Airport (Jacksonville). Tehran condemns.",
+      "grade": "Documented (Visual Imagery & Wire)",
+      "admiralty": "B-2",
+      "echelon": [
+        "operational",
+        "ground"
+      ],
+      "sources": "AFP/Getty, Guardian, Taipei Times, Politics Today"
+    },
+    {
+      "dtg": "280950Z DEC 26",
+      "event": "Havana's first official response via Ministry of Communications & Deputy FM Carlos Fernández de Cossío condemning violation of sovereignty. Kremlin aide Yuri Ushakov calls strike 'blatant aggression' with 'Not for now' caveat on immediate talks. PRC Xinhua amplifies.",
+      "grade": "Documented (Official Statements)",
+      "admiralty": "A-2 / B-2",
+      "echelon": [
+        "strategic"
+      ],
+      "sources": "AFP, Reuters, Channels TV, Xinhua"
+    },
+    {
+      "dtg": "281028Z DEC 26",
+      "event": "President Trump tells Fox News 32 precision-guided bombs hit target & Sec. Rubio is talking directly to Havana. Thin holiday market move: S&P -0.6%, KOSPI -2.1%, Hang Seng -1.4%, WTI +0.1% ($80.96), Brent >$72 (correlation ≠ causation).",
+      "grade": "Pending BDA (32-bomb claim) / Documented (Statements & Markets)",
+      "admiralty": "B-2 / C-3",
+      "echelon": [
+        "strategic"
+      ],
+      "sources": "CNN, AP, Guardian, Fox News"
+    },
+    {
+      "dtg": "281140Z DEC 26",
+      "event": "FAA emergency order closes Havana FIR (MUFH, SFC–UNL, 07:00–19:00 UTC Dec 28) to U.S. carriers/aircraft (AAL, LUV, DAL, JBLU, UAL barred; foreign carriers exempt). Cuba reserves ~14 mi (22 km) airspace block near NSGB Guantánamo Bay (SFC–10,000 ft, two Dec 28 windows).",
+      "grade": "Documented (Primary Aviation Notices)",
+      "admiralty": "A-1",
+      "echelon": [
+        "operational",
+        "ground"
+      ],
+      "sources": "FAA NOTAM, AirLive, Anadolu Agency, Defence Blog"
+    },
+    {
+      "dtg": "281202Z DEC 26",
+      "event": "Pres. Díaz-Canel confirms 1 injured & 0 killed reported (PENDING INDEPENDENT VERIFICATION) and FAR business-system facility damaged; orders full combat readiness & UN appeal. CBS notes Rubio, Hegseth & CJCS Gen. Dan Caine at Mar-a-Lago during strike. Sen. Mike Lee requests AUMF briefing.",
+      "grade": "Documented (Official) / Pending Independent BDA (Casualties)",
+      "admiralty": "B-2 / C-3",
+      "echelon": [
+        "strategic",
+        "operational"
+      ],
+      "sources": "CBS News, Reuters, AP, China Daily"
+    },
+    {
+      "dtg": "281900Z DEC 26",
+      "event": "CATALYST: Scheduled expiry of FAA Havana FIR (MUFH) airspace prohibition (extension vs. lifting decision).",
+      "grade": "Scheduled Catalyst (Primary)",
+      "admiralty": "A-1",
+      "echelon": [
+        "strategic",
+        "operational"
+      ],
+      "sources": "FAA Emergency Order / AirLive"
+    }
+  ],
+  "strikeZones": [
+    {
+      "id": "SZ-HAV-BAY-01",
+      "name": "Port of Havana Naval Shipyard — Strike Zone",
+      "precisionLabel": "APPROX. OSINT ZONE (~1.2 km radius · NOT pinpoint GPS)",
+      "lat": 23.142,
+      "lon": -82.342,
+      "radiusMeters": 1200,
+      "strikeDtg": "280700Z DEC 26",
+      "lastUpdated": "2026-12-28T12:02:00Z",
+      "bdaStatus": "PENDING BDA (Smoke confirmed via AFP/Getty; 32-bomb & internal drone claims unverified)",
+      "casualtyHeadline": "1 injured · 0 killed reported",
+      "casualtyBanner": "AS OF 281202Z DEC 26 · PENDING INDEPENDENT VERIFICATION",
+      "casualtySource": "Pres. Díaz-Canel statement; Reuters notes no independent verification yet",
+      "evidenceGrade": "Documented (Strike/Smoke B-2) / Pending BDA (C-3)",
+      "detail": "4 warehouse units reported struck near El Malecón / Casablanca. F-35 standoff release reported from outside Cuban airspace.",
+      "tab": "defenseTerrain",
+      "oobSummary": "SOUTHCOM · F-35 (var. undisclosed) · 22 KC-135/KC-46A (FL) · '32 PGM' (unverified) · Munition/sqdn undisclosed"
+    }
+  ],
+  "airspaceRestrictions": [
+    {
+      "id": "FIR-MUFH-BAN",
+      "type": "polygon",
+      "name": "Havana FIR (MUFH) — FAA Emergency Prohibition",
+      "status": "ACTIVE UNTIL 281900Z DEC 26",
+      "altitude": "SFC – UNL (All Altitudes)",
+      "window": "07:00–19:00 UTC Dec 28, 2026 (02:00–14:00 EST)",
+      "expiryIso": "2026-12-28T19:00:00Z",
+      "appliesTo": "U.S. air carriers & U.S.-registered aircraft barred (AAL, LUV, DAL, JBLU, UAL). Foreign carriers exempt.",
+      "grade": "Documented (Primary A-1)",
+      "color": "#ff5a5f",
+      "coords": [
+        [
+          24.0,
+          -85.0
+        ],
+        [
+          24.0,
+          -79.2
+        ],
+        [
+          22.3,
+          -75.0
+        ],
+        [
+          19.5,
+          -73.8
+        ],
+        [
+          19.0,
+          -77.5
+        ],
+        [
+          20.2,
+          -83.0
+        ],
+        [
+          21.5,
+          -85.5
+        ]
+      ],
+      "tab": "marketsTickers"
+    },
+    {
+      "id": "NOTAM-NSGB-BLK",
+      "type": "circle",
+      "name": "Guantánamo Bay Reserved Airspace Block",
+      "status": "ACTIVE — TWO DEC 28 WINDOWS",
+      "altitude": "SFC – 10,000 ft (FL100)",
+      "window": "Dec 28, 2026 (Cuban NOTAM A4912/26 reported Dec 27 2147Z)",
+      "expiryIso": "2026-12-28T23:59:00Z",
+      "appliesTo": "~14 mi (22 km) block near NSGB runway; no stated reason.",
+      "grade": "Documented (Primary A-1)",
+      "color": "#f5c542",
+      "lat": 19.906,
+      "lon": -75.207,
+      "radiusMeters": 22500,
+      "tab": "defenseTerrain"
+    }
+  ],
+  "orderOfBattle": {
+    "classification": "UNCLASSIFIED // OSINT",
+    "asOfDtg": "281202Z DEC 26",
+    "summaryLine": "SOUTHCOM lead · F-35 (variant undisclosed) · 22 KC-135/KC-46A (MacDill/Cecil) · '32 PGM' (unverified) · Munition model & sqdn undisclosed",
+    "commandAndUnits": [
+      {
+        "role": "Combatant Command Lead",
+        "entity": "U.S. Southern Command (SOUTHCOM)",
+        "status": "Documented (SecDef X / CBS / Defense Post)",
+        "admiralty": "A-2"
+      },
+      {
+        "role": "Component Command / Wing / Squadron",
+        "entity": "Undisclosed / Unresolved (OSINT)",
+        "status": "Not publicly named (no AFSOUTH/NAVSOUTH/unit confirmation)",
+        "admiralty": "—"
+      },
+      {
+        "role": "National Command Chain",
+        "entity": "Pres. Donald Trump, SecState Marco Rubio, SecDef Pete Hegseth, CJCS Gen. Dan Caine (Mar-a-Lago)",
+        "status": "Documented (CBS News)",
+        "admiralty": "B-2"
+      },
+      {
+        "role": "Targeted Cuban Entities",
+        "entity": "FAR business-system facility & Port of Havana naval shipyard (4 warehouses near El Malecón / Casablanca)",
+        "status": "Documented (Díaz-Canel / AFP / CBS); specific MGR or GAESA sub-unit Undisclosed / Unresolved (OSINT)",
+        "admiralty": "B-2"
+      }
+    ],
+    "aircraftAndEnablers": [
+      {
+        "platform": "F-35 stealth fighter jets",
+        "detail": "Exact variant (A/B/C), squadron, tail numbers & launch base: Undisclosed / Unresolved (OSINT). Direct official-account conflict: Trump claimed overflight; NBC/Fox/CBS/CNN officials stated standoff weapons fired outside Cuban airspace.",
+        "grade": "Documented (Platform B-2) / Variant Undisclosed"
+      },
+      {
+        "platform": "22 USAF Aerial Refueling Tankers (KC-135 / KC-46A)",
+        "detail": "Repositioned within ~24h to MacDill AFB (Tampa, FL) and Cecil Airport (Jacksonville, FL) per AFP / ADS-B Exchange.",
+        "grade": "Documented (AFP / Tracking B-2)"
+      },
+      {
+        "platform": "3 USAF HC-130J Rescue Aircraft",
+        "detail": "Tracked Moody AFB, GA → Florida Keys on Dec 27 (AFP / Taipei Times); mission tasking to strike Undisclosed / Unresolved (OSINT).",
+        "grade": "Documented (Tracking B-2)"
+      },
+      {
+        "platform": "USS Hershel 'Woody' Williams (ESB-4)",
+        "detail": "Sea-base vessel tracked off Cuba Dec 24 (Reuters-verified video); direct role in Dec 28 strike Undisclosed / Unresolved (OSINT).",
+        "grade": "Documented (Vessel Presence B-2)"
+      },
+      {
+        "platform": "Dedicated ISR / EW / AWACS",
+        "detail": "Undisclosed / Unresolved (OSINT) — none officially confirmed for strike package.",
+        "grade": "Undisclosed / Unresolved"
+      }
+    ],
+    "weaponsAndMunitions": [
+      {
+        "item": "Reported Munition Count",
+        "detail": "\"32 precision-guided bombs\" (President Trump statement to Fox News) — Unverified Claim pending Pentagon confirmation / BDA.",
+        "grade": "Unverified Claim (C-3)"
+      },
+      {
+        "item": "Specific Munition Designations",
+        "detail": "Undisclosed / Unresolved (OSINT) — no GBU/JDAM/SDB/JASSM model publicly named by DoD, AP, Reuters, AFP, CBS, or CNN.",
+        "grade": "Undisclosed / Unresolved"
+      }
+    ]
+  }
 }
