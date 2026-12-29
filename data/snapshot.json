@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-29T04:41:16.407Z",
+    "snapshotTimestamp": "2026-12-29T13:39:41.748Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 241,
       "catalysts": 34,
-      "monitorFeed": 122,
+      "monitorFeed": 136,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 122,
+    "monitorFeedCount": 136,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-29T04:41:16.407Z",
+    "updatedAt": "2026-12-29T13:39:41.748Z",
     "blufTearline": {
       "classification": "UNCLASSIFIED // OSINT",
       "icodUtc": "2026-12-28T22:36:00Z",
@@ -7988,6 +7988,212 @@
       "takeaway": "Sector Impact: LMT (+F-35 ODIN sustainment/modernization & CH-53K support), KTOS (+BQM-167A subscale target volume thru Lots 22–24), Military Health/DHA baseline ($7.08B TRICARE West). Evidence Grade: Documented (official primary war.gov contract release; ARC-050 Tier 1).",
       "reviewed": true,
       "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290252Z DEC 26",
+      "section": "[Layer 2] Eastern Europe / Kinetic Strike & Jet-Powered Drone Escalation",
+      "region": "Eastern Europe / Ukraine (Barvinkove, Izium District, Kharkiv Oblast)",
+      "entity": "Russia / Ukraine (Kharkiv Oblast Prosecutor's Office / General Staff)",
+      "signalType": "[Territorial] Civilian Strike / Jet-Powered Shahed Drone Employment",
+      "headline": "Four civilians (three men and one woman) were killed when a Russian drone attack set two civilian cars ablaze in Barvinkove, Kharkiv Oblast (~50 km west of Sloviansk), damaging private homes and an apartment building. Preliminary findings indicate Russia used jet-powered drones; regional prosecutors opened a war-crimes investigation. Ukraine's General Staff previously noted jet-powered Shaheds comprised >60% of attack drones launched Dec 20–26 (1,077 launched; 872 neutralized).",
+      "keyFigures": "4 civilians killed (3 men, 1 woman), 2 cars burned; >60% of Russian attack drones Dec 20–26 were jet-powered Shaheds (1,077 launched / 872 neutralized per Ukraine General Staff).",
+      "source": "The Kyiv Independent (https://kyivindependent.com/russian-drone-attack-kills-4-civilians-in-kharkiv-oblast/)",
+      "takeaway": "[ARC-029 Alignment: Russia vs. Ukraine] [Conflict Tier: All-Out War] [Evidence Grade: Documented (regional prosecutor war-crimes probe & General Staff data reported by Kyiv Independent)] Confirms Russia's rapid shift toward higher-speed jet-powered Shahed variants ahead of the Dec 30–Jan 1 New Year ceasefire window, compressing Ukrainian air-defense intercept timelines.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290000Z DEC 26",
+      "section": "[Layer 2] PRC Dual-Use Export Controls / Robotics & Autonomy Supply Chain (SC-M09)",
+      "region": "Indo-Pacific / China (Global Robotics & UGV Supply Chain)",
+      "entity": "China MOFCOM & GAC / Unitree / Leader Harmonious Drive / UBTech / SC-M09",
+      "signalType": "[Cross-Domain] Export Licensing Regime Effective (Announcement No. 63)",
+      "headline": "China's MOFCOM and General Administration of Customs (GAC) Announcement No. 63 of 2026 took effect Dec 29, adding advanced legged and wheel-legged robots (meeting any of 7 triggers including >=80 kg loaded / >=65 kg unloaded, >=55C or <=-30C rating, >=20 km/h speed, >=15 km range, >=30 cm climb, >=60 cm jump, or radio/satcom), high-torque integrated joints (>200 Nm & >100 Nm/kg), and—across ALL legged robots including humanoids—operating systems, simulation/training software, and 10 technology areas (incl. dexterous hands & swarm coordination) to the dual-use export control list. Licensing gate, not a blanket ban.",
+      "keyFigures": "Effective Dec 29, 2026 (entries 2B905, 2D905, 2E905); announced Nov 30; joints >200 Nm & >100 Nm/kg; U.S. Section 232 robotics probe report due Apr 26, 2027.",
+      "source": "Times of Israel/Times of India (https://timesofindia.indiatimes.com/technology/tech-news/starting-december-29-china-restricts-export-of-legged-robots-and-related-technologies-on-chinese-armys-request-heres-what-national-security-rules-on-robot-dogs-say/articleshow/137125858.cms) | IndustrialSage (https://www.industrialsage.com/china-robot-export-controls/) | Humanoids Daily (https://www.humanoidsdaily.com/news/china-export-controls-legged-robots-unitree)",
+      "takeaway": "[ARC-029 Alignment: China (PRC) vs. U.S. & Allied Robotics/Defense-Tech Supply Chains] [Conflict Tier: Competition / Dual-Use Export Control Friction] [Evidence Grade: Documented (official MOFCOM/GAC Announcement No. 63 taking effect Dec 29, 2026)] Mirrors the 2023 gallium/germanium and 2025 rare-earth licensing playbook: creates 2–3 month customs/approval friction for UGV/quadruped hardware, actuators, and robot software/training stacks (SC-M09), colliding with IDF/NATO autonomous procurement pushes (Row 129) and Washington's Oct 28 Section 232 robotics probe.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290355Z DEC 26",
+      "section": "[Layer 2] PRC Official Policy & Diplomatic Framing / Dual-Track U.S.-China Posture",
+      "region": "Indo-Pacific / China & Caribbean (Beijing / Havana / UNSC)",
+      "entity": "China MFA (FM Wang Yi) / Cuba / Australia (PM Anthony Albanese) / U.S.",
+      "signalType": "[Cross-Domain] Official Policy Statement / State-Media Framing & Allied Divergence",
+      "headline": "Speaking at the annual Symposium on the International Situation and China's Foreign Relations at Diaoyutai State Guesthouse in Beijing, Chinese FM Wang Yi paired praise for a \"historic\" year in U.S.-China ties (citing head-of-state exchanges across Beijing, Washington, Shenzhen, and Miami and the 6-month trade-truce extension through July 10, 2027) with explicit condemnation of U.S. strikes on Cuba (\"arbitrary use of force\" and \"flagrant violations of international law\"), affirming support for Havana's sovereignty ahead of the Dec 29 1500Z UNSC emergency session. Separately, Australian PM Anthony Albanese stated Australia does not support the developments in Cuba and urged dialogue over military escalation.",
+      "keyFigures": "Wang Yi Dec 29 annual diplomacy speech; trade-war truce extended through July 10, 2027 (6 months); UNSC emergency session confirmed Dec 29 1500Z (Catalysts & Forecasts Row 62).",
+      "source": "The Hindu / Reuters (https://www.thehindu.com/news/international/chinese-foreign-minister-hails-historic-year-in-us-ties/article71867431.ece) | The Straits Times (https://www.straitstimes.com/asia/china-says-it-opposes-us-action-against-cuba) | CGTN [PRC state media] (https://news.cgtn.com/news/2026-12-29/Wang-Yi-China-condemns-US-s-arbitrary-use-of-force-against-Cuba-1TgpkgjrQU8/p.html) | Modern Diplomacy (https://moderndiplomacy.eu/2026/12/29/are-trumps-strikes-on-cuba-opening-a-new-military-and-diplomatic-crisis/)",
+      "takeaway": "[ARC-029 Alignment: China (PRC) & AUKUS/Five Eyes Ally (Australia) — distinct state alignments, never conflated with Russia] [Conflict Tier: Coercion / Diplomatic Pushback] [Evidence Grade: Documented (official FM Wang Yi symposium remarks carried by Reuters/Straits Times & PRC state media CGTN)] [Public Response — Lane 1: Official Statements] Beijing is deliberately decoupling bilateral trade stability (July 10 truce) from hemispheric diplomatic opposition on Cuba, maximizing multilateral leverage at Tuesday's UNSC session without risking an immediate trade-war breakdown.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290720Z DEC 26",
+      "section": "[Layer 2] Russian Official Policy / Security-Architecture Demands & Africa Posture",
+      "region": "Eurasia / Europe & Africa (Russia / NATO / Africa)",
+      "entity": "Russian MFA (FM Sergey Lavrov) / NATO / Africa Partners",
+      "signalType": "[Cross-Domain] Official Policy Statement / Negotiating Posture & Defense-Exports Signal",
+      "headline": "In a Dec 29 interview released by the Russian MFA (Interfax), FM Sergey Lavrov revived Moscow's December 2021 draft security-guarantee demands—restoring NATO's military configuration to 1997 levels and ruling out any further expansion—and affirmed Russia will expand military-technical cooperation with African states using combat experience from the Ukraine war.",
+      "keyFigures": "Dec 2021 draft treaty demands reiterated (NATO 1997 rollback); 5th anniversary referenced; expanded military-technical cooperation pledged for African partners.",
+      "source": "Russian MFA Official Release [Russian state/official source] (https://mid.ru/en/foreign_policy/news/2179711/)",
+      "takeaway": "[ARC-029 Alignment: Russia vs. NATO / U.S.] [Conflict Tier: Competition / Coercion] [Evidence Grade: Documented (official Russian MFA transcript)] Confirms Moscow's maximalist baseline ahead of the Dec 30–Jan 1 temporary ceasefire window—signaling zero softening on European security architecture while leveraging Ukraine combat lessons to deepen African defense-export footholds.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290709Z DEC 26",
+      "section": "[Layer 2] Iran–Oman Backchannel & Hormuz Reopening Conditions",
+      "region": "Middle East / Strait of Hormuz & Gulf of Oman (Iran / Oman / Qatar / UAE / Iraq)",
+      "entity": "Iran MFA (FM Abbas Araghchi) / Oman MFA (FM Sayyid Badr Al Busaidi) / U.S.",
+      "signalType": "[Naval] Diplomatic Backchannel / Blockade & Chokepoint Negotiation Framing",
+      "headline": "Iranian FM Abbas Araghchi and Omani FM Sayyid Badr Al Busaidi held a phone call (IRNA) on regional developments following Monday's tanker strikes off Oman. Separately, Iranian state TV cited an unnamed security official stating Washington's talks proposal was conveyed via Qatar, the UAE, and Iraq, and that Tehran set seven conditions for negotiations and reopening the Strait of Hormuz—including release of frozen assets and lifting oil-export sanctions.",
+      "keyFigures": "7 Iranian conditions claimed for talks / Hormuz reopening; 3 intermediary states cited (Qatar, UAE, Iraq); 0 concrete outcomes announced from Araghchi–Al Busaidi call.",
+      "source": "Gulf News citing IRNA / Reuters / Iranian state TV (https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954)",
+      "takeaway": "[ARC-029 Alignment: Iran vs. U.S. (with Oman/Qatar/UAE/Iraq as regional intermediaries)] [Conflict Tier: All-Out War / Diplomatic Signaling] [Evidence Grade: Unverified Claim for 7-condition/intermediary details (Iranian state TV citing unnamed official); Documented for call via IRNA] Indicates Tehran is using active Omani/Gulf mediation channels while keeping reopening of Hormuz tied strictly to sanctions & blockade removal.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290500Z DEC 26",
+      "section": "[Layer 1] U.S. DoD Section 1260H Delisting / Semiconductor Supply Chain",
+      "region": "U.S. / Indo-Pacific (China DRAM / Global Memory)",
+      "entity": "CXMT (ChangXin Memory Technologies) / DoD (DOD-2026-OS-2740) / MU / SK hynix / SNDK / YMTC",
+      "signalType": "[Cross-Domain] Federal Register Delisting / Legal Precedent & Memory Market Reaction",
+      "headline": "In Federal Register Doc. 2026-26493 (Docket DOD-2026-OS-2740, published Dec 29, 2026), the U.S. Department of Defense removed Chinese DRAM giant ChangXin Memory Technologies (CXMT) from its Section 1260H \"Chinese military companies\" list \"without prejudice to relisting.\" The procedural move follows the Aug 18, 2026 D.C. Circuit due-process ruling in Hesai Technology. Separate Commerce export controls stay intact, YMTC remains listed, and federal procurement curbs on CXMT chips still take effect Dec 23, 2027. Memory stocks slipped premarket Mon Dec 28 (MU -4.2%, SNDK -4.1%, SK hynix ADRs -4.3%, STX -3.0%, WDC -2.9%; correlation ≠ causation).",
+      "keyFigures": "FR Doc. 2026-26493 (pub Dec 29, 2026); CXMT ~10% global DRAM share (Q2 2026, Counterpoint, #4 globally); MU -4.2%, SNDK -4.1%, SK hynix ADRs -4.3%, STX -3.0%, WDC -2.9% premarket; separate procurement ban effective Dec 23, 2027.",
+      "source": "Federal Register PDF [Official U.S. Gov] (https://public-inspection.federalregister.gov/2026-26493.pdf) | Global Times [PRC state media] (https://www.globaltimes.cn/page/202612/1377101.shtml) | TrendForce (https://www.trendforce.com/news/2026/12/29/news-cxmts-surprise-pentagon-delisting-implications-for-apple-global-memory-sourcing-and-its-growth-prospects/) | AI Weekly citing Reuters (https://aiweekly.co/alerts/pentagon-pulls-cxmt-from-1260h-list-after-hesai-due-process-ruling)",
+      "takeaway": "[ARC-029 Alignment: U.S. DoD vs. China (PRC) Semiconductor Champions] [Conflict Tier: Competition / Legal & Export-Control Friction] [Evidence Grade: Documented (official Federal Register Doc. 2026-26493)] Procedural delisting—not strategic softening—creates a legal template Chinese tech firms may replicate against 1260H listings, while leaving BIS export controls and the Dec 23, 2027 procurement restriction untouched. Market corollary note: memory equity pullback coincided with headline timing (correlation ≠ causation).",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290802Z DEC 26",
+      "section": "[Layer 2] Strait of Hormuz Chokepoint Flow & Early-Tue Energy Pricing",
+      "region": "Middle East / Strait of Hormuz & Gulf of Oman",
+      "entity": "CENTCOM / UANI / Brent Crude (ICE) / WTI",
+      "signalType": "[Naval] Commercial Transit Collapse & Commodity Corollary Update",
+      "headline": "Quantifying the Strait of Hormuz disruption, CENTCOM reported facilitating 105 commercial vessel transits Dec 24–26 (~35/day vs. ~138/day pre-war, a ~75% drop), with ~310 vessels stationary across monitored anchorages as of Dec 27. Early Tuesday (01:05 GMT Dec 29), ICE Brent rose +0.5% to $90.56/bbl (after settling $90.15/bbl Mon, -0.7%) and WTI rose +0.6% to $80.33/bbl—still below Dec 22's $93.90/bbl settlement (correlation ≠ causation).",
+      "keyFigures": "105 transits Dec 24–26 (~35/day vs ~138/day pre-war, -75%); ~310 vessels stationary Dec 27; Brent $90.56/bbl (+0.5% at 01:05 GMT; Mon settle $90.15/bbl); WTI $80.33/bbl (+0.6%); Dec 22 high $93.90/bbl.",
+      "source": "Gulf News (https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113) | Oil & Gas Middle East citing Reuters (https://www.oilandgasmiddleeast.com/news/brent-crude-90-oman-tankers)",
+      "takeaway": "[ARC-029 Alignment: Iran vs. Global Commercial Shipping / U.S. Blockade Enforcement] [Conflict Tier: All-Out War / Active Chokepoint Interdiction] [Evidence Grade: Documented (CENTCOM transit figures & Reuters pricing)] Confirms sustained ~75% collapse in daily Hormuz transit throughput alongside heavy anchorage congestion; spot crude remains relatively bounded near $90.56/bbl (correlation ≠ causation).",
+      "reviewed": true,
+      "eventDomain": "Maritime",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290545Z DEC 26",
+      "section": "[Layer 2] DPRK Illicit Crypto Theft & Autonomous Hacking AI Warning",
+      "region": "Indo-Pacific / Korean Peninsula (South Korea / DPRK)",
+      "entity": "South Korea NIS (Deputy Director Kim Chang-sup) / DPRK",
+      "signalType": "[Cyber] Annual Threat Assessment / Record Virtual-Asset Theft & AI Cyber Ops",
+      "headline": "South Korea's National Intelligence Service (NIS) Third Deputy Director Kim Chang-sup warned that autonomous hacking AI will expand in 2027 after AI-automated tools drove a surge in 2026 data leaks and state-backed intrusions targeting South Korean defense firms via less-secure contractors. The agency reported North Korea stole a record $6.9B (9.3 trillion won) in virtual assets in 2026.",
+      "keyFigures": "$6.9B (9.3 trillion won) DPRK virtual-asset theft in 2026 (claimed record); defense-contractor supply-chain targeting; AI-defense buildup planned for 2027.",
+      "source": "MilitaryAI.ai (https://militaryai.ai/south-koreas-spy-agency-warns-autonomous-hacking-ai-will-spread-in-2027/)",
+      "takeaway": "[ARC-029 Alignment: DPRK vs. South Korea / U.S. Allied Defense Industrial Base] [Conflict Tier: Gray-Zone Warfare / Cyber & Illicit Capital] [Evidence Grade: Corroborated Inference / Single Trade Press (pending primary Yonhap/NIS release verification)] Highlights escalating illicit-finance funding of DPRK weapons programs via crypto theft and automated sub-tier defense contractor intrusions.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290830Z DEC 26",
+      "section": "[Layer 2] Maritime Chokepoint Casualty / Strait of Hormuz Merchant Shipping",
+      "region": "Middle East / Strait of Hormuz & Gulf of Oman (Khor Fakkan, UAE / India)",
+      "entity": "MV Ocean Freedom (Antigua & Barbuda-flagged) / India MEA & Shipping Ministry / UAE",
+      "signalType": "[Naval] Commercial Vessel Drone Strike / Seafarer Fatality",
+      "headline": "India's Union Shipping Minister Sarbananda Sonowal and the Indian Consulate in Dubai confirmed the death of Indian seafarer Tudar Bellarmine Fernando following the Dec 28 drone attack on the Antigua and Barbuda-flagged MV Ocean Freedom near the Strait of Hormuz. The vessel, carrying 17 Indian crew, diverted to Khor Fakkan in the UAE; the remaining 16 Indian crew members are reported safe. India's Ministry of External Affairs condemned the attack and is coordinating repatriation.",
+      "keyFigures": "1 Indian seafarer killed (Tudar Bellarmine Fernando); 16 Indian crew safe; 17 total Indian crew aboard MV Ocean Freedom; diverted to Khor Fakkan, UAE.",
+      "source": "The National (https://www.thenationalnews.com/news/uae/2026/12/29/dubai-consulate-pledges-support-after-indian-sailor-killed-in-ship-near-uae/) | The New Indian Express (https://www.newindianexpress.com/india/2026/Dec/29/indian-seafarer-killed-in-drone-attack-on-antigua-and-barbuda-flagged-vessel-16-others-on-board-safe) | ANI News (https://www.aninews.in/news/world/middle-east/india-condemns-drone-attack-on-merchant-vessel-in-hormuz-in-which-1-indian-seafarer-was-killed20261229140444/)",
+      "takeaway": "[ARC-029 Alignment: Iran / Regional Hostile Actor (attribution pending) vs. Commercial Shipping & India] [Conflict Tier: All-Out War / Active Chokepoint Interdiction] [Evidence Grade: Documented (official Indian government & Dubai consulate statements)] Marks another confirmed commercial seafarer fatality on the Hormuz/UAE approaches, elevating diplomatic pressure from major non-Western maritime labor supplier India.",
+      "reviewed": true,
+      "eventDomain": "Maritime",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290848Z DEC 26",
+      "section": "[Layer 2] U.S.–Taiwan Semiconductor Supply Chain & Diplomatic Framing",
+      "region": "Indo-Pacific / Taiwan (Taipei / Washington)",
+      "entity": "Taiwan President Lai Ching-te / VP Hsiao Bi-khim / U.S. Rep. Young Kim / TSMC / Foxconn",
+      "signalType": "[Cross-Domain] Official Bilateral Meeting & Strategic Framing Pushback [ARC-050: AP News]",
+      "headline": "Taiwan President Lai Ching-te met with U.S. Rep. Young Kim on Tuesday, asserting \"Taiwan is Taiwan\" and emphasizing democratic stability as essential to global high-tech and AI industries. Separately, VP Hsiao Bi-khim warned that repeated suggestions by President Trump linking Taiwan to China \"are not helping the Taiwan-U.S. efforts in ensuring a globally leading position of the democratic semiconductor supply chain.\" AP notes the State Department reiterated U.S. Taiwan policy remains unchanged.",
+      "keyFigures": "Taiwan exports +~35% YoY in 2025; shipments to U.S. +78% YoY on AI demand (TSMC / Foxconn).",
+      "source": "Associated Press [ARC-050 Tier 1 Wire] (https://apnews.com/article/taiwan-us-china-trump-remarks-ai-semiconductor-473b93072343e4cb53fab243d1a4800e)",
+      "takeaway": "[ARC-029 Alignment: Taiwan & U.S. Congress vs. China (PRC) Sovereignty Claim] [Conflict Tier: Competition / Diplomatic Signaling] [Evidence Grade: Documented (AP News Tier 1 wire confirmation)] [ARC-050/ARC-051 Framing Note: AP baseline framing contrasting White House remarks, State Dept policy continuity, and Taipei pushback] Highlights deepening friction between executive-level transactional messaging and bipartisan/supply-chain deterrence priorities around TSMC and AI servers.",
+      "reviewed": true,
+      "eventDomain": "Policy / Sanctions"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290753Z DEC 26",
+      "section": "[Layer 2] Ukraine Defense-Industrial Autonomy & Air-Defense Munitions Strain",
+      "region": "Eastern Europe / Ukraine (Kyiv)",
+      "entity": "Ukraine MoD (Brave1 Market) / President Zelenskyy / NASAMS",
+      "signalType": "[Territorial] Unmanned-Systems Procurement Milestone & Air-Defense Shortage",
+      "headline": "Ukraine's Ministry of Defence announced Tuesday (09:53 EET) that Ukrainian military units have ordered over 1 million unmanned systems through the Brave1 Market combat-points platform. Separately, AP reported President Volodymyr Zelenskyy warned Monday that deliveries of missiles for the Norwegian-American NASAMS air-defense system have stalled, leaving Ukraine facing acute air-defense shortages ahead of a feared Russian mass strike this week and the planned Dec 31–Jan 2 New Year ceasefire window.",
+      "keyFigures": ">1,000,000 unmanned systems ordered via Brave1 Market (Ukraine MoD); NASAMS missile deliveries stalled (Zelenskyy); 700 POW swap pending; planned pause Dec 31–Jan 2.",
+      "source": "Ministry of Defence of Ukraine [Official Gov] (https://mod.gov.ua/en) | Associated Press via WSLS [ARC-050 Tier 1 Wire] (https://www.wsls.com/business/2026/12/29/russia-and-ukraine-set-to-swap-700-pows-as-kyiv-braces-for-a-major-missile-strike/)",
+      "takeaway": "[ARC-029 Alignment: Ukraine vs. Russia] [Conflict Tier: All-Out War] [Evidence Grade: Documented (official Ukraine MoD release & AP wire reporting)] Highlights the widening asymmetry between Ukraine's rapidly scaling domestic drone procurement (>1M orders) and lagging Western interceptor replenishment (NASAMS/Patriot) against Russia's intensifying jet-powered Shahed and ballistic strikes.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291112Z DEC 26",
+      "section": "[Layer 2] Eastern Europe Kinetic Strikes & Energy Grid Disruption",
+      "region": "Eastern Europe / Ukraine (Sumy, Kyiv, Kharkiv, Zaporizhzhia, Dnipropetrovsk, Donetsk, Kherson, Kirovohrad, Poltava)",
+      "entity": "Russian Armed Forces / Ukraine Air Force & General Staff / 7th Corps Air Assault Forces / Ukraine Energy Ministry",
+      "signalType": "[Territorial] Mass Jet-Shahed Strike Wave, Energy-Grid Attack & Battlefield Claim Denial",
+      "headline": "Russian overnight and 24-hour strikes hit Sumy Oblast energy infrastructure (killing and injuring energy workers) and disrupted electricity across 9 oblasts including Kyiv, First Deputy Energy Minister Artem Nekrasov reported Dec 29. Across the past day, attacks killed at least 8 and injured 25 (Kyiv Independent; Kyiv Post cited at least 7 killed / 14 injured). Overnight from 18:00 Mon, Russia launched 169 drones (incl. 129 jet-powered Shaheds plus Gerbera/Parodiya decoys from Oryol, Millerovo, and Hvardiiske in occupied Crimea); Ukraine downed/suppressed 130 (incl. 94 jet-powered) by 07:30 local, with strikes at 23 locations and debris at 14. Ukraine's General Staff warned Moscow may launch ~70 missiles within 48 hours; separately the 7th Corps of Air Assault Forces denied Russia's Dec 27 claim of capturing Novokasianivka (Huliaipole axis, ~20 km from line of contact).",
+      "keyFigures": "169 drones launched (129 jet-powered Shaheds); 130 downed/suppressed (94 jet-powered); 23 strike sites; 14 debris sites; 9 oblasts power disruptions; 8 killed / 25 injured (Kyiv Independent) vs 7 killed / 14 injured (Kyiv Post); 596 strikes on 50 settlements in Zaporizhzhia; ~70 missiles warned within 48 hrs",
+      "source": "Kyiv Independent (https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/) | Kyiv Post (https://www.kyivpost.com/post/94155)",
+      "takeaway": "[ARC-029 Alignment: Ukraine vs. Russia] [Conflict Tier: All-Out War] [Evidence Grade: Documented] Sustained winter grid attrition coupled with high share of jet-powered Shaheds (129/169, ~76% overnight) stresses Ukrainian air-defense interceptors ahead of the warned ~70-missile barrage and planned Dec 31–Jan 2 New Year ceasefire window. Casualty discrepancy between Kyiv Independent (8/25) and Kyiv Post (7/14) reflects rolling regional reporting cutoffs.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291004Z DEC 26",
+      "section": "[Layer 2] Iraq Internal Security & Iran-Backed Militia Realignment",
+      "region": "Middle East / Iraq (Baghdad)",
+      "entity": "Iraqi PM Ali al-Zaidi / al-Nujaba Movement / Popular Mobilization Forces (PMF) / Kataib Hezbollah",
+      "signalType": "[Cross-Domain] Command-and-Control Realignment / Militia Containment Directive",
+      "headline": "Iraqi Media Network (IMN) reported Dec 29 that Prime Minister Ali al-Zaidi issued a directive (dated Dec 28) ordering two military formations — the Baghdad Belt Operations Command and the 12th Brigade — to sever organizational ties with the Iran-backed al-Nujaba militia and come under the direct authority of the Popular Mobilization Forces (PMF). The move follows Iraqi security forces' Saturday arrest of 14 Kataib Hezbollah members in Baghdad and Iranian FM Abbas Araghchi's Dec 29 (08:44Z) acknowledgment of \"misunderstandings\" between Tehran and Baghdad amid rising friction between the Iraqi government and Iran-backed armed factions.",
+      "keyFigures": "2 formations reassigned (Baghdad Belt Operations Command, 12th Brigade); directive dated Dec 28, 2026; follows 14 Kataib Hezbollah arrests in Baghdad (Dec 27)",
+      "source": "Iran International citing Iraqi Media Network (IMN) (https://www.iranintl.com/en/liveblog/202612267802)",
+      "takeaway": "[ARC-029 Alignment: Iraq Government vs. Iran-Backed Militias (al-Nujaba / Kataib Hezbollah)] [Conflict Tier: Coercion] [Evidence Grade: Corroborated Inference] Baghdad's move to absorb two al-Nujaba-linked units directly under PMF authority signals active state effort to curb autonomous Iran-aligned militia operations and insulate Iraq from direct U.S.–Iran escalation. Independent Iraqi primary decree confirmation remains pending beyond IMN reporting.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290820Z DEC 26",
+      "section": "[Layer 2] Iran Sanctions Evasion & Domestic Energy Stress",
+      "region": "Middle East / Iran (Tehran & South Pars / Asaluyeh)",
+      "entity": "Iran Foreign Ministry (Abbas Araghchi) / Iran Oil Ministry (Hamid Bovard) / South Pars Refinery 4",
+      "signalType": "[Cross-Domain] Diplomatic Sanctions-Workaround MoU & Industrial Energy Strain",
+      "headline": "Iranian FM Abbas Araghchi and Oil Minister Hamid Bovard signed a memorandum of understanding on \"energy diplomacy\" Dec 29 to deploy Oil Ministry specialists to Iranian embassies abroad to expand exports of crude oil, petroleum products, and derivatives and secure industry supplies under U.S. sanctions and the ongoing naval/economic blockade. Joint working groups will oversee implementation. Separately (10:06Z), labor representatives told ILNA that power cuts and gas restrictions around Tehran have forced small industrial businesses to close, while contract workers at South Pars' fourth refinery near Asaluyeh reported no direct wage payments in Azar (ended Dec 21).",
+      "keyFigures": "Joint MFA–Oil Ministry working groups established; ≥53 Iranian oil tankers remain stranded off Iran's coast per UANI (Dec 28/29 report)",
+      "source": "Iran International (liveblog entries 08:20Z & 10:06Z) (https://www.iranintl.com/en/liveblog/202612267802)",
+      "takeaway": "[ARC-029 Alignment: Iran vs. U.S. Economic/Naval Blockade] [Conflict Tier: Coercion] [Evidence Grade: Documented] Embassy-level embedding of Oil Ministry specialists formalizes state-directed sanctions/blockade evasion channels as U.S. naval enforcement locks ≥53 tankers offshore and domestic power/gas shortages spill into industrial closures and South Pars labor arrears.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
     }
   ],
   "sources": [
@@ -33205,7 +33411,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-02",
@@ -33226,7 +33432,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-03",
@@ -33247,7 +33453,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-04",
@@ -33268,7 +33474,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-05",
@@ -33289,7 +33495,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-06",
@@ -33310,7 +33516,7 @@
       ],
       "briefDescription": "Multi-Domain / Autonomy",
       "sourceUrl": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-07",
@@ -33331,7 +33537,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-08",
@@ -33352,7 +33558,7 @@
       ],
       "briefDescription": "Naval / Autonomy",
       "sourceUrl": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-09",
@@ -33373,7 +33579,7 @@
       ],
       "briefDescription": "EW / Directed Energy",
       "sourceUrl": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-10",
@@ -33394,7 +33600,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-11",
@@ -33415,7 +33621,7 @@
       ],
       "briefDescription": "Land / Autonomy / AI",
       "sourceUrl": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-12",
@@ -33436,7 +33642,7 @@
       ],
       "briefDescription": "Space / ISR",
       "sourceUrl": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-13",
@@ -33457,7 +33663,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-14",
@@ -33478,7 +33684,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-15",
@@ -33499,7 +33705,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-16",
@@ -33520,7 +33726,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-17",
@@ -33541,7 +33747,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-18",
@@ -33562,7 +33768,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-19",
@@ -33583,7 +33789,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-20",
@@ -33604,7 +33810,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-21",
@@ -33625,7 +33831,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-22",
@@ -33646,7 +33852,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-23",
@@ -33667,7 +33873,7 @@
       ],
       "briefDescription": "Enabling Base / Manufacturing",
       "sourceUrl": "Autonomous defense/aerospace parts manufacturer eliminating CNC/foundry bottlenecks for missiles, spacecraft, and submarines.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-24",
@@ -33688,7 +33894,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "Rapidly scalable solid rocket motor and hypersonic propulsion supplier breaking prime-contractor munitions bottlenecks.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-25",
@@ -33709,7 +33915,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "High-rate SRM manufacturer supplying booster motors for U.S. Army low-cost cruise missiles and naval interceptors.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-26",
@@ -33730,7 +33936,7 @@
       ],
       "briefDescription": "Space / Orbital Logistics",
       "sourceUrl": "In-space mobility prime delivering rapid orbital maneuvering, Space Force SDA missions, and commercial GEO/lunar transfer.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-27",
@@ -33751,7 +33957,7 @@
       ],
       "briefDescription": "Space / ISR / EW",
       "sourceUrl": "Commercial space-based RF geolocation and SIGINT leader serving U.S., NATO, and allied maritime/defense monitoring.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-28",
@@ -33772,7 +33978,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Leading U.S. NDAA-compliant autonomous drone maker deployed across military, public safety, and critical infrastructure.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-29",
@@ -33793,7 +33999,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "Sole U.S. Navy nuclear reactor/fuel supplier expanding TRISO fuel and commercial SMR components ahead of 2027 demand.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-30",
@@ -33814,7 +34020,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Commercial quantum computing leader expanding defense logistics/optimization via acquisition of U.S. contractor Davidson.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-31",
@@ -33835,7 +34041,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Photonic quantum computing innovator backed by DARPA to accelerate fault-tolerant national-security compute.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-32",
@@ -33856,7 +34062,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "European autonomous-systems neo-prime scaling battle-proven ISR, maritime, and counter-UAS platforms with Ukraine JV.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-33",
@@ -33878,7 +34084,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "European IAMD anchor supplying IRIS-T interceptors and SLM batteries across 14+ nations and NATO naval platforms.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-34",
@@ -33899,7 +34105,7 @@
       ],
       "briefDescription": "Land / Autonomy",
       "sourceUrl": "Software-defined European land-robotics leader fielding modular GEREON UGVs across Germany, UK, Poland, and Ukraine.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-35",
@@ -33921,7 +34127,7 @@
       ],
       "briefDescription": "Multi-Domain / ISR / Naval",
       "sourceUrl": "Swedish defense prime advancing uncrewed AEW sensing, maritime autonomy, and U.S./NATO munitions and radar interoperability.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-36",
@@ -33942,7 +34148,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "UK/allied modular nuclear leader exporting sovereign baseload energy resilience across Europe and supporting defense energy security.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-37",
@@ -33963,7 +34169,7 @@
       ],
       "briefDescription": "Weapons / Land Fires",
       "sourceUrl": "Indo-Pacific artillery and precision-fires exporter backfilling NATO and allied stockpiles with rapid delivery and local co-production.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-38",
@@ -33984,7 +34190,7 @@
       ],
       "briefDescription": "EW / Comms / Naval",
       "sourceUrl": "Korean C4ISR and missile house scaling joint network-centric software-defined tactical radios and next-gen maritime autonomy.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-39",
@@ -34005,7 +34211,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "South Korean aerospace prime accelerating KF-21 multirole strike capability into H1 2027 for ROKAF and global export markets.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-40",
@@ -34026,7 +34232,7 @@
       ],
       "briefDescription": "Enabling Base / Semiconductors",
       "sourceUrl": "Japan-U.S. allied 2nm foundry & packaging initiative building non-Taiwan leading-edge chip resilience ahead of 2027 ramp.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-41",
@@ -34047,7 +34253,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "Japan's primary defense prime co-leading UK-Italy-Japan GCAP 6th-gen fighter and sovereign stand-off/hypersonic deterrence.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-42",
@@ -34068,7 +34274,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Allied C-UAS pure play delivering RF detection, defeat, and air-gapped EW updates across ADF, U.S. JIATF-401, and exports.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-43",
@@ -34090,7 +34296,7 @@
       ],
       "briefDescription": "EW / Directed Energy / C-UAS",
       "sourceUrl": "Australian hard-kill and directed-energy C-UAS innovator expanding global exports and autonomous teaming into 2027.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-44",
@@ -34112,7 +34318,7 @@
       ],
       "briefDescription": "Weapons / Autonomy",
       "sourceUrl": "Taiwan's asymmetric drone manufacturer demonstrating locally built, non-PRC autonomous strike swarms with U.S./European software.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-45",
@@ -34133,7 +34339,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "India's flagship aerospace prime driving indigenous fighter fleet modernization with major H1 2027 delivery milestones.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-46",
@@ -34154,7 +34360,7 @@
       ],
       "briefDescription": "Weapons / Precision Fires",
       "sourceUrl": "Indian state-backed missile and precision-munitions prime expanding domestic stand-off strike production for IAF.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-47",
@@ -34176,7 +34382,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "Israeli aerospace anchor anchoring European exo-atmospheric ballistic missile defense and global F-35 aerostructure supply.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-48",
@@ -34197,7 +34403,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Global defense-electronics and precision-strike leader scaling record $33B backlog across Israel, Europe, and allied militaries.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-49",
@@ -34218,7 +34424,7 @@
       ],
       "briefDescription": "Semiconductors / AI Compute",
       "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     },
     {
       "innId": "INN-50",
@@ -34239,7 +34445,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Dual-use commercial counter-drone/counter-sUAS systems scaling to $100M Army IDIQ (U.S. Army Contracting Command, Detroit Arsenal, MI).",
-      "lastUpdated": "2026-12-29T04:41:16.407Z"
+      "lastUpdated": "2026-12-29T13:39:41.748Z"
     }
   ],
   "briefingForensics": {
