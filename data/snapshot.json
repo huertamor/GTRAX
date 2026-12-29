@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-29T13:39:41.748Z",
+    "snapshotTimestamp": "2026-12-29T21:17:23.663Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 34,
-      "monitorFeed": 136,
+      "catalysts": 42,
+      "monitorFeed": 175,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 30,
       "countryProfiles": 55,
-      "archive": 65,
+      "archive": 66,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -100,7 +100,7 @@
     "defenseBudgetsTotalB": 1307.91,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 30,
-    "archiveCount": 65,
+    "archiveCount": 66,
     "tabCount": 25,
     "dtg": "282236Z DEC 26",
     "scenariosCount": 23,
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 136,
+    "monitorFeedCount": 175,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-29T13:39:41.748Z",
+    "updatedAt": "2026-12-29T21:17:23.663Z",
     "blufTearline": {
       "classification": "UNCLASSIFIED // OSINT",
       "icodUtc": "2026-12-28T22:36:00Z",
@@ -5985,10 +5985,10 @@
       "dtg": "220100Z FEB 27",
       "localPT": "Mon Feb 22, 2027, 9:00 AM SGT (Sun Feb 21, 5:00 PM PST)",
       "date": "2027-02-22",
-      "event": "Singapore vs. Megaspeed International — Next Court Hearing (2 CDSA charges; >$210.4M alleged Nvidia-chip server transfer conspiracy with Aperia International to Superphi; linked to SC-21)",
+      "event": "Singapore vs. Megaspeed International — Next Court Hearing (2 CDSA charges; >$210.4M alleged Nvidia-chip server transfer conspiracy with Aperia International to Superphi; linked to SC-21) (576 Nvidia H800 servers worth $161.84M USD: 512 Dell $142.8M + 64 ASUS $19.04M; 7th company charged)",
       "affected": "AI / Export-Control Enforcement, Semiconductors (NVDA, SC-21)",
       "volatility": "Medium-High / Legal & Export Enforcement",
-      "sourceText": "SPF | Straits Times",
+      "sourceText": "SPF | Straits Times | BBC: https://www.bbc.com/news/articles/c6wyy9080x2mo | CNBC: https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html | Forbes (Dec 29): https://www.forbes.com/sites/yessarrosendar/2026/12/29/singapore-accuses-megaspeed-of-smuggling-nvidia-chips-into-china/",
       "sourceUrl": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
       "status": "Confirmed",
       "reviewed": false
@@ -6170,6 +6170,102 @@
       "volatility": "Medium-High / Regional Alignment & Escalation Calibration",
       "sourceText": "T&T Guardian | Atlantic Council | CBS News | U.S. State Dept. Public Schedule",
       "sourceUrl": "https://www.guardian.co.tt/news/pm-to-attend-shield-of-the-americas-meeting-at-maralago-on-tuesday-6.2.2738494.108241d887",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "290941Z DEC 26",
+      "localPT": "Tue Dec 29, 2026 — Presidential Action Window",
+      "date": "2026-12-29",
+      "event": "S.3923 — Weather Research and Forecasting Innovation Reauthorization Act of 2026 (Presented to President) — Enrolled bipartisan bill (House unanimous Dec 21) modernizing NOAA observational/forecasting systems, VORTEX-USA tornado warnings, and aviation weather/sensor integration.",
+      "affected": "[Layer 1] U.S. Federal Tech / Commercial Weather & Aviation / Satellites",
+      "volatility": "Low / Legislative Sign-or-Veto Milestone",
+      "sourceText": "Congress.gov | GovInfo PDF",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3923",
+      "status": "Presented to President",
+      "reviewed": false
+    },
+    {
+      "dtg": "042359Z JAN 27",
+      "localPT": "Mon Jan 4, 2027 (Written Response Deadline)",
+      "date": "2027-01-04",
+      "event": "Senate Democrats Deadline for White House Written Response on Cuba Strikes Legal Basis & Threat Intel — >12 Senate Democrats (Schumer, Hickenlooper, Kaine, Schiff) requested written answers by Jan 4, 2027 covering the legal basis, imminent-threat intelligence, and strategic objectives of the Dec 28 U.S. strikes on Cuba ahead of Democratic-led hearings and potential war-powers resolution.",
+      "affected": "[Layer 1] / [Layer 2] North America / Caribbean — U.S.–Cuba Strikes & War-Powers Oversight (SC-23)",
+      "volatility": "High / Congressional Oversight & War-Powers Catalyst",
+      "sourceText": "CBS News Live Updates",
+      "sourceUrl": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "300000Z–312359Z DEC 26",
+      "localPT": "Wed Dec 30 – Thu Dec 31, 2026",
+      "date": "2026-12-30",
+      "event": "Russia-Ukraine 700-POW Swap Window — Planned 700-prisoner exchange ahead of New Year's ceasefire window.",
+      "affected": "[Layer 2] Greater Eurasia / Ukraine–Russia",
+      "volatility": "High / Geopolitical & Diplomatic",
+      "sourceText": "AP News",
+      "sourceUrl": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "312359Z DEC 26",
+      "localPT": "Thu Dec 31, 2026, 3:59 PM PST",
+      "date": "2026-12-31",
+      "event": "CISA KEV Remediation & BOD 26-04 Deadline (CVE-2026-155261, CVE-2026-139968, CVE-2026-152654) — 72-hour federal remediation & forensic triage deadline for Dec 28 KEV additions.",
+      "affected": "[Layer 1] / [Cyber] U.S. Federal & Critical Infrastructure",
+      "volatility": "High / Cyber Remediation Deadline",
+      "sourceText": "CISA KEV Catalog",
+      "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "310000Z DEC 26–022359Z JAN 27",
+      "localPT": "Thu Dec 31, 2026 – Sat Jan 2, 2027",
+      "date": "2026-12-31",
+      "event": "Russia-Ukraine Planned New Year's Ceasefire Window — Scheduled holiday truce window following planned 700-POW swap.",
+      "affected": "[Layer 2] Greater Eurasia / Ukraine–Russia, European IAMD & Energy",
+      "volatility": "High / Geopolitical & Kinetic Escalation",
+      "sourceText": "AP News",
+      "sourceUrl": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "012359Z JAN 27",
+      "localPT": "Fri Jan 1, 2027 (Through at least Jan 1)",
+      "date": "2027-01-01",
+      "event": "American Airlines Cuba Flight Suspension Threshold (SC-23) — American Airlines suspended flights to and from Cuba through at least Jan 1, 2027 following Dec 28 U.S. airstrikes and FAA Havana FIR restrictions; resumption or further extension signals commercial aviation risk posture.",
+      "affected": "[Layer 1] / [Layer 2] Caribbean Aviation & South Florida Corridors (AAL, DAL, MIA, HAV; SC-23)",
+      "volatility": "Medium-High / Aviation & Escalation Signal",
+      "sourceText": "CBS News Miami | Insurance Journal",
+      "sourceUrl": "https://www.cbsnews.com/miami/news/cuba-flights-airspace-restrictions-mia-december-2026/",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "302359Z JUN 27",
+      "localPT": "June 2027 (Reported Deadline)",
+      "date": "2027-06-30",
+      "event": "Iraq Iran-Backed Militia Integration / Disarmament Deadline — Reported June 2027 deadline set by Baghdad for integrating or disbanding Iran-backed militias (including Kataib Hezbollah and Harakat Hezbollah al-Nujaba) into the Popular Mobilization Forces (PMF) under state weapons control.",
+      "affected": "[Layer 2] Middle East / Iraq, Iran & Gulf Security (PMF, KH, Nujaba)",
+      "volatility": "High / Geopolitical & Militia Posture",
+      "sourceText": "FDD's Long War Journal",
+      "sourceUrl": "https://www.longwarjournal.org/archives/2026/12/iraq-moves-to-integrate-iran-backed-nujaba-units-as-tensions-with-tehran-rise.php",
+      "status": "Confirmed",
+      "reviewed": false
+    },
+    {
+      "dtg": "060000Z–082359Z JAN 27",
+      "localPT": "Wed Jan 6 – Fri Jan 8, 2027",
+      "date": "2027-01-06",
+      "event": "Russia-Ukraine Planned Orthodox Christmas Ceasefire Window — Scheduled holiday truce window following New Year's truce.",
+      "affected": "[Layer 2] Greater Eurasia / Ukraine–Russia, European IAMD & Energy",
+      "volatility": "High / Geopolitical & Kinetic Escalation",
+      "sourceText": "AP News",
+      "sourceUrl": "https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173",
       "status": "Confirmed",
       "reviewed": false
     }
@@ -7586,9 +7682,9 @@
       "region": "Indo-Pacific / Singapore / China / U.S.",
       "entity": "Megaspeed International / NVDA / Superphi / Aperia International",
       "signalType": "[Cross-Domain] Criminal Charges / Chip Smuggling",
-      "headline": "Singapore Police Force became the first jurisdiction to criminally charge Megaspeed International (Dec 28), filing two charges over alleged illegal transfer of 576 servers containing Nvidia AI chips (~$161.8M) to Superphi. Follows U.S. Entity List blacklisting (late Nov + 47 entities incl. Indonesian affiliate on Dec 18).",
-      "keyFigures": "576 servers; $161.8M (~$162M) value; 7th firm charged in probe; max fine $1M/charge or 2x proceeds",
-      "source": "Al Jazeera: https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips | Washington Examiner: https://www.washingtonexaminer.com/policy/technology/4845541/singapore-charges-megaspeed-nvidia-chips/ | Broadband Breakfast (AP): https://broadbandbreakfast.com/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/",
+      "headline": "Singapore Police Force became the first jurisdiction to criminally charge Megaspeed International (Dec 28), filing two charges over alleged illegal transfer of 576 servers containing Nvidia AI chips (~$161.8M) to Superphi. Follows U.S. Entity List blacklisting (late Nov + 47 entities incl. Indonesian affiliate on Dec 18). 7th company charged in Singapore Nvidia-chip probe; alleged 2024 conspiracy with Aperia to transfer 576 Nvidia H800 servers ($161.84M USD: 512 Dell $142.8M + 64 ASUS $19.04M) later sold to Superphi (charged Nov); max fine S$1M or 2x proceeds per count; court hearing Feb 22, 2027.",
+      "keyFigures": "576 servers; $161.8M (~$162M) value; 7th firm charged in probe; max fine $1M/charge or 2x proceeds; 512 Dell ($142.8M) + 64 ASUS ($19.04M) = $161.84M USD; max fine S$1M or 2x proceeds/count; court hearing Feb 22, 2027",
+      "source": "Al Jazeera: https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips | Washington Examiner: https://www.washingtonexaminer.com/policy/technology/4845541/singapore-charges-megaspeed-nvidia-chips/ | Broadband Breakfast (AP): https://broadbandbreakfast.com/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips/ | BBC: https://www.bbc.com/news/articles/c6wyy9080x2mo | CNBC: https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html | Forbes (Dec 29): https://www.forbes.com/sites/yessarrosendar/2026/12/29/singapore-accuses-megaspeed-of-smuggling-nvidia-chips-into-china/",
       "takeaway": "Alignment: U.S. / Non-Aligned Partner (Singapore) vs. China (PRC State-Owned). Conflict Tier: Competition / Gray-Zone Warfare. Evidence Grade: Documented (criminal charges & Entity List). Directly raises compliance/enforcement tail risk across Asian cloud intermediaries and NVDA/SOXX supply chains.",
       "reviewed": true,
       "eventDomain": "Policy / Sanctions"
@@ -8194,6 +8290,578 @@
       "eventDomain": "Airspace",
       "flowType": "Energy / Maritime Chokepoint",
       "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291158Z DEC 26",
+      "section": "[Layer 2] Western Hemisphere Kinetic BDA & Force Posture",
+      "region": "Caribbean / Cuba (Port of Havana)",
+      "entity": "U.S. Armed Forces / Cuba Military Facilities / Planet Labs (via AFP)",
+      "signalType": "[Cross-Domain] Commercial Satellite BDA & Follow-On Air Posture",
+      "headline": "AFP analysis of Planet Labs commercial satellite imagery published Dec 29 confirmed at least two buildings at the Port of Havana were partially or completely destroyed (reduced to rubble) and others damaged following the Dec 28 U.S. strikes. Imagery captured Dec 28 shortly after 16:00 GMT was compared against an Aug 24 baseline; the two destroyed structures sat ~150 m apart, each ~40 m × 10 m, with one 60 m from the water's edge. Separately (12:41Z), AFP reported U.S. aircraft remain deployed near Cuba ahead of the 15:00Z UN Security Council emergency session.",
+      "keyFigures": "≥2 buildings reduced to rubble (~40 m × 10 m each, ~150 m apart, 1 at 60 m from waterfront); Dec 28 >16:00 GMT imagery vs Aug 24 baseline; U.S. aircraft still deployed near Cuba (Dec 29)",
+      "source": "The Hindu / AFP (https://www.thehindu.com/news/international/us-attacks-cuba-strikes-protest-donald-trump-news-december-29-2026-live-updates/article71867271.ece)",
+      "takeaway": "[ARC-029 Alignment: U.S. vs. Cuba (with Russia/China UNSC diplomatic backing)] [Conflict Tier: Coercion] [Evidence Grade: Documented] Independent commercial satellite BDA corroborates physical structural destruction at Havana's port facility, while sustained U.S. air presence signals elevated follow-on strike posture ahead of the Dec 29 15:00Z UNSC session.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291234Z DEC 26",
+      "section": "[Layer 1] Aviation Security Advisory & Commercial Spillover",
+      "region": "North America / Caribbean (Havana FIR, South Florida, Yucatán Airspace)",
+      "entity": "FAA (NOTAM A0060/26) / EASA / American Airlines (AAL)",
+      "signalType": "[Cross-Domain] Airspace Prohibition Extension & Commercial Rerouting Impact",
+      "headline": "AVweb reported Dec 29 (07:34 EST / 12:34Z) on the operational extension and regional aviation spillover of revised FAA NOTAM A0060/26 (initial issuance logged in Row 111), which extended the Havana FIR prohibition for U.S. commercial operators, civil aircraft, and FAA-certified pilots through 09:00 EST (14:00Z) Dec 29. American Airlines canceled Cuba flights through Jan 1, 2027 (per Reuters), while rerouting prompted increased traffic congestion in neighboring Mexican-controlled airspace near the Yucatán Peninsula and additional FAA traffic-management measures; EASA's conflict-zone advisory remains in effect through Jan 4, 2027.",
+      "keyFigures": "FAA NOTAM A0060/26 extended through 09:00 EST (14:00Z) Dec 29; American Airlines Cuba cancellations through Jan 1, 2027; EASA Havana FIR avoidance through Jan 4, 2027",
+      "source": "AVweb (https://avweb.com/aviation-news/faa-bars-us-aircraft-cuban-airspace/)",
+      "takeaway": "[ARC-029 Alignment: U.S. Civil Aviation / FAA vs. Cuba Theater Operational Risk] [Conflict Tier: Coercion] [Evidence Grade: Documented] Updates Row 111 with verified extension cutoff, multi-day commercial carrier cancellations (AAL; correlation ≠ causation for any equity move), and downstream congestion spilling into Mexican Yucatán airspace.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "290114Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Global / Software Supply Chain",
+      "entity": "Red Hat / Ansible Galaxy",
+      "signalType": "[Cyber] Zero-Day Registry Breach & Outage",
+      "headline": "Attacker breached Red Hat's Ansible Galaxy automation code registry via a zero-day on Dec 7, 2026; Galaxy has been offline since Dec 26 as Red Hat investigates (Lava Security).",
+      "keyFigures": "Breached Dec 7; offline since Dec 26; zero-day attack vector.",
+      "source": "Lava Security (https://lava.security/blog/ansible-galaxy-compromise) via Techmeme 1a2bf5df83c51108",
+      "takeaway": "Supply-chain risk for automated IT/defense DevSecOps pipelines relying on Ansible collections; monitor remediation & IOC advisories. Evidence Grade: Single-Source / Investigating (ARC-050).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291206Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Europe / France (Global AI Labs)",
+      "entity": "Mistral AI",
+      "signalType": "[Cyber] Development Sandbox Infiltration Disclosure",
+      "headline": "French AI startup Mistral AI reported a November 2026 cyberattack in which some development sandbox environments were infiltrated; stolen credentials were revoked and affected sandboxes decommissioned (Bloomberg citing AFP).",
+      "keyFigures": "Nov 2026 breach disclosed Dec 27; dev sandboxes compromised & decommissioned.",
+      "source": "Bloomberg / AFP (https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says) via Bloomberg Tech 1a2c1b1ad37b7e5c",
+      "takeaway": "Highlights ongoing targeting of frontier AI lab dev/sandbox environments and credential hygiene. Evidence Grade: Corroborated (AFP/Bloomberg; ARC-050 Tier 2).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "290114Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / China",
+      "entity": "Chinese State-Owned Banks",
+      "signalType": "[Cyber] 2027 Cyber Budget Surge (+15%) & Payment Controls",
+      "headline": "China's largest state-owned banks plan to raise 2027 cybersecurity budgets by up to 15% to counter AI-assisted hacking and overhaul encryption (Reuters), while tightening corporate payment controls with overnight transaction restrictions following AI-aided cyberattacks (Bloomberg).",
+      "keyFigures": "Up to +15% 2027 cyber budgets; overnight payment restrictions added.",
+      "source": "Reuters (https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/) | Bloomberg (https://www.bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks)",
+      "takeaway": "Signals escalating defensive hardening and PQC/encryption overhaul inside PRC financial infrastructure amid AI-enabled intrusion wave. Evidence Grade: Corroborated (Reuters + Bloomberg; ARC-050 Tier 2).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "290114Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / China",
+      "entity": "PRC National People's Congress (NPC)",
+      "signalType": "[Cross-Domain] Draft AI Law Legislative Review",
+      "headline": "Xinhua reports China's top legislature is reviewing a draft AI Law this week establishing tiered AI governance and liability for failing to meet safety obligations (The Information).",
+      "keyFigures": "Tiered governance framework; safety-obligation liability.",
+      "source": "The Information (https://www.theinformation.com/briefings/chinas-legislature-reviews-draft-ai-law) citing Xinhua via Techmeme 1a2bf5df83c51108",
+      "takeaway": "Watch regulatory divergence vs. U.S. existing-laws enforcement approach and impacts on dual-use/foundation-model compliance. Evidence Grade: Reported (Xinhua via The Information; primary NPC text pending).",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291206Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / China (Global Robotics)",
+      "entity": "Ant Group / Robbyant",
+      "signalType": "[Cross-Domain] Humanoid Robotics Mega-Round (~$898M–$900M Series A)",
+      "headline": "Ant Group subsidiary Robbyant raised ~$898M–$900M in Series A financing from 20+ investors for humanoid robot expansion and foundation-model development (Bloomberg Dec 29). Cross-reference WM!R134 (China MOFCOM/GAC Announcement No. 63 robotics export licensing effective Dec 29).",
+      "keyFigures": "~$898M–$900M Series A; 20+ investors.",
+      "source": "Bloomberg (https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion) via Bloomberg Tech 1a2c1b1ad37b7e5c",
+      "takeaway": "Major domestic capital inflow into PRC embodied AI / humanoids coinciding with Announcement No. 63 dual-use export licensing. Evidence Grade: Reported (Bloomberg; ARC-050 Tier 2).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291100Z DEC 26",
+      "section": "[Layer 1]",
+      "region": "U.S. / DoD / Cyber",
+      "entity": "Pentagon / U.S. Cyber Policy",
+      "signalType": "[Cyber] New Pentagon Cyber Strategy (Private Firms & AI)",
+      "headline": "Unclassified summary of the long-awaited Pentagon cybersecurity strategy states DoD will hire private firms to help execute cyber operations and explicitly highlights AI — while omitting mention of Russia (Nextgov/FCW Dec 29).",
+      "keyFigures": "Private-sector operational cyber support; AI cited, Russia omitted.",
+      "source": "Nextgov/FCW (https://www.nextgov.com/cybersecurity/2026/12/pentagon-firms-cyber-operations-strategy/417985/) via Federal Tech Today 1a2c17648aa82185",
+      "takeaway": "Structural shift toward contracted offensive/active cyber capacity and AI-centric threat framing; notable Russia omission vs. prior posture. Evidence Grade: Documented (unclassified strategy summary reported by Nextgov/FCW).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291100Z DEC 26",
+      "section": "[Layer 1]",
+      "region": "U.S. / Federal Tech & Defense",
+      "entity": "JIATF 401 / FBI (FISA 702) / White House / USCYBERCOM",
+      "signalType": "[Cross-Domain] Federal Tech, Counter-Drone & Surveillance Policy Bundle",
+      "headline": "Nextgov/FCW Dec 29 roundup: (1) JIATF 401 released a practical counter-drone handbook outlining lessons & unsolved small-UAS defense gaps; (2) declassified court opinion revealed FBI Section 702 filtering tools allowed extra searches of Americans' data without triggering privacy safeguards; (3) White House memo directed agencies to enforce existing laws on AI (4 risks incl. cyberattacks & natsec); (4) CJCS Gen. Dan Caine left open whether USCYBERCOM played a role in the Dec 28 Cuba strike (DNI flagged Cuba's drone program beforehand).",
+      "keyFigures": "4 policy items (JIATF 401, FISA 702, WH AI memo, USCYBERCOM/Cuba).",
+      "source": "Nextgov/FCW (https://www.nextgov.com/defense/2026/12/us-intelligence-flagged-cubas-drone-program-havana-strike-dni-says/417999/ | https://www.nextgov.com/defense/2026/12/new-counter-drone-handbook-lays-out-lessonsand-unsolved-problems/417978/ | https://www.nextgov.com/cybersecurity/2026/12/fbi-failed-track-some-searches-americans-data-under-contentious-surveillance-program-court-says/417967/ | https://www.nextgov.com/artificial-intelligence/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417961/)",
+      "takeaway": "Multi-agency operational & governance baseline across C-UAS, FISA oversight, AI risk enforcement, and Cuba op cyber attribution. Evidence Grade: Documented (Nextgov/FCW reporting primary court/WH/JIATF/DNI items).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290941Z DEC 26",
+      "section": "[Layer 1]",
+      "region": "U.S. / Congress & White House",
+      "entity": "U.S. Congress (S.3923) / NOAA",
+      "signalType": "[Cross-Domain] S.3923 Weather Act Reauthorization Presented to President",
+      "headline": "S.3923 — Weather Research and Forecasting Innovation Reauthorization Act of 2026 (passed House unanimously Dec 21) was formally presented to the President on Dec 29, 2026. Modernizes NOAA observational/forecasting infrastructure, tornado lead times (VORTEX-USA), and aviation turbulence/icing forecasting (incl. crewed/uncrewed/satellite sensor integration).",
+      "keyFigures": "S.3923 (119th Cong.); presented Dec 29, 2026.",
+      "source": "Congress.gov (https://www.congress.gov/bill/119th-congress/senate-bill/3923) | GovInfo PDF (https://www.govinfo.gov/content/pkg/BILLS-119s3923enr/pdf/BILLS-119s3923enr.pdf) | House Science Committee (https://science.house.gov/2026/12/congress-sends-weather-act-to-president-trump)",
+      "takeaway": "Dual-use resilience & commercial aviation/satellite weather-data tailwinds. Evidence Grade: Documented (official Congress.gov/GovInfo primary record).",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "290114Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Global / AI Platforms",
+      "entity": "Anthropic (Claude Desktop)",
+      "signalType": "[Cyber] \"umber-finch\" WASM PC-Profiling Module Controversy",
+      "headline": "Users reverse-engineered a hidden \"umber-finch\" module inside Claude Desktop (Windows & macOS) containing an AES-256-GCM encrypted WebAssembly scanner unlocked by a 32-byte server key; Anthropic's Addy Osmani said it was an anti-abuse test to catch account farms/resellers, did not read chats, and has been turned off.",
+      "keyFigures": "AES-256-GCM WASM module; test disabled Dec 28.",
+      "source": "Addy Osmani / X (https://x.com/addyosmani/status/2137276318526148657) via Techmeme 1a2bf5df83c51108",
+      "takeaway": "Heightened enterprise/gov't endpoint-security scrutiny over telemetry modules in AI desktop clients. Evidence Grade: Reported (company response + user RE claims; independent audit pending).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-28",
+      "dtg": "290114Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Global / U.S. & China Defense-Tech",
+      "entity": "Unitree / Deep Robotics / U.S. Defense-Tech Startups",
+      "signalType": "[Cross-Domain] PLA Robotics Procurement & U.S. Startup Consolidation Fears",
+      "headline": "WSJ reports procurement records show China's military has sought battlefield robots from commercial firms including Unitree and Deep Robotics (cross-ref WM!R134 export licensing). Separately, Politico (Dec 27) reports U.S. defense-tech startups fear closures/consolidation as Pentagon's $500B budget flows slowly under rules favoring incumbents ahead of a Democratic-led Congress.",
+      "keyFigures": "PLA quadruped procurement records; $500B Pentagon budget flow bottleneck.",
+      "source": "WSJ (https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb) | Politico (https://www.politico.com/news/2026/12/27/defense-industry-fears-01227551) via Techmeme 1a2bf5df83c51108",
+      "takeaway": "Sharpens U.S.–China autonomy/industrial-base asymmetry ahead of FY27 appropriations cycle. Evidence Grade: Corroborated (WSJ procurement records + Politico).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "290502Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Global / Historical Secondary Digest",
+      "entity": "CASI (USAF) / BND (August Hanning) / Oman JF-17 / Ukraine PMCs / TSMC Dresden / Ex-DGSE",
+      "signalType": "[Cross-Domain] Intelligence Online Year-End Digest (Sept–Nov 2026 Historical/Secondary Leads)",
+      "headline": "Year-end digest recap (thread 1a2c02dd80047863): (1) USAF China Aerospace Studies Institute (CASI) civilian cuts / restructuring (Breaking Defense Sep 22: Air Force says CASI continues via military personnel; SCMP Sep 23 reported shutdown); (2) Ex-BND chief August Hanning arrested Oct 6 on suspicion of treason/espionage (corroborated by NPR/GBA); (3) Oman evaluating Sino-Pakistani JF-17 Thunder fighters (corroborated by Al-Monitor Nov 1 / Defense WarRoom Oct 22); (4) UNVERIFIED single paywalled source items — Ukrainian ex-legionnaire PMCs (UAE/Libya/Sahel, Nov 3), French ex-DGSE cyber execs relocating to Bangkok/Singapore (Sep 11), TSMC Dresden cultural center/2027 opening (Sep 25).",
+      "keyFigures": "3 corroborated Sept–Oct 2026 items; 3 single-source paywalled leads flagged.",
+      "source": "Breaking Defense (https://breakingdefense.com/2026/09/air-force-says-china-aerospace-studies-institute-will-continue-despite-civilian-cuts/) | NPR Illinois (https://www.nprillinois.org/2026-10-06/germanys-ex-foreign-intelligence-agency-chief-is-arrested-on-suspicion-of-espionage) | Al-Monitor (https://www.al-monitor.com/originals/2026/10/what-omans-potential-jf-17-fighter-jet-deal-means-china-and-pakistan) | Intelligence Online digest 1a2c02dd80047863",
+      "takeaway": "Historical context for U.S. PLA open-source capacity, European CI exposure, and Gulf fighter diversification. Evidence Grade: Mixed — Corroborated (CASI, Hanning, Oman JF-17) / Unverified Single-Source (Ukraine PMCs, ex-DGSE SE Asia, TSMC Dresden cultural center).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291055Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "MENA / Persian Gulf & Strait of Hormuz",
+      "entity": "UKMTO / IRGC Navy / Brent / WTI / FRO / STNG",
+      "signalType": "[Naval] UKMTO Warning 277-26 & Two Tanker Seizures (Gulf of Oman)",
+      "headline": "UKMTO Warning 277-26 reported a projectile exploded near a tanker's starboard side off Iraq's Al Faw coast at 1055Z Dec 29 (no damage/casualties). Separately, Iran's border police commander Ali-Akbar Javidan announced the seizure of two foreign vessels carrying 60,000L of \"smuggled\" diesel in the Gulf of Oman, while IRGC's Sepah News claimed 3 more tankers hit naval mines in Hormuz on Tuesday (uncorroborated by UKMTO).",
+      "keyFigures": "UKMTO Warning 277-26 (1055Z); 60,000L diesel seized; 3 IRGC-claimed mine strikes; Brent ~$89.92–$90.08/bbl, WTI ~$79.81/bbl (Dec 29 thin trade); US-facilitated Hormuz transits avg 35/day Dec 24–26 vs 26/day prior (UANI).",
+      "source": "Iran International / UKMTO (https://iranintl.com/en/202612298408) | Xinhua / Sepah News [PRC/Iran State Media] (https://english.news.cn/20261229/f7e31d314f9a43f1ab7e15da2de685b5/c.html) | Denver Gazette / Reuters (https://www.denvergazette.com/2026/12/29/oil-prices-steady-though-hormuz-tanker-attacks-revive-supply-concerns/)",
+      "takeaway": "Alignment: Iran (State / IRGC) & U.S. / U.S. Ally (UKMTO). Conflict Tier: Gray-Zone Warfare / Coercion. Evidence Grade: Documented (UKMTO 277-26 & Brent/WTI spot prices); Unverified Claim (IRGC 3-tanker mine strike claim). ARC-050/051: Separate UKMTO operational notice from state-aligned Xinhua/Sepah News deterrence amplification; Brent anchored near $90 despite thin trade (correlation != causation).",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291400Z DEC 26",
+      "section": "[Layer 2]",
+      "region": "Indo-Pacific / Taiwan Strait",
+      "entity": "PLA / Taiwan MND / TSM / LMT / NOC",
+      "signalType": "[Cross-Domain] PRC Military Drone Circumnavigates Taiwan (7-Hour Flight)",
+      "headline": "Taiwan's Ministry of National Defense released a flight-track map on Dec 29 showing a Chinese military drone flew most of the way around Taiwan during a 7-hour sortie on Monday, Dec 28.",
+      "keyFigures": "1 PRC military UAV; ~7-hour circumnavigation flight (Dec 28 sortie, map released Dec 29).",
+      "source": "The Defense Post (https://thedefensepost.com/2026/12/29/taiwan-chinese-military-drone/)",
+      "takeaway": "Alignment: China (PRC State-Owned) vs. U.S. Ally / Partner (Taiwan). Conflict Tier: Gray-Zone Warfare / Competition. Evidence Grade: Documented (Taiwan MND map release). Coincides with U.S. focus on Cuba strikes and Taiwan President Lai's Dec 29 meeting with Rep. Young Kim (R142), sustaining persistent ADIZ/ISR pressure; monitor TSM/Indo-Pacific supply-chain exposure.",
+      "reviewed": true,
+      "eventDomain": "Airspace"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291300Z DEC 26",
+      "section": "[Layer 1] / [Layer 2]",
+      "region": "U.S. / Western Hemisphere (Cuba)",
+      "entity": "U.S. Executive / Congress / UN Charter",
+      "signalType": "[Cross-Domain] 100+ U.S. International Law Scholars Open Letter on Cuba Strikes",
+      "headline": "Over 100 U.S.-based international law scholars (including NYU faculty and retired U.S. Army/USAF officers signing in individual capacities) published an open letter on Just Security asserting the Dec 28 Port of Havana strikes violated the UN Charter absent an ongoing or imminent armed attack, calling on Congress to prevent further strikes.",
+      "keyFigures": "100+ signatories; cites 3 U.S. uses of force in 2026 (Venezuela, Iran, Cuba).",
+      "source": "Just Security [Independent Academic / Legal Analysis] (https://www.justsecurity.org/180712/100-internatonal-law-experts-cuba/)",
+      "takeaway": "Alignment: U.S. (Domestic Legal/Oversight Ecosystem). Conflict Tier: Coercion / All-Out War (kinetic strike context). Evidence Grade: Documented (published text; legal conclusion = analytical opinion). ARC-051: Counters administration's \"imminent drone/missile threat\" framing ahead of 1500Z Dec 29 UNSC emergency session and Jan 27 SFRC oversight hearing.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291452Z DEC 26",
+      "section": "[Layer 1] Aviation Security Advisory & South Florida Airport Disruptions",
+      "region": "North America / Caribbean (Havana FIR / Miami International Airport)",
+      "entity": "FAA / Miami International Airport (MIA) / American Airlines (AAL)",
+      "signalType": "[Cross-Domain] Extended Airspace Restriction & Domestic Hub Disruption",
+      "headline": "CBS News Miami reported Dec 29 (09:52 EST / 14:52Z) that the FAA again extended airspace restrictions for U.S. airlines in the Havana region until at least 2:00 p.m. EST (19:00Z) Tuesday, citing safety concerns tied to ongoing military activity — extending past the prior 09:00 EST (14:00Z) cutoff logged in Row 148. As of 08:00 EST Tuesday, Miami International Airport reported 79 flight cancellations (18 to/from Cuba) and 18 delays, while American Airlines kept Cuba flights suspended through at least Jan 1, 2027 and rerouted other flights around the affected airspace.",
+      "keyFigures": "FAA Havana FIR restriction extended to ≥14:00 EST (19:00Z) Dec 29; MIA 79 total cancellations (18 Cuba) & 18 delays as of 08:00 EST; AAL Cuba suspension through ≥Jan 1, 2027",
+      "source": "CBS News Miami (https://www.cbsnews.com/miami/news/cuba-flights-airspace-restrictions-mia-december-2026/)",
+      "takeaway": "[ARC-029 Alignment: U.S. Civil Aviation / FAA vs. Cuba Theater Operational Risk] [Conflict Tier: Coercion] [Evidence Grade: Documented] Repeated same-day rolling extensions beyond 14:00Z reinforce persistent military-activity risk in the Havana FIR and expand knock-on disruptions at MIA (AAL; correlation ≠ causation for any equity move).",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291445Z DEC 26",
+      "section": "[Layer 2] Administration Principals Official Activity & Western Hemisphere Diplomatic Alignment",
+      "region": "North America / Latin America (Washington, D.C. / White House)",
+      "entity": "President Donald Trump / SecState Marco Rubio / Shield of Americas Coalition / Mexico, Brazil, Canada, Colombia, Argentina",
+      "signalType": "[Cross-Domain] Official Diplomatic Event & Regional Response Split",
+      "headline": "CBS News reported Dec 29 (09:45 EST / 14:45Z) that President Donald Trump and Secretary of State Marco Rubio are set to attend a White House dinner for the \"Shield of Americas,\" a U.S.-led group of Latin American countries created earlier in 2026 to counter drug trafficking. The official event unfolds alongside sharp hemispheric and allied divergence following the Cuba strikes: Mexican President Claudia Sheinbaum, Brazil, Canada, UK PM Andy Burnham, French President Emmanuel Macron, and UNSG António Guterres condemned or withheld support, while Colombian President Abelardo de la Espriella and Argentine President Javier Milei voiced public backing.",
+      "keyFigures": "Official White House event (\"Shield of Americas\" dinner); Principals: Trump & SecState Rubio (strictly public official activity, zero private data)",
+      "source": "CBS News Live Updates (https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)",
+      "takeaway": "[ARC-029 Alignment: U.S. Executive Branch + Colombia/Argentina vs. Cuba/Mexico/Brazil/Canada/UK/France Diplomatic Criticism] [Conflict Tier: Coercion] [Evidence Grade: Documented] Administration Principals last-known public official event updated: Trump & Rubio at White House \"Shield of Americas\" dinner (Dec 29, 2026, Washington, D.C.). Separates official government statements across coalition allies and critics per 4-lane Public Response Dynamic.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291557Z DEC 26",
+      "section": "[Layer 2] Multilateral Diplomatic Escalation & UN Charter Response",
+      "region": "North America / Caribbean (United Nations HQ, New York / Cuba)",
+      "entity": "UN Security Council (10,314th session) / UNSG António Guterres / UN High Commissioner Volker Türk",
+      "signalType": "[Cross-Domain] Emergency UNSC Session & Official International-Law Statements",
+      "headline": "The U.N. Security Council emergency meeting on the Dec 28 U.S. airstrikes in Cuba convened at UN Headquarters Dec 29, with Secretary-General António Guterres warning the Council that the U.N. Charter prohibits the threat or use of force against a state's territorial integrity or political independence and urging all parties to step back, exercise maximum restraint, and restore direct diplomatic contact. Separately, U.N. human rights chief Volker Türk stated the strikes violated international law and said human rights cannot be used as a pretext for unlawful force.",
+      "keyFigures": "UNSC emergency session (10,314th meeting) convened Dec 29 at Cuba / Russia / China request; formal UNSG & OHCHR warnings issued",
+      "source": "CBS News Live Updates (https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/) | AP News via KVUE [ARC-050 Tier 1 Wire] (https://www.kvue.com/article/syndication/associatedpress/the-latest-un-to-hold-emergency-meeting-over-us-attack-on-cuba/616-189787f6-b1c2-46c3-b4f5-4883e6edcf07)",
+      "takeaway": "[ARC-029 Alignment: UN Secretariat / Cuba / Russia / China Diplomatic Pushback vs. U.S. Action] [Conflict Tier: Coercion] [Evidence Grade: Documented] Updates Catalyst row for the Dec 29 15:00Z UNSC session as live statements begin; separates official UN Secretariat/OHCHR legal framing from bilateral claims pending Council resolution/veto outcome.",
+      "reviewed": true,
+      "eventDomain": "Kinetic / Military"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291230Z DEC 26",
+      "section": "[Layer 2] Red Sea Chokepoint Conflict & Yemen Kinetic Strike Claim",
+      "region": "Middle East / Red Sea (Mokha, Yemen)",
+      "entity": "Iran-Backed Houthis (Health Ministry) / Saudi Arabia (alleged; no comment yet)",
+      "signalType": "[Naval] Port-City Strike Claim Near Red Sea Shipping Chokepoint",
+      "headline": "AP News reported Dec 29 (04:30 PST / 12:30Z) that the Houthi-run health ministry spokesperson Anees al-Asbahi claimed a Monday evening strike in the Red Sea port city of Mokha — about 1 km from the General Hospital, damaging the hospital building — killed at least 28 people and injured others (three children affected, status unclear). The Houthis blamed Saudi Arabia; AP could not independently verify the toll or attribution, and Saudi Arabia's information ministry did not immediately comment. The Houthis seized Mokha in September 2026, a key port overseeing Red Sea shipping.",
+      "keyFigures": "≥28 killed claimed (3 children affected, status unclear); ~1 km from Mokha General Hospital; unverified by AP; Saudi response pending",
+      "source": "Associated Press [ARC-050 Tier 1 Wire] (https://apnews.com/article/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84)",
+      "takeaway": "[ARC-029 Alignment: Iran-Backed Houthis vs. Saudi-Backed Yemen Government / Saudi Arabia] [Conflict Tier: All-Out War] [Evidence Grade: Unverified Claim] Elevated Red Sea chokepoint risk around Houthi-held Mokha; Houthi casualty figures and Saudi attribution remain independently unverified pending coalition or satellite corroboration.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291606Z DEC 26",
+      "section": "[Layer 2] Administration Principals Official Activity & UNSC Cuba Exchange",
+      "region": "North America / Caribbean (UNHQ New York / Cuba)",
+      "entity": "U.S. Amb. to UN Mike Waltz / Russia, China, UK & Cuba UN Ambassadors / Germany Foreign Ministry",
+      "signalType": "[Cross-Domain] UNSC Floor Defense & Divergent Council Statements",
+      "headline": "Addressing the UN Security Council emergency meeting Dec 29, U.S. Ambassador Mike Waltz defended President Trump's Dec 28 Cuba strikes as his \"duty as commander in chief,\" alleging Havana's drone facility threatened nearby shipping lanes, Florida's nuclear power plants, military headquarters, and U.S. citizens with one-way suicide attack drones (sub-surface, surface, and aerial). Russia (speaking first) condemned the strikes, China supported Cuba and urged a halt to U.S. military operations, the UK said it does not support the attack but stopped short of condemning it, and Cuba's ambassador rejected U.S. assertions. Separately, Germany upgraded its travel warning against Cuba advising nationals to stay in a safe place.",
+      "keyFigures": "1st UNSC emergency floor exchange; U.S. alleges sub-surface/surface/aerial one-way attack drones threatening Florida nuclear plants & shipping lanes; Germany travel warning upgraded",
+      "source": "CBS News Live Updates (https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/) | Daily Sitka Sentinel / AP (http://www.sitkasentinel.com/stories/the-latest-un-holds-emergency-meeting-over-us-attack-on-cuba,196186)",
+      "takeaway": "[ARC-029 Alignment: U.S. vs. Russia/China/Cuba UNSC Opposition; UK Non-Support] [Conflict Tier: Coercion] [Evidence Grade: Documented] Administration Principals last-known public official event updated: UN Amb. Mike Waltz at UNSC emergency session (Dec 29, 2026, UNHQ New York; strictly public official activity, zero private data). Separates official state positions across Council members; U.S. drone-threat allegation remains contested by Cuba and Democratic lawmakers.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291509Z DEC 26",
+      "section": "[Layer 2] Russia–Cuba Strategic Signaling & Bilateral Alignment",
+      "region": "Caribbean / Eastern Europe (Moscow / Havana)",
+      "entity": "Russian President Vladimir Putin / Cuban President Miguel Díaz-Canel / Kremlin",
+      "signalType": "[Cross-Domain] Head-of-State Solidarity Call & Cooperation Signal",
+      "headline": "The Kremlin confirmed Dec 29 (10:09 EST / 15:09Z) that Russian President Vladimir Putin spoke by phone with Cuban President Miguel Díaz-Canel, expressing \"strong solidarity\" after the Dec 28 U.S. airstrikes, condemning the action as a violation of international law, and discussing \"further strengthening bilateral cooperation.\" No specific military-aid commitment was disclosed.",
+      "keyFigures": "Direct Putin–Díaz-Canel call confirmed by Kremlin; \"further strengthening bilateral cooperation\" referenced without disclosed material commitments",
+      "source": "CBS News Live Updates (https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/) | Daily Sitka Sentinel / AP (http://www.sitkasentinel.com/stories/the-latest-un-holds-emergency-meeting-over-us-attack-on-cuba,196186)",
+      "takeaway": "[ARC-029 Alignment: Russia–Cuba Bilateral Signaling vs. U.S. Action] [Conflict Tier: Coercion] [Evidence Grade: Documented] Kremlin diplomatic solidarity call elevates escalation-signaling risk around Cuba without yet disclosing concrete security or material transfers; monitor Russian naval/air/energy follow-through.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291557Z DEC 26",
+      "section": "[Layer 1] U.S. Congressional War-Powers Oversight & Policy Friction",
+      "region": "North America / United States (Washington, D.C. / U.S. Senate)",
+      "entity": "Senate Democrats (Schumer, Hickenlooper, Kaine, Schiff) / Sen. Mark Kelly / White House",
+      "signalType": "[Cross-Domain] Formal Oversight Letter & Jan 4 Response Deadline",
+      "headline": "More than a dozen Senate Democrats — led by Sens. Chuck Schumer, John Hickenlooper, Tim Kaine, and Adam Schiff — sent a letter Dec 29 (10:57 EST / 15:57Z) urging President Trump to halt further military action against Cuba and demanding written answers by Jan 4, 2027 detailing the legal basis, intelligence supporting an imminent threat, and strategic objectives. Separately, Sen. Mark Kelly (SASC/SSCI) stated in a NYT op-ed he has seen \"no evidence of an imminent threat from Cuba\" and urged public hearings and a war-powers resolution when Democrats assume congressional majorities next week.",
+      "keyFigures": ">12 Senate Democrats signed; written-response deadline Jan 4, 2027; Democratic congressional majorities take office next week",
+      "source": "CBS News Live Updates (https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/)",
+      "takeaway": "[ARC-029 Alignment: U.S. Congressional Oversight (Democratic Leadership) vs. U.S. Executive Branch] [Conflict Tier: Competition] [Evidence Grade: Documented] Establishes a concrete Jan 4, 2027 oversight catalyst and signals imminent war-powers / hearing pressure on further Western Hemisphere kinetic operations as the new Congress convenes.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 2] Overseas Ops / UNSC & Cuba",
+      "region": "Global / Americas / Cuba",
+      "entity": "UNSC / Mike Waltz / António Guterres / Putin / UK / Mexico",
+      "signalType": "[Cross-Domain] UNSC Emergency Session & Iran-Link Claim",
+      "headline": "Russia and China convened an emergency UNSC meeting Dec 29 on U.S. strikes in Cuba. U.S. Amb. Mike Waltz showed maps/imagery claiming Cuba stockpiled drones acquired with Iranian assistance 90 miles off Florida. Outgoing UN Sec-Gen Guterres condemned the strike as breaching international law; Putin expressed \"firm solidarity\" with Cuba; UK said it \"cannot support\" the attack; Cuba's Díaz-Canel spoke with Mexican President Sheinbaum.",
+      "keyFigures": "90 mi Cuba–Key West cited by Waltz; emergency UNSC session Dec 29",
+      "source": "The Guardian: https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting | The Independent: https://www.independent.co.uk/bulletin/news/mike-waltz-cuba-attack-us-ambassador-un-b3109705.html | WION: https://www.youtube.com/watch?v=tSH3gMMN2UE",
+      "takeaway": "Alignment: U.S. vs. Russia (State-Owned) / China (PRC State-Owned) / Cuba (State); UK = U.S. Ally (distance). Conflict Tier: Coercion / Gray-Zone Warfare. Evidence Grade: Documented (UNSC statements, Kremlin solidarity); Unverified Claim (Iran-supplied Cuban drone stockpile — awaiting independent corroboration). Principals refresh: U.S. Amb. to UN Mike Waltz (UNSC NY, Dec 29, 2026). Public response: solidarity protest outside U.S. embassy in New Delhi.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 2] Middle East / Iran Diplomacy & Deterrence",
+      "region": "Middle East / Iran",
+      "entity": "Iran MFA (Abbas Araghchi, Baqaei) / U.S. White House",
+      "signalType": "[Cross-Domain] Negotiations & Nuclear-Site Threat",
+      "headline": "Iran MFA confirmed Washington proposed direct talks this month but rejected terms that exclude sanctions relief and the U.S. naval blockade from stage one (Pakistan & Qatar remain intermediaries). FM Araghchi condemned the Cuba strike. On Dec 28, Trump repeated threats to strike Pickaxe Mountain (fortified nuclear-linked site) without issuing a strike order.",
+      "keyFigures": "Stage-1 blockade/sanctions dispute; 2 active intermediaries (Pakistan, Qatar)",
+      "source": "Around Prague (citing Defense Post / Jerusalem Post): https://aroundprague.cz/en/news/world/iran-news-today-december-29-2026-tehran-rejects-u-s-terms-for-direct-talks",
+      "takeaway": "Alignment: Iran (State / IRGC) vs. U.S. Conflict Tier: Coercion / Gray-Zone Warfare. Evidence Grade: Documented (MFA confirmation & Trump remarks). Signals continued impasse on maritime blockade relief alongside dual-theater rhetoric linking Iran and Cuba.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 2] Greater Eurasia / Ukraine & Air Defense",
+      "region": "Eastern Europe / Ukraine / Russia",
+      "entity": "Russia (Vladimir Medinsky) / Ukraine (Zelensky) / NASAMS (RTX/Kongsberg)",
+      "signalType": "[Territorial] POW Swap & Air-Defense Interceptor Delay",
+      "headline": "Russia and Ukraine plan a 700-POW exchange Dec 30–31 ahead of New Year's (Dec 31–Jan 2) and Orthodox Christmas (Jan 6–8) truces. President Zelensky warned a large NASAMS interceptor package is held up as Kyiv braces for a potential 70-missile Russian strike, after reporting >1,750 attack drones and 87 missiles fired over the past week.",
+      "keyFigures": "700 POWs; >1,750 drones + 87 missiles claimed over past week; 2 upcoming truce windows",
+      "source": "AP News: https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173 | The Defense Post: https://thedefensepost.com/2026/12/29/zelensky-nasams-interceptor-package/",
+      "takeaway": "Alignment: U.S. / U.S. Ally (Ukraine support) vs. Russia (State-Owned). Conflict Tier: All-Out War. Evidence Grade: Documented (POW swap, Medinsky/Zelensky statements); Unverified Claim (exact Russian strike timing/volume). ARC-050: AP baseline confirmation. Relevant to RTX/Kongsberg NASAMS supply-chain throughput.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 1] Homeland Cyber / CISA KEV",
+      "region": "U.S. Federal / Critical Infrastructure",
+      "entity": "CISA / CVE-2026-155261, CVE-2026-139968, CVE-2026-152654",
+      "signalType": "[Cyber] CISA KEV Active Exploitation (BOD 26-04)",
+      "headline": "CISA added 3 newly exploited vulnerabilities on Dec 28 with a tight Dec 31 federal remediation deadline: CVE-2026-155261, CVE-2026-139968 (Six Apart Movable Type code injection, CWE-94; BOD 26-04 triage required), and CVE-2026-152654 (appliance management interface auth bypass / SSH OS takeover, CWE-288; BOD 26-04 triage required).",
+      "keyFigures": "3 new KEV CVEs; 3-day deadline (added Dec 28, due Dec 31, 2026)",
+      "source": "CISA KEV Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "takeaway": "Alignment: U.S. Conflict Tier: Gray-Zone Warfare / Competition. Evidence Grade: Documented. Cross-reference: consolidated `Threats & Cyber` tab. Short 72-hour BOD 26-04 forensic triage window signals elevated active exploitation risk on exposed management interfaces.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 2] Procurement & DoW Contracts",
+      "region": "U.S. Domestic (26 States / NCR)",
+      "entity": "TriWest Healthcare Alliance / WHS Multi-Awardees",
+      "signalType": "[Cross-Domain] DoW Contract Awards ($8.5B Combined)",
+      "headline": "War.gov Dec 28 release logged two major awards: TriWest Healthcare Alliance received $7.08B (DHA Option Period Three, HT940223C0002, Jan 1–Dec 31, 2027); WHS awarded $1.42B multi-award IDIQ (HQ003427DE001–DE005+, incl. Abacus Technology, Innovation Pathways, NOU Systems, Business Integra, CORE4CE, Logic Gate JV) through Jan 31, 2031.",
+      "keyFigures": "$7,083,835,160 (DHA West Region); $1,423,793,386 (WHS IDIQ ceiling)",
+      "source": "War.gov Contracts Dec 28, 2026: https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
+      "takeaway": "Alignment: U.S. Conflict Tier: Competition. Evidence Grade: Documented. Routine FY27 sustainment/enterprise-IT obligation flow; confirms uninterrupted year-end contracting pace across DHA and Pentagon NCR IT support.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291748Z DEC 26",
+      "section": "[Layer 2] Market Baseline & Corollary Basket",
+      "region": "Global / Multi-Asset",
+      "entity": "Brent, WTI, VIX, DXY",
+      "signalType": "[Cross-Domain] Volatility Cooling / Oil Stability",
+      "headline": "Day-after Cuba-strike session (Dec 29) saw crude hold steady near $90 Brent ($90.41–$90.42 Fortune/Trading Economics; $88.96 Moomoo pre-open) and ~$80–$81 WTI ($80.07 Macrotrends; $81.00 Moomoo), while VIX eased to 15.96 (from 17.08 Mon) and DXY held flat at 106.36. Brent remains +46.47% YoY vs. $61.73 a year ago.",
+      "keyFigures": "Brent $90.42 (+46.47% YoY); WTI $80.07–$81.00 (+38.3% YoY; 46.6% below Dec 8 peak $150); VIX 15.96 (-1.12 pts vs Dec 28); DXY 106.36",
+      "source": "Fortune: https://fortune.com/article/price-of-oil-12-29-2026/ | Trading Economics: https://tradingeconomics.com/commodity/brent-crude-oil | Macrotrends: https://www.macrotrends.net/2516/wti-crude-oil-prices-10-year-daily-chart | Moomoo: https://www.moomoo.com/community/feed/the-capital-breakdown-tuesday-december-29-2026-117869349699589",
+      "takeaway": "Alignment: Global Markets. Evidence Grade: Documented (prices). Correlation ≠ causation. Falling VIX (17.08 → 15.96) indicates markets pricing limited near-term spillover beyond Cuba, though Brent remains elevated on broader 2026 Iran/Hormuz risk (+46% YoY).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291819Z DEC 26",
+      "section": "[Layer 2] Diplomatic / [Cross-Domain]",
+      "region": "Cuba / Caribbean / UNSC",
+      "entity": "UNSC / U.S. / Cuba / Colombia / Iran / France",
+      "signalType": "Official Statement / Diplomatic Split",
+      "headline": "UNSC emergency debate on U.S. Cuba strikes (net-new floor statements vs. R164/R166/R170): Colombia breaks ranks in support; Iran & France weigh in; Cuba Amb. Soberon Guzman rejects U.S. drone-threat pretext [ARC-050/ARC-051]",
+      "keyFigures": "Cuba Amb. Ernesto Soberon Guzman (\"absolutely no fear\", pretext \"utterly slanderous and false\"); Colombia Rep. Jose Mauricio Gaona Bejarano supported U.S. strikes (\"They stopped representing them 70 years ago\"); Iran Rep. Gholamhossein Darzi (\"dangerous pattern\"); France Rep. Jerome Bonnafont (dialogue); U.S. Amb. Mike Waltz displayed alleged Cuban drone photos.",
+      "source": "https://www.thenationalnews.com/news/us/2026/12/29/cuba-rejects-us-threats-and-has-absolutely-no-fear-of-them-un-ambassador-says/",
+      "takeaway": "Documented | ARC-029: Cuba (Adversarial), Colombia (U.S.-aligned split), Iran (Adversarial), France (Allied - de-escalation) | Tier: Coercion. Regional split widens at UNSC as Colombia backs U.S. strikes while France urges dialogue and Iran criticizes U.S. force.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291544Z DEC 26",
+      "section": "[Layer 1] Counterintelligence / DOJ",
+      "region": "U.S. / Cuba",
+      "entity": "DOJ / USAO-SDFL / Victor Manuel Rocha",
+      "signalType": "DOJ Enforcement / CI",
+      "headline": "DOJ secures revocation of U.S. citizenship of former U.S. Ambassador & convicted Cuban spy Victor Manuel Rocha (Press Release 26-1535)",
+      "keyFigures": "Consent judgment entered in S.D. Fla. (No. 1:26-cv-23236, filed May 7, 2026; judgment dated Dec 23, announced Dec 29); Rocha advised SOUTHCOM commander ~2006–2012; serving 15-year sentence from April 2024 plea; 21-day surrender deadline on record.",
+      "source": "https://www.justice.gov/opa/pr/justice-department-secures-revocation-us-citizenship-convicted-cuban-spy",
+      "takeaway": "Documented | ARC-029: U.S. domestic CI / Cuba (Adversarial) | Tier: Competition / Coercion. Civil suit predated Havana strikes, but Dec 29 announcement reinforces DOJ posture toward Havana intelligence assets amid bilateral crisis.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291547Z DEC 26",
+      "section": "[Layer 1] Diplomatic Security / Middle East",
+      "region": "Bahrain / Kuwait / Saudi Arabia / Yemen / Iran",
+      "entity": "U.S. Dept. of State / U.S. Embassy Manama / Houthis / Iran",
+      "signalType": "Official Security Alert",
+      "headline": "U.S. Embassy Manama issues security alert warning of heightened armed-attack threat from Iran-backed Houthis & Iran targeting U.S. assets; notes attacks in Bahrain, Kuwait & Saudi airports",
+      "keyFigures": "Routine consular services paused Dec 30, 2026–Jan 3, 2027 (holiday; emergency services open), resuming Jan 4, 2027; advises STEP enrollment and flight-cancellation/airspace-closure contingency planning.",
+      "source": "https://bh.usembassy.gov/security-alert-u-s-embassy-manama-december-29-2026/",
+      "takeaway": "Documented | ARC-029: Iran (Adversarial) / Houthis (Iran-backed proxy) | Tier: Gray-Zone Warfare / Coercion. Official State Dept posture underscores multi-front Gulf/Red Sea spillover risk to U.S. facilities and civil aviation.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291825Z DEC 26",
+      "section": "[Layer 2] Kinetic / Diplomacy / [Space] / [Cyber]",
+      "region": "Ukraine / Russia / Belarus / Poland / Europe",
+      "entity": "Ukraine / Russia / Belarus / SpaceX Starshield / Poland",
+      "signalType": "POW Swap / Ceasefire / Strike Escalation",
+      "headline": "Russia & Ukraine set to swap 700 POWs each (1,400 total) in Belarus Dec 30–31 ahead of holiday ceasefire; Poland confirms crashed drone was Russian Geran-5K; Ukraine deep-strike depth tops 2,500 km [ARC-050]",
+      "keyFigures": "1,400 POWs (700/side in Belarus; >3,400 total in Dec); New Year's truce Dec 31–Jan 2 & Orthodox Christmas Jan 6–8; 3 killed, 4 wounded in Zaporizhzhia Dec 29; Ukraine deep-strike avg depth 904→2,500+ km (Maj. Brovdi); deploying Starshield alternatives amid SpaceX limits, Russian jamming & Rassvet rival; Poland PM Tusk: weekend drone was newly manufactured Russian Geran-5K Pelargonia with warhead.",
+      "source": "https://www.pbs.org/newshour/world/russia-and-ukraine-set-to-swap-700-more-pows-this-week",
+      "takeaway": "Documented | ARC-029: Russia (Adversarial), Ukraine (Partner), Poland (NATO Ally) | Tier: All-Out War / Coercion. Net-new Dec 29 details vs. R172: largest monthly POW swap (1,400 in Belarus), Magyar Brovdi's 2,500+ km strike-depth/Rassvet briefing, and Poland's Geran-5K confirmation countering Moscow's denial.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291250Z DEC 26",
+      "section": "[Layer 2] Cyber / Critical Infrastructure",
+      "region": "U.S. / Global",
+      "entity": "CISA / DHS / FCEB / CAREL / GLPI / Validator",
+      "signalType": "[Cyber] CISA KEV Alert / BOD 26-04",
+      "headline": "CISA adds 4 actively exploited vulnerabilities to KEV Catalog under BOD 26-04, incl. CAREL boss Supervisors weak-credentials flaw",
+      "keyFigures": "CVE-2020-15175 (Teclib GLPI), CVE-2026-52728 (pluginsGLPI GenericObject), CVE-2026-149358 (CAREL boss Supervisors weak credentials — HVAC/building automation/OT-adjacent), CVE-2026-161211 (Validator Nu.Validator). DHS NTAS: no current advisories.",
+      "source": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "takeaway": "Documented | ARC-029: U.S. Federal/Critical Infra Defense | Tier: Gray-Zone Warfare / Competition. Active exploitation mandates FCEB prioritization under BOD 26-04; CAREL boss exposure elevates building/facility-control attack surface.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291651Z DEC 26",
+      "section": "[Layer 1] Diplomatic Security / Middle East",
+      "region": "Saudi Arabia / Yemen / Iran",
+      "entity": "U.S. Dept. of State / OSAC / U.S. Mission to Saudi Arabia / Houthis / Iran",
+      "signalType": "[Cross-Domain] Official Security Alert",
+      "headline": "U.S. Mission to Saudi Arabia issues countrywide security alert warning of heightened Iranian & Houthi aerial-attack threats",
+      "keyFigures": "Countrywide advisory (distinct from Manama/Bahrain alert in Row 178); advises heightened vigilance, staying away from glass/windows/debris during aerial attacks, and keeping emergency numbers ready.",
+      "source": "https://www.osac.gov/Content/Report/5c9be15c-0067-4b9d-aae7-2bee0a0528fd",
+      "takeaway": "Documented | ARC-029: Iran (Adversarial) / Houthis (Iran-backed proxy) / Saudi Arabia (Regional Partner) | Tier: Gray-Zone Warfare / Coercion. Expands official U.S. force-protection posture across the Gulf alongside Bahrain alert.",
+      "reviewed": true,
+      "eventDomain": "Policy / Sanctions",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291741Z DEC 26",
+      "section": "[Layer 1] FAA Airspace / [Layer 2] Market Corollary",
+      "region": "Cuba / Caribbean / South Florida (MIA)",
+      "entity": "FAA / American Airlines (AAL) / Delta Air Lines (DAL) / NCLH / RCL / CCL",
+      "signalType": "[Cross-Domain] Airspace Closure / Travel Disruption / Market Move",
+      "headline": "American Airlines suspends Cuba flights through at least Jan 1, 2027; Delta issues Bulletin 2 waivers (Dec 29–30); cruise shares slip amid peak holiday Wave Season",
+      "keyFigures": "FAA restrictions extended to at least 2 p.m. EST (1900Z) Dec 29; AAL suspended Cuba flights through at least Jan 1, 2027 and rerouted regional flights; Delta Bulletin 2 (issued 12:00 p.m. EST Dec 29) covers GCM/KIN/MBJ through Dec 30; NCLH fell ~2% morning trading, RCL/CCL marginally lower after closing down ~2–4% Monday (Dec 28).",
+      "source": "https://www.cbsnews.com/miami/news/cuba-flights-airspace-restrictions-mia-december-2026/ | https://www.insurancejournal.com/news/national/2026/12/29/897320.htm",
+      "takeaway": "Documented | ARC-029: U.S. Homeland/Aviation / Cuba (Adversarial) | Tier: Coercion. Note: correlation != causation for cruise-equity softness (NCLH/RCL/CCL) amid broader holiday/Wave Season dynamics; Cuba suspension duration is key aviation-disruption indicator.",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291851Z DEC 26",
+      "section": "[Layer 2] Kinetic / Militia Posture",
+      "region": "Iraq / Iran / Kuwait / Gulf",
+      "entity": "Iraq PM Ali al-Zaidi / Harakat Hezbollah al-Nujaba / Kataib Hezbollah / PMF",
+      "signalType": "[Territorial] Militia Disarmament / Escalation Context",
+      "headline": "Iraq sets reported June 2027 deadline to integrate/disband Iran-backed militias as PM al-Zaidi orders Nujaba units into PMF following KH Shura Council arrests",
+      "keyFigures": "Disengagement of Baghdad Belt Operations Command & 12th Brigade from Nujaba into PMC/PMF; reported June 2027 deadline; Dec 26 arrests of most Kataib Hezbollah (KH) Shura Council members after Dec 25 KH drone attack claim on U.S. base in Kuwait; Dec 16 drone strikes on 2 oil tankers near Basra; Baghdad sought up to 18,000 troops for KRG border crossings (per Rudaw Dec 24).",
+      "source": "https://www.longwarjournal.org/archives/2026/12/iraq-moves-to-integrate-iran-backed-nujaba-units-as-tensions-with-tehran-rise.php",
+      "takeaway": "Documented | ARC-029: Iraq (Sovereign partner asserting control), Iran / KH / Nujaba (Adversarial / FTO-designated proxy) | Tier: Gray-Zone Warfare / Coercion. Adds June 2027 timeline and Dec 26 KH leadership arrests beyond prior Row 145 Nujaba order.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "291944Z DEC 26",
+      "section": "[Layer 2] Diplomatic / Public Response / [Layer 1] Travel Alert",
+      "region": "UNSC / Cuba / Spain / Cyprus",
+      "entity": "UNSC / U.S. Dept. of State / Cuba / Cyprus Peace Council",
+      "signalType": "[Cross-Domain] UNSC Outcome / Travel Alert / Civic Events",
+      "headline": "UNSC formally closes emergency Cuba meeting with no action taken; U.S. raises Cuba travel alert citing potential unrest; protests logged in Madrid & Nicosia [ARC-050/ARC-051]",
+      "keyFigures": "Formal close of UNSC emergency session (no resolution/action; U.S. veto posture); U.S. raised Cuba travel alert citing potential unrest after Havana strikes. 4-lane Public Response Dynamic — Observed civic/crowd events (non-state/organic vs. party-affiliated): pro-intervention rally in Puerta del Sol, Madrid; several hundred anti-strike demonstrators (leftist Cyprus Peace Council) outside U.S. Embassy, Nicosia.",
+      "source": "https://apnews.com/live/cuba-us-strike-attack-trump-protests-12-29-2026",
+      "takeaway": "Documented | ARC-029: U.S. (P5 veto holder), Cuba (Adversarial) | Tier: Coercion. Closes the Dec 29 UNSC debate arc with zero binding multilateral action; U.S. travel-alert upgrade signals heightened consular/unrest risk inside Cuba.",
+      "reviewed": true,
+      "eventDomain": "Policy / Sanctions"
+    },
+    {
+      "date": "2026-12-29",
+      "dtg": "292330Z DEC 26",
+      "section": "[Layer 1] Administration Principals (Public Official Activity)",
+      "region": "U.S. / Palm Beach, FL / Western Hemisphere",
+      "entity": "Sec. of State Marco Rubio / President Trump / Shield of the Americas",
+      "signalType": "[Cross-Domain] Official Public Schedule",
+      "headline": "State Dept official schedule confirms Sec. Rubio joining President Trump at 6:30 p.m. EST meeting & 7:30 p.m. EST dinner with Shield of the Americas leaders in Palm Beach, FL",
+      "keyFigures": "18:30 EST (2330Z) meeting; 19:30 EST (0030Z Dec 30) dinner; No State Dept Press Briefing; Under Sec. Allison M. Hooker at State Dept; Deputy Sec. Landau no public appointments. Strictly public official schedule (zero private/personal data).",
+      "source": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/public-schedule-december-29-2026/",
+      "takeaway": "Documented | ARC-029: U.S. Executive / Western Hemisphere | Tier: Coercion / Competition. Updates last-known publicly reported official location/event for Sec. Rubio.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
     }
   ],
   "sources": [
@@ -29082,6 +29750,16 @@
       "after": "Appended OS-277–OS-284 at Sources & OSINT Hub!B758:V765 and extended B3:G3 endpoints to R765 (Start Here!F17 & H3 updated); added Section 13 (Tearline / BLUF + ICOD Reporting Convention) at Start Here!A122:C123; logged ARC-070 at R71 and extended A4:E4 to R71 (Archive count=65, Start Here!N17=65).",
       "reason": "Implemented S2 Underground Obsidian & ArcGIS clean OSINT/MASINT/CBRNE/IMINT/GNSS additions (OS-277–OS-284) and standardized GTRAX BLUF + ICOD tearline reporting convention with OS-284 (ODbL 1.0) noise-filtering rules.",
       "source": "https://earthquake.usgs.gov/earthquakes/; https://www.epa.gov/radnet/radnet-near-real-time-air-data#radnet-dashboard; https://odin.tradoc.army.mil/WEG; https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg; https://www.epa.gov/cameo/aloha-software; https://poweroutage.us/; https://tineye.com/; https://adsb.lol/"
+    },
+    {
+      "id": "ARC-071",
+      "dtg": "291448Z DEC 26",
+      "tab": "Weekday Monitor Feed (A160:K162); Start Here (G17, N17); Executive Brief (PDB) (A1:G71); Intelligence Archive & Change History (A4:E4, R72)",
+      "type": "Assessment Update",
+      "before": "Edition PDB-2026-12-28 (281413Z DEC 26); Weekday Monitor Feed max_row=159 (149 rows); Archive count=65 (ARC-070 at R71).",
+      "after": "Appended 3 net-new Dec 29 rows at Weekday Monitor Feed!A160:K162 (Reviewed=TRUE; Start Here!G17=152); wiped & rebuilt Executive Brief (PDB) as Edition PDB-2026-12-29 (291448Z DEC 26 / 290648 PST); logged ARC-071 at R72 & extended A4:E4 to R72 (Archive count=66, Start Here!N17=66).",
+      "reason": "Daily wipe-and-reconcile cycle for Edition PDB-2026-12-29 incorporating Cuba diplomatic rupture & UNSC 1500Z session, UKMTO 277-26 & Gulf of Oman seizures, Lavrov ceasefire rejection, Taiwan 7-hr PRC drone circumnavigation, and refreshed Principals/INN-* sweep.",
+      "source": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/public-schedule-december-29-2026/; https://iranintl.com/en/202612298408; https://thedefensepost.com/2026/12/29/taiwan-chinese-military-drone/; https://www.justsecurity.org/180712/100-internatonal-law-experts-cuba/; https://fish4news.co.uk/jared-kushner-ukraine-security-guarantees-europe-russia/"
     }
   ],
   "academia": [
@@ -32749,242 +33427,251 @@
   ],
   "pdbMeta": {
     "disclaimer": "UNCLASSIFIED // OPEN-SOURCE INTELLIGENCE (OSINT) ONLY — NOT AN OFFICIAL U.S. GOVERNMENT INTELLIGENCE PRODUCT",
-    "headline": "GTRAX EXECUTIVE BRIEF (PDB) — EDITION PDB-2026-12-28 | 281413Z DEC 26 (280613 PST)",
-    "livingBanner": "LIVING DAILY EDITION — WIPED & REBUILT FRESH; STRICTLY PRIVATE SHEET (NO SHARING CHANGES); PRIOR EDITION (PDB-2026-12-27) LOGGED TO INTELLIGENCE ARCHIVE",
-    "editionId": "PDB-2026-12-28",
-    "dtg": "281413Z DEC 26 (280613 PST)",
+    "headline": "GTRAX EXECUTIVE BRIEF (PDB) — EDITION PDB-2026-12-29 | 291448Z DEC 26 (290648 PST)",
+    "livingBanner": "LIVING DAILY EDITION — WIPED & REBUILT FRESH; STRICTLY PRIVATE SHEET (NO SHARING CHANGES); PRIOR EDITION (PDB-2026-12-28) LOGGED TO INTELLIGENCE ARCHIVE",
+    "editionId": "PDB-2026-12-29",
+    "dtg": "291448Z DEC 26 (290648 PST)",
     "audience": "Executive Decision-Makers // Policymakers, Capital Power Players & Military Leaders",
     "priorityLevel": "CRITICAL",
-    "openCriticalCatalysts": "21",
+    "openCriticalCatalysts": "27",
     "openForecasts": "14"
   },
   "pdbDelta": [
     {
-      "priorRef": "PDB-2026-12-27 (P1 / R42, R48)",
-      "item": "U.S.–Cuba Posture & FAA Airspace",
+      "priorRef": "PDB-2026-12-28 (P1 / Sec 1)",
+      "item": "Cuba Strikes Diplomatic & Legal Fallout",
       "disposition": "Escalated",
-      "priorAssessment": "FAA ADVZY 019 expired; 16/20 FL tankers & USS Hershel 'Woody' Williams off Cuba; Pentagon called movements 'routine'.",
-      "updatedPicture": "At 0700Z DEC 28 (02:00 EST), U.S. SOUTHCOM F-35s dropped 32 precision-guided bombs (Trump claim) on 4 warehouse units at Port of Havana naval shipyard; 1 Cuban wounded, Díaz-Canel declared full combat readiness; FAA issued KICZ A0059/26 (HAV closed to U.S. carriers 0700–1900Z) & EASA warned thru Jan 4; Rubio in direct backchannel.",
-      "reason": "FT, AP, Axios, CBS, Guardian, VOA (Dec 28)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorAssessment": "Havana struck at 0700Z Dec 28; FAA KICZ A0059/26 (thru 1900Z) & EASA Jan 4 warnings; Rubio in backchannel.",
+      "updatedPicture": "Havana severed diplomatic relations (FM Rodríguez, reversing 2015 restoration), ordered U.S. diplomats out & halted migrant returns. FAA extended ban via KICZ A0060/26 (thru 291400Z); UNSC emergency session at 291500Z; 100+ U.S. law experts called strike unlawful; Rubio & Trump host Shield of the Americas at Mar-a-Lago (292330Z).",
+      "reason": "AP, Just Security, Axios, FT, State Dept. (Dec 28–29)",
+      "dtgUpdated": "291448Z DEC 26"
     },
     {
-      "priorRef": "PDB-2026-12-27 (P2 / Sec 2)",
-      "item": "Singapore vs. Megaspeed & S. 6088",
-      "disposition": "Adjusted",
-      "priorAssessment": "Dec 28 Singapore $2.5B Nvidia smuggling hearing pending; Trump previously pledged to sign S. 6088.",
-      "updatedPicture": "Singapore formally charged Megaspeed with 2 CDSA counts for conspiring with Aperia to illegally transfer 576 Nvidia servers (~$162M / >$210.4M alleged crime benefits) to Superphi (next hearing Feb 22); Alice Huang not prosecuted (gave false info). Separately, Trump said he will NOT sign S. 6088 but will let it become law Jan 1 without signature.",
-      "reason": "AP, SPF, TradingView, Axios (Dec 27–28)",
-      "dtgUpdated": "281413Z DEC 26"
-    },
-    {
-      "priorRef": "PDB-2026-12-27 (P4 / R40, R47)",
-      "item": "Strait of Hormuz Tanker Mine Claims",
+      "priorRef": "PDB-2026-12-28 (P4 / Sec 1)",
+      "item": "Strait of Hormuz & Gulf of Oman Escalation",
       "disposition": "Escalated",
-      "priorAssessment": "Iran claimed 4 tankers hit sea mines east of Hormuz since Friday night (Unverified Claim).",
-      "updatedPicture": "Iranian army claimed 3 MORE oil tankers hit sea mines overnight (1730Z Dec 27 onward) east of Hormuz, bringing Tehran's total unverified claim to 7 tankers. Zero vessel IDs, casualties, or independent Western confirmation; Evidence Grade remains Unverified Claim.",
-      "reason": "Muslim Network TV, Tasnim News (Dec 28)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorAssessment": "Iran claimed 7 tankers hit mines (Unverified Claim); WTI $80.96/bbl.",
+      "updatedPicture": "UKMTO Warning 277-26 reported projectile explosion near tanker off Iraq's Al Faw (291055Z, no damage); Iran border police seized 2 foreign vessels (60,000L diesel) in Gulf of Oman; IRGC claimed 3 more tankers hit mines Dec 29 (Unverified Claim). Brent ~$89.92–$90.08/bbl, WTI ~$79.81/bbl in thin trade.",
+      "reason": "Iran International / UKMTO, Xinhua / Sepah News, Reuters (Dec 29)",
+      "dtgUpdated": "291448Z DEC 26"
     },
     {
-      "priorRef": "PDB-2026-12-27 (P4 / R41+)",
-      "item": "Ukraine Post-Truce Strikes & 2nd Truce",
+      "priorRef": "PDB-2026-12-28 (P4 / Sec 1)",
+      "item": "Ukraine–Russia Ceasefire & Lavrov Rejection",
+      "disposition": "Adjusted",
+      "priorAssessment": "Russian strikes killed 4; Zelenskyy warned of ~70-missile barrage ahead of Dec 30–Jan 1 2nd truce.",
+      "updatedPicture": "FM Lavrov told TASS (Dec 28) Russia rejects a permanent ceasefire, claiming Ukraine would rebuild; Ukraine/EU leaders seek extension of holiday pause to Jan 8, 2027. Overnight Russian strikes killed 3 in Zaporizhzhia & cut power in 9 regions ahead of 302101Z truce.",
+      "reason": "Fish 4 News / TASS / Reuters, Denver Gazette (Dec 28–29)",
+      "dtgUpdated": "291448Z DEC 26"
+    },
+    {
+      "priorRef": "PDB-2026-12-28 (New / R161)",
+      "item": "PRC 7-Hour Drone Circumnavigation of Taiwan",
       "disposition": "Escalated",
-      "priorAssessment": "Dec 24–25 Christmas ceasefire ended with Dec 25–26 Kyiv strikes; no 2nd truce window logged in Catalyst Calendar.",
-      "updatedPicture": "Russian strikes killed 4 (3 Zaporizhzhia, 1 Zhytomyr) & cut Kyiv power; Zelenskyy warned of ~70-missile barrage ahead of 2nd holiday truce (302101Z DEC 26–012101Z JAN 27, logged at Catalysts R59). Ukraine's 7,383 ceasefire-violations tally remains Unverified Claim.",
-      "reason": "AP/RiverBender, Kyiv Post, UNITED24 (Dec 28)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorAssessment": "Taiwan MOFA rebuked Trump's reported 'Taiwan is China' text ahead of Jan 1 S. 6088.",
+      "updatedPicture": "Taiwan MND released flight-track map (Dec 29) showing a PRC military drone flew most of the way around Taiwan in a ~7-hour Dec 28 sortie, coinciding with Taiwan Pres. Lai's Dec 29 meeting with Rep. Young Kim.",
+      "reason": "The Defense Post, Taiwan MND (Dec 29)",
+      "dtgUpdated": "291448Z DEC 26"
     },
     {
-      "priorRef": "PDB-2026-12-27 (P4 / R50)",
-      "item": "Serbia Presidential Vote & Taiwan MOFA",
+      "priorRef": "PDB-2026-12-28 (P2–P3 / R150–R158)",
+      "item": "Cyber, AI & Defense-Tech Ecosystem",
       "disposition": "Adjusted",
-      "priorAssessment": "Serbia voted Dec 27 ahead of Dec 28 OSCE briefing; Taiwan/S. 6088 friction emerging.",
-      "updatedPicture": "Student-backed Radomir Saičić declared victory (86.4% early returns, 32.1% turnout) amid SNS boycott ahead of 1400Z OSCE briefing; Taiwan MOFA rebuked Trump's reported 'Taiwan is China' holiday text to GOP lawmakers as PRC MFA reiterated one-China stance.",
-      "reason": "The Guardian, Taipei Times, CNA, Axios (Dec 27–28)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorAssessment": "PaperCut zero-day patch (2300Z Dec 28); Megaspeed CDSA charges.",
+      "updatedPicture": "Mistral AI Nov 2026 dev sandbox breach disclosed; Chinese state banks +15% 2027 cyber budgets; Pentagon Cyber Strategy omits Russia; Ant Group/Robbyant ~$900M humanoid Series A; Anthropic disabled \"umber-finch\" WASM test Dec 28; WSJ details PLA quadruped procurement vs. U.S. startup bottlenecks.",
+      "reason": "Weekday Monitor Feed (R150–R158); WSJ, Politico (Dec 28–29)",
+      "dtgUpdated": "291448Z DEC 26"
     },
     {
-      "priorRef": "PDB-2026-12-27 (P3 / Sec 3)",
-      "item": "PaperCut Zero-Day & Lebanon Escalation",
-      "disposition": "Adjusted",
-      "priorAssessment": "BOD 26-04 deadline passed; Israel struck Bilal Abu Issa & Bekaa Valley.",
-      "updatedPicture": "PaperCut warned of AI-assisted zero-days in NG/MF (Anthropic-identified; patches v26.0.8/v25.0.15 due 2300Z Dec 28). In Lebanon, Hezbollah paused 18-hr BEY blockade (36+ MEA flights) for Abu Issa's funeral; overnight Dahiyeh blasts attributed to shoe-factory chemical reaction (IDF denied strikes).",
-      "reason": "SecurityWeek, Tenable, ToI, AFP (Dec 28)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorRef": "PDB-2026-12-28 (INN-*)",
+      "item": "Upstream Patent & R&D Registry Sweep",
+      "disposition": "Reviewed",
+      "priorAssessment": "INN-50 (CX2 Inc.) latest; 0 net-new dual-gate items.",
+      "updatedPicture": "Swept USPTO, WIPO, EPO, SBIR.gov, SAM.gov, DIU, DARPA (TurboFCL), NATO DIANA (2027 Cohort of 140 innovators from 22 nations, Jan 2027 start), ARPA-E, NIST, DTIC. 0 net-new projects cleared BOTH INN-* gates; INN-50 remains latest.",
+      "reason": "NATO DIANA, DARPA, USPTO/WIPO/EPO (Dec 29)",
+      "dtgUpdated": "291448Z DEC 26"
     },
     {
-      "priorRef": "PDB-2026-12-27 (P2–P4 & Sec 2)",
-      "item": "Jan 1 Magnet Ban, Principals & Baseline",
+      "priorRef": "PDB-2026-12-28 (Sec 2 & Baseline)",
+      "item": "Principals Refresh & Structural Baseline",
       "disposition": "Carried Over",
-      "priorAssessment": "Jan 1 Pentagon magnet ban, +6 mo mineral truce, $12B Saudi FMS, Shield AI CCA & 10 Principals.",
-      "updatedPicture": "Carried over active structural items; refreshed Hegseth (F-35 strike confirmation, ROK statement) & Rubio (X post & direct Cuba backchannel) for Dec 28 while carrying forward verified positions for remaining Principals; synced ARC-061.",
-      "reason": "Weekday Monitor Feed (R11–R89), Catalysts (R36–R59)",
-      "dtgUpdated": "281413Z DEC 26"
+      "priorAssessment": "Hegseth & Rubio Dec 28 Mar-a-Lago; remaining Principals carried forward.",
+      "updatedPicture": "Refreshed Rubio (Dec 29 Palm Beach Shield of the Americas schedule), Hegseth (Dec 28 Mar-a-Lago presser), & Waltz (Dec 28 Donroe Doctrine X post; Axios Jan 1 transition); carried forward remaining Principals & Jan 1 magnet ban / S. 6088.",
+      "reason": "State Dept. Public Schedule, News4JAX/AP, Axios (Dec 28–29)",
+      "dtgUpdated": "291448Z DEC 26"
     }
   ],
   "pdbBluf": [
     {
       "priority": "P1 — CRITICAL",
-      "headline": "U.S. F-35 Precision Strikes on Port of Havana & Cuba Airspace Closure: SOUTHCOM F-35s hit 4 warehouse units (32 bombs claimed by Trump; 1 wounded; no Cuban return fire) at 0700Z DEC 28. FAA NOTAM KICZ A0059/26 (0700–1900Z) & EASA (thru Jan 4) warn off Havana FIR; Rubio in direct backchannel while Russia/China/Mexico/Iran condemn.",
+      "headline": "Cuba Diplomatic Rupture, UNSC Emergency Session (1500Z) & Shield of the Americas: Havana severed diplomatic ties & expelled U.S. diplomats after Dec 28 Port of Havana strikes; FAA extended ban via KICZ A0060/26 (thru 291400Z) & EASA warns thru Jan 4. UNSC meets 291500Z; 100+ U.S. law experts called strike unlawful; Trump & Rubio host Shield of the Americas at Mar-a-Lago (292330Z).",
       "domain": "Geostrategic & Kinetic / Naval & Aviation",
-      "impact": "Triggers acute Caribbean aviation/cruise reroutes (AAL, UAL, DAL, LUV, JBLU, CCL, RCL), marine war-risk & nickel/cobalt exposure (TSX: S), and congressional AUMF friction; backchannel lowers immediate escalation if 1900Z FAA window lifts.",
-      "confidence": "A / B (Documented strikes/NOTAMs; independent BDA of destroyed drones Unresolved)",
-      "sourceRef": "Weekday Monitor Feed (R72–73, R76, R78, R80–87); Scenarios (SC-23); Profiles (CP-36)",
-      "dtg": "280700Z–281413Z DEC 26"
+      "impact": "Sustains Caribbean aviation/cruise reroutes (AAL, UAL, DAL, LUV, JBLU, CCL, RCL), marine war-risk & nickel/cobalt exposure (TSX: S), and congressional/UNSC oversight pressure ahead of Jan 27 SFRC hearing.",
+      "confidence": "A / B (Documented strikes/rupture/UNSC; independent BDA & drone-threat evidence Unresolved)",
+      "sourceRef": "Weekday Monitor Feed (R72–87, R162); Scenarios (SC-23); Catalysts (R62–63, R68–69)",
+      "dtg": "291300Z–291500Z DEC 26"
     },
     {
       "priority": "P2 — CRITICAL",
-      "headline": "Singapore Charges Megaspeed, S. 6088 Pocket Enactment & Jan 1 Magnet Ban: Singapore charged Megaspeed (2 CDSA counts, 576 Nvidia servers / ~$162M to Superphi; next hearing Feb 22). Trump will let S. 6088 become law Jan 1 without signature amid Taiwan MOFA rebuke; +6 mo mineral truce holds vs. Jan 1 Pentagon magnet ban.",
-      "domain": "Cross-Market & Macro / Supply Chain",
-      "impact": "Elevates SE Asia GPU transshipment/remote-access compliance (NVDA -3% overnight, SOXX, ASML) and Taiwan tech-policy ambiguity (TSM) ahead of Jan 1 S. 6088 & DoD NdFeB/SmCo magnet ban (LMT, RTX, NOC, MP, REMX).",
-      "confidence": "A (Completely Reliable — SPF docket, AP, FT, official statements)",
-      "sourceRef": "Weekday Monitor Feed (R62, R65–66, R75, R77); Catalysts (R37–38, R54)",
-      "dtg": "280100Z–281413Z DEC 26"
+      "headline": "Hormuz UKMTO Warning 277-26, Tanker Seizures & Unverified IRGC Mine Claims ($90 Brent): UKMTO Warning 277-26 logged projectile blast near tanker off Iraq's Al Faw (291055Z, no damage); Iran border police seized 2 vessels (60,000L diesel) in Gulf of Oman; IRGC claimed 3 more mine strikes Dec 29 (uncorroborated). Brent ~$89.92–$90.08/bbl, WTI ~$79.81/bbl in thin trade.",
+      "domain": "Geostrategic & Kinetic / Cross-Market Energy",
+      "impact": "Reignites Persian Gulf shipping/war-risk premia (FRO, STNG) and keeps Brent anchored near $90/bbl despite thin year-end liquidity; SPR at 255.7M bbl (lowest since 1982) heightens supply-shock sensitivity.",
+      "confidence": "A / B (UKMTO 277-26 & Reuters oil prices Documented; IRGC 3-tanker mine claim Unverified Claim)",
+      "sourceRef": "Weekday Monitor Feed (R88, R160); Scenarios (SC-03); Markets & Budgets",
+      "dtg": "291055Z–291448Z DEC 26"
     },
     {
       "priority": "P3 — HIGH",
-      "headline": "PaperCut AI-Assisted Zero-Day (2300Z Patch), Post-BOD 26-04 Audit & DoW CEaaS: PaperCut NG/MF zero-days actively exploited via Anthropic-identified AI-assisted chains (patches v26.0.8/v25.0.15 due 2300Z DEC 28; v24 EOL); FCEB CatDV account-audit & Springer Nature outage persist alongside DoW CEaaS.",
-      "domain": "Cyber & Frontier AI",
-      "impact": "Immediate enterprise/gov print-server isolation risk ahead of 2300Z patch drop (CIBR, CRWD, PANW, ZS), compounding TH-23 autonomous exploitation (81% adj. prob) and post-BOD 26-04 remediation.",
-      "confidence": "A (Completely Reliable — vendor advisory, SecurityWeek, Tenable)",
-      "sourceRef": "Weekday Monitor Feed (R49, R79); Catalysts (R56); Threats & Cyber (TH-23, INC-2026-12)",
-      "dtg": "280727Z–282300Z DEC 26"
+      "headline": "Lavrov Rejects Permanent Ukraine Ceasefire & PRC 7-Hour Drone Flight Around Taiwan: FM Lavrov told TASS Russia rejects a permanent ceasefire ahead of Dec 30–Jan 1 2nd holiday truce; overnight Russian strikes killed 3 in Zaporizhzhia & cut power in 9 regions. Separately, Taiwan MND released a map showing a PRC drone's ~7-hr Dec 28 circumnavigation of Taiwan.",
+      "domain": "Geostrategic & Kinetic / Indo-Pacific & Eurasia",
+      "impact": "Drives urgent European IAMD/interceptor replenishment (RTX, LMT) as diplomatic impasse persists, while persistent PLA encirclement sorties sustain Taiwan Strait/TSM supply-chain risk.",
+      "confidence": "A (TASS/Reuters & Taiwan MND map Documented)",
+      "sourceRef": "Weekday Monitor Feed (R89, R161); Catalysts (R59); Scenarios (SC-01, SC-04)",
+      "dtg": "281400Z–291400Z DEC 26"
     },
     {
       "priority": "P4 — HIGH",
-      "headline": "Hormuz 7-Tanker Mine Claims, Ukraine ~70-Missile Warning & Serbia Vote: Iran escalated unverified Hormuz mine claims to 7 tankers (3 more overnight; 0 IDs/confirmation); Russian strikes killed 4 & cut Kyiv power ahead of 2nd truce (302101Z DEC 26); Saičić leads Serbia vote ahead of 1400Z OSCE briefing.",
-      "domain": "Geostrategic & Kinetic / Defense Industrial",
-      "impact": "Sustains Hormuz war-risk/crude premia (WTI $80.96/bbl), urgent Patriot PAC-2/PAC-3 interceptor demand (RTX, LMT), and European energetics/TNT watch (SC-M05/SC-M06) post-Barič blast.",
-      "confidence": "A / B (AP/Kyiv Post documented; Hormuz 7-tanker & 7,383-violation counts Unverified)",
-      "sourceRef": "Weekday Monitor Feed (R60, R88–89); Catalysts (R51, R59)",
-      "dtg": "280034Z–281413Z DEC 26"
+      "headline": "Jan 1 S. 6088 / Pentagon Magnet Ban, PLA Quadruped Edge & Frontier AI/Cyber Shifts: Jan 1 brings S. 6088 pocket enactment & DoD Chinese NdFeB/SmCo magnet ban; WSJ details PLA battlefield quadruped procurement vs. U.S. startup bottlenecks. Cyber/AI: Mistral AI sandbox breach, PRC state banks +15% cyber spend, Ant ~$900M humanoid round & Anthropic \"umber-finch\" WASM disabled.",
+      "domain": "Cyber & Frontier AI / Supply Chain",
+      "impact": "Accelerates allied NdFeB/SmCo qualification (MP, LYC), semiconductor export enforcement (NVDA, TSM, SOXX), and enterprise AI/endpoint security scrutiny (CRWD, PANW, ZS).",
+      "confidence": "A / B (S. 6088, WSJ, Anthropic Documented; Mistral breach Reported)",
+      "sourceRef": "Weekday Monitor Feed (R150–R158); Catalysts (R37–38, R54); Tech, AI & Supply Chain",
+      "dtg": "290114Z–291448Z DEC 26"
     }
   ],
   "pdbDomains": [
     {
       "domain": "Geostrategic & Kinetic",
-      "posture": "U.S. F-35s struck 4 Havana shipyard warehouses (32 bombs claimed; 1 wounded) with FAA KICZ A0059/26 & EASA Jan 4 warnings; Iran escalated unverified Hormuz mine claims to 7 tankers; Russian strikes killed 4 in Ukraine ahead of Dec 30–Jan 1 truce. ARC-051 4-check: U.S. priming frames strike as bounded/preemptive (\"no further strikes\") with simultaneous Trump/Rubio drone-photo amplification while independent BDA is omitted; realist/geoeconomic lens: Western Hemisphere Monroe/Donroe coercion vs. Russia/China diplomatic hedging.",
+      "posture": "Havana severed ties & expelled U.S. diplomats post-Dec 28 strikes ahead of 291500Z UNSC session & Shield of the Americas (292330Z); UKMTO 277-26 & Iran Gulf of Oman tanker seizures contrast with unverified IRGC 3-tanker mine claims; Lavrov rejected permanent Ukraine ceasefire; PRC drone flew 7-hr Taiwan loop. ARC-051: separate state-media deterrence amplification (Xinhua/Sepah, TASS) from UNSC/FT/AP baselines; Diesen neoclassical realist/geoeconomic lens fits Hormuz chokepoint decoupling & Russia/China Cuba-vs-Ukraine positioning.",
       "metrics": "24 Threat Vectors; 23 Scenarios (14 Critical/Severe; Avg Prob 47.2%); 55 Country Profiles (CP-36 Cuba, CP-55).",
-      "trigger": "Cuba retaliation or KICZ A0059/26 extension past 1900Z (SC-23), Ukraine ~70-missile barrage pre-truce (SC-04), or Hormuz interdiction (SC-03).",
-      "conflictEvidence": "All-Out War / Coercion | Documented (strikes, NOTAMs) & Unverified Claim (Hormuz 7 tankers, 7,383 violations)",
-      "sourceTab": "Threats & Cyber; Scenarios; Profiles; Weekday Monitor Feed (R72–89)"
+      "trigger": "UNSC resolution/veto fallout or KICZ A0060/26 extension (SC-23), Hormuz mine interdiction (SC-03), or Ukraine pre-truce missile barrage (SC-04).",
+      "conflictEvidence": "All-Out War / Coercion | Documented (UKMTO, AP, Taiwan MND, TASS) & Unverified Claim (IRGC 3-tanker claim)",
+      "sourceTab": "Threats & Cyber; Scenarios; Profiles; Weekday Monitor Feed (R160–162)"
     },
     {
       "domain": "Cyber & Frontier AI",
-      "posture": "PaperCut warned of actively exploited AI-assisted NG/MF zero-days (Anthropic-identified; patches due 2300Z DEC 28; v24 EOL) alongside post-BOD 26-04 CatDV audits, Springer Nature outage, and DoW CEaaS. Singapore charged Megaspeed (576 Nvidia servers / ~$162M to Superphi) under domestic CDSA law; Trump will let S. 6088 become law Jan 1 without signature. ARC-051 4-check: Axios-reported WH text frames S. 6088 as Taiwan/WWIII risk to prime GOP resistance; geoeconomic lens: allied compute chokepoint enforcement.",
+      "posture": "Mistral AI Nov 2026 dev sandbox breach disclosed; Chinese state banks +15% 2027 cyber budgets; Pentagon Cyber Strategy emphasizes private firms/AI while omitting Russia; Anthropic disabled \"umber-finch\" WASM anti-abuse test Dec 28 after user RE; FBI Section 702 filtering gaps revealed in declassified opinion. ARC-051: separate vendor security disclosures from independent forensic audits.",
       "metrics": "77 Cyber Ops entries (21 Blue, 12 Red, 15 White, 29 Black Hat); 12 2026 Incidents; 28 AI/IC Nexus; TH-23 (81% adj. prob).",
-      "trigger": "Unpatched PaperCut servers past 2300Z, unremediated CatDV rogue-admin accounts, or autonomous multi-agent n-day loops (SC-06, 65%).",
-      "conflictEvidence": "Gray-Zone Warfare / Competition | Documented (SPF docket, PaperCut, S. 6088)",
-      "sourceTab": "Threats & Cyber; Tech, AI & Supply Chain; Weekday Monitor Feed (R62, R65–66, R79)"
+      "trigger": "Autonomous multi-agent n-day exploitation (SC-06, 65%), unpatched PaperCut servers, or enterprise AI endpoint-telemetry backlash.",
+      "conflictEvidence": "Gray-Zone Warfare / Competition | Documented (Anthropic, FISA 702) & Reported (Mistral breach)",
+      "sourceTab": "Threats & Cyber; Tech, AI & Supply Chain; Weekday Monitor Feed (R150–157)"
     },
     {
       "domain": "Nuclear & Strategic Capital",
-      "posture": "Post–New START arms-control vacuum (expired Feb 5, 2026) accelerates triad & naval nuclear modernization; Sentinel ICBM baseline reset Dec 16 ($185B 2020$ / ~$240B current$); Amazon/X-energy 960 MW SMR deal reinforces nuclear-AI baseload; Iran AEOI chief Eslami pledged nuclear activities continue \"stronger than before\" (unverified technical pace). ARC-051: state-media nuclear pledges omit verification baselines; realist lens: multipolar deterrence hedging.",
+      "posture": "Post–New START arms-control vacuum (expired Feb 5, 2026) accelerates triad & naval nuclear modernization; Sentinel ICBM baseline reset Dec 16 ($185B 2020$ / ~$240B current$); Amazon/X-energy 960 MW SMR deal reinforces nuclear-AI baseload; Iran nuclear posture remains unverified on technical pace. ARC-051: state-media nuclear pledges omit verification baselines; realist lens: multipolar deterrence hedging.",
       "metrics": "34 tracked entities (27 public tickers); 10 state profiles; 12 policy/treaty items; 32 Sites & 22 Agencies; 12,187 warheads; $32.80B NNSA FY27.",
       "trigger": "Trilateral U.S.–Russia–China upload cycle without treaty limits (SC-07, 72%; FA-13 15% treaty prob) & Sentinel fixed-price overrun risk.",
-      "conflictEvidence": "Competition | Documented (Sentinel, SMR) & Unverified Claim (Iran technical pace)",
+      "conflictEvidence": "Competition | Documented (Sentinel, SMR) & Unverified Claim (Iran pace)",
       "sourceTab": "Nuclear & Strategic Capital; Scenarios (SC-07); Catalysts & Forecasts (FA-13)"
     },
     {
       "domain": "Supply Chain & Critical Materials",
-      "posture": "U.S.–China +6 mo mineral truce holds while Jan 1 Pentagon Chinese NdFeB/SmCo magnet ban approaches; SK hynix began early mass production of 8-High 32GB HBM4E (INN-49). Taiwan MOFA rebuked Trump's reported \"Taiwan is China\" text, stressing ~90% advanced-chip share & \"symbiotic\" U.S.–Taiwan tech ties; Serbia's Saičić leads vote ahead of 1400Z OSCE briefing post-Barič TNT blast. ARC-051: competing Taipei/Beijing sovereignty framing; geoeconomic lens: allied semiconductor/mineral friend-shoring.",
-      "metrics": "43 bottlenecks (SC-M01–M43); 49 Innovation Portfolio entries (INN-01–49); SC-M01 (NdFeB), SC-M02 (Ga/Ge/Sb), SC-M03 (HBM/CoWoS), SC-M05 (SRMs).",
-      "trigger": "DoD magnet waiver bottlenecks Jan 1 (TH-05, 83%), PRC retaliation to S. 6088 (TH-06, 72%), or European TNT/energetics disruption post-Serbia vote.",
-      "conflictEvidence": "Coercion / Competition | Documented",
-      "sourceTab": "Tech, AI & Supply Chain; Threats & Cyber (TH-05, TH-06); Weekday Monitor Feed (R60, R75, R77)"
+      "posture": "Jan 1 Pentagon Chinese NdFeB/SmCo magnet ban & S. 6088 pocket enactment coincide with WSJ reporting PLA battlefield quadruped procurement (Unitree/Deep Robotics) vs. U.S. startup consolidation fears ($500B budget bottleneck); Ant Group/Robbyant raised ~$900M humanoid Series A; SK hynix HBM4E mass production (INN-49); upstream R&D sweep (NATO DIANA 2027 Cohort of 140 innovators) yielded 0 net-new dual-gate INN-* items.",
+      "metrics": "43 bottlenecks (SC-M01–M43); 50 Innovation Portfolio entries (INN-01–50); SC-M01 (NdFeB), SC-M02 (Ga/Ge/Sb), SC-M03 (HBM/CoWoS), SC-M05 (SRMs).",
+      "trigger": "DoD magnet waiver bottlenecks Jan 1 (TH-05, 83%), PRC retaliation to S. 6088 (TH-06, 72%), or Taiwan Strait/TSM supply-chain disruption.",
+      "conflictEvidence": "Coercion / Competition | Documented (WSJ, Politico, NATO DIANA)",
+      "sourceTab": "Tech, AI & Supply Chain; Threats & Cyber (TH-05, TH-06); Weekday Monitor Feed (R158, R161)"
     },
     {
       "domain": "Defense Industrial & Contracts",
-      "posture": "State Dept. approved possible $12B Saudi SBIRS-class missile-warning FMS (LMT/NOC contenders); Shield AI Hivemind executed 1st USAF live-target AIM-120 shot from YFQ-44A Fury CCA; Türkiye Kaan P1 flew (2x GE F110); Bangladesh J-10CE G2G deal. Ukraine's ~70-missile warning & Russia's 286k 2027 conscription decree sustain European IAMD/interceptor backlog. ARC-051: undisclosed J-10CE value/count omitted from official Dhaka readouts.",
+      "posture": "JIATF 401 released counter-drone handbook detailing unsolved small-UAS gaps; S.3923 Weather Act presented to President Dec 29; State Dept. $12B Saudi SBIRS-class FMS (LMT/NOC); Shield AI Hivemind AIM-120 shot from YFQ-44A Fury CCA; Ukraine IAMD/interceptor demand reinforced by Lavrov permanent-ceasefire rejection. ARC-051: defense-tech startup consolidation warnings reflect lobbying ahead of Democratic-led House.",
       "metrics": "73 Grants/Robotics/Academic entries; 12 Contract Log items ($846.70B tracked value; $25.63B awards; $4.57B FMS); 241 Power Players.",
-      "trigger": "FY27 CR expiry Mar 19, 2027 (TH-09, 53%) delaying new starts, Israel $3.8B/yr FMF shift on $7B+ pending orders, or skilled-labor bottlenecks (TH-08).",
-      "conflictEvidence": "Competition | Documented",
-      "sourceTab": "Tech, AI & Supply Chain; Catalysts & Forecasts; Actors & Influence; Weekday Monitor Feed (R28–30)"
+      "trigger": "FY27 CR expiry Mar 19, 2027 (TH-09, 53%) delaying new starts, U.S. defense-tech startup closures, or skilled-labor bottlenecks (TH-08).",
+      "conflictEvidence": "Competition | Documented (JIATF 401, S.3923, Politico)",
+      "sourceTab": "Tech, AI & Supply Chain; Catalysts & Forecasts; Actors & Influence; Weekday Monitor Feed (R155–158)"
     },
     {
       "domain": "Cross-Market & Macro",
-      "posture": "Post-Cuba strike thin-liquidity session (UK/Australia closed): S&P 500 futures -0.6%, Dow -0.3%, WTI $80.96/bbl (+0.1%), KOSPI -2.1%, Hang Seng -1.4%, NVDA -3% overnight on Megaspeed charges; ahead of 1400Z OSCE Serbia briefing, Jan 4 magnet-ban re-pricing, Jan 18–22 Davos & Jan 27 FOMC. ARC-051: correlation != causation—thin holiday liquidity & unverified Hormuz 7-tanker claims amplify open whipsaws; geoeconomic lens: sanctions/blockade fragmentation.",
-      "metrics": "30 Defense Budget countries ($1,307.91B spend; 3.15% avg GDP); 14 Pending Forecasts (Brier N/A); 438 Unified OSINT entries (686 total sources).",
-      "trigger": "Hormuz/Red Sea energy-freight shock feeding inflation & hawkish FOMC (TH-15, 50%), or unverified Hormuz/Cuba claims triggering whipsaws (TH-18, 82%).",
-      "conflictEvidence": "Competition / Coercion | Documented (AP markets) & Unverified Claim (Hormuz 7 tankers)",
-      "sourceTab": "Markets & Budgets; Catalysts & Forecasts; Sources & OSINT Hub; Weekday Monitor Feed (R78, R88)"
+      "posture": "Thin year-end trading Dec 29: Brent ~$89.92–$90.08/bbl (-0.08% to -0.3%), WTI ~$79.81/bbl (-0.1%) despite UKMTO 277-26 & IRGC mine claims; U.S. SPR fell to 255.7M bbl (lowest since 1982); U.S. equities pulled back on Cuba strikes & big tech; ahead of Jan 1 magnet ban/S. 6088, Jan 9 FinCEN MEXC ban, Jan 27 SFRC & FOMC. ARC-051: correlation != causation—thin holiday liquidity amplifies headline whipsaws.",
+      "metrics": "30 Defense Budget countries ($1,307.91B spend; 3.15% avg GDP); 14 Pending Forecasts (Brier N/A); 459 Unified OSINT entries (707 total sources).",
+      "trigger": "Hormuz/Red Sea energy-freight shock feeding inflation & hawkish FOMC (TH-15, 50%), or unverified Hormuz claims triggering whipsaws (TH-18, 82%).",
+      "conflictEvidence": "Competition / Coercion | Documented (Reuters, TTNews, AP) & Unverified Claim (IRGC 3-tanker claim)",
+      "sourceTab": "Markets & Budgets; Catalysts & Forecasts; Sources & OSINT Hub; Weekday Monitor Feed (R160)"
     }
   ],
   "pdbCoas": [
     {
-      "issue": "P1: Cuba F-35 Strikes & Airspace Closure",
-      "recommended": "Monitor 1900Z FAA KICZ A0059/26 expiry, EASA Jan 4 Havana FIR warning, Rubio–Havana backchannel, and congressional AUMF pushback.",
-      "optionA": "Maintain baseline Caribbean risk posture and await official SOUTHCOM BDA & 1900Z FAA extension/lifting decision.",
+      "issue": "P1: Cuba Rupture, UNSC (1500Z) & Shield of the Americas",
+      "recommended": "Track 291400Z FAA KICZ A0060/26 decision, 291500Z UNSC session, 292330Z Mar-a-Lago Shield of the Americas, & Jan 27 SFRC oversight.",
+      "optionA": "Maintain baseline Caribbean risk posture and await UNSC outcome & FAA KICZ A0060/26 extension/lifting decision.",
       "optionB": "Hedge Caribbean aviation/cruise disruption (AAL, LUV, DAL, JBLU, UAL, CCL, RCL), marine war-risk, and nickel/cobalt (TSX: S).",
       "optionC": "Pre-position SOUTHCOM/USCG maritime-interdiction & humanitarian contingencies alongside coordinated diplomatic de-escalation.",
-      "deadline": "281900Z DEC 26 – 042359Z JAN 27",
+      "deadline": "291400Z DEC 26 – 271500Z JAN 27",
       "stakeholder": "Policymaker / Military / Capital"
     },
     {
-      "issue": "P2: Megaspeed Charges, S. 6088 & Jan 1 Magnet Ban",
-      "recommended": "Audit GPU/transshipment compliance post-Megaspeed CDSA charges, track Jan 1 S. 6088 pocket enactment, and pre-position non-PRC magnets.",
-      "optionA": "Monitor Feb 22 Singapore court docket, Jan 1 S. 6088 effective date, and DoD DFARS magnet waivers without altering allocations.",
-      "optionB": "Qualify allied NdFeB/SmCo suppliers (MP Materials, Lynas) and tighten KYC/end-user GPU screening (4x EAR penalty exposure).",
-      "optionC": "Execute DPA Title III domestic mine-to-magnet offtake acceleration and align allied BIS/export-control & CoWoS/HBM capacity.",
+      "issue": "P2: Hormuz UKMTO 277-26, Seizures & $90 Brent",
+      "recommended": "Verify Gulf incidents strictly via UKMTO/ONI (discounting uncorroborated IRGC mine claims) and monitor U.S.-facilitated Hormuz transit rates (35/day).",
+      "optionA": "Maintain neutral energy exposure, verify Gulf claims via UKMTO/ONI, and use limit orders in thin year-end liquidity.",
+      "optionB": "Emphasize Brent/tanker war-risk hedges (FRO, STNG) and monitor SPR drawdown sensitivity (255.7M bbl) ahead of Jan 27 FOMC.",
+      "optionC": "Deploy multilateral naval escorts/mine-countermeasure assets and coordinate allied strategic-reserve release contingencies.",
+      "deadline": "291448Z DEC 26 – 271900Z JAN 27",
+      "stakeholder": "Military / Capital / Policymaker"
+    },
+    {
+      "issue": "P3: Ukraine Ceasefire Rejection & Taiwan 7-Hr Drone Loop",
+      "recommended": "Accelerate European IAMD/interceptor replenishment ahead of Dec 30–Jan 1 Ukraine truce and monitor PLA Taiwan Strait ADIZ/ISR tempo.",
+      "optionA": "Continue Tier-1 prime interceptor deliveries while monitoring Dec 30–Jan 1 truce compliance & Taiwan Strait posture.",
+      "optionB": "Pair legacy SAMs with layered C-UAS (JIATF 401 handbook) and diversify Indo-Pacific semiconductor/TSM supply-chain exposure.",
+      "optionC": "Award multi-year energetics/SRM capacity expansions and fast-track autonomous C-UAS/CCA OTAs to programs of record.",
+      "deadline": "302101Z DEC 26 – 082100Z JAN 27",
+      "stakeholder": "Military / Capital"
+    },
+    {
+      "issue": "P4: Jan 1 S. 6088 / Magnet Ban, PLA Robots & AI/Cyber",
+      "recommended": "Execute Jan 1 DoD NdFeB/SmCo magnet-ban compliance & S. 6088 GPU tracking; audit AI desktop/sandbox telemetry & CISA KEV exposure.",
+      "optionA": "Monitor Jan 1 S. 6088 effective date, DoD DFARS magnet waivers, and Feb 22 Megaspeed docket without altering allocations.",
+      "optionB": "Qualify allied NdFeB/SmCo suppliers (MP, LYC), tighten KYC/EAR GPU screening, and audit enterprise AI client telemetry.",
+      "optionC": "Execute DPA Title III mine-to-magnet offtake acceleration and reform Pentagon acquisition pathways for U.S. robotics/defense-tech startups.",
       "deadline": "010500Z JAN 27 – 220100Z FEB 27",
       "stakeholder": "Policymaker / Capital / Military"
     },
     {
-      "issue": "P3: PaperCut Zero-Day, BOD 26-04 & DoW CEaaS",
-      "recommended": "Isolate internet-facing PaperCut NG/MF servers ahead of 2300Z Dec 28 patch (v26.0.8/v25.0.15; retire v24), complete CatDV audits, and track CEaaS.",
-      "optionA": "Maintain standard CISA KEV patching cycles and monitor DoW CEaaS OTA solicitation releases.",
-      "optionB": "Disconnect exposed PaperCut servers until 2300Z patch, audit CatDV rogue-admin accounts, and adopt CNSA 2.0 PQC.",
-      "optionC": "Stand up CYBERCOM 2.0 / CEaaS commercial-consortia OTAs with Title 10/50 safe-harbor guardrails and active AI-defense parity.",
-      "deadline": "282300Z DEC 26 – Q1 2027",
-      "stakeholder": "Military / Policymaker / Capital"
-    },
-    {
-      "issue": "P4: Ukraine ~70-Missile Warning & Serbia Vote",
-      "recommended": "Accelerate European/Nordic IAMD & PAC-2/PAC-3 replenishment ahead of Dec 30–Jan 1 Ukraine truce and track 1400Z OSCE Serbia briefing.",
-      "optionA": "Continue existing Tier-1 prime interceptor deliveries while awaiting 1400Z OSCE Serbia findings & Jan 8 Army C-UAS CSO.",
-      "optionB": "Pair legacy SAMs with layered EW/directed-energy C-UAS and qualify second-source SRM, TNT/energetics (SC-M05/06) & CCA entrants.",
-      "optionC": "Award 5–7 year multi-year energetics/SRM capacity expansions and fast-track autonomous C-UAS/CCA OTAs to programs of record.",
-      "deadline": "281400Z DEC 26 – 082100Z JAN 27",
-      "stakeholder": "Military / Capital"
-    },
-    {
-      "issue": "P5: Hormuz 7-Tanker Claims, Thin Liquidity & FOMC",
-      "recommended": "Mitigate Hormuz 7-tanker mine-claim disinformation, Israel/Lebanon spillover, and Mar 19 FY27 CR overhang ahead of Jan 27 FOMC.",
-      "optionA": "Maintain neutral cross-pole exposure, verify Gulf claims via UKMTO/ONI, and use limit orders in thin holiday liquidity.",
-      "optionB": "Emphasize self-funded FCF defense compounders, Brent/freight war-risk hedges, FX hedges (USD/EUR/KRW), and 2-source OSINT discipline.",
-      "optionC": "Lock in bipartisan full-year FY27 defense appropriations before Mar 1 and deploy multilateral naval/SPR chokepoint contingencies.",
-      "deadline": "271900Z JAN 27 (FOMC) – 192359Z MAR 27 (CR)",
+      "issue": "P5: FinCEN MEXC Ban, BoI Transition & FY27 CR Overhang",
+      "recommended": "Prepare for Jan 9 FinCEN MEXC transfer ban, track Bank of Israel Governor transition thru Mar 31, and mitigate Mar 19 FY27 CR cliff.",
+      "optionA": "Maintain neutral cross-pole exposure and monitor Jan 9 FinCEN MEXC enforcement & Mar 19 FY27 CR negotiations.",
+      "optionB": "Enforce 31 CFR 1010.100(t) MEXC blocking, hedge ILS/EUR/KRW FX, and favor self-funded FCF defense compounders.",
+      "optionC": "Lock in bipartisan full-year FY27 defense appropriations before Mar 1 to prevent new-start freezes & startup consolidation.",
+      "deadline": "090500Z JAN 27 – 312159Z MAR 27",
       "stakeholder": "Policymaker / Capital"
     }
   ],
   "pdbWatchlist": [
     {
-      "dtg": "281400Z DEC 26",
-      "localTime": "Mon Dec 28, 6:00 AM PST (15:00 CET)",
-      "event": "OSCE/ODIHR, PACE & EP Joint Observer Briefing — Preliminary findings & conclusions on Serbia's Dec 27 early presidential election (Head of Mission Eoghan Murphy). Watch for legitimacy assessment & political-stability signals affecting Balkan defense/energetics supply chains (SC-M05 / SC-M06).",
-      "tickers": "European Energetics / Munitions / EUR FX (SC-M05, SC-M06, RHM.DE, EURUSD)",
-      "signalType": "Medium-High / Geopolitical & Policy",
-      "status": "Confirmed",
-      "source": "OSCE/ODIHR (https://odihr.osce.org/node/670356) | OSCE Press Release (https://odihr.osce.org/odihr/671169)"
-    },
-    {
-      "dtg": "281900Z DEC 26",
-      "localTime": "Mon Dec 28, 2026, 11:00 AM PST (2:00 PM EST)",
-      "event": "FAA Cuban Airspace Prohibition Expiration / Extension Decision — Scheduled expiry of 12-hour FAA ban barring U.S. airlines and U.S.-registered civil aircraft from all Cuban airspace due to military-activity risks (HAV closure & MIA/TPA–Caribbean reroutes; foreign carriers exempt). Extension would signal elevated follow-on strike/retaliation risk.",
-      "tickers": "[Layer 1] / [Layer 2] Aviation & Caribbean Corridors (AAL, LUV, DAL, JBLU, UAL, HAV)",
+      "dtg": "291400Z DEC 26",
+      "localTime": "Tue Dec 29, 2026, 6:00 AM PST (9:00 AM EST / 14:00 UTC)",
+      "event": "Extended FAA Cuban Airspace Prohibition (KICZ A0060/26) Expiration / Extension Decision (SC-23) — Replaces A0059/26 (Row 57); extends U.S. operator ban in Havana FIR (MUFH, SFC–UNL) by 19 hours through 291400Z DEC 26. Further extension signals elevated follow-on strike/retaliation risk.",
+      "tickers": "[Layer 1] / [Layer 2] Aviation & Caribbean Corridors (AAL, LUV, DAL, JBLU, UAL, HAV; SC-23)",
       "signalType": "High / Aviation & Military Escalation Signal",
       "status": "Confirmed",
-      "source": "The Independent (https://www.the-independent.com/travel/news-and-advice/faa-cuba-airspace-flying-ban-b3109021.html) | Defence Blog (https://defence-blog.com/faa-closes-cuban-airspace-to-u-s-flights-after-airstrikes/) | AirLive (https://airlive.net/news/2026/12/28/faa-bans-us-aircraft-from-all-cuban-airspace-after-us-strike-on-havana-port/)"
+      "source": "Flightradar24 NOTAMs (https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/) | AP / WLRN (https://www.wlrn.org/transportation/2026-12-28/travel-disruptions-deepen-in-the-caribbean-and-beyond-after-the-us-attacks-cuba)"
     },
     {
-      "dtg": "282300Z DEC 26",
-      "localTime": "Mon Dec 28, 2026, 3:00 PM PST (Tue Dec 29, 2026, 10:00 AM AEDT)",
-      "event": "PaperCut NG/MF Emergency Zero-Day Patch Release (v26.0.8 & v25.0.15) — Scheduled security release addressing actively exploited AI-assisted multi-step zero-day chains (v24 and earlier will NOT receive fixes; immediate isolation recommended for internet-facing servers).",
-      "tickers": "[Layer 2] / [Cyber] Enterprise & Gov Print-Server Surface (CISA KEV watch; Anthropic-disclosed chains)",
-      "signalType": "High / Cyber Zero-Day Patch Deadline",
+      "dtg": "291500Z DEC 26",
+      "localTime": "Tue Dec 29, 2026, 7:00 AM PST (10:00 AM EST / 15:00 UTC)",
+      "event": "Emergency UN Security Council Meeting on U.S. Strikes in Cuba (SC-23) — Confirmed for Dec 29, 2026 at 1500 GMT (10:00 AM EST / 6:00 PM Moscow time), requested by Russia and China following Cuba UN Amb. Ernesto Soberón Guzmán's appeal.",
+      "tickers": "Global / UN Security Council & U.S.–Cuba Escalation (SC-23)",
+      "signalType": "High / Diplomatic & Multilateral Escalation Signal",
       "status": "Confirmed",
-      "source": "PaperCut / SecurityWeek (https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/) | Tenable (https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities)"
+      "source": "Arab News / Russian UN Mission (https://www.arabnews.com/world/un-security-council-to-hold-emergency-meeting-on-cuba-on-tuesday-at-1500-gmt-russian-mission-3018103) | The Guardian (https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates) | Jerusalem Post / Reuters (https://www.jpost.com/international/article-919611)"
+    },
+    {
+      "dtg": "292330Z DEC 26 / 300030Z DEC 26",
+      "localTime": "Tue Dec 29, 2026 — 3:30 PM PT (6:30 PM EST) Meeting / 4:30 PM PT (7:30 PM EST) Dinner",
+      "event": "\"Shield of the Americas\" Leaders' Dinner at Mar-a-Lago (SC-23) — President Trump hosts regional security-initiative leaders (T&T PM Kamla Persad-Bissessar confirmed attending; operational arm Americas Counter-Cartel Coalition). Key test of hemispheric diplomatic alignment/isolation toward Cuba following Dec 28 Havana strikes and T&T's Dec 24–25 diplomatic recall from Havana. Confirmed Dec 29 Palm Beach schedule (State Dept.): 6:30 PM EST (3:30 PM PT) meeting & 7:30 PM EST (4:30 PM PT) dinner with Secretary Rubio joining President Trump (media determined by the White House; no State Department Press Briefing).",
+      "tickers": "[Layer 2] Western Hemisphere Diplomacy / Caribbean Security / China Influence (SC-23)",
+      "signalType": "Medium-High / Regional Alignment & Escalation Calibration",
+      "status": "Confirmed",
+      "source": "T&T Guardian (https://www.guardian.co.tt/news/pm-to-attend-shield-of-the-americas-meeting-at-maralago-on-tuesday-6.2.2738494.108241d887) | Atlantic Council (https://www.atlanticcouncil.org/dispatches/on-cuba-what-is-trumps-end-goal/) | CBS News (https://www.cbsnews.com/news/trinidad-tobago-recalls-diplomats-cuba/) | U.S. State Dept. Public Schedule (https://www.state.gov/releases/office-of-the-spokesman/2026/12/public-schedule-december-29-2026/)"
+    },
+    {
+      "dtg": "290941Z DEC 26",
+      "localTime": "Tue Dec 29, 2026 — Presidential Action Window",
+      "event": "S.3923 — Weather Research and Forecasting Innovation Reauthorization Act of 2026 (Presented to President) — Enrolled bipartisan bill (House unanimous Dec 21) modernizing NOAA observational/forecasting systems, VORTEX-USA tornado warnings, and aviation weather/sensor integration.",
+      "tickers": "[Layer 1] U.S. Federal Tech / Commercial Weather & Aviation / Satellites",
+      "signalType": "Low / Legislative Sign-or-Veto Milestone",
+      "status": "Presented to President",
+      "source": "Congress.gov (https://www.congress.gov/bill/119th-congress/senate-bill/3923) | GovInfo PDF (https://www.govinfo.gov/content/pkg/BILLS-119s3923enr/pdf/BILLS-119s3923enr.pdf)"
     },
     {
       "dtg": "282359Z DEC 26 / 300000Z DEC 26–042359Z JAN 27",
@@ -33005,22 +33692,22 @@
       "source": "Kyiv Post (https://www.kyivpost.com/post/94113) | AP via RiverBender (https://www.riverbender.com/topnews/details.cfm?id=528661)"
     },
     {
-      "dtg": "010500Z JAN 27",
-      "localTime": "Fri Jan 1, 2027 (All Day)",
-      "event": "U.S. Pentagon expanded ban on Chinese-sourced NdFeB & SmCo rare-earth magnets in defense systems takes effect (U.S. markets closed New Year's Day).",
-      "tickers": "Critical Minerals / Defense Primes (REMX, MP, LMT, RTX, NOC)",
-      "signalType": "High / Structural Supply-Chain",
+      "dtg": "010000Z JAN 27",
+      "localTime": "Fri Jan 1, 2027 (1 yr from Jan 1, 2026 effective date)",
+      "event": "Israel QDMTT (15% Pillar 2 Minimum Corporate Tax) Initial Notice Window — In-scope MNE groups (EUR 750M+ consolidated revenue, incl. U.S.-parented R&D/tech subsidiaries in Israel) must notify Israel Tax Authority within 1 year of Jan 1, 2026 (late-notice fine NIS 100,000; first return/payment due March 31, 2028 for calendar 2026).",
+      "tickers": "[Layer 2] Israeli Tech/R&D Subsidiaries & U.S. MNEs / Corporate Tax Policy",
+      "signalType": "Medium / Regulatory & Fiscal",
       "status": "Confirmed",
-      "source": "Pentagon / DFARS (https://www.nasdaq.com/articles/pentagons-ban-chinese-rare-earth-magnets-starts-jan-1-heres-stock-most-gain-and-its-down)"
+      "source": "Globes English (https://en.globes.co.il/en/article-minimum-corporate-tax-rate-takes-effect-in-israel-1001569255) | KLF Tax Update (https://www.klf.co.il/tax-updates/israels-qdmtt-the-minimum-tax-and-its-first-deadline)"
     },
     {
-      "dtg": "041430Z JAN 27",
-      "localTime": "Mon Jan 4, 6:30 AM PST",
-      "event": "First U.S. trading session to re-price the Jan 1 rare-earth magnet ban; watch waivers and supply-chain cost commentary.",
-      "tickers": "REMX, MP, LMT, RTX, NOC, GD, LHX",
-      "signalType": "High / Catalyst Re-pricing",
+      "dtg": "040459Z JAN 27",
+      "localTime": "Sun Jan 3, 2027, 8:59 PM PST (11:59 PM EST)",
+      "event": "ZMA VIP TFR 6/3909 Expiration (West Palm Beach / South Florida) — Scheduled end of temporary flight restriction (30 NM radius, SFC–17,999 ft) overlapping South Florida special-operations reroutes.",
+      "tickers": "Caribbean / South Florida Aviation & U.S.-Cuba Posture (KMIA, KPBI, SC-23)",
+      "signalType": "Moderate / Maritime & Airspace Signal",
       "status": "Confirmed",
-      "source": "NYSE / Nasdaq Open"
+      "source": "Clash Report (https://clashreport.com/world/articles/faa-miami-special-operations-reroute-tied-to-mar-a-lago-vip-flight-restriction-s66n2qz6i)"
     },
     {
       "dtg": "042359Z JAN 27",
@@ -33039,15 +33726,6 @@
       "signalType": "High / Regulatory & Sanctions Enforcement",
       "status": "Confirmed",
       "source": "FinCEN / Federal Register (91 FR 72420 / 91 FR 80109 | https://www.fincen.gov/sites/default/files/100/FinCEN-MEXC-FAQs.pdf | https://cogentlaw.com/latest-news/fincen-mexc-transfer-ban-jan-9-2027)"
-    },
-    {
-      "dtg": "100500Z JAN 27",
-      "localTime": "Sun Jan 10, 2027",
-      "event": "China MOFCOM temporary commercial export-control suspension on five heavy rare earths (incl. Dy, Tb trace rules) expires.",
-      "tickers": "Critical Minerals / Munitions (REMX, MP, RTX, LMT, NOC)",
-      "signalType": "High / Binary Geopolitical",
-      "status": "Confirmed",
-      "source": "China MOFCOM / S&P Global (https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027)"
     }
   ],
   "aptsConsolidationNote": "CONSOLIDATED — Full APT & RaaS Roster (26 actors) maintained in Cyber tab (Tab 23, Section 4 — Black Hat).",
@@ -33319,36 +33997,43 @@
   ],
   "adminPrincipals": [
     {
-      "principal": "Pete Hegseth (SecDef / Secretary of War)",
-      "dateCategory": "Dec 28, 2026",
-      "observation": "Mar-a-Lago, FL / Port of Havana Strike Execution (prior: Dec 16 ROK Joint Statement; Dec 24 Cyber Strategy)",
-      "source": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
+      "principal": "Marco Rubio (Sec. of State & APNSA)",
+      "dateCategory": "Dec 29, 2026",
+      "observation": "Palm Beach, FL / State Dept. Public Schedule (Mar-a-Lago Shield of the Americas)",
+      "source": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/public-schedule-december-29-2026/",
       "evidenceGrade": "Documented"
     },
     {
-      "principal": "Marco Rubio (Sec. of State & APNSA)",
+      "principal": "Pete Hegseth (SecDef / Secretary of War)",
       "dateCategory": "Dec 28, 2026",
-      "observation": "Mar-a-Lago, FL / X Post & Direct Cuba Backchannel (prior: Dec 18 sanctions; Dec 21 Fox News)",
-      "source": "https://www.theguardian.com/us-news/live/2026/dec/28/cuba-strike-attack-us-trump-administration-live-updates",
-      "evidenceGrade": "Documented / Corroborated Inference"
+      "observation": "Mar-a-Lago, Palm Beach, FL / News Conference on Cuba Strikes",
+      "source": "https://www.news4jax.com/news/2026/12/29/the-latest-un-to-hold-emergency-meeting-over-us-attack-on-cuba/",
+      "evidenceGrade": "Documented"
+    },
+    {
+      "principal": "Mike Waltz (U.S. Amb. to UN; Axios Jan 1 WH Press Sec. transition)",
+      "dateCategory": "Dec 28, 2026",
+      "observation": "New York, NY / Public X Post (\"Donroe Doctrine\")",
+      "source": "https://www.axios.com/2026/12/28/china-russia-cuba-us-strikes",
+      "evidenceGrade": "Documented (X post) / Corroborated Inference (transition)"
     },
     {
       "principal": "Howard Lutnick (Commerce Secretary)",
-      "dateCategory": "Dec 17, 2026",
+      "dateCategory": "2026-12-17",
       "observation": "Washington, DC / Senate Banking Committee Hearing (Hart Senate Office Bldg.)",
       "source": "https://fortune.com/2026/12/17/lutnick-bessent-greer-megaspeed-senate-banking-hearing-nvidia-china/",
       "evidenceGrade": "Documented / Corroborated Inference"
     },
     {
       "principal": "Scott Bessent (Treasury Secretary)",
-      "dateCategory": "Dec 8, 2026 (Dec 28 Channel 12 unconfirmed)",
+      "dateCategory": "Dec 8, 2026 (Dec 24 X post)",
       "observation": "Washington, DC / Treasury Press Conference on Operation Economic Outcast",
       "source": "https://www.thenationalnews.com/news/us/2026/12/08/us-vows-iran-wont-sell-a-single-drop-of-oil-as-it-announces-new-sanctions/",
-      "evidenceGrade": "Documented (Dec 8) / Unverified (Dec 28 letter)"
+      "evidenceGrade": "Documented"
     },
     {
       "principal": "Jay Clayton (DNI)",
-      "dateCategory": "Dec 8–9, 2026",
+      "dateCategory": "Dec 8–9, 2026 (Dec 28 Nextgov/FCW ref)",
       "observation": "Washington, DC / White House TV Interview & Capitol Hill Outreach",
       "source": "https://subscriber.politicopro.com/article/2026/12/intelligence-chief-makes-personal-push-to-congress-for-lame-duck-fisa-renewal-01200140",
       "evidenceGrade": "Documented"
@@ -33361,10 +34046,10 @@
       "evidenceGrade": "Documented"
     },
     {
-      "principal": "Gen. Joshua Rudd (NSA Dir. / USCYBERCOM Cmdr.)",
-      "dateCategory": "Apr 16, 2026 (2026 Confirmation Baseline)",
-      "observation": "Washington, DC / House Armed Services Subcommittee Hearing (Rayburn 2212)",
-      "source": "https://www.dia.mil/News-Features/DIA-in-the-News/",
+      "principal": "Gen. Joshua Rudd (NSA/USCYBERCOM) & Gen. Frank Donovan (SOUTHCOM)",
+      "dateCategory": "Apr 16 / Feb 5, 2026 (Official Baseline)",
+      "observation": "Washington, DC (HASC) / Doral, FL (USSOUTHCOM)",
+      "source": "https://www.southcom.mil/News/PressReleases/Article/4398915/us-marine-general-donovan-assumes-command-of-southcom/",
       "evidenceGrade": "Documented"
     },
     {
@@ -33375,17 +34060,10 @@
       "evidenceGrade": "Documented"
     },
     {
-      "principal": "Todd Blanche (AG) & Markwayne Mullin (DHS Sec.)",
-      "dateCategory": "Dec 8–9, 2026",
-      "observation": "Houston, TX / Washington, DC Press Briefings",
+      "principal": "Todd Blanche (AG), Markwayne Mullin (DHS), Stephen Miller (WH CoS) & Russell Vought (OMB)",
+      "dateCategory": "Dec 8–9 / Nov 9, 2026 / Feb 6, 2025",
+      "observation": "Washington, DC / Houston, TX",
       "source": "https://www.texastribune.org/2026/12/08/texas-operation-lone-star-reimbursement-markwayne-mullin/",
-      "evidenceGrade": "Documented"
-    },
-    {
-      "principal": "Stephen Miller (WH CoS) & Russell Vought (OMB Dir.)",
-      "dateCategory": "Nov 9, 2026 / Feb 6, 2025 (Official Record)",
-      "observation": "Washington, DC / Executive Office of the President",
-      "source": "https://en.wikipedia.org/wiki/Executive_Office_appointments_of_the_second_Trump_administration",
       "evidenceGrade": "Documented"
     }
   ],
@@ -33411,7 +34089,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-02",
@@ -33432,7 +34110,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-03",
@@ -33453,7 +34131,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-04",
@@ -33474,7 +34152,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-05",
@@ -33495,7 +34173,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-06",
@@ -33516,7 +34194,7 @@
       ],
       "briefDescription": "Multi-Domain / Autonomy",
       "sourceUrl": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-07",
@@ -33537,7 +34215,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-08",
@@ -33558,7 +34236,7 @@
       ],
       "briefDescription": "Naval / Autonomy",
       "sourceUrl": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-09",
@@ -33579,7 +34257,7 @@
       ],
       "briefDescription": "EW / Directed Energy",
       "sourceUrl": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-10",
@@ -33600,7 +34278,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-11",
@@ -33621,7 +34299,7 @@
       ],
       "briefDescription": "Land / Autonomy / AI",
       "sourceUrl": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-12",
@@ -33642,7 +34320,7 @@
       ],
       "briefDescription": "Space / ISR",
       "sourceUrl": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-13",
@@ -33663,7 +34341,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-14",
@@ -33684,7 +34362,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-15",
@@ -33705,7 +34383,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-16",
@@ -33726,7 +34404,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-17",
@@ -33747,7 +34425,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-18",
@@ -33768,7 +34446,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-19",
@@ -33789,7 +34467,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-20",
@@ -33810,7 +34488,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-21",
@@ -33831,7 +34509,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-22",
@@ -33852,7 +34530,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-23",
@@ -33873,7 +34551,7 @@
       ],
       "briefDescription": "Enabling Base / Manufacturing",
       "sourceUrl": "Autonomous defense/aerospace parts manufacturer eliminating CNC/foundry bottlenecks for missiles, spacecraft, and submarines.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-24",
@@ -33894,7 +34572,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "Rapidly scalable solid rocket motor and hypersonic propulsion supplier breaking prime-contractor munitions bottlenecks.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-25",
@@ -33915,7 +34593,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "High-rate SRM manufacturer supplying booster motors for U.S. Army low-cost cruise missiles and naval interceptors.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-26",
@@ -33936,7 +34614,7 @@
       ],
       "briefDescription": "Space / Orbital Logistics",
       "sourceUrl": "In-space mobility prime delivering rapid orbital maneuvering, Space Force SDA missions, and commercial GEO/lunar transfer.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-27",
@@ -33957,7 +34635,7 @@
       ],
       "briefDescription": "Space / ISR / EW",
       "sourceUrl": "Commercial space-based RF geolocation and SIGINT leader serving U.S., NATO, and allied maritime/defense monitoring.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-28",
@@ -33978,7 +34656,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Leading U.S. NDAA-compliant autonomous drone maker deployed across military, public safety, and critical infrastructure.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-29",
@@ -33999,7 +34677,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "Sole U.S. Navy nuclear reactor/fuel supplier expanding TRISO fuel and commercial SMR components ahead of 2027 demand.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-30",
@@ -34020,7 +34698,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Commercial quantum computing leader expanding defense logistics/optimization via acquisition of U.S. contractor Davidson.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-31",
@@ -34041,7 +34719,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Photonic quantum computing innovator backed by DARPA to accelerate fault-tolerant national-security compute.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-32",
@@ -34062,7 +34740,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "European autonomous-systems neo-prime scaling battle-proven ISR, maritime, and counter-UAS platforms with Ukraine JV.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-33",
@@ -34084,7 +34762,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "European IAMD anchor supplying IRIS-T interceptors and SLM batteries across 14+ nations and NATO naval platforms.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-34",
@@ -34105,7 +34783,7 @@
       ],
       "briefDescription": "Land / Autonomy",
       "sourceUrl": "Software-defined European land-robotics leader fielding modular GEREON UGVs across Germany, UK, Poland, and Ukraine.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-35",
@@ -34127,7 +34805,7 @@
       ],
       "briefDescription": "Multi-Domain / ISR / Naval",
       "sourceUrl": "Swedish defense prime advancing uncrewed AEW sensing, maritime autonomy, and U.S./NATO munitions and radar interoperability.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-36",
@@ -34148,7 +34826,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "UK/allied modular nuclear leader exporting sovereign baseload energy resilience across Europe and supporting defense energy security.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-37",
@@ -34169,7 +34847,7 @@
       ],
       "briefDescription": "Weapons / Land Fires",
       "sourceUrl": "Indo-Pacific artillery and precision-fires exporter backfilling NATO and allied stockpiles with rapid delivery and local co-production.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-38",
@@ -34190,7 +34868,7 @@
       ],
       "briefDescription": "EW / Comms / Naval",
       "sourceUrl": "Korean C4ISR and missile house scaling joint network-centric software-defined tactical radios and next-gen maritime autonomy.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-39",
@@ -34211,7 +34889,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "South Korean aerospace prime accelerating KF-21 multirole strike capability into H1 2027 for ROKAF and global export markets.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-40",
@@ -34232,7 +34910,7 @@
       ],
       "briefDescription": "Enabling Base / Semiconductors",
       "sourceUrl": "Japan-U.S. allied 2nm foundry & packaging initiative building non-Taiwan leading-edge chip resilience ahead of 2027 ramp.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-41",
@@ -34253,7 +34931,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "Japan's primary defense prime co-leading UK-Italy-Japan GCAP 6th-gen fighter and sovereign stand-off/hypersonic deterrence.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-42",
@@ -34274,7 +34952,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Allied C-UAS pure play delivering RF detection, defeat, and air-gapped EW updates across ADF, U.S. JIATF-401, and exports.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-43",
@@ -34296,7 +34974,7 @@
       ],
       "briefDescription": "EW / Directed Energy / C-UAS",
       "sourceUrl": "Australian hard-kill and directed-energy C-UAS innovator expanding global exports and autonomous teaming into 2027.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-44",
@@ -34318,7 +34996,7 @@
       ],
       "briefDescription": "Weapons / Autonomy",
       "sourceUrl": "Taiwan's asymmetric drone manufacturer demonstrating locally built, non-PRC autonomous strike swarms with U.S./European software.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-45",
@@ -34339,7 +35017,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "India's flagship aerospace prime driving indigenous fighter fleet modernization with major H1 2027 delivery milestones.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-46",
@@ -34360,7 +35038,7 @@
       ],
       "briefDescription": "Weapons / Precision Fires",
       "sourceUrl": "Indian state-backed missile and precision-munitions prime expanding domestic stand-off strike production for IAF.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-47",
@@ -34382,7 +35060,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "Israeli aerospace anchor anchoring European exo-atmospheric ballistic missile defense and global F-35 aerostructure supply.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-48",
@@ -34403,7 +35081,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Global defense-electronics and precision-strike leader scaling record $33B backlog across Israel, Europe, and allied militaries.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-49",
@@ -34424,7 +35102,7 @@
       ],
       "briefDescription": "Semiconductors / AI Compute",
       "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     },
     {
       "innId": "INN-50",
@@ -34445,7 +35123,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Dual-use commercial counter-drone/counter-sUAS systems scaling to $100M Army IDIQ (U.S. Army Contracting Command, Detroit Arsenal, MI).",
-      "lastUpdated": "2026-12-29T13:39:41.748Z"
+      "lastUpdated": "2026-12-29T21:17:23.663Z"
     }
   ],
   "briefingForensics": {
