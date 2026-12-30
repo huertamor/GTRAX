@@ -1,7 +1,7 @@
 // GTRAX — International Cross-Market Corollary & Exposure Directory (119 public instruments)
 // Exposure & Corollary Directory ONLY — zero fabricated live quotes; correlation != causation.
-import { state, esc, safeUrl } from './utils.js?v=2.54';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.55';
+import { state, esc, safeUrl } from './utils.js?v=2.57';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.57';
 
 const mdState = {
   loaded: false,
@@ -69,7 +69,7 @@ function lensBorderCls(it, lens) {
 function ensureLoaded(hostId) {
   if (mdState.loaded || mdState.loading) return;
   mdState.loading = true;
-  fetch('./data/markets_directory.json?v=2.56', { cache: 'no-cache' })
+  fetch('./data/markets_directory.json?v=2.57', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -168,6 +168,57 @@ function renderTable(rows) {
   `;
 }
 
+
+function buildEventToAssetStripHtml() {
+  const feed = (state.data?.monitorFeed || []).filter(x => {
+    const blob = `${x.tickers || ''} ${x.marketImpact || ''} ${x.summary || ''} ${x.headline || ''}`;
+    return /\b(LMT|RTX|NOC|GD|LHX|PLTR|RHM|BA\.L|HII|KTOS|AVAV|MP|LYC|TSM|NVDA|CL=|BZ=|GC=|VIX|DXY|USD|EUR|CNY|JPY|XLE|ITA|DFEN|LNG|oil|freight|shipping|rare.earth|semiconductor|hormuz|tariff|sanction|copper|gold|defense)\b/i.test(blob);
+  }).slice(0, 6);
+  const catalysts = (state.data?.catalysts || []).slice(0, 12);
+  if (!feed.length) return '';
+
+  return `
+    <div class="bg-[#08080A] border border-[#2A2A32] p-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#00d4ff]">Cross-Linked Event-to-Asset Monitor (${feed.length})</span>
+          <span class="px-1.5 py-0.5 border border-[#9E7A38]/60 bg-[#1B1508] text-[#E6C987] font-mono text-[8px] uppercase">CORRELATION ≠ CAUSATION</span>
+        </div>
+        <span class="font-mono text-[8.5px] text-[#6E6E7A]">Discrete events → correlated equities / energy / freight / FX / vol</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        ${feed.map(ev => {
+          const title = ev.headline || ev.title || ev.summary || 'Tracked Event';
+          const linkedCat = catalysts.find(c => {
+            const kw = String(c.event || c.catalyst || '').toLowerCase().split(/\s+/).find(w => w.length >= 6);
+            return kw && String(title).toLowerCase().includes(kw);
+          });
+          const status = /document|verified|confirmed/i.test(String(ev.verification || ev.status || '')) ? 'Documented' : /official/i.test(String(ev.verification || ev.status || '')) ? 'Official Claim' : 'Unverified / Monitor';
+          const badgeCls = status === 'Documented' ? 'border-[#2F7D57]/60 bg-[#0D1E16] text-[#54A47D]' : status === 'Official Claim' ? 'border-[#5D7F9E]/60 bg-[#0B1116] text-[#8BB4D9]' : 'border-[#9E7A38]/60 bg-[#1B1508] text-[#E6C987]';
+          const u = safeUrl(ev.url || '');
+          return `
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2 space-y-1 flex flex-col justify-between">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-1 font-mono text-[8.5px]">
+                  <span class="px-1 py-0.5 border uppercase ${badgeCls}">${esc(status)}</span>
+                  <span class="text-[#6E6E7A]">${esc(ev.date || ev.dtg || '')}</span>
+                </div>
+                <div class="text-[10.5px] text-[#E8E8EC] leading-snug line-clamp-2" title="${esc(title)}">${esc(title)}</div>
+              </div>
+              <div class="space-y-0.5 pt-1 border-t border-[#1E1E24] font-mono text-[8.5px]">
+                <div class="text-[#54A47D] truncate">${esc(ev.tickers || ev.marketImpact || 'Macro / Cross-Asset Corollary')}</div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[#E6C987] truncate">${linkedCat ? `Catalyst: ${esc(linkedCat.date || linkedCat.dtg || 'TBD')}` : 'CORR ≠ CAUSATION'}</span>
+                  ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline shrink-0">Src ↗</a>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
 export function renderMarketsDirectoryPanel(hostId = 'markets-directory-panel') {
   const host = document.getElementById(hostId);
   if (!host) return;
@@ -230,6 +281,8 @@ export function renderMarketsDirectoryPanel(hostId = 'markets-directory-panel') 
             <span>EXPOSURE &amp; COROLLARY DIRECTORY · CORRELATION ≠ CAUSATION · LIVE QUOTES REQUIRE FEED</span>
             <span class="text-[#C7C7CF]">Informational research only — zero fabricated live prices</span>
           </div>
+
+          ${buildEventToAssetStripHtml()}
 
           <!-- Compact KPIs -->
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono">

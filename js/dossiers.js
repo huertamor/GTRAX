@@ -1,6 +1,6 @@
 // GTRAX v2.54 — Reusable Scenario-as-Entrypoint Dossier Loader & Slide-Over Tabbed Drawer
 // Any SC-* scenario plugs in automatically by adding data/dossiers/<file>.json + an entry in index.json (or snapshot dossierFile).
-import { esc } from './utils.js?v=2.54';
+import { esc } from './utils.js?v=2.57';
 
 let _manifestPromise = null;
 let _manifest = null;
@@ -13,7 +13,7 @@ let _escBound = false;
 export async function loadDossierManifest() {
   if (_manifest) return _manifest;
   if (!_manifestPromise) {
-    _manifestPromise = fetch('./data/dossiers/index.json?v=2.54', { cache: 'no-store' })
+    _manifestPromise = fetch('./data/dossiers/index.json?v=2.57', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then(data => {
@@ -37,7 +37,7 @@ export async function fetchDossier(scId, explicitFile) {
   const manifest = await loadDossierManifest();
   const file = String(explicitFile || manifest[key] || '').trim();
   if (!file) return null;
-  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=2.54`, { cache: 'no-store' });
+  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=2.57`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`Dossier HTTP ${resp.status}`);
   const data = await resp.json();
   _dossierCache.set(key, data);

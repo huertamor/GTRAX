@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.54';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.57';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,11 +17,11 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=2.54';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.54';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.54';
-import { fetchDossier } from './dossiers.js?v=2.54';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.55';
+} from './airspace_monitor.js?v=2.57';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.57';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.57';
+import { fetchDossier } from './dossiers.js?v=2.57';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.57';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -30,7 +30,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=2.54';
+} from './maritime_monitor.js?v=2.57';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -519,7 +519,7 @@ export function openCountryDossierDrawer(cpId, tab = 'all') {
         </div>
         <h2 class="text-sm font-semibold text-[#FFFFFF] tracking-wide uppercase truncate">${esc(cp.country)} — Country Dossier</h2>
         <div class="text-[10px] font-mono text-[#8E8E98] mt-0.5">
-          Vintage: <span class="text-[#C7C7CF]">${esc(fb.vintage || 'CIA World Factbook Public-Domain Baseline')}</span>
+          Vintage: <span class="text-[#C7C7CF]">${esc(fb.vintage || 'GTRAX Country Profile Baseline (Public-Domain Archive · Jan 2026)')}</span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -532,7 +532,7 @@ export function openCountryDossierDrawer(cpId, tab = 'all') {
     <div class="px-4 py-1.5 border-b border-[#1E1E24] bg-[#0A0A0D] flex items-center gap-1 overflow-x-auto no-scrollbar font-mono text-[9.5px]">
       ${[
         ['all', 'All Sections'],
-        ['factbook', 'Factbook Baseline'],
+        ['factbook', 'Profile Baseline'],
         ['players', `Power Players (${totalPlayers})`],
         ['alerts', `Alerts (${totalAlerts}) & Catalysts (${intel.cats.length})`],
       ].map(([k, lbl]) => `
@@ -545,10 +545,10 @@ export function openCountryDossierDrawer(cpId, tab = 'all') {
       ${showFactbook ? `
         <section class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1">
-            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#00d4ff]">1. CIA World Factbook Baseline</span>
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#00d4ff]">1. GTRAX Country Profile Baseline</span>
             <div class="flex items-center gap-2 font-mono text-[9px]">
               <span class="text-[#43d98a]">Public Domain</span>
-              ${fbUrl ? `<a href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#8BB4D9] underline">Factbook Profile ↗</a>` : ''}
+              ${fbUrl ? `<a href="${esc(fbUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#8BB4D9] underline">Baseline Archive ↗</a>` : ''}
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1170,7 +1170,7 @@ function renderCountriesLayer() {
       iconAnchor: [14, 8],
     });
     const m = window.L.marker([lat, lon], { icon, zIndexOffset: 220 });
-    m.bindTooltip(`${cp.country} (${cp.id}) — Click to open Factbook & Power Players Dossier`, { direction: 'top', offset: [0, -8] });
+    m.bindTooltip(`${cp.country} (${cp.id}) — Click to open Country Profile Baseline & Power Players Dossier`, { direction: 'top', offset: [0, -8] });
     m.on('click', () => {
       openCountryDossierDrawer(cp.id, 'all');
     });
@@ -1413,7 +1413,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=2.56', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=2.57', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -1579,7 +1579,7 @@ function updateRefAttributionHud() {
   if (!hud) return;
   const pills = [];
   if (tmState.layers.countries) {
-    pills.push(`<span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A]/90 text-[#9EB8D4]">CIA Factbook (Public Domain)</span>`);
+    pills.push(`<span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A]/90 text-[#9EB8D4]">GTRAX Profile Baseline (PD Archive)</span>`);
   }
   if (tmState.layers.gnss) {
     pills.push(`<span class="px-1.5 py-0.5 border border-[#9E7A38]/60 bg-[#08080A]/90 text-[#E6C987]" title="${esc(ADSBLOL_ATTRIBUTION)}">adsb.lol (ODbL 1.0)</span>`);
@@ -2468,7 +2468,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <span class="text-[#54A47D] uppercase tracking-wider">Official Public-Safety Advisories:</span>
           ${advLinks.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:text-[#E8E8EC] hover:border-[#5D7F9E]">${esc(l.label)}</a>`).join('')}
         </div>
-        <span class="text-[#5E5E68]">Click any country pin (55) for CIA Factbook &amp; Power Players Dossier · Official clear-net data only</span>
+        <span class="text-[#5E5E68]">Click any country pin (55) for GTRAX Country Profile Baseline &amp; Power Players Dossier · Official clear-net data only</span>
       </div>
 
       <!-- Live Maritime (AIS) Monitor Panel -->
@@ -2583,7 +2583,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   });
 
   window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors · CIA World Factbook (PD) · adsb.lol (ODbL 1.0)',
+    attribution: '&copy; OpenStreetMap contributors · GTRAX Profile Baseline (PD Archive) · adsb.lol (ODbL 1.0)',
     maxZoom: 19,
   }).addTo(map);
 
