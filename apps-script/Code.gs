@@ -230,16 +230,45 @@ function buildSnapshotPayload_(ss) {
     });
   });
 
-  // Tab 8: Markets & Budgets (89 rows incl. 30 Defense Budgets)
+  // Tab 8: Markets & Budgets (30 Defense Budgets + optional 37-state Factbook Macro Baselines table)
   const defenseBudgets = [];
-  let inBud = false;
+  const macroBaselines = [];
+  let factbookMacroNote = '';
+  let budSection = '';
+  const seenBudCountries = {};
   readTabRows_(ss, 'Markets & Budgets').forEach(function (r) {
     const c0 = cleanStr_(r[0]);
-    if (c0 === 'Country / Bloc' || c0 === 'Entity / Country' || c0 === 'Country') { inBud = true; return; }
-    if (!inBud || !c0 || /^Note:|^Total|^SECTION/i.test(c0)) return;
+    const c1 = cleanStr_(r[1]);
+    if (!c0) return;
+    if (/^Source\s*&|^Source:/i.test(c0)) {
+      if (!factbookMacroNote) factbookMacroNote = c0;
+      budSection = '';
+      return;
+    }
+    if (/^SECTION/i.test(c0)) { budSection = ''; return; }
+    if (c0 === 'Country / Bloc' || c0 === 'Entity / Country') { budSection = 'budgets'; return; }
+    if (c0 === 'Country' && /FIPS|ISO|Code/i.test(c1)) { budSection = 'macro'; return; }
+    if (c0 === 'Country' && !budSection) { budSection = 'budgets'; return; }
+    if (/^Note:|^Total/i.test(c0) || c0.length > 65) return;
+    if (budSection === 'macro' || (/^[A-Z]{2}$/.test(c1) && /\b(?:trillion|billion|million)\b/i.test(cleanStr_(r[2])))) {
+      macroBaselines.push({
+        country: c0,
+        fips: c1,
+        gdpPpp: cleanStr_(r[2]),
+        realGrowth: cleanStr_(r[3]),
+        inflation: cleanStr_(r[4]),
+        debtPctGdp: cleanStr_(r[5]),
+        currentAccount: cleanStr_(r[6])
+      });
+      return;
+    }
+    if (budSection !== 'budgets') return;
+    const ck = c0.toLowerCase();
+    if (seenBudCountries[ck]) return;
+    seenBudCountries[ck] = true;
     defenseBudgets.push({
       country: c0,
-      region: cleanStr_(r[1]),
+      region: c1,
       budget: cleanStr_(r[2]),
       gdpPct: cleanStr_(r[3]),
       yoy: cleanStr_(r[4]),
@@ -429,13 +458,15 @@ function buildSnapshotPayload_(ss) {
       modelVersion: 'v2.38',
       versionBadge: '13T // v2.38 // COP',
       tabsRead: ALLOWED_TABS.length,
-      sheetTabs: ALLOWED_TABS
+      sheetTabs: ALLOWED_TABS,
+      factbookMacroNote: factbookMacroNote
     },
     monitorFeed: enrichGeoIntel_(monitorFeed),
     scenarios: scenarios,
     countryProfiles: countryProfiles,
     archive: archive,
     defenseBudgets: defenseBudgets,
+    macroBaselines: macroBaselines,
     catalysts: catalysts,
     powerPlayers: powerPlayers,
     threats: threats,

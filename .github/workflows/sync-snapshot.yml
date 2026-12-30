@@ -159,6 +159,47 @@ jobs:
                   merged["meta"]["versionBadge"] = prev_vb
           merged["meta"]["spreadsheetId"] = "<YOUR_PRIVATE_SHEET_ID>"
 
+          # Split any swallowed Factbook Macro / Source Note rows out of incoming defenseBudgets
+          if isinstance(incoming.get("defenseBudgets"), list):
+              clean_budgets = []
+              seen_bud = set()
+              extracted_macro = []
+              seen_mac = set()
+              for row in incoming["defenseBudgets"]:
+                  if not isinstance(row, dict):
+                      continue
+                  c0 = str(row.get("country", "")).strip()
+                  if not c0:
+                      continue
+                  if len(c0) > 65 or re.match(r"^(?:Source\s*&|Source:|Note:|Total|SECTION)", c0, re.I):
+                      if re.match(r"^Source", c0, re.I):
+                          merged["meta"]["factbookMacroNote"] = c0
+                      continue
+                  reg = str(row.get("region", "")).strip()
+                  bud = str(row.get("budget", "")).strip()
+                  is_macro = bool(re.fullmatch(r"[A-Z]{2}", reg) and re.search(r"\b(?:trillion|billion|million)\b", bud, re.I))
+                  ck = c0.lower()
+                  if is_macro:
+                      if ck not in seen_mac:
+                          seen_mac.add(ck)
+                          extracted_macro.append({
+                              "country": c0,
+                              "fips": reg,
+                              "gdpPpp": bud,
+                              "realGrowth": str(row.get("gdpPct", "")).strip(),
+                              "inflation": str(row.get("yoy", "")).strip(),
+                              "debtPctGdp": str(row.get("priority", "")).strip(),
+                              "currentAccount": str(row.get("notes", "")).strip(),
+                          })
+                      continue
+                  if ck not in seen_bud:
+                      seen_bud.add(ck)
+                      clean_budgets.append(row)
+              if clean_budgets:
+                  incoming["defenseBudgets"] = clean_budgets
+              if extracted_macro:
+                  merged["macroBaselines"] = extracted_macro
+
           for k, v in incoming.items():
               if k == "meta":
                   continue

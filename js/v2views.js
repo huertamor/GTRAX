@@ -75,7 +75,7 @@ export function buildExecSummaryHtml(d) {
   const supCrit = sup.filter(x => Number(x.vulnerability) >= 4).length;
   const fa = d.forecasts || [];
   const faPending = fa.filter(x => /pending/i.test(x.outcome || '')).length;
-  const bg = d.defenseBudgets || [];
+  const bg = splitDefenseBudgetsAndMacro(d.defenseBudgets || [], d.macroBaselines).budgets;
   const budgetTotal = d.meta?.budgetTotalB || bg.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
   const disc = d.meta?.disciplineCounts || { OSINT: 225, 'Commercial Telemetry': 11, SIGINT: 2 };
   const arc = (d.archive || []).slice().reverse();
@@ -1037,61 +1037,253 @@ export function renderForecasts() {
   }));
 }
 
-// 7. NEW TAB: GLOBAL DEFENSE BUDGETS & PROCUREMENT (18 COUNTRIES/BLOCS, $1,207.18B)
+// 7. GLOBAL DEFENSE BUDGETS & PROCUREMENT (SANITIZED, DENSE COCKPIT LAYOUT)
 let budgetChartInstance = null;
+
+function splitDefenseBudgetsAndMacro(rawRows, explicitMacro) {
+  const budgets = [];
+  const seenBudget = new Set();
+  const swallowedMacro = [];
+  const seenMacro = new Set();
+  let vintageNote = state.data?.meta?.factbookMacroNote || '';
+
+  const isNoteRow = (c) => {
+    const s = String(c || '').trim();
+    return !s || s.length > 65 || /^(?:Source\s*&|Source:|Note:|Total|SECTION|Methodology)/i.test(s);
+  };
+  const isMacroRow = (r) => {
+    const reg = String(r.region || '').trim();
+    const bud = String(r.budget || '').trim();
+    return (/^[A-Z]{2}$/.test(reg) && /\b(?:trillion|billion|million)\b/i.test(bud))
+      || (r.expenditureB === undefined && !r.fiscalYear && /\b(?:trillion|billion)\b/i.test(bud));
+  };
+
+  (rawRows || []).forEach(r => {
+    if (!r || typeof r !== 'object') return;
+    const c = String(r.country || '').trim();
+    if (isNoteRow(c)) {
+      if (/^Source\s*&|^Source:/i.test(c) && !vintageNote) vintageNote = c;
+      return;
+    }
+    const key = c.toLowerCase();
+    if (isMacroRow(r)) {
+      if (!seenMacro.has(key)) {
+        seenMacro.add(key);
+        swallowedMacro.push({
+          country: c,
+          fips: String(r.region || '').trim(),
+          gdpPpp: String(r.budget || '').trim(),
+          realGrowth: String(r.gdpPct || '').trim(),
+          inflation: String(r.yoy || '').trim(),
+          debtPctGdp: String(r.priority || '').trim(),
+          currentAccount: String(r.notes || '').trim(),
+        });
+      }
+      return;
+    }
+    if (!seenBudget.has(key)) {
+      seenBudget.add(key);
+      budgets.push(r);
+    }
+  });
+
+  const macroList = Array.isArray(explicitMacro) && explicitMacro.length ? explicitMacro : swallowedMacro;
+  return { budgets, macroList, vintageNote };
+}
+
 export function renderBudgets(targetEl) {
   const el = targetEl || document.getElementById('tab-budgets');
   if (!el || !state.data) return;
-  const rows = state.data.defenseBudgets || [];
-  const total = state.data.meta?.budgetTotalB || rows.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
-  const verifiedCount = rows.filter(r => r.expenditureB !== null).length;
+  const { budgets: allRows, macroList, vintageNote } = splitDefenseBudgetsAndMacro(
+    state.data.defenseBudgets || [],
+    state.data.macroBaselines
+  );
+
+  const q = (state.v2BgSearch || '').trim().toLowerCase();
+  const filterMode = state.v2BgFilter || 'all'; // 'all' | 'verified' | 'opaque'
+  const sortKey = state.v2BgSort || 'exp'; // 'exp' | 'gdp' | 'country'
+  const sortDir = state.v2BgDir || 'desc';
+  const macroQ = (state.v2MacroSearch || '').trim().toLowerCase();
+
+  const total = allRows.reduce((a, b) => a + (Number(b.expenditureB) || 0), 0);
+  const verifiedCount = allRows.filter(r => r.expenditureB != null && !Number.isNaN(Number(r.expenditureB))).length;
+  const maxExp = Math.max(...allRows.map(r => Number(r.expenditureB) || 0), 1);
+
+  const filtered = allRows
+    .filter(r => {
+      if (filterMode === 'verified' && (r.expenditureB == null || Number.isNaN(Number(r.expenditureB)))) return false;
+      if (filterMode === 'opaque' && r.expenditureB != null && !Number.isNaN(Number(r.expenditureB))) return false;
+      if (!q) return true;
+      return [r.country, r.fiscalYear, r.basis, r.mix, r.programs, r.procShare, r.status, r.note].join(' ').toLowerCase().includes(q);
+    })
+    .slice()
+    .sort((a, b) => {
+      const mul = sortDir === 'asc' ? 1 : -1;
+      if (sortKey === 'country') return mul * String(a.country || '').localeCompare(String(b.country || ''));
+      if (sortKey === 'gdp') {
+        const av = a.pctGdp != null ? Number(a.pctGdp) : -1;
+        const bv = b.pctGdp != null ? Number(b.pctGdp) : -1;
+        return mul * (av - bv);
+      }
+      const av = a.expenditureB != null ? Number(a.expenditureB) : -1;
+      const bv = b.expenditureB != null ? Number(b.expenditureB) : -1;
+      return mul * (av - bv);
+    });
+
+  const filteredMacro = macroList.filter(m => {
+    if (!macroQ) return true;
+    return [m.country, m.fips, m.gdpPpp, m.debtPctGdp, m.inflation].join(' ').toLowerCase().includes(macroQ);
+  });
+
+  const sortArrowLbl = (k) => sortKey === k ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+  const pctTone = (v) => {
+    if (v == null || Number.isNaN(Number(v))) return 'text-[#5E5E68]';
+    const p = Number(v) <= 1.5 ? Number(v) * 100 : Number(v);
+    if (p >= 5) return 'text-[#E37A80] font-semibold';
+    if (p >= 3) return 'text-[#E6C987] font-semibold';
+    if (p >= 2) return 'text-[#54A47D]';
+    return 'text-[#C7C7CF]';
+  };
+  const statusPill = (st) => {
+    const s = String(st || '—');
+    const cls = /approved/i.test(s)
+      ? 'border-[#2F7D57]/60 bg-[#0D1E16] text-[#54A47D]'
+      : /mixed|draft/i.test(s)
+      ? 'border-[#9E7A38]/60 bg-[#1B1508] text-[#E6C987]'
+      : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]';
+    return `<span class="inline-block px-1.5 py-0.5 border font-mono text-[9px] uppercase whitespace-nowrap ${cls}">${esc(s)}</span>`;
+  };
+  const barWidthPct = (exp) => {
+    const v = Number(exp);
+    if (!Number.isFinite(v) || v <= 0) return 0;
+    // Log-compressed bar so mid-tier spenders ($10B-$85B) stay clearly visible next to U.S. ($921B)
+    return Math.max(6, Math.min(100, Math.round((Math.log10(v + 1) / Math.log10(maxExp + 1)) * 100)));
+  };
 
   el.innerHTML = `
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Countries / Blocs</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Verified Total ($B USD)</div><div class="text-lg font-mono tabular-nums text-[#2F7D57]">$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Numeric Verified Rows</div><div class="text-lg font-mono tabular-nums text-[#5D7F9E]">${verifiedCount}/${rows.length}</div></div>
-      <div class="bg-[#0D0D10] border border-[#1E1E24] p-3"><div class="text-[10px] font-mono uppercase text-[#8E8E98]">Opaque / Undisclosed</div><div class="text-lg font-mono tabular-nums text-[#9E7A38]">${rows.length - verifiedCount}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] px-3 py-2"><div class="text-[9.5px] font-mono uppercase text-[#8E8E98]">Tracked Countries / Blocs</div><div class="text-base font-mono tabular-nums text-[#E8E8EC]">${allRows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] px-3 py-2"><div class="text-[9.5px] font-mono uppercase text-[#8E8E98]">Verified Total ($B USD)</div><div class="text-base font-mono tabular-nums text-[#54A47D]">$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}B</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] px-3 py-2"><div class="text-[9.5px] font-mono uppercase text-[#8E8E98]">Numeric Verified</div><div class="text-base font-mono tabular-nums text-[#8BB4D9]">${verifiedCount}/${allRows.length}</div></div>
+      <div class="bg-[#0D0D10] border border-[#1E1E24] px-3 py-2"><div class="text-[9.5px] font-mono uppercase text-[#8E8E98]">Opaque / Est. Only</div><div class="text-base font-mono tabular-nums text-[#E6C987]">${allRows.length - verifiedCount}</div></div>
     </div>
-    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Verified Annual Defense Expenditure ($B USD • Linear Scale, U.S. = $921.02B)</h2>
-      <div class="h-56"><canvas id="chart-v2-budgets"></canvas></div>
+
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8EC]">Verified Annual Defense Expenditure ($B USD · Linear Scale)</h2>
+        <span class="font-mono text-[9.5px] text-[#6E6E7A]">U.S. = $${(allRows.find(r => /united states/i.test(r.country))?.expenditureB || 921.02).toFixed(2)}B · Click any row below for full budget breakdown</span>
+      </div>
+      <div class="h-44"><canvas id="chart-v2-budgets"></canvas></div>
     </div>
-    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3">
-      <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Global Defense Budgets &amp; Procurement (${rows.length} Entities)</h3>
+
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Global Defense Budgets &amp; Procurement (${filtered.length}/${allRows.length})</h3>
+          <div class="inline-flex items-center gap-1 font-mono text-[9.5px]">
+            ${[
+              ['all', `All (${allRows.length})`],
+              ['verified', `Numeric (${verifiedCount})`],
+              ['opaque', `Opaque/Est (${allRows.length - verifiedCount})`],
+            ].map(([k, lbl]) => `
+              <button type="button" data-bg-filter="${k}" class="px-2 py-0.5 border uppercase cursor-pointer ${filterMode === k ? 'border-[#5D7F9E] bg-[#121A24] text-[#E8E8EC]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+        <input id="v2-bg-search" type="search" value="${esc(state.v2BgSearch || '')}" placeholder="Filter country, program, mix..." class="px-2 py-1 text-xs font-mono w-full sm:w-60" />
+      </div>
+
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-left text-xs border-collapse">
           <thead>
-            <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
-              <th class="py-1.5 pr-2">Country / Bloc</th>
-              <th class="py-1.5 pr-2">FY / Status</th>
-              <th class="py-1.5 pr-2 text-right">Exp ($B USD)</th>
-              <th class="py-1.5 pr-2 text-right">% GDP</th>
-              <th class="py-1.5 pr-2">Basis</th>
-              <th class="py-1.5 pr-2">Domestic / Foreign Mix</th>
-              <th class="py-1.5 pr-2">Status</th>
-              <th class="py-1.5">Src</th>
+            <tr class="border-b border-[#2A2A32] text-[10px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1.5 pr-2 sortable w-[135px]" data-bg-sort="country">Country / Bloc${sortArrowLbl('country')}</th>
+              <th class="py-1.5 pr-2 w-[145px]">FY / Basis</th>
+              <th class="py-1.5 pr-3 text-right sortable w-[155px]" data-bg-sort="exp">Exp ($B USD)${sortArrowLbl('exp')}</th>
+              <th class="py-1.5 pr-2 text-right sortable w-[68px]" data-bg-sort="gdp">% GDP${sortArrowLbl('gdp')}</th>
+              <th class="py-1.5 pr-2 text-right w-[62px]">YoY</th>
+              <th class="py-1.5 pr-2">Key Modernization Programs</th>
+              <th class="py-1.5 pr-2 w-[170px]">Domestic / Foreign Mix</th>
+              <th class="py-1.5 pr-2 w-[78px]">Status</th>
+              <th class="py-1.5 w-[36px] text-right">Src</th>
             </tr>
           </thead>
           <tbody>
-            ${rows.map((r, i) => `
-              <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-bg-row" data-idx="${i}">
-                <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.country)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.fiscalYear)}</td>
-                <td class="py-1.5 pr-2 font-mono tabular-nums text-right ${r.expenditureB != null ? 'text-[#E8E8EC]' : 'text-[#5E5E68]'}">${moneyB(r.expenditureB)}</td>
-                <td class="py-1.5 pr-2 font-mono tabular-nums text-right text-[#8E8E98]">${pct(r.pctGdp, 2)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.basis)}</td>
-                <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[180px] truncate">${esc(r.mix)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5D7F9E] whitespace-nowrap">${esc(r.status)}</td>
-                <td class="py-1.5">${safeLink(r.url)}</td>
-              </tr>
-            `).join('')}
+            ${filtered.map((r, i) => {
+              const hasExp = r.expenditureB != null && !Number.isNaN(Number(r.expenditureB));
+              const bw = barWidthPct(r.expenditureB);
+              const yoyVal = r.yoyRealGrowth != null && !Number.isNaN(Number(r.yoyRealGrowth)) ? Number(r.yoyRealGrowth) : null;
+              const yoyStr = yoyVal == null ? '—' : `${yoyVal >= 0 ? '+' : ''}${(Math.abs(yoyVal) <= 1.5 ? yoyVal * 100 : yoyVal).toFixed(1)}%`;
+              const yoyCls = yoyVal == null ? 'text-[#5E5E68]' : yoyVal >= 0 ? 'text-[#54A47D]' : 'text-[#E37A80]';
+              return `
+                <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-bg-row" data-country="${esc(r.country)}">
+                  <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium max-w-[145px] truncate" title="${esc(r.country)}">${esc(r.country)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] max-w-[155px] truncate" title="${esc(`${r.fiscalYear || ''} · ${r.basis || ''}`)}">${esc(r.fiscalYear || '—')}${r.basis ? ` <span class="text-[#5E5E68]">· ${esc(r.basis)}</span>` : ''}</td>
+                  <td class="py-1.5 pr-3 font-mono tabular-nums text-right whitespace-nowrap">
+                    ${hasExp
+                      ? `<div class="inline-flex items-center justify-end gap-2 w-full">
+                           <div class="hidden md:block w-14 h-1.5 bg-[#16181F] overflow-hidden shrink-0"><div class="h-full bg-[#5D7F9E]" style="width:${bw}%"></div></div>
+                           <span class="text-[#E8E8EC] font-medium">${moneyB(r.expenditureB)}</span>
+                         </div>`
+                      : `<span class="text-[10px] text-[#9E7A38]">Opaque / Est.</span>`}
+                  </td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right whitespace-nowrap ${pctTone(r.pctGdp)}">${pct(r.pctGdp, 2)}</td>
+                  <td class="py-1.5 pr-2 font-mono tabular-nums text-right whitespace-nowrap ${yoyCls}">${esc(yoyStr)}</td>
+                  <td class="py-1.5 pr-2 text-[#C7C7CF] max-w-[260px] truncate" title="${esc(r.programs || r.procShare || '')}">${esc(r.programs || r.procShare || '—')}</td>
+                  <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[175px] truncate" title="${esc(r.mix || '')}">${esc(r.mix || '—')}</td>
+                  <td class="py-1.5 pr-2">${statusPill(r.status)}</td>
+                  <td class="py-1.5 text-right">${safeLink(r.url, '↗')}</td>
+                </tr>
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>
     </div>
+
+    ${macroList.length ? `
+      <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">CIA World Factbook Macro &amp; Sovereign Baselines (${filteredMacro.length}/${macroList.length} States)</h3>
+            <div class="font-mono text-[9.5px] text-[#6E6E7A]">Public-Domain CC0-1.0 Final Archive (Jan 2026) · GDP (PPP), Real Growth, Inflation, Sovereign Debt &amp; Current Account</div>
+          </div>
+          <input id="v2-macro-search" type="search" value="${esc(state.v2MacroSearch || '')}" placeholder="Filter country or FIPS..." class="px-2 py-1 text-xs font-mono w-full sm:w-52" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[#2A2A32] text-[10px] font-mono uppercase text-[#8E8E98]">
+                <th class="py-1.5 pr-2 w-[145px]">Country</th>
+                <th class="py-1.5 pr-2 w-[54px]">FIPS</th>
+                <th class="py-1.5 pr-2">GDP (PPP)</th>
+                <th class="py-1.5 pr-2">Real GDP Growth</th>
+                <th class="py-1.5 pr-2">Inflation (CPI)</th>
+                <th class="py-1.5 pr-2">Public Debt % GDP</th>
+                <th class="py-1.5">Current Account</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredMacro.map(m => `
+                <tr class="border-b border-[#1E1E24] hover:bg-[#121216]">
+                  <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium max-w-[150px] truncate">${esc(m.country)}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[10px] text-[#5D7F9E]">${esc(m.fips || '—')}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[11px] text-[#E8E8EC] whitespace-nowrap">${esc(m.gdpPpp || '—')}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[11px] ${String(m.realGrowth || '').startsWith('-') ? 'text-[#E37A80]' : 'text-[#54A47D]'} whitespace-nowrap">${esc(m.realGrowth || '—')}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[11px] text-[#C7C7CF] whitespace-nowrap">${esc(m.inflation || '—')}</td>
+                  <td class="py-1.5 pr-2 font-mono text-[11px] text-[#E6C987] whitespace-nowrap">${esc(m.debtPctGdp || '—')}</td>
+                  <td class="py-1.5 font-mono text-[11px] ${String(m.currentAccount || '').startsWith('-') ? 'text-[#E37A80]' : 'text-[#54A47D]'} whitespace-nowrap">${esc(m.currentAccount || '—')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${vintageNote ? `<div class="pt-1.5 border-t border-[#1E1E24] font-mono text-[9.5px] text-[#6E6E7A] leading-relaxed break-words">${esc(vintageNote)}</div>` : ''}
+      </div>
+    ` : (vintageNote ? `<div class="bg-[#0D0D10] border border-[#1E1E24] px-3 py-2 font-mono text-[9.5px] text-[#6E6E7A] leading-relaxed break-words">${esc(vintageNote)}</div>` : '')}
   `;
-  const chartData = rows.filter(r => r.expenditureB !== null).sort((a, b) => b.expenditureB - a.expenditureB);
+
+  const chartData = allRows.filter(r => r.expenditureB !== null && !Number.isNaN(Number(r.expenditureB))).sort((a, b) => Number(b.expenditureB) - Number(a.expenditureB));
   const canvas = document.getElementById('chart-v2-budgets');
   if (canvas && window.Chart && chartData.length) {
     if (budgetChartInstance) budgetChartInstance.destroy();
@@ -1101,7 +1293,7 @@ export function renderBudgets(targetEl) {
         labels: chartData.map(r => r.country),
         datasets: [{
           label: 'Annual Exp ($B USD)',
-          data: chartData.map(r => r.expenditureB),
+          data: chartData.map(r => Number(r.expenditureB)),
           backgroundColor: '#5D7F9E',
           borderRadius: 0
         }]
@@ -1117,14 +1309,39 @@ export function renderBudgets(targetEl) {
       }
     });
   }
+
+  el.querySelectorAll('[data-bg-filter]').forEach(btn => btn.addEventListener('click', () => {
+    state.v2BgFilter = btn.dataset.bgFilter || 'all';
+    renderBudgets(el);
+  }));
+  el.querySelectorAll('[data-bg-sort]').forEach(th => th.addEventListener('click', () => {
+    const k = th.dataset.bgSort;
+    if (state.v2BgSort === k) state.v2BgDir = state.v2BgDir === 'asc' ? 'desc' : 'asc';
+    else { state.v2BgSort = k; state.v2BgDir = k === 'country' ? 'asc' : 'desc'; }
+    renderBudgets(el);
+  }));
+  el.querySelector('#v2-bg-search')?.addEventListener('input', e => {
+    state.v2BgSearch = e.target.value;
+    renderBudgets(el);
+    const inp = el.querySelector('#v2-bg-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
+  el.querySelector('#v2-macro-search')?.addEventListener('input', e => {
+    state.v2MacroSearch = e.target.value;
+    renderBudgets(el);
+    const inp = el.querySelector('#v2-macro-search');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  });
   el.querySelectorAll('.v2-bg-row').forEach(tr => tr.addEventListener('click', () => {
-    const r = rows[Number(tr.dataset.idx)];
+    const r = allRows.find(x => x.country === tr.dataset.country);
     if (!r) return;
-    showDetail(r.country, `${r.fiscalYear} • ${r.basis}`, `<span class="font-mono text-[10px] text-[#2F7D57]">${moneyB(r.expenditureB)}</span>`, [
+    const m = macroList.find(x => String(x.country || '').toLowerCase() === String(r.country || '').toLowerCase());
+    showDetail(r.country, `${r.fiscalYear || 'FY'} • ${r.basis || 'OSINT'}`, `<span class="font-mono text-[10px] text-[#54A47D]">${moneyB(r.expenditureB)}</span>`, [
       { label: 'Local Currency / Budget Note', value: r.localNote },
       { label: 'Key Modernization Programs', value: r.programs },
       { label: 'Procurement / Equipment Share', value: r.procShare },
       { label: 'Domestic vs. Foreign Mix', value: r.mix },
+      ...(m ? [{ label: 'CIA Factbook Macro Baseline (Jan 2026 CC0)', value: `GDP (PPP): ${m.gdpPpp} · Growth: ${m.realGrowth} · CPI: ${m.inflation} · Debt: ${m.debtPctGdp} · CA: ${m.currentAccount}` }] : []),
       { label: 'Fiscal / Analytical Note', value: r.note },
       { label: 'Primary Source', value: safeLink(r.url, r.url), isHtml: true },
     ]);
@@ -1164,7 +1381,7 @@ export function renderCountries(subTab) {
   if (subTab === 'budgets' || subTab === 'profiles') state.v2CpSubTab = subTab;
   const activeSub = state.v2CpSubTab || 'profiles';
   const rows = state.data.countryProfiles || [];
-  const bgRows = state.data.defenseBudgets || [];
+  const bgRows = splitDefenseBudgetsAndMacro(state.data.defenseBudgets || [], state.data.macroBaselines).budgets;
   const firstCpId = rows[0]?.id || 'CP-01';
   const lastCpId = rows[rows.length - 1]?.id || `CP-${String(rows.length).padStart(2, '0')}`;
   const subToggleHtml = `
