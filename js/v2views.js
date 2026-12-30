@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.59';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.59';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.59';
-import { renderInnovationPanel } from './innovation.js?v=2.59';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=2.59';
-import { freshnessBadgeHtml } from './freshness.js?v=2.59';
-import { formatCoordBlock } from './coords.js?v=2.59';
+import { state, esc, safeUrl } from './utils.js?v=2.60';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.60';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.60';
+import { renderInnovationPanel } from './innovation.js?v=2.60';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=2.60';
+import { freshnessBadgeHtml } from './freshness.js?v=2.60';
+import { formatCoordBlock } from './coords.js?v=2.60';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=2.59', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=2.60', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,9 +905,104 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=2.59', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=2.60', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
+    .catch(() => { host.innerHTML = ''; });
+}
+
+
+let _strikeWavesCache = null;
+let _activeWaveFilter = 'All Waves';
+
+function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const render = (data) => {
+    const waves = data?.waves || [];
+    if (!waves.length) { host.innerHTML = ''; return; }
+    const sm = data.summaryMetrics || {};
+    const filterOpts = ['All Waves', 'Wave 1', 'Wave 2', 'Wave 3', 'Retaliation'];
+    const filtered = _activeWaveFilter === 'All Waves'
+      ? waves
+      : waves.filter(w => w.wave === _activeWaveFilter);
+    const confCls = (c) => /document/i.test(c)
+      ? 'border-[#2F7D57]/60 bg-[#0D1E16] text-[#54A47D]'
+      : /corroborated/i.test(c)
+      ? 'border-[#5D7F9E]/60 bg-[#0B1116] text-[#8BB4D9]'
+      : 'border-[#9E3A41]/70 bg-[#241013] text-[#E37A80]';
+
+    host.innerHTML = `
+      <div class="bg-[#0D0D10] border border-[#2A2A32] p-3 space-y-2.5 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Multi-Wave Strike Sequencing · ${esc(data.operationTitle || 'SC-04')}</h3>
+            <span class="px-1.5 py-0.5 border border-[#E6C987]/60 bg-[#1B1508] text-[#E6C987] font-mono text-[8px] uppercase">ARC-050 / ARC-051</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 font-mono text-[8.5px]">
+            ${filterOpts.map(w => `
+              <button type="button" data-wave-pill="${esc(w)}" class="px-2 py-0.5 border uppercase cursor-pointer ${_activeWaveFilter === w ? 'border-[#00d4ff] bg-[#071A21] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(w)}</button>
+            `).join('')}
+            <button type="button" data-wave-map-btn="1" class="ml-1 px-2 py-0.5 border border-[#E6C987]/60 bg-[#1B1508] text-[#E6C987] uppercase cursor-pointer">Plot Vectors on COP ⌖</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-[9.5px]">
+          <div class="bg-[#08080A] border border-[#1E1E24] px-2 py-1.5"><div class="text-[8px] text-[#8E8E98] uppercase">Missiles</div><div class="text-sm font-semibold text-[#E8E8EC] tabular-nums">${esc(sm.missilesReported ?? '—')}</div></div>
+          <div class="bg-[#08080A] border border-[#1E1E24] px-2 py-1.5"><div class="text-[8px] text-[#8E8E98] uppercase">Total Drones</div><div class="text-sm font-semibold text-[#E8E8EC] tabular-nums">${esc(sm.dronesTotal ?? '—')}</div></div>
+          <div class="bg-[#08080A] border border-[#1E1E24] px-2 py-1.5"><div class="text-[8px] text-[#8E8E98] uppercase">Jet Shahed</div><div class="text-sm font-semibold text-[#E6C987] tabular-nums">${esc(sm.jetShahedCount ?? '—')}</div></div>
+          <div class="bg-[#08080A] border border-[#1E1E24] px-2 py-1.5"><div class="text-[8px] text-[#8E8E98] uppercase">Outage Regions</div><div class="text-sm font-semibold text-[#E37A80] tabular-nums">${esc(sm.regionsEmergencyOutages ?? '—')}</div></div>
+          <div class="bg-[#08080A] border border-[#1E1E24] px-2 py-1.5 col-span-2 sm:col-span-1"><div class="text-[8px] text-[#8E8E98] uppercase">POW Swap</div><div class="text-sm font-semibold text-[#54A47D] tabular-nums">${esc(sm.powSwap || '—')}</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${filtered.map(w => {
+            const u = safeUrl(w.sourceUrl || '');
+            return `
+              <div class="bg-[#08080A] border border-[#1E1E24] p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 font-mono text-[8.5px]">
+                  <span class="text-[#00d4ff] font-semibold uppercase">${esc(w.wave)} · ${esc(w.dtg)}</span>
+                  <span class="px-1 py-0.5 border uppercase text-[7.5px] ${confCls(w.confidence)}">${esc(w.confidence)}</span>
+                </div>
+                <div class="text-[10.5px] font-medium text-[#E8E8EC]">${esc(w.weaponClass)}</div>
+                <div class="text-[10.5px] text-[#C7C7CF] leading-snug">${esc(w.summary)}</div>
+                ${w.unverifiedCounterclaim ? `
+                  <div class="px-2 py-1 border border-dashed border-[#9E7A38]/70 bg-[#1B1508]/60 font-mono text-[8.5px] text-[#E6C987]">
+                    <strong>Unverified Counter-Claim (Not Confirmed):</strong> ${esc(w.unverifiedCounterclaim)}
+                  </div>` : ''}
+                <div class="flex items-center justify-between gap-2 font-mono text-[8px] pt-1 border-t border-[#1E1E24]">
+                  <span class="text-[#6E6E7A] truncate">${esc(w.location)}</span>
+                  ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline shrink-0">${esc(w.sourceLabel)} ↗</a>` : ''}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+        <div class="font-mono text-[8.5px] text-[#6E6E7A] border-t border-[#1E1E24] pt-1">${esc(data.sourcingNote || '')}</div>
+      </div>`;
+
+    host.querySelectorAll('[data-wave-pill]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _activeWaveFilter = btn.dataset.wavePill || 'All Waves';
+        if (window.__gtraxSetStrikeWaveFilter) {
+          window.__gtraxSetStrikeWaveFilter(_activeWaveFilter === 'All Waves' ? 'ALL' : _activeWaveFilter, false);
+        }
+        render(data);
+      });
+    });
+    host.querySelector('[data-wave-map-btn]')?.addEventListener('click', () => {
+      if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+      setTimeout(() => {
+        if (window.__gtraxSetStrikeWaveFilter) {
+          window.__gtraxSetStrikeWaveFilter(_activeWaveFilter === 'All Waves' ? 'ALL' : _activeWaveFilter, true);
+        }
+        if (window.__gtraxZoomToCoord) window.__gtraxZoomToCoord(50.45, 30.52, 'Kyiv / Ukraine Grid', 5);
+      }, 150);
+    });
+  };
+  if (_strikeWavesCache) { render(_strikeWavesCache); return; }
+  fetch('./data/strike_waves.json?v=2.60', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { waves: [] })
+    .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
 }
 
@@ -966,6 +1061,7 @@ export function renderScenarios() {
 
   el.innerHTML = `
     <div id="impact-points-inset-panel" class="mb-3"></div>
+    <div id="strike-waves-panel" class="mb-3"></div>
     <div id="dossier-timelines-panel" class="mb-3"></div>
     <div id="dossier-risk-matrix-panel" class="mb-3"></div>
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
@@ -1139,6 +1235,7 @@ export function renderScenarios() {
   `;
 
   hydrateImpactInsets('impact-points-inset-panel');
+  hydrateStrikeWaves('strike-waves-panel');
   hydrateDossierTimelines('dossier-timelines-panel');
   renderRiskMatrixPanel('dossier-risk-matrix-panel');
   document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });

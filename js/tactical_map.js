@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.59';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.60';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,12 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=2.59';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.59';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.59';
-import { fetchDossier } from './dossiers.js?v=2.59';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.59';
-import { formatCoordBlock } from './coords.js?v=2.59';
+} from './airspace_monitor.js?v=2.60';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.60';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.60';
+import { fetchDossier } from './dossiers.js?v=2.60';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.60';
+import { formatCoordBlock } from './coords.js?v=2.60';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -31,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=2.59';
+} from './maritime_monitor.js?v=2.60';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -56,6 +56,8 @@ const tmState = {
     hqs: false,
     usBases: false,
     impactPoints: false,
+    strikeVectors: false,
+    infraLinks: false,
     maritime: false,
     scenario: true,
     showInactiveRestrictions: false,
@@ -105,6 +107,11 @@ const tmState = {
   usBasesFilter: { theater: 'ALL', branch: 'ALL', cocom: 'ALL' },
   impactPointsData: null,
   impactPointsLoading: false,
+  strikeWavesData: null,
+  strikeWavesLoading: false,
+  strikeWaveFilter: 'ALL',
+  strikeVectorsGroup: null,
+  infraLinksGroup: null,
   impactPointsGroup: null,
   impactMarkers: new Map(),
   usBasesGroup: null,
@@ -1425,7 +1432,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=2.59', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=2.60', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2243,6 +2250,169 @@ function renderRestrictionsLayer() {
 
 
 
+
+function buildCurvedArc(lat1, lon1, lat2, lon2, segments = 24, bend = 0.16) {
+  const pts = [];
+  const dLat = lat2 - lat1;
+  const dLon = lon2 - lon1;
+  const midLat = (lat1 + lat2) / 2 - dLon * bend;
+  const midLon = (lon1 + lon2) / 2 + dLat * bend;
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    const inv = 1 - t;
+    pts.push([
+      inv * inv * lat1 + 2 * inv * t * midLat + t * t * lat2,
+      inv * inv * lon1 + 2 * inv * t * midLon + t * t * lon2,
+    ]);
+  }
+  return pts;
+}
+
+async function ensureStrikeWavesLoaded() {
+  if (tmState.strikeWavesData || tmState.strikeWavesLoading) return;
+  tmState.strikeWavesLoading = true;
+  try {
+    const resp = await fetch('./data/strike_waves.json?v=2.60', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.strikeWavesData = await resp.json();
+  } catch (_) {
+    tmState.strikeWavesData = { vectors: [], patrolZones: [], infraLinks: [], waves: [] };
+  } finally {
+    tmState.strikeWavesLoading = false;
+    if (tmState.layers.strikeVectors) renderStrikeVectorsLayer();
+    if (tmState.layers.infraLinks) renderInfraLinksLayer();
+  }
+}
+
+function renderStrikeVectorsLayer() {
+  if (!tmState.map || !tmState.strikeVectorsGroup) return;
+  tmState.strikeVectorsGroup.clearLayers();
+  if (!tmState.layers.strikeVectors) return;
+  if (!tmState.strikeWavesData) {
+    ensureStrikeWavesLoaded();
+    return;
+  }
+  const vecs = (tmState.strikeWavesData.vectors || []).filter(v =>
+    tmState.strikeWaveFilter === 'ALL' || v.wave === tmState.strikeWaveFilter
+  );
+  const cntEl = document.getElementById('tm-vectors-count');
+  if (cntEl) cntEl.textContent = String(vecs.length);
+
+  for (const pz of (tmState.strikeWavesData.patrolZones || [])) {
+    window.L.circle([pz.lat, pz.lon], {
+      radius: (pz.radiusKm || 80) * 1000,
+      color: '#4aa3ff',
+      weight: 1.2,
+      opacity: 0.65,
+      fillColor: '#4aa3ff',
+      fillOpacity: 0.06,
+      dashArray: '6 5',
+    }).bindTooltip(`${pz.label} [DASHED = INFERRED]`, { sticky: true }).addTo(tmState.strikeVectorsGroup);
+  }
+
+  for (const v of vecs) {
+    const isDoc = /^documented$/i.test(v.confidence || '');
+    const isUnv = /unverified/i.test(v.confidence || '');
+    const col = isDoc ? '#00d4ff' : isUnv ? '#E37A80' : '#E6C987';
+    const arc = buildCurvedArc(v.originLat, v.originLon, v.targetLat, v.targetLon);
+    const line = window.L.polyline(arc, {
+      color: col,
+      weight: isDoc ? 2.6 : 2.0,
+      opacity: isDoc ? 0.92 : 0.80,
+      dashArray: isDoc ? undefined : '7 5',
+    });
+    const url = safeUrl(v.sourceUrl || '');
+    const popupHtml = `
+      <div class="font-mono text-[10px] leading-snug space-y-1 min-w-[230px] max-w-[300px] text-[#E8E8EC]">
+        <div class="flex items-center justify-between gap-2 border-b border-[#2A2A32] pb-1">
+          <span class="px-1 py-0.5 border text-[7.5px] uppercase" style="border-color:${col};color:${col};">${esc(v.confidence)}</span>
+          <span class="text-[#8E8E98] text-[8px]">${esc(v.wave)} · ${esc(v.dtg)}</span>
+        </div>
+        <div class="text-[11px] font-semibold text-[#E8E8EC]">${esc(v.label)}</div>
+        <div class="text-[9px] text-[#C7C7CF]">${esc(v.originName)} → ${esc(v.targetName)}</div>
+        <div class="text-[9px] text-[#E6C987]">Weapon Class: ${esc(v.weaponClass)} · Dir: ${esc(v.direction)}</div>
+        <div class="text-[8px] text-[#8E8E98]">Line Style: ${isDoc ? 'SOLID (Documented)' : 'DASHED (Inference / Unverified Claim)'}</div>
+        <div class="pt-1 border-t border-[#1E1E24] flex items-center justify-between gap-2 text-[8.5px]">
+          <span class="text-[#6E6E7A] truncate">${esc(v.sourceLabel)}</span>
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline shrink-0">Src ↗</a>` : ''}
+        </div>
+      </div>`;
+    line.bindTooltip(`${v.id} · ${v.wave}: ${v.label} [${v.confidence}]`, { sticky: true });
+    line.bindPopup(popupHtml, { maxWidth: 320, className: 'tm-dark-popup' });
+    line.addTo(tmState.strikeVectorsGroup);
+
+    window.L.circleMarker([v.originLat, v.originLon], {
+      radius: 4, color: col, fillColor: col, fillOpacity: 0.7, weight: 1,
+    }).bindTooltip(`Origin: ${v.originName}`).addTo(tmState.strikeVectorsGroup);
+    window.L.circleMarker([v.targetLat, v.targetLon], {
+      radius: 5, color: col, fillColor: '#050507', fillOpacity: 0.9, weight: 2,
+    }).bindTooltip(`Target: ${v.targetName}`).addTo(tmState.strikeVectorsGroup);
+  }
+}
+
+function infraStatusColor(status) {
+  const s = String(status || '').toUpperCase();
+  if (s.includes('SEVERED') || s.includes('OUTAGE')) return '#E37A80';
+  if (s.includes('DEGRADED')) return '#E6C987';
+  if (s.includes('NORMAL')) return '#54A47D';
+  return '#8BB4D9';
+}
+
+function renderInfraLinksLayer() {
+  if (!tmState.map || !tmState.infraLinksGroup) return;
+  tmState.infraLinksGroup.clearLayers();
+  if (!tmState.layers.infraLinks) return;
+  if (!tmState.strikeWavesData) {
+    ensureStrikeWavesLoaded();
+    return;
+  }
+  const links = tmState.strikeWavesData.infraLinks || [];
+  const cntEl = document.getElementById('tm-infra-count');
+  if (cntEl) cntEl.textContent = String(links.length);
+
+  for (const inf of links) {
+    const col = infraStatusColor(inf.status);
+    const isDoc = /^documented$/i.test(inf.confidence || '');
+    const line = window.L.polyline([[inf.fromLat, inf.fromLon], [inf.toLat, inf.toLon]], {
+      color: col,
+      weight: 3,
+      opacity: 0.9,
+      dashArray: isDoc ? undefined : '6 5',
+    });
+    const url = safeUrl(inf.sourceUrl || '');
+    const popupHtml = `
+      <div class="font-mono text-[10px] leading-snug space-y-1 min-w-[230px] max-w-[300px] text-[#E8E8EC]">
+        <div class="flex items-center justify-between gap-2 border-b border-[#2A2A32] pb-1">
+          <span class="px-1 py-0.5 border text-[7.5px] uppercase" style="border-color:${col};color:${col};">${esc(inf.status)}</span>
+          <span class="text-[#8E8E98] text-[8px]">${esc(inf.id)} · ${esc(inf.confidence)}</span>
+        </div>
+        <div class="text-[11px] font-semibold text-[#E8E8EC]">${esc(inf.label)}</div>
+        <div class="text-[9px] text-[#C7C7CF]">${esc(inf.fromName)} ↔ ${esc(inf.toName)}</div>
+        <div class="font-sans text-[10px] text-[#C7C7CF]">${esc(inf.impact)}</div>
+        <div class="pt-1 border-t border-[#1E1E24] flex items-center justify-between gap-2 text-[8.5px]">
+          <span class="text-[#6E6E7A] truncate">${esc(inf.sourceLabel)}</span>
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline shrink-0">Src ↗</a>` : ''}
+        </div>
+      </div>`;
+    line.bindTooltip(`${inf.id} · ${inf.status}: ${inf.label}`, { sticky: true });
+    line.bindPopup(popupHtml, { maxWidth: 320, className: 'tm-dark-popup' });
+    line.addTo(tmState.infraLinksGroup);
+
+    window.L.circleMarker([inf.fromLat, inf.fromLon], { radius: 4.5, color: col, fillColor: col, fillOpacity: 0.75, weight: 1 }).addTo(tmState.infraLinksGroup);
+    window.L.circleMarker([inf.toLat, inf.toLon], { radius: 4.5, color: col, fillColor: col, fillOpacity: 0.75, weight: 1 }).addTo(tmState.infraLinksGroup);
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.__gtraxSetStrikeWaveFilter = (wave = 'ALL', enableLayer = false) => {
+    tmState.strikeWaveFilter = wave || 'ALL';
+    if (enableLayer) tmState.layers.strikeVectors = true;
+    const host = document.getElementById('tactical-map-panel')?.parentElement;
+    if (host) applyTmLayerButtonStyles(host);
+    renderStrikeVectorsLayer();
+  };
+}
+
 function precisionStyle(tag) {
   const s = String(tag || '').toUpperCase();
   if (s.includes('EXACT')) return { color: '#00d4ff', fill: 'rgba(0,212,255,0.20)', dash: '' };
@@ -2274,7 +2444,7 @@ async function ensureImpactPointsLoaded() {
   if (tmState.impactPointsData || tmState.impactPointsLoading) return;
   tmState.impactPointsLoading = true;
   try {
-    const resp = await fetch('./data/impact_points.json?v=2.59', { cache: 'no-cache' });
+    const resp = await fetch('./data/impact_points.json?v=2.60', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.impactPointsData = await resp.json();
   } catch (_) {
@@ -2352,6 +2522,8 @@ export function zoomToImpactPoint(id) {
       const host = document.getElementById('tactical-map-panel')?.parentElement;
       if (host) applyTmLayerButtonStyles(host);
       renderImpactPointsLayer();
+  renderStrikeVectorsLayer();
+  renderInfraLinksLayer();
       const pt = (tmState.impactPointsData?.points || []).find(x => x.id === id);
       if (pt && tmState.map) {
         tmState.suppressMoveSyncUntil = Date.now() + 900;
@@ -2407,7 +2579,7 @@ async function ensureUsBasesLoaded() {
   if (tmState.usBasesData || tmState.usBasesLoading) return;
   tmState.usBasesLoading = true;
   try {
-    const resp = await fetch('./data/us_bases.json?v=2.59', { cache: 'no-cache' });
+    const resp = await fetch('./data/us_bases.json?v=2.60', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.usBasesData = await resp.json();
     tmState.usBasesError = null;
@@ -2566,6 +2738,8 @@ export function destroyTacticalMap() {
     tmState.hqGroup = null;
     tmState.usBasesGroup = null;
     tmState.impactPointsGroup = null;
+    tmState.strikeVectorsGroup = null;
+    tmState.infraLinksGroup = null;
     tmState.scenarioGroup = null;
     tmState.restrictionsGroup = null;
     tmState.refNgaGroup = null;
@@ -2684,6 +2858,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="scenario">SCENARIO <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
           <button type="button" data-tm-layer="usBases" title="Toggle 81 major unclassified U.S. military bases (CONUS &amp; OCONUS) with MIL-STD-2525D/E symbology">US BASES <span id="tm-usbases-count" class="ml-0.5 text-[#4aa3ff]">81</span></button>
           <button type="button" data-tm-layer="impactPoints" title="Toggle unclassified precision target &amp; point-of-impact coordinates (DD/DMS/MGRS + confidence tags)">IMPACT PTS <span id="tm-impact-count" class="ml-0.5 text-[#E37A80]">7</span></button>
+          <button type="button" data-tm-layer="strikeVectors" title="Toggle origin-to-target corridor arcs (solid = Documented, dashed = Inference/Unverified)">STRIKE VECTORS <span id="tm-vectors-count" class="ml-0.5 text-[#E6C987]">6</span></button>
+          <button type="button" data-tm-layer="infraLinks" title="Toggle cascading energy/grid/maritime infrastructure dependency links">INFRA LINKS <span id="tm-infra-count" class="ml-0.5 text-[#E37A80]">4</span></button>
           <button type="button" data-tm-layer="hqs">INTEL HQs (${INTEL_HQ_NODES.length})</button>
           <button type="button" data-tm-layer="showInactiveRestrictions" title="Show expired, inactive, or superseded historical restrictions">INACTIVE (${restrCounts.inactive})</button>
           <button type="button" data-tm-layer="showUnverifiedExtensions" title="Display unverified extension warnings without auto-extending expired primary NOTAMs">UNVERIFIED EXT (${restrCounts.unverifiedExt})</button>
@@ -2790,6 +2966,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     else if (k === 'supplyChain') renderSupplyChainLayer();
     else if (k === 'hqs') renderHqsLayer();
     else if (k === 'impactPoints') renderImpactPointsLayer();
+    else if (k === 'strikeVectors') renderStrikeVectorsLayer();
+    else if (k === 'infraLinks') renderInfraLinksLayer();
     else if (k === 'usBases') {
       updateUsBasesBarUI();
       renderUsBasesLayer();
@@ -2921,6 +3099,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.hqGroup = window.L.layerGroup().addTo(map);
   tmState.usBasesGroup = window.L.layerGroup().addTo(map);
   tmState.impactPointsGroup = window.L.layerGroup().addTo(map);
+  tmState.strikeVectorsGroup = window.L.layerGroup().addTo(map);
+  tmState.infraLinksGroup = window.L.layerGroup().addTo(map);
   tmState.scenarioGroup = window.L.layerGroup().addTo(map);
   tmState.maritimeGroup = window.L.layerGroup().addTo(map);
   tmState.airGroup = window.L.layerGroup().addTo(map);
