@@ -1,8 +1,8 @@
 // GTRAX Risk-Calculus & Dossier Priority Matrix (SC-01..SC-23)
 // Pure inline SVG quadrant scatter plot (zero external chart library), mobile-light & read-only.
-import { state, esc } from './utils.js?v=2.57';
-import { freshnessBadgeHtml } from './freshness.js?v=2.57';
-import { openScenarioDossier } from './dossiers.js?v=2.57';
+import { state, esc } from './utils.js?v=2.58';
+import { freshnessBadgeHtml } from './freshness.js?v=2.58';
+import { openScenarioDossier } from './dossiers.js?v=2.58';
 
 const TIER_META = {
   BUILT:  { label: 'BUILT',  color: '#43d98a', badge: 'border-[#43d98a]/70 bg-[#0D1E16] text-[#43d98a]' },
@@ -46,7 +46,7 @@ function ensureLoaded(hostId) {
   if (hydrateFromLiveSnapshot()) return;
   if (rmState.loaded || rmState.loading) return;
   rmState.loading = true;
-  fetch('./data/risk_matrix.json?v=2.57', { cache: 'no-cache' })
+  fetch('./data/risk_matrix.json?v=2.58', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();

@@ -1,6 +1,10 @@
-// GTRAX v2.54 — Reusable Scenario-as-Entrypoint Dossier Loader & Slide-Over Tabbed Drawer
+// GTRAX v2.58 — Reusable Scenario-as-Entrypoint Dossier Workspace & Satellite Event Inset
 // Any SC-* scenario plugs in automatically by adding data/dossiers/<file>.json + an entry in index.json (or snapshot dossierFile).
-import { esc } from './utils.js?v=2.57';
+import { esc } from './utils.js?v=2.58';
+
+const LS_SIZE_KEY = 'gtrax_dossier_size_v1';
+const LS_SPLIT_KEY = 'gtrax_dossier_split_v1';
+const LS_MAP_SIZE_KEY = 'gtrax_dossier_map_size_v1';
 
 let _manifestPromise = null;
 let _manifest = null;
@@ -8,12 +12,46 @@ const _dossierCache = new Map();
 let _activeDossier = null;
 let _activeTab = 'defenseTerrain';
 let _activeEchelon = 'all'; // 'all' | 'strategic' | 'operational' | 'ground'
+let _windowSize = loadPref(LS_SIZE_KEY, 'wide', ['compact', 'wide', 'full']);
+let _leftPct = loadNumPref(LS_SPLIT_KEY, 46, 30, 66);
+let _mapSize = loadPref(LS_MAP_SIZE_KEY, 'md', ['sm', 'md', 'lg']);
+let _mapView = 'site'; // 'site' | 'theater'
+let _mapLabels = true;
+let _mapExpandedModal = false;
+let _summaryExpanded = false;
 let _escBound = false;
+let _satMap = null;
+let _satOverlayGroup = null;
+let _resizeObserver = null;
+
+function loadPref(key, fallback, allowed) {
+  try {
+    const v = localStorage.getItem(key);
+    return allowed.includes(v) ? v : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function loadNumPref(key, fallback, min, max) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null || raw === '') return fallback;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function savePref(key, val) {
+  try { localStorage.setItem(key, String(val)); } catch {}
+}
 
 export async function loadDossierManifest() {
   if (_manifest) return _manifest;
   if (!_manifestPromise) {
-    _manifestPromise = fetch('./data/dossiers/index.json?v=2.57', { cache: 'no-store' })
+    _manifestPromise = fetch('./data/dossiers/index.json?v=2.58', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then(data => {
@@ -37,7 +75,7 @@ export async function fetchDossier(scId, explicitFile) {
   const manifest = await loadDossierManifest();
   const file = String(explicitFile || manifest[key] || '').trim();
   if (!file) return null;
-  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=2.57`, { cache: 'no-store' });
+  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=2.58`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`Dossier HTTP ${resp.status}`);
   const data = await resp.json();
   _dossierCache.set(key, data);
@@ -54,12 +92,25 @@ function getOrCreateDrawerRoot() {
   return root;
 }
 
+function destroySatMap() {
+  if (_resizeObserver) {
+    try { _resizeObserver.disconnect(); } catch {}
+    _resizeObserver = null;
+  }
+  if (_satMap) {
+    try { _satMap.remove(); } catch {}
+    _satMap = null;
+    _satOverlayGroup = null;
+  }
+}
+
 export function closeScenarioDossier() {
+  destroySatMap();
+  _mapExpandedModal = false;
   const root = document.getElementById('gtrax-dossier-drawer-root');
   if (root) root.innerHTML = '';
   _activeDossier = null;
 }
-
 
 function matchesEchelon(item) {
   if (_activeEchelon === 'all') return true;
@@ -73,47 +124,62 @@ function echelonBadges(item) {
   const arr = Array.isArray(item?.echelon) ? item.echelon : (item?.echelon ? [item.echelon] : []);
   return arr.map(e => {
     const lbl = e === 'strategic' ? 'STRAT' : (e === 'operational' ? 'OPS' : 'GND');
-    const col = e === 'strategic' ? 'border-[#A9B4DF]/50 text-[#A9B4DF]' : (e === 'operational' ? 'border-[#54A47D]/50 text-[#54A47D]' : 'border-[#C2994A]/50 text-[#C2994A]');
+    const col = e === 'strategic'
+      ? 'border-[#A9B4DF]/50 text-[#A9B4DF]'
+      : (e === 'operational' ? 'border-[#54A47D]/50 text-[#54A47D]' : 'border-[#C2994A]/50 text-[#C2994A]');
     return `<span class="font-mono text-[8px] px-1 py-0.2 border ${col} bg-[#050507]">${lbl}</span>`;
   }).join(' ');
 }
 
+function fmtCoord(lat, lon) {
+  const ns = lat >= 0 ? 'N' : 'S';
+  const ew = lon >= 0 ? 'E' : 'W';
+  return `${Math.abs(lat).toFixed(3)}°${ns} ${Math.abs(lon).toFixed(3)}°${ew}`;
+}
+
 function renderTabContent(d, tabKey) {
   const tabs = d.tabs || {};
+  const isWide = _windowSize !== 'compact';
   if (tabKey === 'defenseTerrain') {
     const t = tabs.defenseTerrain || {};
+    const metrics = (t.metrics || []).filter(matchesEchelon);
     return `
       <div class="space-y-3">
-        <div class="border border-[#1E1E24] bg-[#08080A] p-3 text-xs text-[#E8E8EC] leading-relaxed">${esc(t.netBalance || '')}</div>
-        <div class="space-y-2">
-          ${(t.metrics || []).filter(matchesEchelon).map(m => `
-            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5 flex flex-col gap-1">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-[#A9B4DF] font-semibold">${esc(m.item)}</span>
-                <span class="flex items-center gap-1">${echelonBadges(m)}<span class="font-mono text-[9px] px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#54A47D]">${esc(m.grade)}</span></span>
+        ${t.netBalance ? `
+          <div class="border border-[#242B36] border-l-2 border-l-[#5D7F9E] bg-[#080A0F] p-3 text-xs text-[#E8E8EC] leading-relaxed">
+            <div class="font-mono text-[8.5px] uppercase tracking-wider text-[#8BB4D9] mb-1">Net Strategic &amp; Terrain Assessment</div>
+            ${esc(t.netBalance)}
+          </div>
+        ` : ''}
+        <div class="grid grid-cols-1 ${isWide ? 'lg:grid-cols-2' : ''} gap-2">
+          ${metrics.map(m => `
+            <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5 flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-start justify-between gap-1.5 min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#A9B4DF] font-semibold leading-tight">${esc(m.item)}</span>
+                <span class="flex flex-wrap items-center gap-1 min-w-0 max-w-full">${echelonBadges(m)}<span class="font-mono text-[8.5px] px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#54A47D] break-words max-w-full">${esc(m.grade)}</span></span>
               </div>
               <div class="text-[11px] text-[#C7C7CF] leading-snug">${esc(m.detail)}</div>
             </div>
           `).join('')}
         </div>
+        ${!metrics.length ? `<div class="text-[11px] font-mono text-[#8E8E98] border border-[#1E1E24] bg-[#08080A] p-3">No metrics match the active echelon filter.</div>` : ''}
         ${t.caveat ? `<div class="text-[10px] font-mono text-[#8E8E98] border-t border-[#1E1E24] pt-2">${esc(t.caveat)}</div>` : ''}
       </div>
     `;
   }
   if (tabKey === 'narrativeFraming') {
     const t = tabs.narrativeFraming || {};
+    const ground = (t.groundIndicators || []).filter(matchesEchelon);
     return `
-      <div class="space-y-3">
+      <div class="space-y-3.5">
         <div>
           <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">3-Tier Sourcing &amp; Framing Rule (ARC-050)</div>
-          <div class="space-y-1.5">
+          <div class="grid grid-cols-1 ${isWide ? 'lg:grid-cols-3' : ''} gap-2">
             ${(t.sourcingRule || []).filter(matchesEchelon).map(s => `
-              <div class="border border-[#1E1E24] bg-[#08080A] p-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
-                  <span class="font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(s.tier)}</span>
-                  <span class="font-mono text-[9px] text-[#5E5E68]">${esc(s.role)}</span>
-                </div>
-                <div class="text-[11px] text-[#C7C7CF] leading-snug">${esc(s.assessment)}</div>
+              <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 flex flex-col gap-1">
+                <div class="font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(s.tier)}</div>
+                <div class="font-mono text-[8.5px] text-[#6E7685]">${esc(s.role)}</div>
+                <div class="text-[11px] text-[#C7C7CF] leading-snug mt-0.5">${esc(s.assessment)}</div>
               </div>
             `).join('')}
           </div>
@@ -121,7 +187,7 @@ function renderTabContent(d, tabKey) {
         <div>
           <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">4-Check Propaganda &amp; Narrative-Coordination Lens (ARC-051)</div>
           <div class="overflow-x-auto border border-[#1E1E24]">
-            <table class="w-full text-left text-[10px]">
+            <table class="w-full text-left text-[10.5px]">
               <thead class="bg-[#08080A] border-b border-[#1E1E24] font-mono uppercase text-[#8E8E98]">
                 <tr><th class="p-2">Check</th><th class="p-2">U.S. / Allied Ecosystem</th><th class="p-2">Cuba / PRC / Russia Ecosystem</th></tr>
               </thead>
@@ -137,17 +203,17 @@ function renderTabContent(d, tabKey) {
             </table>
           </div>
         </div>
-        ${(t.groundIndicators || []).filter(matchesEchelon).length ? `
+        ${ground.length ? `
           <div>
             <div class="font-mono text-[10px] uppercase tracking-wider text-[#C2994A] font-semibold mb-1.5">Ground-Level Observable Indicators (vs. Macro Headlines)</div>
-            <div class="space-y-1.5">
-              ${(t.groundIndicators || []).filter(matchesEchelon).map(gi => `
-                <div class="border border-[#1E1E24] bg-[#0D0D10] p-2">
-                  <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
+            <div class="grid grid-cols-1 ${isWide ? 'lg:grid-cols-2' : ''} gap-2">
+              ${ground.map(gi => `
+                <div class="border border-[#1E1E24] bg-[#0D0D10] p-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
                     <span class="font-mono text-[10px] text-[#E8E8EC] font-semibold">${esc(gi.indicator)}</span>
-                    <span class="flex items-center gap-1">${echelonBadges(gi)}<span class="font-mono text-[9px] text-[#54A47D]">${esc(gi.grade)}</span></span>
+                    <span class="flex items-center gap-1">${echelonBadges(gi)}<span class="font-mono text-[8.5px] text-[#54A47D]">${esc(gi.grade)}</span></span>
                   </div>
-                  <div class="text-[10px] text-[#C7C7CF] leading-snug">${esc(gi.detail)}</div>
+                  <div class="text-[10.5px] text-[#C7C7CF] leading-snug">${esc(gi.detail)}</div>
                 </div>
               `).join('')}
             </div>
@@ -169,12 +235,12 @@ function renderTabContent(d, tabKey) {
                 <span class="font-mono text-[10px] font-semibold text-[#E8E8EC]">${esc(sc.name)}</span>
                 <span class="font-mono text-xs text-[#A9B4DF]">${esc(sc.prob)}</span>
               </div>
-              <div class="text-[10px] text-[#C7C7CF] mt-1 leading-snug">${esc(sc.detail)}</div>
+              <div class="text-[10.5px] text-[#C7C7CF] mt-1 leading-snug">${esc(sc.detail)}</div>
             </div>`;
           }).join('')}
         </div>
         <div class="overflow-x-auto border border-[#1E1E24]">
-          <table class="w-full text-left text-[10px]">
+          <table class="w-full text-left text-[10.5px]">
             <thead class="bg-[#08080A] border-b border-[#1E1E24] font-mono uppercase text-[#8E8E98]">
               <tr><th class="p-2">Ticker</th><th class="p-2">Entity</th><th class="p-2">Structural Exposure</th><th class="p-2">Grade</th></tr>
             </thead>
@@ -196,9 +262,9 @@ function renderTabContent(d, tabKey) {
   if (tabKey === 'contingencies') {
     const t = tabs.contingencies || {};
     return `
-      <div class="space-y-3">
+      <div class="space-y-3.5">
         <div class="overflow-x-auto border border-[#1E1E24]">
-          <table class="w-full text-left text-[10px]">
+          <table class="w-full text-left text-[10.5px]">
             <thead class="bg-[#08080A] border-b border-[#1E1E24] font-mono uppercase text-[#8E8E98]">
               <tr><th class="p-2">Contingency</th><th class="p-2">Cost</th><th class="p-2">Escalation Risk</th><th class="p-2">Strategic Note</th></tr>
             </thead>
@@ -214,21 +280,26 @@ function renderTabContent(d, tabKey) {
             </tbody>
           </table>
         </div>
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">Historical Parallels</div>
-          <div class="space-y-1.5">
-            ${(t.parallels || []).filter(matchesEchelon).map(p => `
-              <div class="border border-[#1E1E24] bg-[#08080A] p-2 text-[10px]">
-                <strong class="font-mono text-[#A9B4DF]">${esc(p.case)}:</strong> <span class="text-[#C7C7CF]">${esc(p.lesson)}</span>
-              </div>
-            `).join('')}
+        <div class="grid grid-cols-1 ${isWide ? 'lg:grid-cols-2' : ''} gap-3">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">Historical Parallels</div>
+            <div class="space-y-1.5">
+              ${(t.parallels || []).filter(matchesEchelon).map(p => `
+                <div class="border border-[#1E1E24] bg-[#08080A] p-2.5 text-[10.5px] leading-snug">
+                  <strong class="font-mono text-[#A9B4DF]">${esc(p.case)}:</strong> <span class="text-[#C7C7CF]">${esc(p.lesson)}</span>
+                </div>
+              `).join('')}
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">Tripwires &amp; Indicators to Watch</div>
-          <ul class="list-disc pl-4 space-y-1 text-[10px] text-[#C7C7CF]">
-            ${(t.tripwires || []).filter(matchesEchelon).map(tw => { const txt = typeof tw === 'string' ? tw : tw.text; return `<li>${esc(txt)} ${echelonBadges(tw)}</li>`; }).join('')}
-          </ul>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#E8E8EC] font-semibold mb-1.5">Tripwires &amp; Indicators to Watch</div>
+            <ul class="list-disc pl-4 space-y-1.5 text-[10.5px] text-[#C7C7CF] leading-snug border border-[#1E1E24] bg-[#08080A] p-2.5 pl-6">
+              ${(t.tripwires || []).filter(matchesEchelon).map(tw => {
+                const txt = typeof tw === 'string' ? tw : tw.text;
+                return `<li>${esc(txt)} ${echelonBadges(tw)}</li>`;
+              }).join('')}
+            </ul>
+          </div>
         </div>
       </div>
     `;
@@ -236,239 +307,785 @@ function renderTabContent(d, tabKey) {
   return '';
 }
 
+function getPrimaryStrikeZone(d) {
+  return (d.strikeZones && d.strikeZones[0]) || null;
+}
 
-function renderSc23BdaInsetHtml() {
+function renderSatelliteInsetFallbackSvg(d) {
+  const sz = getPrimaryStrikeZone(d);
+  const title = sz ? sz.name : (d.mapFocus?.label || `${d.id} Event Area`);
+  const dtg = sz?.strikeDtg || d.asOfDtg || '';
   return `
-    <div class="border-b border-[#1E1E24] bg-[#06070A] px-4 py-2.5 space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] uppercase">
-          <span class="px-1.5 py-0.5 border border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e] font-semibold">SC-23 Strike &amp; BDA Inset</span>
-          <span class="text-[#8E8E98]">Port of Havana Naval Shipyard · 280700Z DEC 26</span>
+    <svg viewBox="0 0 540 280" class="w-full h-full block bg-[#06090F]" role="img" aria-label="Satellite-style schematic fallback for ${esc(title)}">
+      <defs>
+        <pattern id="dsat-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#141C28" stroke-width="0.6" />
+        </pattern>
+      </defs>
+      <rect width="540" height="280" fill="#070C14" />
+      <rect width="540" height="280" fill="url(#dsat-grid)" />
+      <!-- Coastal topography contour bands -->
+      <path d="M 0 112 Q 115 96 196 116 L 204 142 Q 174 150 170 176 Q 172 212 216 226 Q 272 238 304 206 Q 322 182 296 154 Q 272 136 254 130 L 264 110 Q 374 98 540 118 L 540 280 L 0 280 Z" fill="#121820" stroke="#2D3A4D" stroke-width="1.2" />
+      <path d="M 0 124 Q 110 110 186 126 M 272 122 Q 382 112 540 130" fill="none" stroke="#1E2836" stroke-width="1" stroke-dasharray="3,3" />
+      <!-- Havana Bay interior water -->
+      <path d="M 204 122 L 254 125 Q 274 146 296 160 Q 312 182 290 206 Q 260 226 216 214 Q 182 198 184 170 Q 188 144 204 122 Z" fill="#08131E" stroke="#28425E" stroke-width="1" />
+      <!-- Standoff vector -->
+      <line x1="226" y1="22" x2="236" y2="112" stroke="#4aa3ff" stroke-width="1.2" stroke-dasharray="4,3" />
+      <polygon points="236,116 232,107 240,107" fill="#4aa3ff" />
+      <rect x="134" y="14" width="184" height="16" fill="#080E16" stroke="#4aa3ff" stroke-opacity="0.6" stroke-width="0.8" />
+      <text x="226" y="25" text-anchor="middle" fill="#9BCBFF" font-family="JetBrains Mono, monospace" font-size="8">F-35 STANDOFF VECTOR (OFFSHORE)</text>
+      <!-- Minimal Geo Anchors -->
+      <text x="64" y="138" fill="#8C9BB0" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">EL MALECÓN</text>
+      <text x="236" y="176" text-anchor="middle" fill="#5E8EB8" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">HAVANA BAY</text>
+      <!-- Target Strike Zone -->
+      <circle cx="272" cy="160" r="24" fill="#ff5a5f" fill-opacity="0.14" stroke="#ff5a5f" stroke-width="1.3" stroke-dasharray="4,3" />
+      <line x1="265" y1="160" x2="279" y2="160" stroke="#ff5a5f" stroke-width="1" />
+      <line x1="272" y1="153" x2="272" y2="167" stroke="#ff5a5f" stroke-width="1" />
+      <circle cx="272" cy="160" r="2.6" fill="#ff5a5f" />
+      <!-- Clean non-overlapping callout -->
+      <line x1="296" y1="160" x2="334" y2="152" stroke="#ff5a5f" stroke-width="1" />
+      <rect x="334" y="134" width="194" height="44" fill="#08090D" fill-opacity="0.92" stroke="#ff5a5f" stroke-width="1" />
+      <text x="342" y="147" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="bold">PORT OF HAVANA SHIPYARD</text>
+      <text x="342" y="159" fill="#ff9a9e" font-family="JetBrains Mono, monospace" font-size="7.8">~4 WAREHOUSES STRUCK · ${esc(dtg)}</text>
+      <text x="342" y="171" fill="#E6C987" font-family="JetBrains Mono, monospace" font-size="7.4">SMOKE CONFIRMED · BDA PENDING</text>
+      <text x="270" y="268" text-anchor="middle" fill="#8E8E98" font-family="JetBrains Mono, monospace" font-size="7.5">SATELLITE TILES OFFLINE — SCHEMATIC FALLBACK · APPROX. OSINT ZONE</text>
+    </svg>
+  `;
+}
+
+function renderSatelliteInsetShell(d) {
+  const sz = getPrimaryStrikeZone(d);
+  const hasGeo = Boolean(sz || d.mapFocus);
+  if (!hasGeo) return '';
+
+  const centerLat = sz ? sz.lat : (d.mapFocus?.lat ?? 23.142);
+  const centerLon = sz ? sz.lon : (d.mapFocus?.lon ?? -82.342);
+  const locationSubtitle = sz
+    ? `${sz.name.replace(/\s*—\s*Strike Zone$/i, '')} · ${sz.strikeDtg || d.asOfDtg || ''}`
+    : `${d.mapFocus?.label || d.id} · ${d.asOfDtg || ''}`;
+
+  return `
+    <div id="dossier-sat-wrap" class="dossier-sat-wrap ${_mapExpandedModal ? 'is-expanded-modal' : ''}" data-map-size="${esc(_mapSize)}">
+      <!-- Top Control Bar -->
+      <div class="px-3 py-1.5 bg-[#080A0E] border-b border-[#1E2430] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0 font-mono text-[9px] uppercase">
+          <span class="px-1.5 py-0.5 border border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e] font-semibold">SAT EVENT INSET</span>
+          <span class="text-[#C7C7CF] truncate">${esc(locationSubtitle)}</span>
         </div>
-        <span class="px-1.5 py-0.5 border border-[#9E7A38]/70 bg-[#1B1508] font-mono text-[8.5px] uppercase text-[#E6C987]">UNCLASSIFIED // OSINT · APPROX. ZONE</span>
+        <div class="flex flex-wrap items-center gap-1 shrink-0 font-mono text-[8.5px]">
+          <div class="inline-flex border border-[#2A2A32] bg-[#050507]" role="group" aria-label="Satellite inset view">
+            <button type="button" data-sat-view="site" class="px-1.5 py-0.5 uppercase ${_mapView === 'site' ? 'bg-[#172330] text-[#E8E8EC] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Site</button>
+            <button type="button" data-sat-view="theater" class="px-1.5 py-0.5 uppercase border-l border-[#2A2A32] ${_mapView === 'theater' ? 'bg-[#172330] text-[#E8E8EC] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Theater</button>
+          </div>
+          <button type="button" id="dossier-sat-labels-btn" title="Toggle geographic reference labels" class="px-1.5 py-0.5 border ${_mapLabels ? 'border-[#5D7F9E]/70 bg-[#101822] text-[#A9B4DF]' : 'border-[#2A2A32] bg-[#050507] text-[#8E8E98]'} uppercase">Lbl</button>
+          <div class="inline-flex border border-[#2A2A32] bg-[#050507]" role="group" aria-label="Map inset height">
+            <button type="button" data-sat-size="sm" title="Compact map height" class="px-1.5 py-0.5 ${_mapSize === 'sm' ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">S</button>
+            <button type="button" data-sat-size="md" title="Standard map height" class="px-1.5 py-0.5 border-l border-[#2A2A32] ${_mapSize === 'md' ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">M</button>
+            <button type="button" data-sat-size="lg" title="Tall map height" class="px-1.5 py-0.5 border-l border-[#2A2A32] ${_mapSize === 'lg' ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">L</button>
+          </div>
+          <button type="button" id="dossier-sat-expand-btn" title="${_mapExpandedModal ? 'Restore map inset' : 'Enlarge map inset'}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E] hover:text-white">${_mapExpandedModal ? '⤡' : '⤢'}</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
-        <div class="md:col-span-6 border border-[#1E1E24] bg-[#050507] p-2 flex flex-col gap-1">
-          <svg viewBox="0 0 360 205" class="w-full h-auto block bg-[#07090F] border border-[#1A1E28]" role="img" aria-label="Approximate OSINT schematic map of Havana Bay and MUFH restrictions">
-            <rect x="0" y="0" width="360" height="205" fill="#07090F" />
-            <!-- MUFH FIR context box (schematic) -->
-            <rect x="14" y="16" width="332" height="173" fill="none" stroke="#ff5a5f" stroke-width="1" stroke-dasharray="5,4" opacity="0.45" />
-            <text x="20" y="28" fill="#ff8a8e" font-family="JetBrains Mono, monospace" font-size="7.5">MUFH FIR BAN (KICZ A0059/26 · EASA CZIB-2026-10)</text>
-            <!-- Florida Straits / North water -->
-            <text x="20" y="48" fill="#5D7F9E" font-family="JetBrains Mono, monospace" font-size="7">FLORIDA STRAITS · 22 USAF TANKERS (MacDill/Cecil) + 3 HC-130J</text>
-            <!-- Stylized Cuba coastline & Havana Bay channel (schematic, non-navigational) -->
-            <path d="M 14 92 Q 95 82 142 96 L 146 112 Q 126 116 122 132 Q 120 154 148 164 Q 186 174 206 154 Q 218 138 202 122 Q 186 110 176 106 L 182 94 Q 250 86 346 98 L 346 189 L 14 189 Z" fill="#11141C" stroke="#2D3648" stroke-width="1.2" />
-            <!-- Havana Bay water interior -->
-            <path d="M 146 100 L 176 102 Q 188 118 202 126 Q 212 140 198 154 Q 178 168 148 158 Q 128 148 130 130 Q 134 114 146 100 Z" fill="#09131F" stroke="#24384F" stroke-width="0.9" />
-            <text x="143" y="138" fill="#4aa3ff" font-family="JetBrains Mono, monospace" font-size="7">HAVANA BAY</text>
-            <!-- Approximate Strike Zone (4 warehouse units) -->
-            <ellipse cx="176" cy="146" rx="22" ry="13" fill="#ff5a5f" fill-opacity="0.22" stroke="#ff5a5f" stroke-width="1.4" stroke-dasharray="3,2" />
-            <circle cx="171" cy="145" r="2.2" fill="#ff5a5f" />
-            <circle cx="177" cy="143" r="2.2" fill="#ff5a5f" />
-            <circle cx="182" cy="147" r="2.2" fill="#ff5a5f" />
-            <circle cx="176" cy="150" r="2.2" fill="#ff5a5f" />
-            <line x1="196" y1="149" x2="228" y2="158" stroke="#ff5a5f" stroke-width="0.9" />
-            <text x="231" y="156" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="bold">PORT OF HAVANA</text>
-            <text x="231" y="165" fill="#ff8a8e" font-family="JetBrains Mono, monospace" font-size="6.8">~4 warehouses targeted</text>
-            <text x="231" y="173" fill="#9A9AA6" font-family="JetBrains Mono, monospace" font-size="6.5">280700Z DEC 26 (approx.)</text>
-            <!-- Historical USS Hershel "Woody" Williams marker -->
-            <polygon points="274,64 281,71 274,78 267,71" fill="#4aa3ff" fill-opacity="0.25" stroke="#4aa3ff" stroke-width="1" stroke-dasharray="2,2" />
-            <text x="206" y="70" fill="#8BB4D9" font-family="JetBrains Mono, monospace" font-size="6.5">ESB-4 (~12 km off Cuba,</text>
-            <text x="206" y="78" fill="#8BB4D9" font-family="JetBrains Mono, monospace" font-size="6.5">Dec 24 historical sighting)</text>
-            <!-- El Malecon label -->
-            <text x="48" y="106" fill="#6E6E7A" font-family="JetBrains Mono, monospace" font-size="6.5">El Malecón</text>
-            <!-- Disclaimer footer inside SVG -->
-            <text x="180" y="199" text-anchor="middle" fill="#9E7A38" font-family="JetBrains Mono, monospace" font-size="6.4">SCHEMATIC ONLY · APPROXIMATE OSINT ZONE — NOT FOR NAVIGATION / TARGETING</text>
-          </svg>
+      <!-- Satellite Map Stage -->
+      <div class="dossier-sat-stage ${_mapLabels ? '' : 'dsat-labels-hidden'}">
+        <div id="dossier-sat-map-el" class="dossier-sat-map"></div>
+        <!-- Minimalist Tactical Corner Reticles -->
+        <span class="dsat-hud-corner dsat-hud-tl"></span>
+        <span class="dsat-hud-corner dsat-hud-tr"></span>
+        <span class="dsat-hud-corner dsat-hud-bl"></span>
+        <span class="dsat-hud-corner dsat-hud-br"></span>
+        <!-- Top-Right North & Imagery Mode Micro-Tag -->
+        <div class="pointer-events-none absolute top-2 right-2 z-[420] flex items-center gap-1.5 font-mono text-[8px] uppercase">
+          <span id="dossier-sat-coords" class="px-1.5 py-0.5 bg-[#050609]/85 border border-[#2A3240] text-[#B4BCC8] tabular-nums">${esc(fmtCoord(centerLat, centerLon))}</span>
+          <span class="px-1.5 py-0.5 bg-[#050609]/85 border border-[#2A3240] text-[#9EB8D4]">N ↑</span>
         </div>
+      </div>
 
-        <div class="md:col-span-6 border border-[#1E1E24] bg-[#08080A] p-2.5 flex flex-col justify-between gap-2 text-[9.5px] leading-snug">
-          <div class="space-y-1.5">
-            <div class="font-mono text-[9px] uppercase tracking-wider text-[#E6C987]">BDA Status &amp; Dual-Claim Audit</div>
-            <div class="border-l-2 border-[#4aa3ff] pl-2">
-              <strong class="text-[#8BB4D9]">U.S. Claim:</strong> 4 F-35A (<em>"small-diameter"</em> bombs / 32 PGMs reported); <em>"every single weapon hit / zero defects"</em>
-              <span class="ml-1 px-1 border border-[#f5c542]/70 bg-[#1D1808] font-mono text-[8px] text-[#f5c542]">Unverified BDA</span>
-              <span class="block text-[8.5px] text-[#8E8E98]">Independent commercial satellite imagery BDA pending.</span>
-            </div>
-            <div class="border-l-2 border-[#ff5a5f] pl-2">
-              <strong class="text-[#ff8a8e]">Cuban Claim:</strong> <strong>1 injured · 0 killed reported</strong> (as of <code>281202Z DEC 26</code>, pending independent verification).
-            </div>
-            <div class="border-l-2 border-[#9E7A38] pl-2">
-              <strong class="text-[#E6C987]">Workshop-vs-Fleet Caveat:</strong> <code>@deptofwar</code> slides 1–4/4 consistent with prototype/target craft; operational range remains unverified.
-            </div>
-            <div class="text-[8.5px] text-[#8E8E98] pt-1 border-t border-[#1E1E24]">
-              <strong>Context:</strong> MUFH ban (<code>KICZ A0059/26</code>) · <code>EASA CZIB-2026-10</code> · ESB-4 Dec 24 sighting (~12 km off Cuba, historical) · 22 tankers (MacDill/Cecil) + 3 HC-130J (Moody → FL Keys).
-            </div>
-          </div>
-          <button type="button" id="dossier-open-cuba-geomap-btn" class="w-full px-2.5 py-1.5 border border-[#54A47D]/70 bg-[#102019] hover:bg-[#162D23] font-mono text-[9.5px] uppercase tracking-wider text-[#54A47D] hover:text-[#E8E8EC] transition">
-            Open Full Cuba View on GeoMap →
-          </button>
+      <!-- Minimal Bottom Event Key & GeoMap Launch Bar -->
+      <div class="px-3 py-1.5 bg-[#07090D] border-t border-[#1E2430] flex flex-wrap items-center justify-between gap-2 font-mono text-[8.5px]">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[#8E8E98]">
+          <span><span class="inline-block w-2 h-2 border border-dashed border-[#ff5a5f] bg-[#ff5a5f]/25 mr-1 align-middle"></span>Approx. Impact / Restriction</span>
+          <span><span class="inline-block w-3 border-t border-dashed border-[#4aa3ff] mr-1 align-middle"></span>Standoff / Staging</span>
+          <span class="text-[#9E7A38]">OSINT APPROX. · NOT FOR TARGETING</span>
         </div>
+        <button type="button" id="dossier-open-cuba-geomap-btn" class="px-2 py-0.5 border border-[#54A47D]/70 bg-[#102019] hover:bg-[#162D23] text-[8.5px] uppercase tracking-wider text-[#54A47D] hover:text-[#E8E8EC] shrink-0">
+          Open Full GeoMap →
+        </button>
       </div>
     </div>
   `;
+}
+
+function populateSatelliteLayers(d) {
+  if (!_satMap || !_satOverlayGroup || !window.L) return;
+  const L = window.L;
+  _satOverlayGroup.clearLayers();
+
+  const sz = getPrimaryStrikeZone(d);
+  const isSc23 = d.id === 'SC-23';
+
+  if (_mapView === 'site' && sz) {
+    // High-resolution satellite site view centered on actual event area with clear framing
+    const siteCenter = isSc23 ? [23.1425, -82.348] : [sz.lat, sz.lon];
+    _satMap.setView(siteCenter, isSc23 ? 13 : 13, { animate: false });
+
+    // Approximate OSINT impact radius ring (clean dashed perimeter, subtle tint)
+    L.circle([sz.lat, sz.lon], {
+      radius: sz.radiusMeters || 1200,
+      color: '#ff5a5f',
+      weight: 1.5,
+      dashArray: '5, 4',
+      fillColor: '#ff5a5f',
+      fillOpacity: 0.11,
+      interactive: true,
+    })
+      .bindPopup(
+        `<div class="font-mono text-[10px] leading-snug max-w-[230px]">
+          <div class="text-[#ff8a8e] font-semibold uppercase">${esc(sz.name)}</div>
+          <div class="text-[#E8E8EC] mt-0.5">${esc(sz.detail || '')}</div>
+          <div class="text-[#E6C987] text-[9px] mt-1">${esc(sz.bdaStatus || '')}</div>
+          <div class="text-[#8E8E98] text-[8.5px] mt-0.5">${esc(sz.precisionLabel || '')}</div>
+        </div>`,
+        { className: 'gtrax-tm-popup' }
+      )
+      .addTo(_satOverlayGroup);
+
+    // Subtle crosshair reticle at approximate zone center
+    const reticleIcon = L.divIcon({
+      className: 'dsat-div-icon',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      html: `<svg width="22" height="22" viewBox="0 0 22 22"><line x1="2" y1="11" x2="8" y2="11" stroke="#ff5a5f" stroke-width="1.3"/><line x1="14" y1="11" x2="20" y2="11" stroke="#ff5a5f" stroke-width="1.3"/><line x1="11" y1="2" x2="11" y2="8" stroke="#ff5a5f" stroke-width="1.3"/><line x1="11" y1="14" x2="11" y2="20" stroke="#ff5a5f" stroke-width="1.3"/><circle cx="11" cy="11" r="2.2" fill="#ff5a5f"/></svg>`,
+    });
+    L.marker([sz.lat, sz.lon], { icon: reticleIcon, interactive: false }).addTo(_satOverlayGroup);
+
+    // Compact centered event callout positioned cleanly below the strike ring (well above attribution strip)
+    const calloutLatLng = isSc23 ? [23.1322, -82.3415] : [sz.lat - 0.010, sz.lon];
+    const calloutTitle = isSc23 ? 'PORT OF HAVANA SHIPYARD' : sz.name.toUpperCase();
+    const calloutSub = isSc23 ? '~4 WAREHOUSES · 280700Z DEC 26' : `${sz.strikeDtg || d.asOfDtg || ''}`;
+    const calloutBda = isSc23 ? 'SMOKE CONFIRMED · BDA PENDING' : (sz.evidenceGrade || 'PENDING BDA');
+    L.polyline([[sz.lat - 0.002, sz.lon], calloutLatLng], {
+      color: '#ff5a5f',
+      weight: 1,
+      opacity: 0.75,
+      interactive: false,
+    }).addTo(_satOverlayGroup);
+    L.marker(calloutLatLng, {
+      icon: L.divIcon({
+        className: 'dsat-div-icon',
+        iconSize: [0, 0],
+        iconAnchor: [88, 0],
+        html: `<div class="dsat-strike-callout"><span class="dsat-strike-title">${esc(calloutTitle)}</span><span class="dsat-strike-sub">${esc(calloutSub)}</span><span class="dsat-strike-bda">${esc(calloutBda)}</span></div>`,
+      }),
+      interactive: false,
+    }).addTo(_satOverlayGroup);
+
+    if (isSc23) {
+      // Schematic offshore standoff approach vector from Florida Straits (well clear of zoom buttons)
+      const vecStart = [23.164, -82.352];
+      const vecEnd = [23.151, -82.345];
+      L.polyline([vecStart, vecEnd], {
+        color: '#4aa3ff',
+        weight: 1.5,
+        dashArray: '4, 4',
+        opacity: 0.85,
+        interactive: false,
+      }).addTo(_satOverlayGroup);
+      L.marker(vecEnd, {
+        icon: L.divIcon({
+          className: 'dsat-div-icon',
+          iconSize: [10, 10],
+          iconAnchor: [5, 5],
+          html: `<svg width="10" height="10" viewBox="0 0 10 10"><polygon points="8,9 1,4 6,1" fill="#4aa3ff"/></svg>`,
+        }),
+        interactive: false,
+      }).addTo(_satOverlayGroup);
+      L.marker([23.1615, -82.350], {
+        icon: L.divIcon({
+          className: 'dsat-div-icon',
+          iconSize: [0, 0],
+          iconAnchor: [-6, 8],
+          html: `<div class="dsat-vector-pill">F-35 STANDOFF (OFFSHORE)</div>`,
+        }),
+        interactive: false,
+      }).addTo(_satOverlayGroup);
+
+      // Minimal geographic landmarks for immediate spatial orientation (non-overlapping)
+      const anchors = [
+        { lat: 23.1445, lon: -82.369, text: 'EL MALECÓN', ax: 36 },
+        { lat: 23.1525, lon: -82.359, text: 'BAY ENTRANCE', ax: 44 },
+        { lat: 23.1485, lon: -82.336, text: 'CASABLANCA', ax: 34 },
+        { lat: 23.1365, lon: -82.353, text: 'HAVANA BAY', ax: 44 },
+      ];
+      anchors.forEach(a => {
+        L.marker([a.lat, a.lon], {
+          icon: L.divIcon({
+            className: 'dsat-div-icon',
+            iconSize: [0, 0],
+            iconAnchor: [a.ax, 8],
+            html: `<span class="dsat-geo-anchor">${esc(a.text)}</span>`,
+          }),
+          interactive: false,
+        }).addTo(_satOverlayGroup);
+      });
+    }
+  } else {
+    // Theater Satellite View: fit entire Cuba + Florida Straits operational picture cleanly inside viewport
+    if (isSc23) {
+      _satMap.fitBounds([[18.4, -85.8], [30.2, -73.2]], { padding: [22, 22], animate: false });
+    } else {
+      _satMap.setView([d.mapFocus?.lat ?? 21.5, d.mapFocus?.lon ?? -79.5], d.mapFocus?.zoom || 6, { animate: false });
+    }
+
+    // Airspace restrictions (MUFH FIR polygon & NSGB reserved circle)
+    (d.airspaceRestrictions || []).forEach(ar => {
+      if (ar.type === 'polygon' && Array.isArray(ar.coords) && ar.coords.length >= 3) {
+        L.polygon(ar.coords, {
+          color: ar.color || '#ff5a5f',
+          weight: 1.4,
+          dashArray: '6, 4',
+          fillColor: ar.color || '#ff5a5f',
+          fillOpacity: 0.06,
+        })
+          .bindPopup(
+            `<div class="font-mono text-[10px] max-w-[230px] leading-snug">
+              <div class="text-[#ff8a8e] font-semibold">${esc(ar.name)}</div>
+              <div class="text-[#E6C987] text-[9px] mt-0.5">${esc(ar.status || '')} · ${esc(ar.altitude || '')}</div>
+              <div class="text-[#C7C7CF] text-[9px] mt-1">${esc(ar.appliesTo || '')}</div>
+            </div>`,
+            { className: 'gtrax-tm-popup' }
+          )
+          .addTo(_satOverlayGroup);
+        L.marker([20.2, -80.4], {
+          icon: L.divIcon({
+            className: 'dsat-div-icon',
+            iconSize: [0, 0],
+            iconAnchor: [68, 8],
+            html: `<span class="dsat-theater-pill border-[#ff5a5f]/70 text-[#ff9a9e]">MUFH FIR BAN (${esc(ar.notamId || 'FAA / EASA')})</span>`,
+          }),
+          interactive: false,
+        }).addTo(_satOverlayGroup);
+      } else if (ar.type === 'circle' && Number.isFinite(ar.lat) && Number.isFinite(ar.lon)) {
+        L.circle([ar.lat, ar.lon], {
+          radius: ar.radiusMeters || 22500,
+          color: ar.color || '#f5c542',
+          weight: 1.3,
+          dashArray: '4, 3',
+          fillColor: ar.color || '#f5c542',
+          fillOpacity: 0.14,
+        })
+          .bindPopup(
+            `<div class="font-mono text-[10px] max-w-[220px] leading-snug">
+              <div class="text-[#f5c542] font-semibold">${esc(ar.name)}</div>
+              <div class="text-[#C7C7CF] text-[9px] mt-0.5">${esc(ar.appliesTo || '')}</div>
+            </div>`,
+            { className: 'gtrax-tm-popup' }
+          )
+          .addTo(_satOverlayGroup);
+        L.marker([ar.lat, ar.lon], {
+          icon: L.divIcon({
+            className: 'dsat-div-icon',
+            iconSize: [0, 0],
+            iconAnchor: [94, -10],
+            html: `<span class="dsat-theater-pill border-[#f5c542]/70 text-[#f5c542]">NSGB ~14 MI NOTAM</span>`,
+          }),
+          interactive: false,
+        }).addTo(_satOverlayGroup);
+      }
+    });
+
+    // Primary Strike Point
+    if (sz) {
+      L.circleMarker([sz.lat, sz.lon], {
+        radius: 6,
+        color: '#ff5a5f',
+        weight: 2,
+        fillColor: '#ff5a5f',
+        fillOpacity: 0.45,
+      })
+        .bindPopup(`<div class="font-mono text-[10px]"><strong class="text-[#ff8a8e]">${esc(sz.name)}</strong><div class="text-[#C7C7CF] mt-0.5">${esc(sz.detail || '')}</div></div>`, { className: 'gtrax-tm-popup' })
+        .addTo(_satOverlayGroup);
+      L.marker([sz.lat, sz.lon], {
+        icon: L.divIcon({
+          className: 'dsat-div-icon',
+          iconSize: [0, 0],
+          iconAnchor: [48, 22],
+          html: `<span class="dsat-theater-pill border-[#ff5a5f] text-white font-semibold">HAVANA STRIKE · ${esc(sz.strikeDtg || '')}</span>`,
+        }),
+        interactive: false,
+      }).addTo(_satOverlayGroup);
+    }
+
+    // Minimal key theater markers (USAF Tanker Staging & key ports)
+    const keyIds = new Set(['USAF-MACDILL', 'USAF-CECIL', 'CUBA-GTMO']);
+    const markers = (d.markers || d.nodes || []).filter(m => keyIds.has(m.id) && Number.isFinite(m.lat) && Number.isFinite(m.lon));
+    markers.forEach(m => {
+      const isFriendly = m.affiliation === 'friendly';
+      const col = isFriendly ? '#4aa3ff' : '#ff5a5f';
+      L.circleMarker([m.lat, m.lon], {
+        radius: 4.5,
+        color: col,
+        weight: 1.5,
+        fillColor: col,
+        fillOpacity: 0.35,
+      })
+        .bindPopup(`<div class="font-mono text-[10px] max-w-[210px]"><strong style="color:${col}">${esc(m.name)}</strong><div class="text-[#C7C7CF] mt-0.5">${esc(m.role || '')}</div></div>`, { className: 'gtrax-tm-popup' })
+        .addTo(_satOverlayGroup);
+
+      if (m.id === 'USAF-MACDILL') {
+        L.marker([m.lat, m.lon], {
+          icon: L.divIcon({
+            className: 'dsat-div-icon',
+            iconSize: [0, 0],
+            iconAnchor: [-8, 6],
+            html: `<span class="dsat-theater-pill border-[#4aa3ff]/70 text-[#9BCBFF]">22 USAF TANKERS (FL)</span>`,
+          }),
+          interactive: false,
+        }).addTo(_satOverlayGroup);
+      }
+    });
+  }
+}
+
+function mountSatelliteInset(d) {
+  destroySatMap();
+  const el = document.getElementById('dossier-sat-map-el');
+  if (!el) return;
+
+  if (!window.L) {
+    el.innerHTML = renderSatelliteInsetFallbackSvg(d);
+    return;
+  }
+
+  const L = window.L;
+  const sz = getPrimaryStrikeZone(d);
+  const lat = sz ? sz.lat : (d.mapFocus?.lat ?? 23.142);
+  const lon = sz ? sz.lon : (d.mapFocus?.lon ?? -82.342);
+
+  try {
+    _satMap = L.map(el, {
+      center: [lat, lon],
+      zoom: _mapView === 'site' ? 14 : 5,
+      zoomControl: true,
+      attributionControl: true,
+      scrollWheelZoom: true,
+      preferCanvas: false,
+    });
+
+    const satTiles = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 18,
+        minZoom: 3,
+        attribution: 'Imagery © Esri / Maxar / Earthstar',
+      }
+    );
+
+    let tileErrors = 0;
+    satTiles.on('tileerror', () => {
+      tileErrors += 1;
+      if (tileErrors >= 6 && _satMap) {
+        destroySatMap();
+        el.innerHTML = renderSatelliteInsetFallbackSvg(d);
+      }
+    });
+    satTiles.addTo(_satMap);
+
+    L.control.scale({ metric: true, imperial: false, maxWidth: 90, position: 'bottomleft' }).addTo(_satMap);
+
+    _satOverlayGroup = L.layerGroup().addTo(_satMap);
+    populateSatelliteLayers(d);
+
+    const coordsEl = document.getElementById('dossier-sat-coords');
+    _satMap.on('mousemove', ev => {
+      if (coordsEl && ev?.latlng) {
+        coordsEl.textContent = fmtCoord(ev.latlng.lat, ev.latlng.lng);
+      }
+    });
+    _satMap.on('moveend', () => {
+      if (coordsEl && _satMap) {
+        const c = _satMap.getCenter();
+        coordsEl.textContent = fmtCoord(c.lat, c.lng);
+      }
+    });
+
+    // Keep Leaflet sized accurately during split-pane drag or container resize
+    if (typeof ResizeObserver !== 'undefined') {
+      _resizeObserver = new ResizeObserver(() => {
+        if (_satMap) _satMap.invalidateSize(false);
+      });
+      _resizeObserver.observe(el);
+    }
+    requestAnimationFrame(() => {
+      if (_satMap) _satMap.invalidateSize(false);
+    });
+  } catch (err) {
+    console.warn('Dossier satellite inset fallback:', err);
+    destroySatMap();
+    el.innerHTML = renderSatelliteInsetFallbackSvg(d);
+  }
+}
+
+function renderCasualtyAndBdaCard(d) {
+  const hasCas = Boolean(d.casualtyStatus);
+  const isSc23 = d.id === 'SC-23';
+  if (!hasCas && !isSc23) return '';
+
+  return `
+    <details class="dossier-acc" open>
+      <summary>
+        <span class="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-wider">
+          <span class="text-[#ff8a8e] font-semibold">Casualty &amp; BDA Verification Audit</span>
+          ${hasCas ? `<span class="px-1.5 py-0.5 border border-[#ff5a5f]/60 bg-[#241013] text-[#FFFFFF] text-[9px] font-bold">${esc(d.casualtyStatus.headline || '')}</span>` : ''}
+          <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542] text-[8px]">PENDING BDA (C-3)</span>
+        </span>
+        <span class="dossier-acc-chev">▾</span>
+      </summary>
+      <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A] text-[10px] leading-snug">
+        ${hasCas ? `
+          <div class="border border-[#ff5a5f]/45 bg-[#1B0D10] px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-mono text-[8.5px] uppercase tracking-wider text-[#ff8a8e]">Confirmed Casualty Count · ${esc(d.casualtyStatus.asOfDtg || d.asOfDtg || '')}</div>
+              <div class="text-xs font-bold text-[#FFFFFF]">${esc(d.casualtyStatus.headline || '')}</div>
+              <div class="text-[9.5px] text-[#C7C7CF] mt-0.5">${esc(d.casualtyStatus.source || '')}</div>
+            </div>
+            <div class="font-mono text-[8px] px-1.5 py-0.5 border border-[#f5c542]/70 bg-[#1D1808] text-[#f5c542] shrink-0">${esc(d.casualtyStatus.banner || 'PENDING INDEPENDENT VERIFICATION')}</div>
+          </div>
+        ` : ''}
+
+        ${isSc23 ? `
+          <div class="grid grid-cols-1 gap-1.5">
+            <div class="border-l-2 border-[#4aa3ff] bg-[#0A0C12] px-2.5 py-1.5">
+              <strong class="text-[#8BB4D9] font-mono text-[9px] uppercase">U.S. Claim:</strong>
+              <span class="text-[#D8DCE6]">4 F-35A (<em>"small-diameter"</em> bombs / 32 PGMs reported); <em>"every single weapon hit / zero defects"</em></span>
+              <span class="ml-1 px-1 border border-[#f5c542]/60 bg-[#1D1808] font-mono text-[8px] text-[#f5c542]">Unverified BDA</span>
+              <span class="block text-[9px] text-[#8E8E98] mt-0.5">Independent commercial satellite imagery BDA pending.</span>
+            </div>
+            <div class="border-l-2 border-[#ff5a5f] bg-[#0A0C12] px-2.5 py-1.5">
+              <strong class="text-[#ff8a8e] font-mono text-[9px] uppercase">Cuban Claim:</strong>
+              <span class="text-[#D8DCE6]"><strong>1 injured · 0 killed reported</strong> (as of <code class="font-mono text-[9px]">281202Z DEC 26</code>, pending independent verification).</span>
+            </div>
+            <div class="border-l-2 border-[#9E7A38] bg-[#0A0C12] px-2.5 py-1.5">
+              <strong class="text-[#E6C987] font-mono text-[9px] uppercase">Workshop-vs-Fleet Caveat:</strong>
+              <span class="text-[#D8DCE6]"><code class="font-mono text-[9px]">@deptofwar</code> slides 1–4/4 consistent with prototype/target craft; operational range remains unverified.</span>
+            </div>
+            <div class="text-[9px] text-[#8E8E98] pt-1 border-t border-[#1E1E24] font-mono">
+              <strong class="text-[#B4BCC8]">Context:</strong> MUFH ban (<code>KICZ A0059/26</code>) · <code>EASA CZIB-2026-10</code> · ESB-4 Dec 24 sighting (~12 km off Cuba, historical) · 22 tankers (MacDill/Cecil) + 3 HC-130J (Moody → FL Keys).
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </details>
+  `;
+}
+
+function renderIntelAccordions(d) {
+  const parts = [];
+
+  if ((d.strikeTimeline || []).length) {
+    parts.push(`
+      <details class="dossier-acc">
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">Dec 28 Strike DTG Timeline (${d.strikeTimeline.length} events · incl. 281900Z FAA expiry)</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A]">
+          ${d.strikeTimeline.map(ev => `
+            <div class="border-l-2 border-[#ff5a5f]/70 pl-2.5 text-[10px] leading-snug">
+              <div class="flex flex-wrap items-center gap-1.5 font-mono text-[8.5px]">
+                <strong class="text-[#E6C987]">${esc(ev.dtg)}</strong>
+                <span class="px-1 border border-[#2A2A32] bg-[#0D0D10] text-[#43d98a]">${esc(ev.admiralty || '')}</span>
+                <span class="text-[#8E8E98]">${esc(ev.grade || '')}</span>
+              </div>
+              <div class="text-[#E8E8EC]/90 mt-0.5">${esc(ev.event)}</div>
+              ${ev.sources ? `<div class="text-[8.5px] font-mono text-[#5E5E68] mt-0.5">Sources: ${esc(ev.sources)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </details>
+    `);
+  }
+
+  if (d.orderOfBattle) {
+    parts.push(`
+      <details class="dossier-acc">
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#A9B4DF] font-semibold">Strike Package, Weapons &amp; Units (OSINT Order of Battle)</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 space-y-2.5 bg-[#06070A] text-[10px]">
+          <div class="text-[#00d4ff] font-mono text-[9px]">${esc(d.orderOfBattle.summaryLine || '')}</div>
+          <div>
+            <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-1">Command &amp; Units</div>
+            <div class="space-y-1">
+              ${(d.orderOfBattle.commandAndUnits || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#C7C7CF]">${esc(x.role)}:</strong> ${esc(x.entity)} <span class="text-[#6E7685]">(${esc(x.status)})</span></div>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-1">Aircraft &amp; Enablers</div>
+            <div class="space-y-1">
+              ${(d.orderOfBattle.aircraftAndEnablers || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#C7C7CF]">${esc(x.platform)}:</strong> ${esc(x.detail)}</div>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-1">Weapons / Munitions</div>
+            <div class="space-y-1">
+              ${(d.orderOfBattle.weaponsAndMunitions || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#f5c542]">${esc(x.item)}:</strong> ${esc(x.detail)}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </details>
+    `);
+  }
+
+  if (d.publicResponseDynamic) {
+    parts.push(`
+      <details class="dossier-acc">
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#43d98a] font-semibold">Public Response Dynamic (4-Lane · ARC-060)</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A] text-[10px]">
+          <div><strong class="text-[#A9B4DF] font-mono text-[8.5px]">1. OFFICIAL STATEMENTS:</strong> ${(d.publicResponseDynamic.officialStatements || []).map(x => `<div class="text-[#E8E8EC]/90 mt-0.5">• ${esc(x)}</div>`).join('')}</div>
+          ${d.publicResponseDynamic.verifiedPolling ? `<div><strong class="text-[#00d4ff] font-mono text-[8.5px]">2. VERIFIED POLLING:</strong> <span class="text-[#E8E8EC]/90">${esc(d.publicResponseDynamic.verifiedPolling.source)} — ${esc(d.publicResponseDynamic.verifiedPolling.findings)}</span> <span class="text-[#f5c542] text-[8.5px]">(${esc(d.publicResponseDynamic.verifiedPolling.scopeDisclaimer)})</span></div>` : ''}
+          <div><strong class="text-[#7ee8b2] font-mono text-[8.5px]">3. OBSERVED CROWD EVENTS:</strong> ${(d.publicResponseDynamic.observedCrowdEvents || []).map(x => `<div class="text-[#E8E8EC]/90 mt-0.5">• ${esc(x)}</div>`).join('')}</div>
+          <div><strong class="text-[#E6C987] font-mono text-[8.5px]">4. MOBILIZATION &amp; CONSULAR:</strong> ${(d.publicResponseDynamic.mobilizationAndConsular || []).map(x => `<div class="text-[#E8E8EC]/90 mt-0.5">• ${esc(x)}</div>`).join('')}</div>
+          ${(d.publicResponseDynamic.unverifiedClaimsFlagged || []).length ? `<div class="pt-1.5 border-t border-[#1E1E24]"><strong class="text-[#ff8a8e] font-mono text-[8.5px]">UNVERIFIED / REJECTED CLAIMS:</strong> ${d.publicResponseDynamic.unverifiedClaimsFlagged.map(x => `<div class="text-[#C7C7CF] text-[9px] mt-0.5">⚠ ${esc(x)}</div>`).join('')}</div>` : ''}
+        </div>
+      </details>
+    `);
+  }
+
+  if (d.aarCalibration) {
+    parts.push(`
+      <details class="dossier-acc">
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#f5c542] font-semibold">AAR Calibration (Rung 1/2 · Tanker Weight · Airlines)</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A] text-[10px] text-[#E8E8EC]/90">
+          <div><strong class="text-[#43d98a]">${esc(d.aarCalibration.escalationLadder?.rung1 || '')}</strong></div>
+          <div><span class="text-[#8E8E98]">${esc(d.aarCalibration.escalationLadder?.rung2 || '')}</span></div>
+          <div><strong class="text-[#00d4ff]">${esc(d.aarCalibration.stagingWeightIndicator?.label || '')}:</strong> <span class="text-[#f5c542]">${esc(d.aarCalibration.stagingWeightIndicator?.status || '')}</span> — ${esc(d.aarCalibration.stagingWeightIndicator?.note || '')}</div>
+          <div><strong class="text-[#A9B4DF]">Airline / Sector Exposure (${esc((d.aarCalibration.airlineAndSectorExposure?.carriers || []).join(', '))}):</strong> ${esc(d.aarCalibration.airlineAndSectorExposure?.note || '')}</div>
+        </div>
+      </details>
+    `);
+  }
+
+  if ((d.keySignals || []).length) {
+    parts.push(`
+      <details class="dossier-acc">
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#C7C7CF] font-semibold">Key Verified Signals &amp; Evidence Grades (${d.keySignals.length})</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1.5 bg-[#06070A] flex flex-wrap gap-1.5">
+          ${d.keySignals.map(sig => {
+            const isUnv = /unverified/i.test(sig.grade || '');
+            return `<button type="button" data-sig-tab="${esc(sig.tab || 'defenseTerrain')}" class="text-left px-2 py-1 border text-[9.5px] font-mono leading-snug ${isUnv ? 'border-[#9E7A38]/60 bg-[#221B10] text-[#E6C987]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E] hover:text-white'}">${esc(sig.signal)} <span class="text-[#6E7685]">[${esc(sig.admiralty)}]</span></button>`;
+          }).join('')}
+        </div>
+      </details>
+    `);
+  }
+
+  return parts.join('');
+}
+
+function getTabDefs(d) {
+  return [
+    ['defenseTerrain', d.tabs?.defenseTerrain?.label || 'Defense & Terrain'],
+    ['narrativeFraming', d.tabs?.narrativeFraming?.label || 'Narrative & Framing'],
+    ['marketsTickers', d.tabs?.marketsTickers?.label || 'Markets & Tickers'],
+    ['contingencies', d.tabs?.contingencies?.label || 'Doctrinal Contingencies'],
+  ];
+}
+
+function updateRightTabPane() {
+  if (!_activeDossier) return;
+  const d = _activeDossier;
+  const tabBar = document.getElementById('dossier-tab-bar');
+  const echBar = document.getElementById('dossier-echelon-bar');
+  const body = document.getElementById('dossier-tab-body');
+  if (!tabBar || !echBar || !body) return;
+
+  tabBar.innerHTML = getTabDefs(d).map(([k, lbl]) => `
+    <button type="button" role="tab" aria-selected="${_activeTab === k}" data-dossier-tab="${k}" class="px-3 py-2 font-mono text-[10px] uppercase tracking-wider whitespace-nowrap border-b-2 ${_activeTab === k ? 'border-[#5D7F9E] text-[#FFFFFF] bg-[#0D0D10] font-semibold' : 'border-transparent text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(lbl)}</button>
+  `).join('');
+
+  echBar.innerHTML = [
+    ['all', 'ALL'],
+    ['strategic', 'STRAT'],
+    ['operational', 'OPS'],
+    ['ground', 'GND'],
+  ].map(([k, lbl]) => `
+    <button type="button" data-echelon="${k}" aria-pressed="${_activeEchelon === k}" class="px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider border ${_activeEchelon === k ? 'border-[#C2994A] bg-[#221B10] text-[#E6C987] font-semibold' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>
+  `).join('');
+
+  body.innerHTML = renderTabContent(d, _activeTab);
+  body.scrollTop = 0;
+
+  tabBar.querySelectorAll('[data-dossier-tab]').forEach(btn => btn.addEventListener('click', () => {
+    _activeTab = btn.dataset.dossierTab || 'defenseTerrain';
+    updateRightTabPane();
+  }));
+  echBar.querySelectorAll('[data-echelon]').forEach(btn => btn.addEventListener('click', () => {
+    _activeEchelon = btn.dataset.echelon || 'all';
+    updateRightTabPane();
+  }));
+}
+
+function bindSplitterDrag() {
+  const resizer = document.getElementById('dossier-resizer');
+  const workspace = document.getElementById('dossier-workspace');
+  if (!resizer || !workspace) return;
+
+  let dragging = false;
+  const onMove = ev => {
+    if (!dragging) return;
+    const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+    const rect = workspace.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = Math.round(((clientX - rect.left) / rect.width) * 100);
+    _leftPct = Math.min(66, Math.max(30, pct));
+    workspace.style.setProperty('--dossier-left-pct', `${_leftPct}%`);
+    if (_satMap) _satMap.invalidateSize(false);
+  };
+  const onUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    resizer.classList.remove('is-dragging');
+    savePref(LS_SPLIT_KEY, _leftPct);
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onUp);
+    window.removeEventListener('touchmove', onMove);
+    window.removeEventListener('touchend', onUp);
+    if (_satMap) _satMap.invalidateSize(false);
+  };
+
+  resizer.addEventListener('mousedown', ev => {
+    ev.preventDefault();
+    dragging = true;
+    resizer.classList.add('is-dragging');
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  });
+  resizer.addEventListener('touchstart', () => {
+    dragging = true;
+    resizer.classList.add('is-dragging');
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('touchend', onUp);
+  }, { passive: true });
+  resizer.addEventListener('dblclick', () => {
+    _leftPct = 46;
+    workspace.style.setProperty('--dossier-left-pct', `${_leftPct}%`);
+    savePref(LS_SPLIT_KEY, _leftPct);
+    if (_satMap) _satMap.invalidateSize(false);
+  });
 }
 
 function renderActiveDrawer() {
   if (!_activeDossier) return;
   const d = _activeDossier;
   const root = getOrCreateDrawerRoot();
-  const tabDefs = [
-    ['defenseTerrain', d.tabs?.defenseTerrain?.label || 'Defense & Terrain'],
-    ['narrativeFraming', d.tabs?.narrativeFraming?.label || 'Narrative & Framing'],
-    ['marketsTickers', d.tabs?.marketsTickers?.label || 'Markets & Tickers'],
-    ['contingencies', d.tabs?.contingencies?.label || 'Doctrinal Contingencies'],
-  ];
+  destroySatMap();
 
   root.innerHTML = `
-    <div id="dossier-backdrop" class="fixed inset-0 z-[1200] bg-black/70"></div>
-    <aside role="dialog" aria-modal="true" aria-label="${esc(d.id)} Scenario Dossier" class="fixed top-0 right-0 z-[1201] h-full w-full max-w-3xl bg-[#050507] border-l border-[#2A2A32] flex flex-col shadow-2xl">
-      <div class="px-4 py-3 border-b border-[#1E1E24] bg-[#08080A] flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+    <div id="dossier-backdrop" class="dossier-backdrop"></div>
+    <aside id="dossier-shell" role="dialog" aria-modal="true" aria-label="${esc(d.id)} Scenario Dossier" class="dossier-shell dossier-shell--${esc(_windowSize)}">
+      <!-- Compact High-Signal Header -->
+      <div class="px-4 py-2.5 border-b border-[#1E1E24] bg-[#08080A] shrink-0 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
             <span class="px-1.5 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] font-mono text-[9px] text-[#43d98a] font-semibold tracking-wider">UNCLASSIFIED // OSINT</span>
             <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#1B1D29] font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(d.id)} DOSSIER</span>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#8E8E98]">2525D/E · JP 5-0 / JP 2-01.3</span>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#54A47D]">${esc(d.evidenceGrade || '')}</span>
-            <span class="font-mono text-[9px] text-[#8E8E98]">ADM ${esc(d.admiralty || '')} · AS OF ${esc(d.asOfDtg || '')}</span>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#8E8E98]">2525D/E · JP 5-0 / JP 2-01.3</span>
+            <span class="font-mono text-[9px] text-[#8E8E98] truncate">ADM ${esc(d.admiralty || '')} · AS OF ${esc(d.asOfDtg || '')}</span>
           </div>
-          <h2 class="text-sm font-semibold text-[#E8E8EC] leading-snug">${esc(d.title)}</h2>
-          <p class="text-[11px] text-[#C7C7CF] mt-1 leading-snug">${esc(d.summary || '')}</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="hidden sm:inline-flex border border-[#2A2A32] bg-[#050507] font-mono text-[9px] uppercase" role="group" aria-label="Dossier popup size">
+              <button type="button" data-dossier-size="compact" title="Compact drawer" class="px-2 py-1 ${_windowSize === 'compact' ? 'bg-[#172330] text-white font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Compact</button>
+              <button type="button" data-dossier-size="wide" title="Wide workspace modal" class="px-2 py-1 border-l border-[#2A2A32] ${_windowSize === 'wide' ? 'bg-[#172330] text-white font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Wide</button>
+              <button type="button" data-dossier-size="full" title="Full viewport workspace" class="px-2 py-1 border-l border-[#2A2A32] ${_windowSize === 'full' ? 'bg-[#172330] text-white font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">Full</button>
+            </div>
+            <button type="button" id="dossier-focus-map-btn" class="px-2 py-1 border border-[#54A47D]/60 bg-[#102019] font-mono text-[9.5px] text-[#54A47D] hover:text-[#E8E8EC]">Focus Map ⌖</button>
+            <button type="button" id="dossier-close-btn" class="px-2.5 py-1 border border-[#2A2A32] bg-[#0D0D10] font-mono text-xs text-[#8E8E98] hover:text-[#E8E8EC]" aria-label="Close dossier">&times;</button>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="dossier-focus-map-btn" class="px-2 py-1 border border-[#54A47D]/60 bg-[#102019] font-mono text-[10px] text-[#54A47D] hover:text-[#E8E8EC]">Focus Map ⌖</button>
-          <button type="button" id="dossier-close-btn" class="px-2 py-1 border border-[#2A2A32] bg-[#0D0D10] font-mono text-xs text-[#8E8E98] hover:text-[#E8E8EC]" aria-label="Close dossier">&times;</button>
+
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h2 class="text-sm sm:text-[15px] font-semibold text-[#E8E8EC] leading-snug">${esc(d.title)}</h2>
+          ${d.evidenceGrade ? `<span class="font-mono text-[8.5px] text-[#54A47D] shrink-0">${esc(d.evidenceGrade)}</span>` : ''}
         </div>
+
+        ${d.summary ? `
+          <div class="flex items-start gap-2">
+            <p id="dossier-summary-text" class="text-[11px] text-[#B8BCC8] leading-snug flex-1 ${_summaryExpanded ? '' : 'dossier-summary-clamped'}">${esc(d.summary)}</p>
+            <button type="button" id="dossier-summary-toggle" class="font-mono text-[8.5px] uppercase text-[#5D7F9E] hover:text-[#A9B4DF] shrink-0 pt-0.5">${_summaryExpanded ? 'Less' : 'More'}</button>
+          </div>
+        ` : ''}
       </div>
 
-      ${d.casualtyStatus ? `
-        <div class="px-4 py-2 border-b border-[#ff5a5f]/70 bg-[#241013] flex flex-wrap items-center justify-between gap-2 font-mono">
-          <div>
-            <div class="text-[9px] font-bold uppercase tracking-wider text-[#ff8a8e]">Confirmed Casualty Count</div>
-            <div class="text-xs font-bold text-[#FFFFFF]">${esc(d.casualtyStatus.headline || '')}</div>
-            <div class="text-[8.5px] text-[#C7C7CF]">${esc(d.casualtyStatus.source || '')}</div>
+      <!-- Main Workspace (Resizable 2-Column on Desktop Wide/Full; Unified Flow on Compact/Mobile) -->
+      <div id="dossier-workspace" class="dossier-workspace thin-scroll" style="--dossier-left-pct: ${_leftPct}%;">
+        <!-- LEFT PANE: Satellite Event Inset + BDA Audit + Collapsible Intel Modules -->
+        <section id="dossier-left-pane" class="dossier-left-pane thin-scroll bg-[#06070A]" aria-label="Operational picture and event intelligence">
+          <div class="p-3 border-b border-[#1E1E24] bg-[#050609]">
+            ${renderSatelliteInsetShell(d)}
           </div>
-          <div class="text-right shrink-0">
-            <div class="px-1.5 py-0.5 border border-[#f5c542]/70 bg-[#1D1808] text-[8.5px] font-semibold text-[#f5c542]">${esc(d.casualtyStatus.banner || 'PENDING INDEPENDENT VERIFICATION')}</div>
-            <div class="text-[8px] text-[#C7C7CF] mt-0.5">${esc(d.casualtyStatus.evidenceGrade || '')}</div>
-          </div>
-        </div>
-      ` : ''}
 
-      ${d.id === 'SC-23' ? renderSc23BdaInsetHtml() : ''}
-
-      ${(d.strikeTimeline || []).length ? `
-        <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
-          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">Dec 28 Strike DTG Timeline (${d.strikeTimeline.length} events · incl. 281900Z FAA expiry)</summary>
-          <div class="mt-2 mb-1 space-y-1.5 max-h-40 overflow-y-auto thin-scroll pr-1">
-            ${d.strikeTimeline.map(ev => `
-              <div class="border-l-2 border-[#ff5a5f]/70 pl-2 text-[9.5px] leading-snug">
-                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[8.5px]">
-                  <strong class="text-[#E6C987]">${esc(ev.dtg)}</strong>
-                  <span class="px-1 border border-[#2A2A32] bg-[#0D0D10] text-[#43d98a]">${esc(ev.admiralty || '')}</span>
-                  <span class="text-[#8E8E98]">${esc(ev.grade || '')}</span>
-                </div>
-                <div class="text-[#E8E8EC]/90">${esc(ev.event)}</div>
-                ${ev.sources ? `<div class="text-[8px] font-mono text-[#5E5E68]">Sources: ${esc(ev.sources)}</div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        </details>
-      ` : ''}
-
-      ${d.orderOfBattle ? `
-        <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
-          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#A9B4DF] font-semibold">Strike Package, Weapons &amp; Units (OSINT Order of Battle)</summary>
-          <div class="mt-2 mb-1 space-y-2 max-h-48 overflow-y-auto thin-scroll pr-1 text-[9.5px]">
-            <div class="text-[#00d4ff] font-mono text-[8.5px]">${esc(d.orderOfBattle.summaryLine || '')}</div>
-            <div>
-              <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-0.5">Command &amp; Units</div>
-              ${(d.orderOfBattle.commandAndUnits || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#C7C7CF]">${esc(x.role)}:</strong> ${esc(x.entity)} <span class="text-[#5E5E68]">(${esc(x.status)})</span></div>`).join('')}
-            </div>
-            <div>
-              <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-0.5">Aircraft &amp; Enablers</div>
-              ${(d.orderOfBattle.aircraftAndEnablers || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#C7C7CF]">${esc(x.platform)}:</strong> ${esc(x.detail)}</div>`).join('')}
-            </div>
-            <div>
-              <div class="font-mono text-[8.5px] text-[#8E8E98] uppercase mb-0.5">Weapons / Munitions</div>
-              ${(d.orderOfBattle.weaponsAndMunitions || []).map(x => `<div class="text-[#E8E8EC]/90"><strong class="text-[#f5c542]">${esc(x.item)}:</strong> ${esc(x.detail)}</div>`).join('')}
+          <div class="px-3.5 py-1.5 border-b border-[#1E1E24] bg-[#08090D] flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-wider text-[#6E7685]">
+            <span>Event Brief &amp; Supporting Modules</span>
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" id="dossier-acc-expand-all" class="px-1.5 py-0.5 border border-[#222630] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]">Expand All</button>
+              <button type="button" id="dossier-acc-collapse-all" class="px-1.5 py-0.5 border border-[#222630] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]">Collapse</button>
             </div>
           </div>
-        </details>
-      ` : ''}
 
-      ${d.publicResponseDynamic ? `
-        <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
-          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#43d98a] font-semibold">Public Response Dynamic (4-Lane · ARC-060)</summary>
-          <div class="mt-2 mb-1 space-y-1.5 max-h-52 overflow-y-auto thin-scroll pr-1 text-[9.5px]">
-            <div><strong class="text-[#A9B4DF] font-mono text-[8.5px]">1. OFFICIAL STATEMENTS:</strong> ${(d.publicResponseDynamic.officialStatements || []).map(x => `<div class="text-[#E8E8EC]/90">• ${esc(x)}</div>`).join('')}</div>
-            ${d.publicResponseDynamic.verifiedPolling ? `<div><strong class="text-[#00d4ff] font-mono text-[8.5px]">2. VERIFIED POLLING:</strong> <span class="text-[#E8E8EC]/90">${esc(d.publicResponseDynamic.verifiedPolling.source)} — ${esc(d.publicResponseDynamic.verifiedPolling.findings)}</span> <span class="text-[#f5c542] text-[8.5px]">(${esc(d.publicResponseDynamic.verifiedPolling.scopeDisclaimer)})</span></div>` : ''}
-            <div><strong class="text-[#7ee8b2] font-mono text-[8.5px]">3. OBSERVED CROWD EVENTS:</strong> ${(d.publicResponseDynamic.observedCrowdEvents || []).map(x => `<div class="text-[#E8E8EC]/90">• ${esc(x)}</div>`).join('')}</div>
-            <div><strong class="text-[#E6C987] font-mono text-[8.5px]">4. MOBILIZATION &amp; CONSULAR:</strong> ${(d.publicResponseDynamic.mobilizationAndConsular || []).map(x => `<div class="text-[#E8E8EC]/90">• ${esc(x)}</div>`).join('')}</div>
-            ${(d.publicResponseDynamic.unverifiedClaimsFlagged || []).length ? `<div class="pt-1 border-t border-[#1E1E24]"><strong class="text-[#ff8a8e] font-mono text-[8.5px]">UNVERIFIED / REJECTED CLAIMS:</strong> ${d.publicResponseDynamic.unverifiedClaimsFlagged.map(x => `<div class="text-[#C7C7CF] text-[8.5px]">⚠ ${esc(x)}</div>`).join('')}</div>` : ''}
+          <div id="dossier-acc-list">
+            ${renderCasualtyAndBdaCard(d)}
+            ${renderIntelAccordions(d)}
           </div>
-        </details>
-      ` : ''}
+        </section>
 
-      ${d.aarCalibration ? `
-        <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
-          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#f5c542] font-semibold">AAR Calibration (Rung 1/2 · Tanker Weight · Airlines)</summary>
-          <div class="mt-2 mb-1 space-y-1.5 text-[9.5px] text-[#E8E8EC]/90">
-            <div><strong class="text-[#43d98a]">${esc(d.aarCalibration.escalationLadder?.rung1 || '')}</strong></div>
-            <div><span class="text-[#8E8E98]">${esc(d.aarCalibration.escalationLadder?.rung2 || '')}</span></div>
-            <div><strong class="text-[#00d4ff]">${esc(d.aarCalibration.stagingWeightIndicator?.label || '')}:</strong> <span class="text-[#f5c542]">${esc(d.aarCalibration.stagingWeightIndicator?.status || '')}</span> — ${esc(d.aarCalibration.stagingWeightIndicator?.note || '')}</div>
-            <div><strong class="text-[#A9B4DF]">Airline / Sector Exposure (${esc((d.aarCalibration.airlineAndSectorExposure?.carriers || []).join(', '))}):</strong> ${esc(d.aarCalibration.airlineAndSectorExposure?.note || '')}</div>
-          </div>
-        </details>
-      ` : ''}
+        <!-- DRAGGABLE VERTICAL SPLITTER (Desktop Wide/Full) -->
+        <div id="dossier-resizer" class="dossier-resizer" title="Drag to resize panes (double-click to reset)" role="separator" aria-orientation="vertical"></div>
 
-      ${(d.keySignals || []).length ? `
-        <div class="px-4 py-2 border-b border-[#1E1E24] bg-[#0A0B0F] max-h-28 overflow-y-auto thin-scroll">
-          <div class="font-mono text-[9px] uppercase tracking-wider text-[#8E8E98] mb-1">Key Verified Signals &amp; Evidence Grades</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${d.keySignals.map(sig => {
-              const isUnv = /unverified/i.test(sig.grade || '');
-              return `<button type="button" data-sig-tab="${esc(sig.tab || 'defenseTerrain')}" class="text-left px-1.5 py-0.5 border text-[9px] font-mono ${isUnv ? 'border-[#9E7A38]/60 bg-[#221B10] text-[#E6C987]' : 'border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E]'}">${esc(sig.signal)} <span class="text-[#5E5E68]">[${esc(sig.admiralty)}]</span></button>`;
-            }).join('')}
+        <!-- RIGHT PANE: Full-Height Tabbed Analysis & Contingencies -->
+        <section id="dossier-right-pane" class="dossier-right-pane bg-[#050507]" aria-label="Analytical dossier tabs">
+          <div class="border-b border-[#1E1E24] bg-[#08080A] px-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div id="dossier-tab-bar" class="flex items-center gap-0.5 overflow-x-auto no-scrollbar" role="tablist"></div>
+            <div class="flex items-center gap-1.5 py-1.5 shrink-0">
+              <span class="font-mono text-[8.5px] uppercase text-[#6E7685]">Echelon:</span>
+              <div id="dossier-echelon-bar" class="inline-flex items-center gap-1" role="group" aria-label="Echelon clarity filter"></div>
+            </div>
           </div>
+
+          <div id="dossier-tab-body" class="dossier-tab-scroll flex-1 overflow-y-auto thin-scroll p-3.5 sm:p-4"></div>
+        </section>
+      </div>
+
+      <!-- Compact Unified Footer (Legend + Unclassified Disclaimer) -->
+      <div class="px-4 py-1.5 border-t border-[#1E1E24] bg-[#08080A] shrink-0 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[8.5px] text-[#6E7685]">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+          <span><span class="inline-block w-2 h-2 border border-[#4aa3ff] bg-[#4aa3ff]/20 mr-1 align-middle"></span>Friendly (US)</span>
+          <span><span class="inline-block w-2 h-2 rotate-45 border border-[#ff5a5f] bg-[#ff5a5f]/20 mr-1 align-middle"></span>Target Infra</span>
+          <span><span class="inline-block w-2 h-2 border border-[#43d98a] bg-[#43d98a]/20 mr-1 align-middle"></span>Neutral / SLOC</span>
+          <span><span class="inline-block w-2 h-2 border border-dashed border-[#f5c542] bg-[#f5c542]/20 mr-1 align-middle"></span>Unverified</span>
         </div>
-      ` : ''}
-
-      <div class="px-4 py-1 border-b border-[#1E1E24] bg-[#07080C] flex flex-wrap items-center gap-3 font-mono text-[9px] text-[#8E8E98]">
-        <span><span class="inline-block w-2.5 h-2 rounded-[2px] border border-[#4aa3ff] bg-[#4aa3ff]/20 mr-1 align-middle"></span>Friendly / Partner (US)</span>
-        <span><span class="inline-block w-2 h-2 rotate-45 border border-[#ff5a5f] bg-[#ff5a5f]/20 mr-1 align-middle"></span>Hostile / Target Infra</span>
-        <span><span class="inline-block w-2 h-2 border border-[#43d98a] bg-[#43d98a]/20 mr-1 align-middle"></span>Neutral / SLOC</span>
-        <span><span class="inline-block w-2 h-2 rounded-full border border-dashed border-[#f5c542] bg-[#f5c542]/20 mr-1 align-middle"></span>Unknown / Unverified</span>
-        <span class="text-[#5E5E68] ml-auto">DIME · PMESII-PT · COG · NAI · SLOC · COAs</span>
+        ${d.disclaimer ? `<span class="text-[#5E5E68] truncate max-w-full" title="${esc(d.disclaimer)}">${esc(d.disclaimer)}</span>` : ''}
       </div>
-      <div class="flex items-center gap-1 px-4 pt-2 border-b border-[#1E1E24] bg-[#08080A] overflow-x-auto no-scrollbar" role="tablist">
-        ${tabDefs.map(([k, lbl]) => `
-          <button type="button" role="tab" aria-selected="${_activeTab === k}" data-dossier-tab="${k}" class="px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider whitespace-nowrap border-b-2 transition ${_activeTab === k ? 'border-[#5D7F9E] text-[#E8E8EC] bg-[#0D0D10]' : 'border-transparent text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(lbl)}</button>
-        `).join('')}
-      </div>
-
-      <div class="px-4 py-1.5 border-b border-[#1E1E24] bg-[#0A0B0F] flex flex-wrap items-center justify-between gap-2">
-        <span class="font-mono text-[9px] uppercase tracking-wider text-[#8E8E98]">Echelon Filter:</span>
-        <div class="inline-flex flex-wrap items-center gap-1" role="group" aria-label="Echelon clarity filter">
-          ${[
-            ['all', 'ALL'],
-            ['strategic', 'STRATEGIC'],
-            ['operational', 'OPERATIONAL'],
-            ['ground', 'GROUND (PLT/SQD)'],
-          ].map(([k, lbl]) => `
-            <button type="button" data-echelon="${k}" aria-pressed="${_activeEchelon === k}" class="px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider border transition ${_activeEchelon === k ? 'border-[#C2994A] bg-[#221B10] text-[#E6C987] font-semibold' : 'border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]'}">${lbl}</button>
-          `).join('')}
-        </div>
-      </div>
-      <div class="flex-1 overflow-y-auto thin-scroll p-4">
-        ${renderTabContent(d, _activeTab)}
-      </div>
-
-      ${d.disclaimer ? `<div class="px-4 py-2 border-t border-[#1E1E24] bg-[#08080A] font-mono text-[9px] text-[#5E5E68]">${esc(d.disclaimer)}</div>` : ''}
     </aside>
   `;
 
+  // Populate right pane tabs & mount live satellite map
+  updateRightTabPane();
+  mountSatelliteInset(d);
+  bindSplitterDrag();
+
+  // Bind core shell controls
   document.getElementById('dossier-backdrop')?.addEventListener('click', closeScenarioDossier);
   document.getElementById('dossier-close-btn')?.addEventListener('click', closeScenarioDossier);
   document.getElementById('dossier-focus-map-btn')?.addEventListener('click', () => {
@@ -477,25 +1094,104 @@ function renderActiveDrawer() {
   });
   document.getElementById('dossier-open-cuba-geomap-btn')?.addEventListener('click', () => {
     closeScenarioDossier();
-    if (window.__gtraxFocusScenarioMap) window.__gtraxFocusScenarioMap('SC-23');
+    if (window.__gtraxFocusScenarioMap) window.__gtraxFocusScenarioMap(d.id);
   });
-  root.querySelectorAll('[data-dossier-tab]').forEach(btn => btn.addEventListener('click', () => {
-    _activeTab = btn.dataset.dossierTab || 'defenseTerrain';
+
+  // Summary expand/collapse
+  document.getElementById('dossier-summary-toggle')?.addEventListener('click', () => {
+    _summaryExpanded = !_summaryExpanded;
+    const p = document.getElementById('dossier-summary-text');
+    const b = document.getElementById('dossier-summary-toggle');
+    if (p) p.classList.toggle('dossier-summary-clamped', !_summaryExpanded);
+    if (b) b.textContent = _summaryExpanded ? 'Less' : 'More';
+  });
+
+  // Window size switcher (Compact / Wide / Full)
+  root.querySelectorAll('[data-dossier-size]').forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.dossierSize;
+    if (!next || next === _windowSize) return;
+    _windowSize = next;
+    savePref(LS_SIZE_KEY, _windowSize);
     renderActiveDrawer();
   }));
-  root.querySelectorAll('[data-echelon]').forEach(btn => btn.addEventListener('click', () => {
-    _activeEchelon = btn.dataset.echelon || 'all';
-    renderActiveDrawer();
+
+  // Satellite map view toggle (Site / Theater) — updates layers in-place without reloading tiles
+  root.querySelectorAll('[data-sat-view]').forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.satView;
+    if (!next || next === _mapView) return;
+    _mapView = next;
+    root.querySelectorAll('[data-sat-view]').forEach(b => {
+      const active = b.dataset.satView === _mapView;
+      b.className = `px-1.5 py-0.5 uppercase ${b.dataset.satView === 'theater' ? 'border-l border-[#2A2A32] ' : ''}${active ? 'bg-[#172330] text-[#E8E8EC] font-semibold' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+    });
+    populateSatelliteLayers(d);
   }));
+
+  // Satellite map labels toggle
+  document.getElementById('dossier-sat-labels-btn')?.addEventListener('click', ev => {
+    _mapLabels = !_mapLabels;
+    const stage = document.querySelector('#dossier-sat-wrap .dossier-sat-stage');
+    if (stage) stage.classList.toggle('dsat-labels-hidden', !_mapLabels);
+    const btn = ev.currentTarget;
+    btn.className = `px-1.5 py-0.5 border uppercase ${_mapLabels ? 'border-[#5D7F9E]/70 bg-[#101822] text-[#A9B4DF]' : 'border-[#2A2A32] bg-[#050507] text-[#8E8E98]'}`;
+  });
+
+  // Satellite map height presets (S / M / L) — updates live without destroying map
+  root.querySelectorAll('[data-sat-size]').forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.satSize;
+    if (!next) return;
+    _mapSize = next;
+    savePref(LS_MAP_SIZE_KEY, _mapSize);
+    const wrap = document.getElementById('dossier-sat-wrap');
+    if (wrap) wrap.setAttribute('data-map-size', _mapSize);
+    root.querySelectorAll('[data-sat-size]').forEach(b => {
+      const active = b.dataset.satSize === _mapSize;
+      b.className = `px-1.5 py-0.5 ${b.dataset.satSize !== 'sm' ? 'border-l border-[#2A2A32] ' : ''}${active ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+    });
+    requestAnimationFrame(() => { if (_satMap) _satMap.invalidateSize(false); });
+  }));
+
+  // Satellite map fullscreen expand/restore
+  document.getElementById('dossier-sat-expand-btn')?.addEventListener('click', ev => {
+    _mapExpandedModal = !_mapExpandedModal;
+    const wrap = document.getElementById('dossier-sat-wrap');
+    if (wrap) wrap.classList.toggle('is-expanded-modal', _mapExpandedModal);
+    ev.currentTarget.textContent = _mapExpandedModal ? '⤡' : '⤢';
+    ev.currentTarget.title = _mapExpandedModal ? 'Restore map inset' : 'Enlarge map inset';
+    requestAnimationFrame(() => { if (_satMap) _satMap.invalidateSize(false); });
+  });
+
+  // Expand/Collapse all accordions
+  document.getElementById('dossier-acc-expand-all')?.addEventListener('click', () => {
+    document.querySelectorAll('#dossier-acc-list details.dossier-acc').forEach(el => { el.open = true; });
+  });
+  document.getElementById('dossier-acc-collapse-all')?.addEventListener('click', () => {
+    document.querySelectorAll('#dossier-acc-list details.dossier-acc').forEach(el => { el.open = false; });
+  });
+
+  // Clicking a Verified Signal chip jumps directly to its analytical tab (no map flicker)
   root.querySelectorAll('[data-sig-tab]').forEach(btn => btn.addEventListener('click', () => {
     _activeTab = btn.dataset.sigTab || 'defenseTerrain';
-    renderActiveDrawer();
+    updateRightTabPane();
+    if (_windowSize === 'compact') {
+      document.getElementById('dossier-right-pane')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }));
 
   if (!_escBound) {
     _escBound = true;
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && _activeDossier) closeScenarioDossier();
+      if (e.key !== 'Escape' || !_activeDossier) return;
+      if (_mapExpandedModal) {
+        _mapExpandedModal = false;
+        const wrap = document.getElementById('dossier-sat-wrap');
+        const btn = document.getElementById('dossier-sat-expand-btn');
+        if (wrap) wrap.classList.remove('is-expanded-modal');
+        if (btn) btn.textContent = '⤢';
+        requestAnimationFrame(() => { if (_satMap) _satMap.invalidateSize(false); });
+      } else {
+        closeScenarioDossier();
+      }
     });
   }
 }
@@ -506,6 +1202,8 @@ export async function openScenarioDossier(scId, tabKey = 'defenseTerrain', expli
     if (!data) return;
     _activeDossier = data;
     _activeTab = data.tabs?.[tabKey] ? tabKey : 'defenseTerrain';
+    _mapView = getPrimaryStrikeZone(data) ? 'site' : 'theater';
+    _mapExpandedModal = false;
     renderActiveDrawer();
   } catch (err) {
     console.error('Failed to load scenario dossier:', err);

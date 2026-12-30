@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.57';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.58';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,11 +17,11 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=2.57';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.57';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.57';
-import { fetchDossier } from './dossiers.js?v=2.57';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.57';
+} from './airspace_monitor.js?v=2.58';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.58';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.58';
+import { fetchDossier } from './dossiers.js?v=2.58';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.58';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -30,7 +30,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=2.57';
+} from './maritime_monitor.js?v=2.58';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -1413,7 +1413,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=2.57', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=2.58', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;

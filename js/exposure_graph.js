@@ -1,8 +1,8 @@
 // GTRAX — Critical-Mineral & Defense Export-Control Exposure Graph (Beachhead Feature)
 // Links SC-M01..SC-M43 bottlenecks -> export controls/deadlines -> defense platforms -> correlated tickers/FX
 // Strict Guardrail: CORRELATION ≠ CAUSATION · Zero fabricated live quotes.
-import { state, esc } from './utils.js?v=2.57';
-import { freshnessBadgeHtml } from './freshness.js?v=2.57';
+import { state, esc } from './utils.js?v=2.58';
+import { freshnessBadgeHtml } from './freshness.js?v=2.58';
 
 const egState = {
   filter: 'restricted', // 'all' | 'critical' | 'restricted' | 'deadlines'
