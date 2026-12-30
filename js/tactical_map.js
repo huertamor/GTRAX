@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.58';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=2.59';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,11 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=2.58';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.58';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.58';
-import { fetchDossier } from './dossiers.js?v=2.58';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.58';
+} from './airspace_monitor.js?v=2.59';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=2.59';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.59';
+import { fetchDossier } from './dossiers.js?v=2.59';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=2.59';
+import { formatCoordBlock } from './coords.js?v=2.59';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -30,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=2.58';
+} from './maritime_monitor.js?v=2.59';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -53,6 +54,8 @@ const tmState = {
     gnss: true,
     supplyChain: false,
     hqs: false,
+    usBases: false,
+    impactPoints: false,
     maritime: false,
     scenario: true,
     showInactiveRestrictions: false,
@@ -96,6 +99,15 @@ const tmState = {
   diplomaticGroup: null,
   gnssGroup: null,
   supplyChainGroup: null,
+  usBasesData: null,
+  usBasesLoading: false,
+  usBasesError: null,
+  usBasesFilter: { theater: 'ALL', branch: 'ALL', cocom: 'ALL' },
+  impactPointsData: null,
+  impactPointsLoading: false,
+  impactPointsGroup: null,
+  impactMarkers: new Map(),
+  usBasesGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   restrictionsGroup: null,
@@ -1413,7 +1425,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=2.58', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=2.59', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2229,6 +2241,268 @@ function renderRestrictionsLayer() {
 // SYNC, DESTROY & TOOLBAR STYLE HELPERS
 // ============================================================================
 
+
+
+function precisionStyle(tag) {
+  const s = String(tag || '').toUpperCase();
+  if (s.includes('EXACT')) return { color: '#00d4ff', fill: 'rgba(0,212,255,0.20)', dash: '' };
+  if (s.includes('NEAR') || s.includes('APPROX')) return { color: '#E6C987', fill: 'rgba(230,201,135,0.16)', dash: '5 4' };
+  return { color: '#E37A80', fill: 'rgba(227,122,128,0.14)', dash: '3 4' };
+}
+
+function makeImpactIcon(precisionTag) {
+  const st = precisionStyle(precisionTag);
+  const html = `
+    <div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 2px rgba(0,0,0,0.9));">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,2 22,12 12,22 2,12" fill="${st.fill}" stroke="${st.color}" stroke-width="1.6" stroke-dasharray="${st.dash || 'none'}"/>
+        <line x1="12" y1="6" x2="12" y2="18" stroke="${st.color}" stroke-width="1"/>
+        <line x1="6" y1="12" x2="18" y2="12" stroke="${st.color}" stroke-width="1"/>
+        <circle cx="12" cy="12" r="2" fill="${st.color}"/>
+      </svg>
+    </div>`;
+  return window.L.divIcon({
+    className: 'tm-impact-icon',
+    html,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10],
+    popupAnchor: [0, -10],
+  });
+}
+
+async function ensureImpactPointsLoaded() {
+  if (tmState.impactPointsData || tmState.impactPointsLoading) return;
+  tmState.impactPointsLoading = true;
+  try {
+    const resp = await fetch('./data/impact_points.json?v=2.59', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.impactPointsData = await resp.json();
+  } catch (_) {
+    tmState.impactPointsData = { points: [] };
+  } finally {
+    tmState.impactPointsLoading = false;
+    if (tmState.layers.impactPoints) renderImpactPointsLayer();
+  }
+}
+
+function renderImpactPointsLayer() {
+  if (!tmState.map || !tmState.impactPointsGroup) return;
+  tmState.impactPointsGroup.clearLayers();
+  tmState.impactMarkers.clear();
+  if (!tmState.layers.impactPoints) return;
+  if (!tmState.impactPointsData) {
+    ensureImpactPointsLoaded();
+    return;
+  }
+  const pts = tmState.impactPointsData.points || [];
+  const cntEl = document.getElementById('tm-impact-count');
+  if (cntEl) cntEl.textContent = String(pts.length);
+  for (const p of pts) {
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
+    const st = precisionStyle(p.precisionTag);
+    const cb = formatCoordBlock(p.lat, p.lon);
+    if (Number.isFinite(p.radiusKm) && p.radiusKm > 0) {
+      window.L.circle([p.lat, p.lon], {
+        radius: p.radiusKm * 1000,
+        color: st.color,
+        weight: 1,
+        opacity: 0.7,
+        fillColor: st.color,
+        fillOpacity: 0.08,
+        dashArray: st.dash || undefined,
+      }).addTo(tmState.impactPointsGroup);
+    }
+    const marker = window.L.marker([p.lat, p.lon], {
+      icon: makeImpactIcon(p.precisionTag),
+      title: `${p.id}: ${p.name} [${p.precisionTag}]`,
+    });
+    const url = safeUrl(p.sourceUrl || '');
+    const popupHtml = `
+      <div class="font-mono text-[10px] leading-snug space-y-1 min-w-[235px] max-w-[310px] text-[#E8E8EC]">
+        <div class="flex items-center justify-between gap-2 border-b border-[#2A2A32] pb-1">
+          <span class="px-1 py-0.5 border text-[7.5px] uppercase" style="border-color:${st.color};color:${st.color};">${esc(p.precisionTag)}</span>
+          <span class="text-[#8E8E98] text-[8px]">${esc(p.id)} · ${esc(p.scenarioId || '')}</span>
+        </div>
+        <div class="text-[11.5px] font-semibold text-[#E8E8EC]">${esc(p.name)}</div>
+        <div class="bg-[#050507] border border-[#1E1E24] px-2 py-1 space-y-0.5 text-[9px]">
+          <div><span class="text-[#6E6E7A]">DD:</span> <span class="text-[#E8E8EC]">${esc(cb.dd)}</span></div>
+          <div><span class="text-[#6E6E7A]">DMS:</span> <span class="text-[#C7C7CF]">${esc(cb.dms)}</span></div>
+          <div><span class="text-[#6E6E7A]">MGRS:</span> <span class="text-[#00d4ff]">${esc(cb.mgrs)}</span></div>
+        </div>
+        <div class="text-[9px] text-[#E6C987]">BDA / Status: ${esc(p.bdaStatus)}</div>
+        <div class="text-[9px] text-[#8E8E98]">Type: ${esc(p.facilityType)} · DTG: ${esc(p.dtg)}</div>
+        <div class="font-sans text-[10px] text-[#C7C7CF]">${esc(p.notes)}</div>
+        <div class="pt-1 border-t border-[#1E1E24] flex items-center justify-between gap-2 text-[8.5px]">
+          <span class="text-[#6E6E7A] truncate" title="${esc(p.source)}">${esc(p.source)}</span>
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline shrink-0">Src ↗</a>` : ''}
+        </div>
+      </div>`;
+    marker.bindTooltip(`${p.id} · ${p.name}`, { direction: 'top', offset: [0, -10] });
+    marker.bindPopup(popupHtml, { maxWidth: 330, className: 'tm-dark-popup' });
+    marker.addTo(tmState.impactPointsGroup);
+    tmState.impactMarkers.set(p.id, marker);
+  }
+}
+
+export function zoomToImpactPoint(id) {
+  if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+  tmState.layers.impactPoints = true;
+  ensureImpactPointsLoaded().then(() => {
+    setTimeout(() => {
+      const host = document.getElementById('tactical-map-panel')?.parentElement;
+      if (host) applyTmLayerButtonStyles(host);
+      renderImpactPointsLayer();
+      const pt = (tmState.impactPointsData?.points || []).find(x => x.id === id);
+      if (pt && tmState.map) {
+        tmState.suppressMoveSyncUntil = Date.now() + 900;
+        const z = /exact/i.test(pt.precisionTag) ? 13 : 9;
+        tmState.map.setView([pt.lat, pt.lon], Math.max(tmState.map.getZoom(), z), { animate: true });
+        const m = tmState.impactMarkers.get(id);
+        if (m) setTimeout(() => m.openPopup(), 260);
+      }
+    }, 180);
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.__gtraxZoomToImpactPoint = zoomToImpactPoint;
+  window.__gtraxZoomToCoord = (lat, lon, label = '', zoom = 11) => {
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+    if (window.__gtraxSwitchTab) window.__gtraxSwitchTab('overview');
+    setTimeout(() => {
+      if (tmState.map) {
+        tmState.suppressMoveSyncUntil = Date.now() + 900;
+        tmState.viewportLabel = label || `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+        tmState.map.setView([lat, lon], zoom, { animate: true });
+      }
+    }, 180);
+  };
+}
+
+function makeMilStdBaseIcon(branch, theater) {
+  const shortCode = ({
+    USA: 'A', USN: 'N', USAF: 'AF', USMC: 'MC', USSF: 'SF', USCG: 'CG', Joint: 'J'
+  })[branch] || 'J';
+  const isOconus = theater === 'OCONUS';
+  const stroke = isOconus ? '#00d4ff' : '#4aa3ff';
+  const fill = isOconus ? 'rgba(0,212,255,0.22)' : 'rgba(74,163,255,0.20)';
+  const html = `
+    <div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 2px rgba(0,0,0,0.85));">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="1" width="12" height="3.5" fill="${stroke}" rx="0.5"/>
+        <rect x="2.5" y="4.5" width="19" height="14" fill="${fill}" stroke="${stroke}" stroke-width="1.8" rx="1"/>
+        <text x="12" y="14.5" text-anchor="middle" fill="#E8E8EC" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">${shortCode}</text>
+      </svg>
+    </div>`;
+  return window.L.divIcon({
+    className: 'tm-us-base-icon',
+    html,
+    iconSize: [20, 20],
+    iconAnchor: [10, 10],
+    popupAnchor: [0, -10],
+  });
+}
+
+async function ensureUsBasesLoaded() {
+  if (tmState.usBasesData || tmState.usBasesLoading) return;
+  tmState.usBasesLoading = true;
+  try {
+    const resp = await fetch('./data/us_bases.json?v=2.59', { cache: 'no-cache' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.usBasesData = await resp.json();
+    tmState.usBasesError = null;
+  } catch (err) {
+    tmState.usBasesError = err?.message || 'Unable to load data/us_bases.json';
+  } finally {
+    tmState.usBasesLoading = false;
+    if (tmState.layers.usBases) {
+      renderUsBasesLayer();
+  renderImpactPointsLayer();
+      updateUsBasesBarUI();
+    }
+  }
+}
+
+function getFilteredUsBases() {
+  const all = tmState.usBasesData?.bases || [];
+  const f = tmState.usBasesFilter;
+  return all.filter(b => {
+    if (f.theater !== 'ALL' && b.theater !== f.theater) return false;
+    if (f.branch !== 'ALL' && b.branch !== f.branch) return false;
+    if (f.cocom !== 'ALL' && b.cocom !== f.cocom) return false;
+    return true;
+  });
+}
+
+function updateUsBasesBarUI() {
+  const bar = document.getElementById('tm-us-bases-bar');
+  if (!bar) return;
+  bar.classList.toggle('hidden', !tmState.layers.usBases);
+  const cntEl = document.getElementById('tm-usbases-count');
+  const all = tmState.usBasesData?.bases || [];
+  const filtered = getFilteredUsBases();
+  if (cntEl) cntEl.textContent = all.length ? `${filtered.length}` : '81';
+  const statusEl = document.getElementById('tm-usbases-status');
+  if (statusEl) {
+    if (tmState.usBasesLoading) statusEl.textContent = 'Loading data/us_bases.json…';
+    else if (tmState.usBasesError) statusEl.textContent = `Error: ${tmState.usBasesError}`;
+    else if (tmState.usBasesData) {
+      const c = tmState.usBasesData.counts || {};
+      statusEl.textContent = `Showing ${filtered.length}/${c.total || all.length} (${c.conus || 0} CONUS · ${c.oconus || 0} OCONUS)`;
+    }
+  }
+  const f = tmState.usBasesFilter;
+  bar.querySelectorAll('[data-usb-theater]').forEach(btn => {
+    const act = btn.dataset.usbTheater === f.theater;
+    btn.className = `px-1.5 py-0.5 border font-mono text-[8.5px] uppercase cursor-pointer ${act ? 'border-[#00d4ff] bg-[#071A21] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+  });
+  bar.querySelectorAll('[data-usb-branch]').forEach(btn => {
+    const act = btn.dataset.usbBranch === f.branch;
+    btn.className = `px-1.5 py-0.5 border font-mono text-[8.5px] uppercase cursor-pointer ${act ? 'border-[#4aa3ff] bg-[#0D1826] text-[#8ec5ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}`;
+  });
+  const cocomSel = document.getElementById('tm-usb-cocom');
+  if (cocomSel && cocomSel.value !== f.cocom) cocomSel.value = f.cocom;
+}
+
+function renderUsBasesLayer() {
+  if (!tmState.map || !tmState.usBasesGroup) return;
+  tmState.usBasesGroup.clearLayers();
+  if (!tmState.layers.usBases) return;
+  if (!tmState.usBasesData) {
+    ensureUsBasesLoaded();
+    return;
+  }
+  const bases = getFilteredUsBases();
+  for (const b of bases) {
+    if (!Number.isFinite(b.lat) || !Number.isFinite(b.lon)) continue;
+    const marker = window.L.marker([b.lat, b.lon], {
+      icon: makeMilStdBaseIcon(b.branch, b.theater),
+      title: `${b.name} (${b.branch} · ${b.cocom})`,
+    });
+    const url = safeUrl(b.url || '');
+    const paoStr = b.paoHandle ? `<div class="text-[#00d4ff]">PAO: ${esc(b.paoHandle)}</div>` : '';
+    const popupHtml = `
+      <div class="font-mono text-[10px] leading-snug space-y-1 min-w-[220px] max-w-[300px] text-[#E8E8EC]">
+        <div class="flex items-center justify-between gap-2 border-b border-[#2A2A32] pb-1">
+          <span class="px-1 py-0.5 border border-[#4aa3ff]/60 bg-[#0D1826] text-[#8ec5ff] text-[8px] uppercase">${esc(b.theater)} · ${esc(b.branch)}</span>
+          <span class="text-[#E6C987] text-[8.5px]">${esc(b.cocom)}</span>
+        </div>
+        <div class="text-[11.5px] font-semibold text-[#E8E8EC]">${esc(b.name)}</div>
+        <div class="text-[#C7C7CF]">${esc(b.location)} · <span class="text-[#8E8E98]">${b.lat.toFixed(4)}, ${b.lon.toFixed(4)}</span></div>
+        <div class="text-[#8E8E98] font-sans text-[10.5px]">${esc(b.role)}</div>
+        ${paoStr}
+        <div class="pt-1 border-t border-[#1E1E24] flex items-center justify-between gap-2 text-[8.5px]">
+          <span class="text-[#6E6E7A] truncate" title="${esc(b.source)}">${esc(b.source)}</span>
+          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] hover:text-[#E8E8EC] underline shrink-0">.mil ↗</a>` : ''}
+        </div>
+      </div>`;
+    marker.bindTooltip(`${b.name} (${b.branch} · ${b.theater})`, { direction: 'top', offset: [0, -10] });
+    marker.bindPopup(popupHtml, { maxWidth: 320, className: 'tm-dark-popup' });
+    marker.addTo(tmState.usBasesGroup);
+  }
+  updateUsBasesBarUI();
+}
+
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderCountriesLayer();
@@ -2240,6 +2514,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderGnssLayer();
   renderSupplyChainLayer();
   renderHqsLayer();
+  renderUsBasesLayer();
   renderScenarioNodesLayer();
   renderRestrictionsLayer();
   renderRefNgaPortsLayer();
@@ -2289,6 +2564,8 @@ export function destroyTacticalMap() {
     tmState.gnssGroup = null;
     tmState.supplyChainGroup = null;
     tmState.hqGroup = null;
+    tmState.usBasesGroup = null;
+    tmState.impactPointsGroup = null;
     tmState.scenarioGroup = null;
     tmState.restrictionsGroup = null;
     tmState.refNgaGroup = null;
@@ -2405,6 +2682,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="air">AIR (ADS-B) <span id="tm-air-count" class="ml-0.5 text-[#54A47D]">${snap.filtered.length}</span></button>
           <button type="button" data-tm-layer="maritime">MARITIME (AIS) <span id="tm-ais-count" class="ml-0.5 text-[#4aa3ff]">${getMaritimeLayerSnapshot().filtered.length}</span></button>
           <button type="button" data-tm-layer="scenario">SCENARIO <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
+          <button type="button" data-tm-layer="usBases" title="Toggle 81 major unclassified U.S. military bases (CONUS &amp; OCONUS) with MIL-STD-2525D/E symbology">US BASES <span id="tm-usbases-count" class="ml-0.5 text-[#4aa3ff]">81</span></button>
+          <button type="button" data-tm-layer="impactPoints" title="Toggle unclassified precision target &amp; point-of-impact coordinates (DD/DMS/MGRS + confidence tags)">IMPACT PTS <span id="tm-impact-count" class="ml-0.5 text-[#E37A80]">7</span></button>
           <button type="button" data-tm-layer="hqs">INTEL HQs (${INTEL_HQ_NODES.length})</button>
           <button type="button" data-tm-layer="showInactiveRestrictions" title="Show expired, inactive, or superseded historical restrictions">INACTIVE (${restrCounts.inactive})</button>
           <button type="button" data-tm-layer="showUnverifiedExtensions" title="Display unverified extension warnings without auto-extending expired primary NOTAMs">UNVERIFIED EXT (${restrCounts.unverifiedExt})</button>
@@ -2427,6 +2706,23 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" id="tm-center-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#54A47D] hover:text-[#E8E8EC] cursor-pointer">Center Sector ⌖</button>
           <button type="button" id="tm-refresh-btn" class="px-2 py-0.5 border border-[#2F7D57] bg-[#102019] text-[#54A47D] hover:text-[#E8E8EC] cursor-pointer">Refresh ADS-B</button>
         </div>
+      </div>
+
+      <!-- Toggleable U.S. Military Bases (CONUS & OCONUS) Filter Bar -->
+      <div id="tm-us-bases-bar" class="${tmState.layers.usBases ? '' : 'hidden '}px-3 py-1.5 border-b border-[#1E1E24] bg-[#070A10] flex flex-wrap items-center justify-between gap-2 font-mono text-[9px]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[#4aa3ff] uppercase tracking-wider font-semibold">U.S. Bases (2525D/E):</span>
+          <span class="inline-flex items-center gap-0.5">
+            ${['ALL', 'CONUS', 'OCONUS'].map(t => `<button type="button" data-usb-theater="${t}">${t}</button>`).join('')}
+          </span>
+          <span class="border-l border-[#2A2A32] pl-1.5 inline-flex flex-wrap items-center gap-0.5">
+            ${['ALL', 'USA', 'USN', 'USAF', 'USMC', 'USSF', 'USCG', 'Joint'].map(br => `<button type="button" data-usb-branch="${br}">${br}</button>`).join('')}
+          </span>
+          <select id="tm-usb-cocom" aria-label="Filter U.S. Bases by Combatant Command" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[8.5px] font-mono text-[#E8E8EC]">
+            ${['ALL', 'NORTHCOM', 'SOUTHCOM', 'EUCOM', 'CENTCOM', 'INDOPACOM', 'AFRICOM'].map(cc => `<option value="${cc}">${cc === 'ALL' ? 'All COCOMs' : cc}</option>`).join('')}
+          </select>
+        </div>
+        <span id="tm-usbases-status" class="text-[#8E8E98] text-[8.5px]">Major unclassified installations (DoD BSR / NTAD MIRTA / CRS)</span>
       </div>
 
       <!-- Public-Domain Reference Overlays Drawer Strip (Opt-in OFF by default, Graceful Fallback) -->
@@ -2493,6 +2789,11 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     else if (k === 'gnss') renderGnssLayer();
     else if (k === 'supplyChain') renderSupplyChainLayer();
     else if (k === 'hqs') renderHqsLayer();
+    else if (k === 'impactPoints') renderImpactPointsLayer();
+    else if (k === 'usBases') {
+      updateUsBasesBarUI();
+      renderUsBasesLayer();
+    }
     else if (k === 'scenario') renderScenarioNodesLayer();
     else if (k === 'restrictions' || k === 'showInactiveRestrictions' || k === 'showUnverifiedExtensions') renderRestrictionsLayer();
     else if (k === 'refNgaPorts') renderRefNgaPortsLayer();
@@ -2526,6 +2827,23 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       e.target.value = '';
     }
   });
+
+  host.querySelectorAll('[data-usb-theater]').forEach(btn => btn.addEventListener('click', () => {
+    tmState.usBasesFilter.theater = btn.dataset.usbTheater || 'ALL';
+    updateUsBasesBarUI();
+    renderUsBasesLayer();
+  }));
+  host.querySelectorAll('[data-usb-branch]').forEach(btn => btn.addEventListener('click', () => {
+    tmState.usBasesFilter.branch = btn.dataset.usbBranch || 'ALL';
+    updateUsBasesBarUI();
+    renderUsBasesLayer();
+  }));
+  host.querySelector('#tm-usb-cocom')?.addEventListener('change', (e) => {
+    tmState.usBasesFilter.cocom = e.target.value || 'ALL';
+    updateUsBasesBarUI();
+    renderUsBasesLayer();
+  });
+  updateUsBasesBarUI();
 
   host.querySelector('#tm-ref-panel-btn')?.addEventListener('click', () => {
     tmState.layers.showRefPanel = !tmState.layers.showRefPanel;
@@ -2601,6 +2919,8 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.countriesGroup = window.L.layerGroup().addTo(map);
   tmState.diplomaticGroup = window.L.layerGroup().addTo(map);
   tmState.hqGroup = window.L.layerGroup().addTo(map);
+  tmState.usBasesGroup = window.L.layerGroup().addTo(map);
+  tmState.impactPointsGroup = window.L.layerGroup().addTo(map);
   tmState.scenarioGroup = window.L.layerGroup().addTo(map);
   tmState.maritimeGroup = window.L.layerGroup().addTo(map);
   tmState.airGroup = window.L.layerGroup().addTo(map);

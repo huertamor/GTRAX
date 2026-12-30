@@ -1,11 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.58';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.58';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.58';
-import { renderInnovationPanel } from './innovation.js?v=2.58';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=2.58';
-import { freshnessBadgeHtml } from './freshness.js?v=2.58';
+import { state, esc, safeUrl } from './utils.js?v=2.59';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.59';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.59';
+import { renderInnovationPanel } from './innovation.js?v=2.59';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=2.59';
+import { freshnessBadgeHtml } from './freshness.js?v=2.59';
+import { formatCoordBlock } from './coords.js?v=2.59';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -619,6 +620,297 @@ function _scTheaterBucket(region) {
 }
 
 let _scManifestLoaded = false;
+
+let _impactPtsCache = null;
+const _insetMaps = new Map();
+
+function destroyInsetMaps() {
+  for (const m of _insetMaps.values()) {
+    try { m.remove(); } catch (_) {}
+  }
+  _insetMaps.clear();
+}
+
+function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const render = (data) => {
+    destroyInsetMaps();
+    const pts = data?.points || [];
+    if (!pts.length) { host.innerHTML = ''; return; }
+    const badgeCls = (t) => /exact/i.test(t)
+      ? 'border-[#00d4ff]/60 bg-[#071A21] text-[#00d4ff]'
+      : /near|approx/i.test(t)
+      ? 'border-[#9E7A38]/70 bg-[#1B1508] text-[#E6C987]'
+      : 'border-[#9E3A41]/70 bg-[#241013] text-[#E37A80]';
+    const ringColor = (t) => /exact/i.test(t) ? '#00d4ff' : /near|approx/i.test(t) ? '#E6C987' : '#E37A80';
+
+    host.innerHTML = `
+      <div class="bg-[#0D0D10] border border-[#2A2A32] p-3 space-y-2 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Precision Target &amp; Point-of-Impact Insets (${pts.length})</h3>
+            <span class="px-1.5 py-0.5 border border-[#43d98a]/50 bg-[#0D1E16] text-[#43d98a] font-mono text-[8px] uppercase">Building-Level z17–19 · Esri Satellite / Dark Toggle</span>
+          </div>
+          <span class="font-mono text-[8.5px] text-[#6E6E7A]">EXACT defaults to z17 · APPROX / UNVERIFIED auto-fits uncertainty circle</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
+          ${pts.map(p => {
+            const cb = formatCoordBlock(p.lat, p.lon);
+            const u = safeUrl(p.sourceUrl || '');
+            const isExact = /exact/i.test(p.precisionTag);
+            return `
+              <div class="bg-[#08080A] border border-[#1E1E24] p-2.5 space-y-1.5 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-1 font-mono text-[8px]">
+                    <span class="px-1 py-0.5 border uppercase ${badgeCls(p.precisionTag)}">${esc(p.precisionTag)}</span>
+                    <span class="text-[#6E6E7A]">${esc(p.id)} · ${esc(p.scenarioId || '')}</span>
+                  </div>
+                  <div class="text-[11px] font-medium text-[#E8E8EC] leading-snug">${esc(p.name)}</div>
+
+                  <!-- Interactive Building-Level Leaflet Inset Mini-Map -->
+                  <div class="relative h-36 w-full border border-[#2A2A32] bg-[#050507] overflow-hidden">
+                    <div id="poi-inset-${esc(p.id)}" class="h-full w-full"></div>
+                    <!-- Crisp crosshair reticle -->
+                    <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-[420]">
+                      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 0 2px rgba(0,0,0,0.9))">
+                        <circle cx="12" cy="12" r="7" fill="none" stroke="${ringColor(p.precisionTag)}" stroke-width="1" opacity="0.85"/>
+                        <line x1="12" y1="2" x2="12" y2="8" stroke="${ringColor(p.precisionTag)}" stroke-width="1.2"/>
+                        <line x1="12" y1="16" x2="12" y2="22" stroke="${ringColor(p.precisionTag)}" stroke-width="1.2"/>
+                        <line x1="2" y1="12" x2="8" y2="12" stroke="${ringColor(p.precisionTag)}" stroke-width="1.2"/>
+                        <line x1="16" y1="12" x2="22" y2="12" stroke="${ringColor(p.precisionTag)}" stroke-width="1.2"/>
+                        <circle cx="12" cy="12" r="1.2" fill="${ringColor(p.precisionTag)}"/>
+                      </svg>
+                    </div>
+                    <!-- SAT / DARK basemap toggle -->
+                    <div class="absolute top-1.5 right-1.5 z-[450] inline-flex border border-[#2A2A32] bg-[#08080A]/90 font-mono text-[7.5px]">
+                      <button type="button" data-inset-basemap="sat" data-inset-id="${esc(p.id)}" class="px-1.5 py-0.5 text-[#00d4ff] bg-[#071A21] uppercase cursor-pointer">SAT</button>
+                      <button type="button" data-inset-basemap="dark" data-inset-id="${esc(p.id)}" class="px-1.5 py-0.5 text-[#8E8E98] border-l border-[#2A2A32] uppercase cursor-pointer">DARK</button>
+                    </div>
+                    <div class="absolute bottom-1 right-1.5 z-[450] px-1 py-0.5 bg-[#08080A]/80 font-mono text-[7px] text-[#C7C7CF] pointer-events-none">${isExact ? 'z17–19 BUILDING' : `±${esc(p.radiusKm || 10)}km UNCERTAINTY`}</div>
+                  </div>
+
+                  <div class="bg-[#050507] border border-[#1E1E24] px-2 py-1 font-mono text-[8.5px] space-y-0.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span><span class="text-[#6E6E7A]">DD:</span> <span class="text-[#E8E8EC]">${esc(cb.dd)}</span></span>
+                      <button type="button" data-copy-coord="${esc(`${cb.dd} | ${cb.dms} | ${cb.mgrs}`)}" class="text-[7.5px] px-1 border border-[#2A2A32] text-[#8BB4D9] hover:text-[#E8E8EC] uppercase cursor-pointer">Copy</button>
+                    </div>
+                    <div><span class="text-[#6E6E7A]">DMS:</span> <span class="text-[#C7C7CF]">${esc(cb.dms)}</span></div>
+                    <div><span class="text-[#6E6E7A]">MGRS:</span> <span class="text-[#00d4ff]">${esc(cb.mgrs)}</span></div>
+                  </div>
+                  <div class="font-mono text-[8.5px] text-[#E6C987]">${esc(p.bdaStatus)} · ${esc(p.dtg)}</div>
+                </div>
+                <div class="pt-1 border-t border-[#1E1E24] flex items-center justify-between gap-2 font-mono text-[8.5px]">
+                  <button type="button" data-zoom-poi="${esc(p.id)}" class="px-2 py-0.5 border border-[#00d4ff]/60 bg-[#071A21] text-[#00d4ff] hover:text-[#E8E8EC] uppercase cursor-pointer">Zoom COP ⌖</button>
+                  ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] underline truncate">${esc(p.source)} ↗</a>` : `<span class="text-[#6E6E7A] truncate">${esc(p.source)}</span>`}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+
+    // Initialize interactive Leaflet mini-maps with Esri World Imagery + CARTO Dark toggle
+    if (window.L) {
+      pts.forEach(p => {
+        const elId = `poi-inset-${p.id}`;
+        const mEl = document.getElementById(elId);
+        if (!mEl || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) return;
+        const isExact = /exact/i.test(p.precisionTag);
+        const col = ringColor(p.precisionTag);
+        const map = window.L.map(mEl, {
+          center: [p.lat, p.lon],
+          zoom: isExact ? 17 : 10,
+          minZoom: 3,
+          maxZoom: 19,
+          zoomControl: true,
+          attributionControl: true,
+          scrollWheelZoom: false,
+        });
+        const satLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+          maxNativeZoom: 18,
+          attribution: 'Tiles &copy; Esri',
+        }).addTo(map);
+        const darkLayer = window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19,
+          subdomains: 'abcd',
+          attribution: '&copy; OSM &copy; CARTO',
+        });
+        try { window.L.control.scale({ imperial: false, metric: true, position: 'bottomleft' }).addTo(map); } catch (_) {}
+
+        if (Number.isFinite(p.radiusKm) && p.radiusKm > 0) {
+          const circ = window.L.circle([p.lat, p.lon], {
+            radius: p.radiusKm * 1000,
+            color: col,
+            weight: 1.2,
+            opacity: 0.85,
+            fillColor: col,
+            fillOpacity: isExact ? 0.06 : 0.14,
+            dashArray: isExact ? undefined : '5 4',
+          }).addTo(map);
+          if (!isExact) {
+            try { map.fitBounds(circ.getBounds(), { padding: [14, 14] }); } catch (_) {}
+          }
+        }
+        map._gtraxSat = satLayer;
+        map._gtraxDark = darkLayer;
+        _insetMaps.set(p.id, map);
+        setTimeout(() => { try { map.invalidateSize(false); } catch (_) {} }, 120);
+      });
+    }
+
+    host.querySelectorAll('[data-inset-basemap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.insetId;
+        const mode = btn.dataset.insetBasemap;
+        const map = _insetMaps.get(id);
+        if (!map) return;
+        if (mode === 'sat') {
+          if (map.hasLayer(map._gtraxDark)) map.removeLayer(map._gtraxDark);
+          if (!map.hasLayer(map._gtraxSat)) map._gtraxSat.addTo(map);
+        } else {
+          if (map.hasLayer(map._gtraxSat)) map.removeLayer(map._gtraxSat);
+          if (!map.hasLayer(map._gtraxDark)) map._gtraxDark.addTo(map);
+        }
+        host.querySelectorAll(`[data-inset-id="${id}"]`).forEach(b => {
+          const act = b.dataset.insetBasemap === mode;
+          b.className = `px-1.5 py-0.5 uppercase cursor-pointer ${b.dataset.insetBasemap === 'dark' ? 'border-l border-[#2A2A32] ' : ''}${act ? 'text-[#00d4ff] bg-[#071A21]' : 'text-[#8E8E98]'}`;
+        });
+      });
+    });
+
+    host.querySelectorAll('[data-copy-coord]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const txt = btn.dataset.copyCoord || '';
+        try { navigator.clipboard?.writeText(txt); } catch (_) {}
+        const orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    });
+
+    host.querySelectorAll('[data-zoom-poi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.__gtraxZoomToImpactPoint) window.__gtraxZoomToImpactPoint(btn.dataset.zoomPoi);
+      });
+    });
+  };
+  if (_impactPtsCache) { render(_impactPtsCache); return; }
+  fetch('./data/impact_points.json?v=2.59', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { points: [] })
+    .then(d => { _impactPtsCache = d; render(d); })
+    .catch(() => { host.innerHTML = ''; });
+}
+
+
+let _dossierTimelinesCache = null;
+const _tlState = { dossier: 'ALL', sort: 'desc' }; // 'desc' = newest first
+
+function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  const render = (data) => {
+    const groups = data?.timelines || [];
+    if (!groups.length) { host.innerHTML = ''; return; }
+    const filteredGroups = _tlState.dossier === 'ALL'
+      ? groups
+      : groups.filter(g => g.dossierId === _tlState.dossier);
+    const confCls = (c) => /document/i.test(c)
+      ? 'border-[#2F7D57]/60 bg-[#0D1E16] text-[#54A47D]'
+      : /corroborated/i.test(c)
+      ? 'border-[#5D7F9E]/60 bg-[#0B1116] text-[#8BB4D9]'
+      : 'border-[#9E7A38]/70 bg-[#1B1508] text-[#E6C987]';
+
+    host.innerHTML = `
+      <div class="bg-[#0D0D10] border border-[#2A2A32] p-3 space-y-2.5 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E1E24] pb-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Structured Dossier Event Timelines</h3>
+            <span class="px-1.5 py-0.5 border border-[#00d4ff]/50 bg-[#071A21] text-[#00d4ff] font-mono text-[8px] uppercase">DTG · Location · Assets · Confidence</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 font-mono text-[8.5px]">
+            ${['ALL', ...groups.map(g => g.dossierId)].map(id => `
+              <button type="button" data-tl-filter="${esc(id)}" class="px-2 py-0.5 border uppercase cursor-pointer ${_tlState.dossier === id ? 'border-[#00d4ff] bg-[#071A21] text-[#00d4ff]' : 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98] hover:text-[#E8E8EC]'}">${esc(id === 'ALL' ? 'All Dossiers' : id)}</button>
+            `).join('')}
+            <button type="button" data-tl-sort="toggle" class="ml-1 px-2 py-0.5 border border-[#5D7F9E]/60 bg-[#0B1116] text-[#8BB4D9] uppercase cursor-pointer">${_tlState.sort === 'desc' ? 'Newest First ↓' : 'Oldest First ↑'}</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${filteredGroups.map(g => {
+            const evs = (g.events || []).slice().sort((a, b) => {
+              const ta = Date.parse(a.isoDate || '') || 0;
+              const tb = Date.parse(b.isoDate || '') || 0;
+              return _tlState.sort === 'desc' ? tb - ta : ta - tb;
+            });
+            return `
+              <div class="bg-[#08080A] border border-[#1E1E24] p-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-[9.5px] border-b border-[#1E1E24] pb-1">
+                  <span class="font-semibold text-[#E8E8EC] uppercase tracking-wider">${esc(g.title)}</span>
+                  <span class="text-[#8E8E98]">${esc(g.theater)} · ${evs.length} events</span>
+                </div>
+                <div class="relative pl-4 space-y-2.5 border-l border-[#2A2A32] ml-1.5">
+                  ${evs.map(ev => {
+                    const u = safeUrl(ev.sourceUrl || '');
+                    const hasCoord = Number.isFinite(ev.lat) && Number.isFinite(ev.lon);
+                    return `
+                      <div class="relative bg-[#0D0D10] border border-[#1E1E24] p-2 space-y-1">
+                        <span class="absolute -left-[21px] top-3 w-2.5 h-2.5 rounded-full border border-[#00d4ff] bg-[#071A21]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[8.5px]">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[#00d4ff] font-semibold">${esc(ev.dtg)}</span>
+                            <span class="text-[#C7C7CF]">${esc(ev.location)}</span>
+                            ${hasCoord ? `<button type="button" data-tl-jump-poi="${esc(ev.poiId || '')}" data-tl-lat="${ev.lat}" data-tl-lon="${ev.lon}" data-tl-label="${esc(ev.location)}" class="px-1.5 py-0.5 border border-[#00d4ff]/50 bg-[#071A21] text-[#00d4ff] hover:text-[#E8E8EC] text-[7.5px] uppercase cursor-pointer">Jump ⌖</button>` : ''}
+                          </div>
+                          <span class="px-1 py-0.5 border uppercase text-[7.5px] ${confCls(ev.confidence)}">${esc(ev.confidence)}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1">
+                          ${(ev.assets || []).map(a => `<span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] font-mono text-[7.5px] text-[#A9B4DF]">${esc(a)}</span>`).join('')}
+                          ${ev.bdaStatus ? `<span class="px-1.5 py-0.5 border border-[#9E7A38]/50 bg-[#1B1508] font-mono text-[7.5px] text-[#E6C987] uppercase">${esc(ev.bdaStatus)}</span>` : ''}
+                        </div>
+                        <div class="text-[11px] text-[#E8E8EC] leading-snug">${esc(ev.summary)}</div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[8px] pt-0.5 border-t border-[#1E1E24]">
+                          <span class="text-[#6E6E7A]">${esc(ev.precisionTag || 'UNCLASSIFIED')}</span>
+                          ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-[#5D7F9E] hover:text-[#E8E8EC] underline">${esc(ev.sourceLabel || 'Source')} ↗</a>` : `<span class="text-[#6E6E7A]">${esc(ev.sourceLabel || '')}</span>`}
+                        </div>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+
+    host.querySelectorAll('[data-tl-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _tlState.dossier = btn.dataset.tlFilter || 'ALL';
+        render(data);
+      });
+    });
+    host.querySelector('[data-tl-sort="toggle"]')?.addEventListener('click', () => {
+      _tlState.sort = _tlState.sort === 'desc' ? 'asc' : 'desc';
+      render(data);
+    });
+    host.querySelectorAll('[data-tl-jump-poi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const poiId = btn.dataset.tlJumpPoi;
+        if (poiId && window.__gtraxZoomToImpactPoint) {
+          window.__gtraxZoomToImpactPoint(poiId);
+        } else if (window.__gtraxZoomToCoord) {
+          const lat = Number(btn.dataset.tlLat);
+          const lon = Number(btn.dataset.tlLon);
+          window.__gtraxZoomToCoord(lat, lon, btn.dataset.tlLabel || '', 11);
+        }
+      });
+    });
+  };
+  if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
+  fetch('./data/dossier_timelines.json?v=2.59', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { timelines: [] })
+    .then(d => { _dossierTimelinesCache = d; render(d); })
+    .catch(() => { host.innerHTML = ''; });
+}
+
 export function renderScenarios() {
   const el = document.getElementById('tab-scenarios');
   if (!el || !state.data) return;
@@ -673,6 +965,8 @@ export function renderScenarios() {
   const lensLabel = activeLens === 'all' ? 'ALL LENSES' : `LENS: ${activeLens.toUpperCase()}`;
 
   el.innerHTML = `
+    <div id="impact-points-inset-panel" class="mb-3"></div>
+    <div id="dossier-timelines-panel" class="mb-3"></div>
     <div id="dossier-risk-matrix-panel" class="mb-3"></div>
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Total</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
@@ -844,6 +1138,8 @@ export function renderScenarios() {
     </div>
   `;
 
+  hydrateImpactInsets('impact-points-inset-panel');
+  hydrateDossierTimelines('dossier-timelines-panel');
   renderRiskMatrixPanel('dossier-risk-matrix-panel');
   document.getElementById('v2-sc-search')?.addEventListener('input', e => { state.v2ScSearch = e.target.value; renderScenarios(); });
   document.getElementById('v2-sc-sev')?.addEventListener('change', e => { state.v2ScMinSev = e.target.value; renderScenarios(); });
