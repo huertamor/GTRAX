@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-30T02:45:44.856Z",
+    "snapshotTimestamp": "2026-12-30T10:54:09.697Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,15 +16,15 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 241,
-      "catalysts": 48,
-      "monitorFeed": 195,
+      "catalysts": 50,
+      "monitorFeed": 201,
       "sourcesUnique": 248,
       "threats": 24,
       "apts": 20,
       "precedents": 34,
       "cisaFeeds": 4,
       "cisaAdvisories": 6,
-      "unifiedHub": 490,
+      "unifiedHub": 497,
       "blueprintUnique": 56,
       "telegramUnique": 121,
       "nuclearEntities": 34,
@@ -41,7 +41,7 @@
       "forecasts": 14,
       "defenseBudgets": 48,
       "countryProfiles": 55,
-      "archive": 66,
+      "archive": 67,
       "academia": 30,
       "lobbying": 34,
       "nuclearSites": 32,
@@ -62,7 +62,7 @@
       "pdbWatchlist": 10,
       "cyberTotal": 74,
       "sources": 248,
-      "osintHub": 490,
+      "osintHub": 497,
       "cyberIncidents": 12,
       "cyberFeeds": 4,
       "cyberAdvisories": 6,
@@ -100,11 +100,11 @@
     "defenseBudgetsTotalB": 2746.81,
     "countryProfilesCount": 55,
     "defenseBudgetsCount": 48,
-    "archiveCount": 66,
+    "archiveCount": 67,
     "tabCount": 25,
     "dtg": "282236Z DEC 26",
     "scenariosCount": 23,
-    "osintHubCount": 490,
+    "osintHubCount": 497,
     "powerPlayersCount": 241,
     "sourcesCount": 248,
     "powerPlayersAlignments": {
@@ -117,9 +117,9 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 195,
+    "monitorFeedCount": 201,
     "schemaVersion": "2.50.0",
-    "updatedAt": "2026-12-30T02:45:44.856Z",
+    "updatedAt": "2026-12-30T10:54:09.697Z",
     "blufTearline": {
       "classification": "UNCLASSIFIED // OSINT",
       "icodUtc": "2026-12-28T22:36:00Z",
@@ -130,7 +130,7 @@
     "sheetSyncNote": "Start Here!A122:C123 Section 13 Tearline / BLUF + ICOD synced; Sheet Archive=65 at R71 (repo cumulative archive=68).",
     "copSchemaVersion": "1.0.0",
     "copFactbookVintage": "CIA World Factbook (2024–2025 Public-Domain Archive)",
-    "factbookMacroNote": "Source & Vintage Note: CIA World Factbook (discontinued Feb 4, 2026; cia.gov/the-world-factbook/ offline). Final public-domain CC0-1.0 JSON snapshot (Jan 2026) archived at https://github.com/factbook/factbook.json and https://mozilladatacollective.com/datasets/cmll4w0ln00nemn07axe7mj09. Note lagged sub-field estimate years (e.g., 2016–2025 est.). Covers 30 Markets & Budgets core countries + 7 chokepoint/critical-mineral/conflict states (Ukraine, UAE, Qatar, Panama, Cuba, DR Congo, Peru) = 37 total.",
+    "factbookMacroNote": "",
     "defenseBudgetsExcludedNote": "Low-transparency states with no comparable SIPRI current-USD figure (North Korea, Cuba, Belarus, Venezuela, Syria) are omitted from the bar chart rather than plotted with fabricated USD bars."
   },
   "corePrimes": [
@@ -6344,6 +6344,30 @@
       "sourceUrl": "https://ground.news/article/kim-jong-un-good-feelings-toward-trump-no-reason-not-to-get-along-if-hostile-policies-are-withdrawn",
       "status": "Unverified Claim (DPRK state-media announcement — monitor for independent imagery/ROK/USINDOPACOM confirmation)",
       "reviewed": true
+    },
+    {
+      "dtg": "031700Z JAN 27",
+      "localPT": "Sun Jan 3, 2027 (120th Congress Convenes)",
+      "date": "2027-01-03",
+      "event": "Incoming U.S. Democratic Congressional Majority Plans War Powers Legislation Curbing Military Hostilities Against Cuba & Iran — Incoming U.S. Democrats vowed to introduce legislation curbing President Trump's war powers, prohibiting military hostilities against Cuba, and escalating congressional scrutiny of U.S. military actions against Cuba and Iran upon assuming control of Congress on Jan 3, 2027. (Evidence Grade: Documented — stated legislative plan; enactment remains uncertain / veto risk)",
+      "affected": "U.S. Legislative / Oversight — Western Hemisphere (Cuba) & Middle East (Iran) ([Layer 1] / [Layer 2]; SC-23, SC-03)",
+      "volatility": "High / Congressional Oversight & War-Powers Catalyst",
+      "sourceText": "ANI News",
+      "sourceUrl": "https://www.aninews.in/news/world/us/us-democrats-plan-legislation-to-curb-trumps-war-powers-step-up-scrutiny-of-military-actions-against-cuba20261230140926/",
+      "status": "Confirmed",
+      "reviewed": true
+    },
+    {
+      "dtg": "05XXXXZ JAN 27",
+      "localPT": "Tue Jan 5, 2027 (House Floor Vote)",
+      "date": "2027-01-05",
+      "event": "U.S. House Floor Vote on Cuba War Powers Resolution Rebuking Unilateral Hostilities — Incoming House Democratic majority plans to attach a Cuba war powers resolution to the Jan 3 opening rules package and hold a Jan 5, 2027 floor vote to rebuke President Trump's unilateral strikes and bar further hostilities without congressional approval; Ranking Member Gregory Meeks expects a presidential veto. (Evidence Grade: Documented — announced floor-vote target; presidential veto expected)",
+      "affected": "U.S. Legislative / War Powers — Western Hemisphere (Cuba) ([Layer 1] / [Layer 2]; SC-23)",
+      "volatility": "High / Congressional Oversight & War-Powers Catalyst",
+      "sourceText": "Washington Examiner | Denver Gazette",
+      "sourceUrl": "https://www.washingtonexaminer.com/news/house/4847068/democrats-jan-5-house-war-powers-vote-cuba/",
+      "status": "Confirmed",
+      "reviewed": true
     }
   ],
   "monitorFeed": [
@@ -8152,10 +8176,10 @@
       "region": "U.S. (CONUS — Defense Industrial Base / DHA / Navy / Air Force)",
       "entity": "TriWest Healthcare Alliance / Lockheed Martin (LMT) / Kratos Defense (KTOS) / Sikorsky (LMT)",
       "signalType": "[Cross-Domain] DoW Dec 28, 2026 Contract Awards (Healthcare, F-35, Targets, Heavy-Lift)",
-      "headline": "Department of War (war.gov) Dec 28, 2026 contracts release highlights: (1) TriWest Healthcare Alliance (Phoenix, AZ) awarded $7,083,835,160 (~$7.08B) under HT940223C0002 to exercise TRICARE West Region Option Period Three (Jan 1 – Dec 31, 2027; awarded Dec 11, 2026); (2) Lockheed Martin Aeronautics (Fort Worth, TX) awarded $100M for F-35 ODIN modernization; (3) Kratos Unmanned Aerial Systems (Sacramento, CA) received +$84.6M ceiling increase to $458.7M for BQM-167A Air Force Subscale Aerial Targets (Lots 22–24); (4) Sikorsky Aircraft Corp. (Stratford, CT) awarded $57.7M for CH-53K support. Also noted: $1.42B WHS multi-award IT/support contract (HQ003427DE001–DE005+, est. completion Jan 31, 2031).",
-      "keyFigures": "TriWest: $7.08B ($7,083,835,160, HT940223C0002, Opt. 3); LMT F-35 ODIN: $100M; Kratos BQM-167A: +$84.6M ceiling → $458.7M (Lots 22–24); Sikorsky CH-53K: $57.7M.",
+      "headline": "Department of War (war.gov) Dec 28, 2026 contracts release highlights: (1) TriWest Healthcare Alliance (Phoenix, AZ) awarded $7,083,835,160 (~$7.08B) under HT940223C0002 to exercise TRICARE West Region Option Period Three (Jan 1 – Dec 31, 2027; awarded Dec 11, 2026); (2) Lockheed Martin Aeronautics (Fort Worth, TX) awarded $100M for F-35 ODIN modernization; (3) Kratos Unmanned Aerial Systems (Sacramento, CA) received +$84.6M ceiling increase to $458.7M for BQM-167A Air Force Subscale Aerial Targets (Lots 22–24); (4) Sikorsky Aircraft Corp. (Stratford, CT) awarded $57.7M for CH-53K support. Also noted: $1.42B ($1,423,793,386) WHS multi-award IT/support IDIQ (HQ003427DE001–DE005+, incl. Abacus Technology, Innovation Pathways, NOU Systems, Business Integra, CORE4CE, Logic Gate JV; est. completion Jan 31, 2031).",
+      "keyFigures": "TriWest: $7.08B ($7,083,835,160, HT940223C0002, Opt. 3); WHS IDIQ ceiling: $1,423,793,386; LMT F-35 ODIN: $100M; Kratos BQM-167A: +$84.6M ceiling → $458.7M (Lots 22–24); Sikorsky CH-53K: $57.7M.",
       "source": "U.S. Department of War (https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/)",
-      "takeaway": "Sector Impact: LMT (+F-35 ODIN sustainment/modernization & CH-53K support), KTOS (+BQM-167A subscale target volume thru Lots 22–24), Military Health/DHA baseline ($7.08B TRICARE West). Evidence Grade: Documented (official primary war.gov contract release; ARC-050 Tier 1).",
+      "takeaway": "Sector Impact: LMT (+F-35 ODIN sustainment/modernization & CH-53K support), KTOS (+BQM-167A subscale target volume thru Lots 22–24), Military Health/DHA baseline ($7.08B TRICARE West), WHS/NCR enterprise-IT ($1.42B IDIQ). Evidence Grade: Documented (official primary war.gov contract release; ARC-050 Tier 1); confirms uninterrupted year-end contracting pace across DHA and Pentagon NCR IT support.",
       "reviewed": true,
       "eventDomain": "Cyber / Financial"
     },
@@ -8242,7 +8266,7 @@
       "signalType": "[Cross-Domain] Federal Register Delisting / Legal Precedent & Memory Market Reaction",
       "headline": "In Federal Register Doc. 2026-26493 (Docket DOD-2026-OS-2740, published Dec 29, 2026), the U.S. Department of Defense removed Chinese DRAM giant ChangXin Memory Technologies (CXMT) from its Section 1260H \"Chinese military companies\" list \"without prejudice to relisting.\" The procedural move follows the Aug 18, 2026 D.C. Circuit due-process ruling in Hesai Technology. Separate Commerce export controls stay intact, YMTC remains listed, and federal procurement curbs on CXMT chips still take effect Dec 23, 2027. Memory stocks slipped premarket Mon Dec 28 (MU -4.2%, SNDK -4.1%, SK hynix ADRs -4.3%, STX -3.0%, WDC -2.9%; correlation ≠ causation).",
       "keyFigures": "FR Doc. 2026-26493 (pub Dec 29, 2026); CXMT ~10% global DRAM share (Q2 2026, Counterpoint, #4 globally); MU -4.2%, SNDK -4.1%, SK hynix ADRs -4.3%, STX -3.0%, WDC -2.9% premarket; separate procurement ban effective Dec 23, 2027.",
-      "source": "Federal Register PDF [Official U.S. Gov] (https://public-inspection.federalregister.gov/2026-26493.pdf) | Global Times [PRC state media] (https://www.globaltimes.cn/page/202612/1377101.shtml) | TrendForce (https://www.trendforce.com/news/2026/12/29/news-cxmts-surprise-pentagon-delisting-implications-for-apple-global-memory-sourcing-and-its-growth-prospects/) | AI Weekly citing Reuters (https://aiweekly.co/alerts/pentagon-pulls-cxmt-from-1260h-list-after-hesai-due-process-ruling)",
+      "source": "Federal Register PDF [Official U.S. Gov] (https://public-inspection.federalregister.gov/2026-26493.pdf) | Global Times [PRC state media] (https://www.globaltimes.cn/page/202612/1377101.shtml) | TrendForce (https://www.trendforce.com/news/2026/12/29/news-cxmts-surprise-pentagon-delisting-implications-for-apple-global-memory-sourcing-and-its-growth-prospects/) | AI Weekly citing Reuters (https://aiweekly.co/alerts/pentagon-pulls-cxmt-from-1260h-list-after-hesai-due-process-ruling) | Bloomberg Tech (https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist)",
       "takeaway": "[ARC-029 Alignment: U.S. DoD vs. China (PRC) Semiconductor Champions] [Conflict Tier: Competition / Legal & Export-Control Friction] [Evidence Grade: Documented (official Federal Register Doc. 2026-26493)] Procedural delisting—not strategic softening—creates a legal template Chinese tech firms may replicate against 1260H listings, while leaving BIS export controls and the Dec 23, 2027 procurement restriction untouched. Market corollary note: memory equity pullback coincided with headline timing (correlation ≠ causation).",
       "reviewed": true,
       "eventDomain": "Maritime"
@@ -8460,8 +8484,8 @@
       "region": "Indo-Pacific / China (Global Robotics)",
       "entity": "Ant Group / Robbyant",
       "signalType": "[Cross-Domain] Humanoid Robotics Mega-Round (~$898M–$900M Series A)",
-      "headline": "Ant Group subsidiary Robbyant raised ~$898M–$900M in Series A financing from 20+ investors for humanoid robot expansion and foundation-model development (Bloomberg Dec 29). Cross-reference WM!R134 (China MOFCOM/GAC Announcement No. 63 robotics export licensing effective Dec 29).",
-      "keyFigures": "~$898M–$900M Series A; 20+ investors.",
+      "headline": "Ant Group subsidiary Robbyant raised ~$898M–$900M in Series A financing from 20+ investors for humanoid robot expansion and foundation-model development (Bloomberg Dec 29; Reuters reports ~$840M; ~$3B valuation). Cross-reference WM!R134 (China MOFCOM/GAC Announcement No. 63 robotics export licensing effective Dec 29).",
+      "keyFigures": "~$898M–$900M Series A (Reuters reports ~$840M; ~$3B valuation); 20+ investors.",
       "source": "Bloomberg (https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion) via Bloomberg Tech 1a2c1b1ad37b7e5c",
       "takeaway": "Major domestic capital inflow into PRC embodied AI / humanoids coinciding with Announcement No. 63 dual-use export licensing. Evidence Grade: Reported (Bloomberg; ARC-050 Tier 2).",
       "reviewed": true,
@@ -8732,20 +8756,6 @@
     {
       "date": "2026-12-29",
       "dtg": "291748Z DEC 26",
-      "section": "[Layer 2] Greater Eurasia / Ukraine & Air Defense",
-      "region": "Eastern Europe / Ukraine / Russia",
-      "entity": "Russia (Vladimir Medinsky) / Ukraine (Zelensky) / NASAMS (RTX/Kongsberg)",
-      "signalType": "[Territorial] POW Swap & Air-Defense Interceptor Delay",
-      "headline": "Russia and Ukraine plan a 700-POW exchange Dec 30–31 ahead of New Year's (Dec 31–Jan 2) and Orthodox Christmas (Jan 6–8) truces. President Zelensky warned a large NASAMS interceptor package is held up as Kyiv braces for a potential 70-missile Russian strike, after reporting >1,750 attack drones and 87 missiles fired over the past week.",
-      "keyFigures": "700 POWs; >1,750 drones + 87 missiles claimed over past week; 2 upcoming truce windows",
-      "source": "AP News: https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173 | The Defense Post: https://thedefensepost.com/2026/12/29/zelensky-nasams-interceptor-package/",
-      "takeaway": "Alignment: U.S. / U.S. Ally (Ukraine support) vs. Russia (State-Owned). Conflict Tier: All-Out War. Evidence Grade: Documented (POW swap, Medinsky/Zelensky statements); Unverified Claim (exact Russian strike timing/volume). ARC-050: AP baseline confirmation. Relevant to RTX/Kongsberg NASAMS supply-chain throughput.",
-      "reviewed": true,
-      "eventDomain": "Maritime"
-    },
-    {
-      "date": "2026-12-29",
-      "dtg": "291748Z DEC 26",
       "section": "[Layer 1] Homeland Cyber / CISA KEV",
       "region": "U.S. Federal / Critical Infrastructure",
       "entity": "CISA / CVE-2026-155261, CVE-2026-139968, CVE-2026-152654",
@@ -8758,20 +8768,6 @@
       "eventDomain": "Cyber / Financial",
       "flowType": "Capital / Cyber-Financial",
       "flowStatus": "Compromised"
-    },
-    {
-      "date": "2026-12-29",
-      "dtg": "291748Z DEC 26",
-      "section": "[Layer 2] Procurement & DoW Contracts",
-      "region": "U.S. Domestic (26 States / NCR)",
-      "entity": "TriWest Healthcare Alliance / WHS Multi-Awardees",
-      "signalType": "[Cross-Domain] DoW Contract Awards ($8.5B Combined)",
-      "headline": "War.gov Dec 28 release logged two major awards: TriWest Healthcare Alliance received $7.08B (DHA Option Period Three, HT940223C0002, Jan 1–Dec 31, 2027); WHS awarded $1.42B multi-award IDIQ (HQ003427DE001–DE005+, incl. Abacus Technology, Innovation Pathways, NOU Systems, Business Integra, CORE4CE, Logic Gate JV) through Jan 31, 2031.",
-      "keyFigures": "$7,083,835,160 (DHA West Region); $1,423,793,386 (WHS IDIQ ceiling)",
-      "source": "War.gov Contracts Dec 28, 2026: https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/",
-      "takeaway": "Alignment: U.S. Conflict Tier: Competition. Evidence Grade: Documented. Routine FY27 sustainment/enterprise-IT obligation flow; confirms uninterrupted year-end contracting pace across DHA and Pentagon NCR IT support.",
-      "reviewed": true,
-      "eventDomain": "Maritime"
     },
     {
       "date": "2026-12-29",
@@ -8840,9 +8836,9 @@
       "region": "Ukraine / Russia / Belarus / Poland / Europe",
       "entity": "Ukraine / Russia / Belarus / SpaceX Starshield / Poland",
       "signalType": "POW Swap / Ceasefire / Strike Escalation",
-      "headline": "Russia & Ukraine set to swap 700 POWs each (1,400 total) in Belarus Dec 30–31 ahead of holiday ceasefire; Poland confirms crashed drone was Russian Geran-5K; Ukraine deep-strike depth tops 2,500 km [ARC-050]",
-      "keyFigures": "1,400 POWs (700/side in Belarus; >3,400 total in Dec); New Year's truce Dec 31–Jan 2 & Orthodox Christmas Jan 6–8; 3 killed, 4 wounded in Zaporizhzhia Dec 29; Ukraine deep-strike avg depth 904→2,500+ km (Maj. Brovdi); deploying Starshield alternatives amid SpaceX limits, Russian jamming & Rassvet rival; Poland PM Tusk: weekend drone was newly manufactured Russian Geran-5K Pelargonia with warhead.",
-      "source": "https://www.pbs.org/newshour/world/russia-and-ukraine-set-to-swap-700-more-pows-this-week",
+      "headline": "Russia & Ukraine set to swap 700 POWs each (1,400 total) in Belarus Dec 30–31 ahead of holiday ceasefire; Poland confirms crashed drone was Russian Geran-5K; Ukraine deep-strike depth tops 2,500 km; President Zelensky warned a large NASAMS interceptor package is held up as Kyiv braces for a potential 70-missile Russian strike [ARC-050]",
+      "keyFigures": "1,400 POWs (700/side in Belarus; >3,400 total in Dec); >1,750 drones + 87 missiles claimed over past week; NASAMS interceptor package delayed; New Year's truce Dec 31–Jan 2 & Orthodox Christmas Jan 6–8; 3 killed, 4 wounded in Zaporizhzhia Dec 29; Ukraine deep-strike avg depth 904→2,500+ km (Maj. Brovdi); deploying Starshield alternatives amid SpaceX limits, Russian jamming & Rassvet rival; Poland PM Tusk: weekend drone was newly manufactured Russian Geran-5K Pelargonia with warhead.",
+      "source": "https://www.pbs.org/newshour/world/russia-and-ukraine-set-to-swap-700-more-pows-this-week | AP News: https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173 | The Defense Post: https://thedefensepost.com/2026/12/29/zelensky-nasams-interceptor-package/",
       "takeaway": "Documented | ARC-029: Russia (Adversarial), Ukraine (Partner), Poland (NATO Ally) | Tier: All-Out War / Coercion. Net-new Dec 29 details vs. R172: largest monthly POW swap (1,400 in Belarus), Magyar Brovdi's 2,500+ km strike-depth/Rassvet briefing, and Poland's Geran-5K confirmation countering Moscow's denial.",
       "reviewed": true,
       "eventDomain": "Space / Strategic"
@@ -9115,34 +9111,6 @@
     },
     {
       "date": "2026-12-29",
-      "dtg": "291800Z DEC 26",
-      "section": "[Layer 2] Semiconductors / Export Controls & Sanctions",
-      "region": "Indo-Pacific / North America (China / U.S.)",
-      "entity": "ChangXin Memory Technologies (CXMT) / MU, SK Hynix",
-      "signalType": "[Cross-Domain] Sanctions / Entity-List Adjustment",
-      "headline": "U.S. removes Chinese DRAM memory chipmaker CXMT from a Pentagon blacklist.",
-      "keyFigures": "DRAM supply-chain policy shift (Dec 29, 2026)",
-      "source": "Bloomberg Tech (Dec 29, 2026): https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist",
-      "takeaway": "Alignment: U.S. / China (PRC State-Linked) | Conflict Tier: Competition | Evidence Grade: Documented. Significant policy/legal development affecting global DRAM competition and U.S. supply-chain restrictions; watch for downstream BIS/Commerce divergence or Congressional pushback.",
-      "reviewed": true,
-      "eventDomain": "Policy / Sanctions"
-    },
-    {
-      "date": "2026-12-29",
-      "dtg": "291800Z DEC 26",
-      "section": "[Layer 2] Dual-Use AI / Robotics & Autonomy",
-      "region": "Indo-Pacific (China)",
-      "entity": "Robbyant (Ant Group subsidiary)",
-      "signalType": "[Cross-Domain] Venture Capital / Embodied AI",
-      "headline": "Ant Group subsidiary Robbyant raises ~$898M (Bloomberg; ~$840M per Reuters) Series A at ~$3B valuation to accelerate humanoid robotics and AI model expansion.",
-      "keyFigures": "~$898M Series A (Bloomberg) / ~$840M (Reuters); ~$3B valuation",
-      "source": "Bloomberg Tech (Dec 29, 2026): https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion",
-      "takeaway": "Alignment: China (PRC Commercial) | Conflict Tier: Competition | Evidence Grade: Documented. Underscores accelerating Chinese private-capital mobilization into embodied AI and humanoid robotics, competing directly with U.S. dual-use automation leaders.",
-      "reviewed": true,
-      "eventDomain": "Cyber / Financial"
-    },
-    {
-      "date": "2026-12-29",
       "dtg": "300146Z DEC 26",
       "section": "[Layer 2] Executive & Diplomatic — Shield of the Americas Post-Meeting Readout",
       "region": "Western Hemisphere / Cuba / U.S. / Iran (SC-23)",
@@ -9224,6 +9192,154 @@
       "takeaway": "Alignment (ARC-029): Russia (State-Owned), U.S. Ally (Ukraine). Conflict Tier: All-Out War. Evidence Grade: Corroborated Inference (ISW assessment / Think Tank Assessment); Crimean Wind Sevastopol claim tagged Unverified Claim (single regional Telegram source). High share of jet-powered drones signals elevated air-defense attrition pressure alongside winter energy-infrastructure stress.",
       "reviewed": true,
       "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300230Z DEC 26",
+      "section": "[Layer 2] Kinetic Escalation / Ukraine",
+      "region": "Eastern Europe / Kyiv, Ukraine",
+      "entity": "Russia / Ukraine / Vitali Klitschko / Volodymyr Zelenskyy",
+      "signalType": "[Territorial] Kinetic / Ballistic Missile Strike",
+      "headline": "Russia fired ballistic missiles at Kyiv shortly after midnight Wednesday Dec 30—hours before the 48-hour U.S.-brokered New Year ceasefire takes effect at 2101Z Dec 30 (11:01 p.m. Kyiv / 1:01 p.m. PST). At least 4 loud blasts rocked Kyiv; a social services facility was hit in Dniprovskyi district and falling debris struck a garage complex in Darnytskyi district.",
+      "keyFigures": ">=4 explosions heard by AFP in Kyiv; ~70 Russian missiles previously warned by Zelenskyy as positioned ahead of the truce; 48-hour truce begins 2101Z DEC 30 (1301 PST).",
+      "source": "Kyiv Post: https://www.kyivpost.com/post/94190 | The Hindu (AFP): https://www.thehindu.com/news/international/russia-fires-missiles-on-kyiv-hours-before-new-year-truce/article71871111.ece",
+      "takeaway": "Alignment (ARC-029): Russia (State-Owned), U.S. Ally (Ukraine). Conflict Tier: All-Out War. Evidence Grade: Documented (AFP on-scene reporters & Kyiv Mayor Klitschko). Matches Moscow's pre-truce coercive pattern seen before the Dec 25 ceasefire; tests durability of the Dec 31–Jan 2 U.S.-brokered pause.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300418Z DEC 26",
+      "section": "[Layer 2] White House Social Comms & Shield of the Americas",
+      "region": "Western Hemisphere / Cuba & Caribbean (Palm Beach, FL)",
+      "entity": "U.S. / @RapidResponse47 / Guyana / Trinidad & Tobago / Panama / Dominican Republic / Peru / RT",
+      "signalType": "[Cross-Domain] Official Social Media / Coalition Statements & State-Media Framing",
+      "headline": "Official @RapidResponse47 X account published Trump's Shield of the Americas remarks framing the bloc as protecting supply chains, critical infrastructure, and essential resources while vowing to \"drive communism out of our hemisphere\" and \"NEVER seek permission to defend itself.\" Separately, Guyana Pres. Irfaan Ali urged U.S.-led dialogue for a \"lasting solution,\" Trinidad & Tobago PM Kamla Persad-Bissessar called for toppling Cuba's government, and Panama's Mulino, DR's Abinader & Peru PM Galarreta attended (14 invited; Brazil/Mexico/Canada not members). Russian state outlet RT amplified absent leaders and cited an uncorroborated YouGov poll claim.",
+      "keyFigures": "14 nations invited; >=6 heads of state/gov attending in person; 0 new formal joint communique commitments released yet.",
+      "source": "Washington Post: https://www.washingtonpost.com/politics/2026/12/29/mar-a-lago-trump-hears-praise-latin-american-leaders/ | Demerara Waves: https://demerarawaves.com/2026/12/29/ali-hopes-shield-of-the-americas-led-dialogue-will-contribute-to-lasting-solution-in-cuba-tts-pm-calls-for-toppling-of-cuban-govt/ | RT (Russia State Media): https://rt-english.com/news/650808-trump-cuba-communism-our-hemisphere/",
+      "takeaway": "Alignment (ARC-029): U.S., U.S. Ally / Non-Aligned/Partner (regional bloc divergence), Russia (State-Owned — RT). Conflict Tier: Coercion / Competition. Evidence Grade: Documented (official social-media statement text & named leader remarks) / Unverified Claim (RT-cited YouGov \"least popular\" poll pending primary source check). ARC-050/ARC-051: @RapidResponse47 posts are official government posture/claims; RT counter-framing stresses attendance gaps and domestic opposition.",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Aviation / Airspace",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300247Z DEC 26",
+      "section": "[Layer 2] Sanctions & Aviation Interdiction / Iran",
+      "region": "Indo-Pacific / Thailand (Phuket) & Iran",
+      "entity": "U.S. Treasury / Scott Bessent / IRGC / Mahan Air / Thailand",
+      "signalType": "[Cross-Domain] Sanctions / Aviation Disruption / Illicit Finance",
+      "headline": "U.S. Treasury Sec. Scott Bessent announced on X that Washington coordinated with Thai authorities under \"Operation Economic Outcast\" to ground Mahan Air flights in Phuket, stranding IRGC members, families, and associates. Bessent accused the IRGC of using civilian aircraft for weapons and gold transport under commercial cover.",
+      "keyFigures": "294 passengers affected on cancelled Mahan Air flight (194 additional bookings); flight originally disrupted Dec 24, publicly disclosed by Bessent Dec 29–30 UTC; part of \"Economic D-Day\" / \"Operation Economic Outcast\" campaign.",
+      "source": "Gulf News: https://gulfnews.com/world/mena/iran-linked-flights-grounded-in-thailand-leaving-irgc-associates-stranded-in-phuket-bessent-1.500800014 | NDTV: https://www.ndtv.com/world-news/us-iran-tensions-iran-guards-members-stranded-in-thailands-phuket-as-us-blocks-flights-trump-aide-us-treasury-secretary-scott-bessent-shares-video-12528551 | India Today: https://www.indiatoday.in/world/story/iran-military-personnel-irgc-stranded-phuket-thailand-flights-trump-scott-bessent-3071379-2026-12-30",
+      "takeaway": "Alignment (ARC-029): U.S., Iran (State / IRGC), Non-Aligned/Partner (Thailand). Conflict Tier: Coercion / Gray-Zone Warfare. Evidence Grade: Documented (official Treasury Sec. X announcement & airport disruption) / Unverified Claim (exact identity/count of IRGC personnel on board & arms/gold cover claim not independently corroborated). Demonstrates expanding third-country enforcement targeting Iranian commercial aviation networks.",
+      "reviewed": true,
+      "eventDomain": "Airspace"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300236Z DEC 26",
+      "section": "[Layer 2] Iran–Cuba Nexus / Official Posture & Intelligence Briefing",
+      "region": "Middle East & Caribbean / Iran–Cuba",
+      "entity": "Iran / Mohammad Mokhber / Mojtaba Khamenei / Cuba / U.S. / Israel",
+      "signalType": "[Cross-Domain] Official Statement / Intelligence Disclosure",
+      "headline": "Mohammad Mokhber, senior adviser to Iran's Supreme Leader Mojtaba Khamenei, urged Cuba to retaliate against U.S. strikes in Havana. Separately, Reuters reported President Trump was briefed in 2025 on Israeli intelligence asserting Iran supplied drones to Cuba—while King's College London drone expert Zachary Kallenborn told AFP the displayed platforms appeared \"fairly small, somewhat unsophisticated.\"",
+      "keyFigures": "2025 Israeli intel briefing cited by Reuters; 1 Cuban injury reported by Havana in Dec 28 strike.",
+      "source": "Gulf News: https://gulfnews.com/world/mena/iran-backs-cuba-against-trump-urges-havana-to-retaliate-after-us-strikes-1.500800077 | The Daily Star (AFP/Reuters): https://www.thedailystar.net/news/world/news/trump-was-briefed-israeli-intelligence-asserting-cuba-drone-threat-sources-say-4373331 | Times of Israel: https://www.timesofisrael.com/liveblog_entry/trump-says-weapons-in-cuba-could-have-come-from-iran/",
+      "takeaway": "Alignment (ARC-029): Iran (State / IRGC), Cuba (State-Aligned Adversary), U.S., U.S. Ally (Israel). Conflict Tier: Coercion / Gray-Zone Warfare. Evidence Grade: Documented (Mokhber statement) / Corroborated Inference (Reuters report on 2025 Israeli intel briefing) / Unverified Claim (direct Iranian drone delivery to Cuba & operational threat scale remain contested). ARC-050/ARC-051: Clearly separate Tehran's retaliatory rhetoric and Israeli intel claim from independent technical assessment of weapon lethality.",
+      "reviewed": true,
+      "eventDomain": "Maritime"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "292030Z DEC 26",
+      "section": "[Layer 2] Maritime Chokepoint & Arabian Peninsula Threat",
+      "region": "Middle East / Strait of Hormuz & Jazan, Saudi Arabia",
+      "entity": "UKMTO / Saudi Civil Defense / Houthis / Iran",
+      "signalType": "[Naval] Kinetic / Tanker Strike & Air-Defense Alert",
+      "headline": "UKMTO Incident Alert 279-26 confirmed an inbound tanker was struck by an unknown projectile in the Strait of Hormuz (2030Z Dec 29; all crew safe, no environmental impact). Separately, Saudi Civil Defense issued and later lifted an emergency alert via the National Early Warning Platform for southwestern Jazan province amid heightened Houthi missile/drone threats.",
+      "keyFigures": "UKMTO Alert 279-26 (inbound transit, 0 casualties, 0 spill); Jazan emergency alert issued & lifted without specifying threat type; follows Saudi coalition destroying Houthi workshops and Dec 27-28 Riyadh interceptions (2 killed / 24 injured).",
+      "source": "Gulf News (UKMTO): https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076 | A News (Saudi Civil Defense): https://www.anews.com.tr/middle-east/2026/12/30/saudi-arabia-issues-emergency-alert-in-jazan-province | Ajel News: https://english.ajel.sa/saudi-arabia/5y6antv5a",
+      "takeaway": "Alignment (ARC-029): Iran (State / IRGC), Yemen/Houthis, U.S. Ally (Saudi Arabia). Conflict Tier: All-Out War / Gray-Zone Warfare. Evidence Grade: Documented (UKMTO 279-26 verified source & Saudi Civil Defense X alert). Sustains elevated December 2026 maritime & Arabian Peninsula war-risk profile (correlation != causation for crude/freight spikes).",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-11-23",
+      "dtg": "230000Z NOV 26",
+      "section": "[Layer 1] Defense AI / Enterprise SI & Info Security",
+      "region": "U.S. (CONUS — Pentagon / DoW Enterprise)",
+      "entity": "U.S. DoW / USAF / OUSD(I&S) / Chief SI Officer (No external vendor named)",
+      "signalType": "[Cross-Domain] DoW Enterprise SI / Classification & Declassification Automation",
+      "headline": "Official DoW release (pub Nov 23, 2026; reshared Dec 29 by @fort_belvoir): DoW launched ACME (Automated Classification Management Environment), an automated Super Intelligence (SI)-powered system replacing manual classification across >4,000 Security Classification Guides (SCGs) for >5M service members, civilians, and contractors. Originated in 2025 as Air Force \"Battering Ram\"; adopted enterprise-wide in Oct 2026 by Deputy Sec. Steve Feinberg (overseen by Air Force Sec. Troy Meink), building on a $2.35M pilot by USD(I&S) Bradley Hansell and Chief SI Officer Cameron Stanley. Quoted: Paola Apodaca (Chief of Declassification, USD(I&S)).",
+      "keyFigures": ">$15B/yr records management cost; >4,000 SCGs digitized; >5M personnel covered; $2.35M pilot investment; Oct 2026 adoption; Nov 23, 2026 release.",
+      "source": "U.S. Department of War (https://www.war.gov/News/News-Stories/Article/Article/4658620/dow-launches-automated-si-solution-for-classification-management/) | Via @fort_belvoir IG reshare (Dec 29, 2026)",
+      "takeaway": "[ARC-050: Official DoW Primary Record — Documented] [ARC-051: Note institutional cost-saving/modernization framing; no independent third-party audit or external vendor contract cited] Enterprise SI adoption milestone in defense records/declassification workflows; watch for follow-on FY27 enterprise deployment contracts and SCG interoperability across IC/allies.",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300821Z DEC 26",
+      "section": "[Layer 2] Cyber / AI Frontier Model Security",
+      "region": "North America / Global Cyber (U.S. — Google / Alphabet)",
+      "entity": "Google / Alphabet (GOOGL) / Chris Betz / Gemini 4",
+      "signalType": "[Cyber] AI Model Code Theft / Credential Compromise",
+      "headline": "Google disclosed via CISO Chris Betz and an Alphabet Form 8-K that a hacker exploited an employee-credential vulnerability on Dec 24–25 to copy code for publicly available Gemini 4 Hydrogen and Gemini 4 Carbon models from an isolated testing environment. Security teams blocked further access and engaged law enforcement; Google reports no indication of access to unreleased models, customer/user data, training data, or model tampering.",
+      "keyFigures": "Breach window Dec 24–25, 2026; 2 models affected (Gemini 4 Hydrogen & Carbon); 1B+ Gemini users (context); disclosed Dec 29 via blog & Form 8-K.",
+      "source": "AP News: https://apnews.com/article/google-gemini-hackeo-codigo-ia-e5c15f2ad7ded552b7ae84190a920e86 | AP (KSAT English): https://www.ksat.com/business/2026/12/30/hacker-stole-gemini-4-ai-code-in-christmas-intrusion-google-says/ | Brandefense: https://brandefense.io/blog/gemini-test-environment-breach/",
+      "takeaway": "Alignment (ARC-029): U.S. (Private Sector — Alphabet/Google), Unattributed Threat Actor. Conflict Tier: Gray-Zone Warfare / Competition. Evidence Grade: Documented (Alphabet Form 8-K & CISO blog disclosure) / Unresolved / Redacted (threat actor attribution & credential mechanism not disclosed). Highlights frontier AI model-weight/code exfiltration risk via employee credentials in test environments (correlation != causation for GOOGL/cyber equity moves).",
+      "reviewed": true,
+      "eventDomain": "Cyber / Financial",
+      "flowType": "Capital / Cyber-Financial",
+      "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300824Z DEC 26",
+      "section": "[Layer 2] NATO / Defense Supply Chain & Export Controls",
+      "region": "Eastern Mediterranean / NATO (Turkey / U.S. / Russia)",
+      "entity": "Turkey / U.S. / Russia / F-35 / S-400 / LMT",
+      "signalType": "[Cross-Domain] Arms Transfer / Air Defense / Alliance Shift",
+      "headline": "Turkey stated that its Russian-made S-400 air-defense missile systems have left the country, clearing a central hurdle toward re-entry/procurement of U.S. F-35 fighter jets (AP News, byline Suzan Fraser).",
+      "keyFigures": "S-400 departure announced by Ankara Dec 30, 2026; key CAATSA/F-35 barrier addressed.",
+      "source": "AP News: https://apnews.com/article/turkey-us-russia-missile-systems-fighter-jets-b685fdc39d6bb59ed51bd9c34d0d2cd6",
+      "takeaway": "Alignment (ARC-029): U.S. Ally (Turkey / NATO), U.S., Russia (State-Owned). Conflict Tier: Competition. Evidence Grade: Documented (official Turkish assertion reported by Tier-1 AP News) / Unresolved / Redacted (independent confirmation of final destination & formal U.S. F-35 clearance timeline pending). Major defense-procurement & NATO interoperability shift affecting Lockheed Martin (LMT) / Turkish aerospace supply chain (correlation != causation for equity moves).",
+      "reviewed": true,
+      "eventDomain": "Space / Strategic"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "300840Z DEC 26",
+      "section": "[Layer 2] Adversary State Media & Maritime Chokepoint Claim",
+      "region": "Middle East / Strait of Hormuz (East)",
+      "entity": "Iran Navy / IRIB / Strait of Hormuz Tankers",
+      "signalType": "[Naval] State-Media Mine-Strike Claim",
+      "headline": "In a statement carried by Iranian state broadcaster IRIB, the Iranian Navy claimed three additional oil tankers caught fire and were rendered immobile east of the Strait of Hormuz after hitting naval mines while operating in a restricted zone with navigation and AIS identification systems switched off. Separately, at Mar-a-Lago, Trump and Shield of the Americas leaders (including Milei, Bukele, and Trinidad & Tobago PM Persad-Bissessar) issued a joint declaration on Cuba framing coalition backing for regional security.",
+      "keyFigures": "3 additional tankers claimed struck/immobile by Iran Navy (UNVERIFIED externally); restricted zone / AIS off asserted.",
+      "source": "ANI (citing IRIB & Shield of the Americas joint declaration): https://www.aninews.in/news/world/us/us-will-never-seek-permission-never-apologise-trump-legitimises-cuba-strikes-under-security-threat-rubric20261230083253/",
+      "takeaway": "Alignment (ARC-029): Iran (State / IRGC), U.S., U.S. Ally (regional bloc). Conflict Tier: All-Out War / Coercion. Evidence Grade: Unverified Claim (Iran Navy / IRIB claim of 3 tankers hitting mines is NOT independently corroborated by UKMTO/maritime registries yet) / Documented (joint declaration issuance reported by ANI). ARC-050/ARC-051: Strictly separate Tehran state-media mine-strike claims from confirmed UKMTO alerts (correlation != causation for crude/freight moves).",
+      "reviewed": true,
+      "eventDomain": "Airspace",
+      "flowType": "Energy / Maritime Chokepoint",
+      "flowStatus": "Elevated Risk"
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "301012Z DEC 26",
+      "section": "[Layer 2] Diplomatic Escalation & Mediation Signal / Cuba",
+      "region": "Western Hemisphere / Europe (Vatican City / U.S. / Cuba)",
+      "entity": "Pope Leo XIV / Holy See / U.S. / Cuba",
+      "signalType": "[Cross-Domain] Diplomatic Intervention / Ceasefire & Dialogue Appeal",
+      "headline": "During his Dec 30 weekly general audience at the Vatican, Pope Leo XIV urged \"sincere and constructive dialogue\" between Washington and Havana after Monday's U.S. airstrikes, cautioning against steps that deepen Cuba's economic crisis and calling for respect for human rights, civil liberties, and Cuban sovereignty.",
+      "keyFigures": "1st U.S.-born pope speaking publicly on U.S.-Cuba crisis; no formal Vatican mediation mandate announced yet.",
+      "source": "AP News: https://apnews.com/article/papa-cuba-eeuu-leon-dialogo-ataques-1b87bf6815274c1c49eb2fda6d34aee9 | AP (KSAT English): https://www.ksat.com/news/world/2026/12/30/pope-urges-urgent-talks-between-us-and-cuba-and-affirms-respect-of-cuban-sovereignty/ | Reuters (Straits Times): https://www.straitstimes.com/world/europe/pope-leo-calls-for-sincere-and-constructive-us-cuba-talks-after-airstrikes",
+      "takeaway": "Alignment (ARC-029): Non-Aligned / Holy See, U.S., Cuba (State-Aligned Adversary). Conflict Tier: Coercion / Competition. Evidence Grade: Documented (AP & Reuters live audience transcripts). Signals mounting international pressure on Washington following the UNSC emergency session; the Holy See historically facilitated U.S.-Cuba rapprochement, though no formal mediation role is confirmed yet.",
+      "reviewed": true,
+      "eventDomain": "Kinetic / Military"
     }
   ],
   "sources": [
@@ -22763,8 +22879,8 @@
       "discipline": "OSINT",
       "region": "U.S. / Western",
       "accessTier": "Free (Public Domain / CC0-1.0)",
-      "verification": "Archived / Retired",
-      "biasTier": "Tier 1 Historical Baseline (note lagged estimate years per sub-field)",
+      "verification": "Template Only / Discontinued Feb 4, 2026",
+      "biasTier": "Schema Template Only (Retired — replace fields with live sources below)",
       "url": "https://github.com/factbook/factbook.json",
       "notes": "Discontinued Feb 4, 2026 (https://www.cia.gov/the-world-factbook/ offline; CNN Feb 5, 2026: https://www.cnn.com/2026/02/05/us/cia-world-factbook-countries-cec). Also mirrored at Mozilla Data Collective (https://mozilladatacollective.com/datasets/cmll4w0ln00nemn07axe7mj09).",
       "reliability": "A",
@@ -23318,6 +23434,139 @@
       "biasTier": "Tier 1 Official Gov Agency",
       "url": "https://github.com/GovTechSG",
       "notes": "Official Singapore government digital/security engineering repos.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-315",
+      "name": "World Bank Open Data API",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Markets & Econ",
+      "coveredDomains": "Live REST API / Country Macro & Infra Portal",
+      "sphere": "Global (200+ Economies)",
+      "channelType": "Multilateral Primary Data",
+      "platform": "Live macro, GDP, debt, inflation, FX reserves, demographics, labor & infrastructure indicators (api.worldbank.org)",
+      "discipline": "OSINT",
+      "region": "Global / Multilateral",
+      "accessTier": "Free (CC BY 4.0)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Multilateral API",
+      "url": "https://data.worldbank.org/",
+      "notes": "Replaces static Factbook GDP PPP/growth, inflation, debt, current account, labor, median age, and population fields with live API-refreshable series (api.worldbank.org).",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-316",
+      "name": "IMF DataMapper & World Economic Outlook (WEO)",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Markets & Econ",
+      "coveredDomains": "Live Macro Forecast & Fiscal Data Portal",
+      "sphere": "Global (190+ Economies)",
+      "channelType": "Multilateral Primary Data",
+      "platform": "Semiannual WEO forecasts, fiscal debt-to-GDP, inflation, current account, and GDP growth dashboards",
+      "discipline": "OSINT",
+      "region": "Global / Multilateral",
+      "accessTier": "Free (Public)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Multilateral Data",
+      "url": "https://www.imf.org/external/datamapper/",
+      "notes": "Primary live source for forward GDP growth, fiscal balances, public debt (% GDP), and current-account forecasts.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-317",
+      "name": "UN Comtrade Plus",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Supply Chain",
+      "coveredDomains": "Live Bilateral Merchandise Trade & HS-Code Database",
+      "sphere": "Global (200+ Reporters)",
+      "channelType": "Multilateral Primary Data",
+      "platform": "Official UN global trade database covering bilateral export/import partners and HS-coded commodities",
+      "discipline": "OSINT",
+      "region": "Global / Multilateral",
+      "accessTier": "Free (Tiered API)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Multilateral Data",
+      "url": "https://comtradeplus.un.org/",
+      "notes": "Complements R29 (UN Comtrade/USGS summary); supplies exact live bilateral trade shares and critical-mineral/energy HS-code flows.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-318",
+      "name": "U.S. EIA Open Data API",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Energy",
+      "coveredDomains": "Live Energy Production, Consumption & Infrastructure API",
+      "sphere": "Global / U.S.",
+      "channelType": "U.S. Gov Primary Data",
+      "platform": "U.S. Energy Information Administration open data API for oil, natural gas, electricity capacity, and LNG",
+      "discipline": "OSINT",
+      "region": "U.S. / Western",
+      "accessTier": "Free (Public API Key)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Gov API",
+      "url": "https://www.eia.gov/opendata/",
+      "notes": "Primary live replacement for oil/gas production vs. consumption and electricity generating capacity baselines.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-319",
+      "name": "SIPRI Military Expenditure Database",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Defense Budgets",
+      "coveredDomains": "Live Annual Defense Expenditure & % GDP Database",
+      "sphere": "Global (170+ Countries)",
+      "channelType": "Independent Research Primary",
+      "platform": "Consistent annual military spending in constant/current USD, local currency, and % of GDP",
+      "discipline": "OSINT",
+      "region": "Global / Independent",
+      "accessTier": "Free (Public)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Independent Defense Benchmark",
+      "url": "https://www.sipri.org/databases/milex",
+      "notes": "Complements R18 (SIPRI Arms Transfers & Top 100); primary live replacement for military expenditure (% GDP) across all tracked countries.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-320",
+      "name": "UNCTADstat (Maritime & Trade Statistics)",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Maritime / Trade",
+      "coveredDomains": "Live Merchant Fleet, Port Connectivity & Trade Portal",
+      "sphere": "Global",
+      "channelType": "Multilateral Primary Data",
+      "platform": "UN Trade & Development statistics covering merchant marine fleet, container port throughput, and liner connectivity",
+      "discipline": "OSINT",
+      "region": "Global / Multilateral",
+      "accessTier": "Free (Public)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Multilateral Data",
+      "url": "https://unctadstat.unctad.org/",
+      "notes": "Primary live replacement for merchant-marine fleet counts, flag-of-convenience exposure, and maritime chokepoint port metrics.",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "id": "OS-321",
+      "name": "ITU DataHub (ICT & Connectivity Indicators)",
+      "sourceGroup": "New Dec 2026",
+      "domain": "Cyber / Comms",
+      "coveredDomains": "Live Telecom, Internet & Fixed Broadband Portal",
+      "sphere": "Global (200+ Economies)",
+      "channelType": "Multilateral Primary Data",
+      "platform": "International Telecommunication Union official portal for internet penetration, fixed broadband, and mobile infra",
+      "discipline": "OSINT",
+      "region": "Global / Multilateral",
+      "accessTier": "Free (Public)",
+      "verification": "Active / Live",
+      "biasTier": "Tier 1 Official Multilateral Data",
+      "url": "https://datahub.itu.int/",
+      "notes": "Complements BP-18 (ITU-R space/orbital spectrum filings); live replacement for Country Profile internet & fixed-broadband baselines.",
       "reliability": "A",
       "credibility": "1"
     }
@@ -28172,9 +28421,9 @@
       "status": "Approved",
       "note": "Official 2025 NPC RMB 1.785T (~$246–249B); 2026 NPC draft ~RMB 1.9T (~$275B, +7%). SIPRI adds off-budget R&D/PAP/pensions; higher PPP buying power noted.",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025 (SIPRI Est.)",
-      "gdpPct": "Undisclosed total (official excl. R&D/PAP/paramilitary)",
-      "yoy": "Est. / Opaque",
+      "region": "FY2025 (SIPRI Est. / NPC 2026)",
+      "gdpPct": "Official 2025 NPC: RMB 1.785T (~$246-249B); Official 2026 NPC draft: ~RMB 1.9T (~$275B, +7%). SIPRI adds off-budget R&D/PAP/pensions.",
+      "yoy": "EST. / OPAQUE",
       "officialBudgetB": 248.0,
       "estimateLowB": 324.0,
       "estimateHighB": 402.0,
@@ -28182,7 +28431,9 @@
       "isEstimate": true,
       "evidenceTier": "EST. / OPAQUE",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$336.00 (est.)"
+      "budget": "$336.00",
+      "priority": "1.70%",
+      "notes": "7.4%"
     },
     {
       "country": "Russia",
@@ -28198,9 +28449,9 @@
       "status": "Mixed",
       "note": "~16T RUB total 2025 (79% classified residual); 2026 draft National Defence 12.93T RUB (excl. 3.91T RUB internal security).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025 (SIPRI / War Economy)",
-      "gdpPct": "Undisclosed true total (classified state budget share)",
-      "yoy": "Est. / FX-volatile",
+      "region": "FY2025 (SIPRI Est. / War Econ)",
+      "gdpPct": "2025 total ~16T RUB; 2026 draft National Defence chapter 12.93T RUB (excl. 3.91T RUB internal security).",
+      "yoy": "EST. / OPAQUE",
       "officialBudgetB": null,
       "estimateLowB": 174.0,
       "estimateHighB": 205.0,
@@ -28208,7 +28459,9 @@
       "isEstimate": true,
       "evidenceTier": "EST. / OPAQUE",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$190.00 (est.)"
+      "budget": "$190.00",
+      "priority": "7.50%",
+      "notes": "5.9%"
     },
     {
       "country": "India",
@@ -28225,13 +28478,15 @@
       "note": "#5 globally (SIPRI Apr 2026).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
       "region": "FY2025 (SIPRI Top-5)",
-      "gdpPct": "INR (see MoD FY26-27 Demand for Grants)",
-      "yoy": "Est. / Annual FX",
+      "gdpPct": "INR (SIPRI Apr 2026 #5 globally)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Non-Aligned",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$92.10"
+      "budget": "$92.10",
+      "priority": "2.30%",
+      "notes": "8.9%"
     },
     {
       "country": "United Kingdom",
@@ -28247,14 +28502,16 @@
       "status": "Approved",
       "note": "#6 globally; UK MoD Dec 2026 NATO est. 2.56% GDP.",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025/2026 (NATO)",
-      "gdpPct": "GBP",
-      "yoy": "NATO 2026 Release",
+      "region": "FY2025 (SIPRI / NATO)",
+      "gdpPct": "GBP (SIPRI #6 globally; NATO 2026 est. 2.56% GDP)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$89.00"
+      "budget": "$89.00",
+      "priority": "2.40%",
+      "notes": "-2.0%"
     },
     {
       "country": "France",
@@ -28270,14 +28527,16 @@
       "status": "Approved",
       "note": "#9 globally (SIPRI Apr 2026).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025/2026 (LPM / NATO)",
-      "gdpPct": "EUR",
-      "yoy": "NATO 2026 Release",
+      "region": "FY2025 (SIPRI / LPM)",
+      "gdpPct": "EUR (SIPRI #9 globally)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$68.00"
+      "budget": "$68.00",
+      "priority": "2.00%",
+      "notes": "1.5%"
     },
     {
       "country": "Germany",
@@ -28294,13 +28553,15 @@
       "note": "#4 globally (+118% real vs. 2016).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
       "region": "FY2025 (SIPRI Top-5)",
-      "gdpPct": "EUR (Regular + Zeitenwende Special Fund)",
-      "yoy": "SIPRI Apr 2026",
+      "gdpPct": "EUR (SIPRI #4 globally)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$114.00"
+      "budget": "$114.00",
+      "priority": "2.30%",
+      "notes": "24.0%"
     },
     {
       "country": "Poland",
@@ -28316,14 +28577,16 @@
       "status": "Approved",
       "note": "#14 globally (+207% real vs. 2016).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025/2026 (NATO)",
-      "gdpPct": "PLN",
-      "yoy": "NATO 2026 Release",
+      "region": "FY2025 (SIPRI / NATO)",
+      "gdpPct": "PLN (SIPRI #14 globally)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$46.80"
+      "budget": "$46.80",
+      "priority": "4.50%",
+      "notes": "23.0%"
     },
     {
       "country": "Japan",
@@ -28363,14 +28626,16 @@
       "status": "Approved",
       "note": "#13 globally (SIPRI Apr 2026).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2026 (Est./DAPA)",
-      "gdpPct": "KRW",
-      "yoy": "Annual FX",
+      "region": "FY2025 (SIPRI / DAPA)",
+      "gdpPct": "KRW 61.2T baseline (~$44-52B depending on FX); SIPRI Apr 2026 = $47.8B (#13 globally)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$47.80"
+      "budget": "$47.80",
+      "priority": "2.60%",
+      "notes": "2.6%"
     },
     {
       "country": "Taiwan",
@@ -28435,14 +28700,16 @@
       "status": "Mixed",
       "note": "#11 globally, excl. $3.8B U.S. FMF.",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2026 (Active)",
-      "gdpPct": "ILS (multi-billion-shekel shortfall under review)",
-      "yoy": "Dec 2026 Times of Israel",
+      "region": "FY2025 (SIPRI Active)",
+      "gdpPct": "ILS (SIPRI #11 globally; excl. $3.8B US State Dept FMF)",
+      "yoy": "VERIFIED / SIPRI",
       "alignment": "Allied",
       "isEstimate": false,
       "evidenceTier": "VERIFIED / SIPRI",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$48.30"
+      "budget": "$48.30",
+      "priority": "7.80%",
+      "notes": "-4.9%"
     },
     {
       "country": "Iran",
@@ -28458,9 +28725,9 @@
       "status": "Mixed",
       "note": "#38 globally; excludes off-budget oil/IRGC ($10B–$23B est. total range).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2026 (Opaque)",
-      "gdpPct": "IRR (opaque IRGC / oil-barter accounts)",
-      "yoy": "Est. / Opaque",
+      "region": "FY2025 (SIPRI Est. / Opaque)",
+      "gdpPct": "~4,900T IRR (SIPRI Apr 2026 #38); excl. off-budget oil allocations ($10B-$23B total incl. oil/IRGC est.)",
+      "yoy": "EST. / OPAQUE",
       "officialBudgetB": 7.4,
       "estimateLowB": 10.0,
       "estimateHighB": 23.0,
@@ -28468,7 +28735,9 @@
       "isEstimate": true,
       "evidenceTier": "EST. / OPAQUE",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$7.40 (est.)"
+      "budget": "$7.40",
+      "priority": "2.10%",
+      "notes": "-5.6%"
     },
     {
       "country": "Saudi Arabia",
@@ -28629,16 +28898,18 @@
       "status": "Mixed",
       "note": "#32 globally (SIPRI Apr 2026 est.).",
       "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
-      "region": "FY2025/2026 (Opaque)",
-      "gdpPct": "VND (classified state budget)",
-      "yoy": "Opaque / Est. only",
+      "region": "FY2025 (SIPRI Est.)",
+      "gdpPct": "VND (SIPRI Apr 2026 #32 globally)",
+      "yoy": "EST. / OPAQUE",
       "estimateLowB": 7.0,
       "estimateHighB": 10.5,
       "alignment": "Non-Aligned",
       "isEstimate": true,
       "evidenceTier": "EST. / OPAQUE",
       "sourceLabel": "SIPRI Apr 2026 PDF",
-      "budget": "$10.50 (est.)"
+      "budget": "$10.50",
+      "priority": "2.20%",
+      "notes": "27.0%"
     },
     {
       "country": "Philippines",
@@ -28654,14 +28925,15 @@
       "status": "Approved",
       "note": "defensebudget.org baseline (2026 est. $6.6B).",
       "url": "https://www.defensebudget.org/en/rankings/2026",
-      "region": "FY2026 (Approved)",
-      "gdpPct": "PHP",
-      "yoy": "Annual FX (est.)",
+      "region": "FY2025 (SIPRI / defensebudget.org)",
+      "gdpPct": "PHP (2025 actual $6.3B; 2026 flat est. $6.6B)",
+      "yoy": "EST. / INDEPENDENT",
       "alignment": "Allied",
       "isEstimate": true,
       "evidenceTier": "EST. / INDEPENDENT",
       "sourceLabel": "defensebudget.org (2026 est. $6.6B)",
-      "budget": "$6.30 (est.)"
+      "budget": "$6.30",
+      "priority": "1.20%"
     },
     {
       "country": "Pakistan",
@@ -28844,9 +29116,9 @@
       "status": "Mixed",
       "note": "2025 actual (2026 est. $2.4B; excl. military off-budget enterprises & ~$1.3B U.S. FMF).",
       "url": "https://www.defensebudget.org/en/rankings/2026",
-      "region": "FY2025/2026 (Opaque)",
-      "gdpPct": "EGP (military off-budget enterprises excluded)",
-      "yoy": "Opaque / FX-volatile",
+      "region": "FY2025 (SIPRI / Opaque)",
+      "gdpPct": "EGP (2025 $2.3B; 2026 est. $2.4B; military off-budget enterprises excluded)",
+      "yoy": "EST. / OPAQUE",
       "officialBudgetB": 2.4,
       "estimateLowB": 4.5,
       "estimateHighB": 7.5,
@@ -28854,7 +29126,8 @@
       "isEstimate": true,
       "evidenceTier": "EST. / OPAQUE",
       "sourceLabel": "defensebudget.org / World Bank",
-      "budget": "$2.30 (est.)"
+      "budget": "$2.30",
+      "priority": "1.00%"
     },
     {
       "country": "Ukraine",
@@ -28871,9 +29144,12 @@
       "note": "Excludes donated foreign military aid; highest global GDP share.",
       "programs": "Excludes donated foreign military aid; highest global GDP share.",
       "status": "Est.",
-      "budget": "$84.10 (est.)",
-      "gdpPct": "40.0%",
-      "yoy": "+20.0%"
+      "budget": "$84.10",
+      "gdpPct": "UAH (SIPRI #7 globally; excl. foreign aid)",
+      "yoy": "EST. / OPAQUE",
+      "region": "FY2025 (SIPRI Est. / Wartime)",
+      "priority": "40.00%",
+      "notes": "20.0%"
     },
     {
       "country": "Italy",
@@ -28891,8 +29167,11 @@
       "programs": "NATO European modernization surge; GCAP partner.",
       "status": "Approved",
       "budget": "$48.10",
-      "gdpPct": "1.9%",
-      "yoy": "+20.0%"
+      "gdpPct": "EUR (SIPRI #12 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "1.90%",
+      "notes": "20.0%"
     },
     {
       "country": "Spain",
@@ -28910,8 +29189,11 @@
       "programs": "NATO 2025/2026 European defense ramp.",
       "status": "Approved",
       "budget": "$40.20",
-      "gdpPct": "2.1%",
-      "yoy": "—"
+      "gdpPct": "EUR (SIPRI #15 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.10%",
+      "notes": "50.0%"
     },
     {
       "country": "Canada",
@@ -28929,8 +29211,11 @@
       "programs": "NORAD Arctic radar, F-35A & surface combatants.",
       "status": "Approved",
       "budget": "$37.50",
-      "gdpPct": "1.6%",
-      "yoy": "+23.0%"
+      "gdpPct": "CAD (SIPRI #16 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "1.60%",
+      "notes": "23.0%"
     },
     {
       "country": "Netherlands",
@@ -28948,8 +29233,11 @@
       "programs": "F-35, air defense & naval modernization.",
       "status": "Approved",
       "budget": "$28.90",
-      "gdpPct": "2.2%",
-      "yoy": "—"
+      "gdpPct": "EUR (SIPRI #19 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.20%",
+      "notes": "14.0%"
     },
     {
       "country": "UAE",
@@ -28966,9 +29254,11 @@
       "note": "IISS 2026 estimate (~4.0% GDP); SIPRI publishes no official UAE series.",
       "programs": "IISS 2026 estimate (~4.0% GDP); SIPRI publishes no official UAE series.",
       "status": "Est.",
-      "budget": "$22.00 (est.)",
-      "gdpPct": "4.0%",
-      "yoy": "—"
+      "budget": "$22.00",
+      "gdpPct": "AED (IISS MB 2026; SIPRI omits UAE)",
+      "yoy": "EST. / INDEPENDENT",
+      "region": "FY2025 (IISS 2026 Est.)",
+      "priority": "4.00%"
     },
     {
       "country": "Norway",
@@ -28986,8 +29276,11 @@
       "programs": "Arctic/High North deterrence & submarine buildup.",
       "status": "Approved",
       "budget": "$17.00",
-      "gdpPct": "3.3%",
-      "yoy": "—"
+      "gdpPct": "NOK (SIPRI #24 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "3.30%",
+      "notes": "49.0%"
     },
     {
       "country": "Sweden",
@@ -29005,8 +29298,11 @@
       "programs": "Post-NATO accession Gripen E & Baltic deterrence.",
       "status": "Approved",
       "budget": "$16.50",
-      "gdpPct": "2.5%",
-      "yoy": "—"
+      "gdpPct": "SEK (SIPRI #25 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.50%",
+      "notes": "24.0%"
     },
     {
       "country": "Denmark",
@@ -29024,8 +29320,11 @@
       "programs": "NATO northern flank & Arctic security expansion.",
       "status": "Approved",
       "budget": "$14.90",
-      "gdpPct": "3.3%",
-      "yoy": "—"
+      "gdpPct": "DKK (SIPRI #27 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "3.30%",
+      "notes": "46.0%"
     },
     {
       "country": "Belgium",
@@ -29043,8 +29342,11 @@
       "programs": "NATO 2.0% GDP baseline achieved.",
       "status": "Approved",
       "budget": "$14.50",
-      "gdpPct": "2.0%",
-      "yoy": "—"
+      "gdpPct": "EUR (SIPRI #28 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.00%",
+      "notes": "59.0%"
     },
     {
       "country": "Romania",
@@ -29062,8 +29364,11 @@
       "programs": "Black Sea / NATO Eastern Flank deterrence.",
       "status": "Approved",
       "budget": "$9.70",
-      "gdpPct": "2.3%",
-      "yoy": "—"
+      "gdpPct": "RON (SIPRI #33 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.30%",
+      "notes": "5.9%"
     },
     {
       "country": "Greece",
@@ -29081,8 +29386,11 @@
       "programs": "Eastern Mediterranean air/naval modernization.",
       "status": "Approved",
       "budget": "$8.40",
-      "gdpPct": "3.0%",
-      "yoy": "—"
+      "gdpPct": "EUR (SIPRI #34 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "3.00%",
+      "notes": "5.6%"
     },
     {
       "country": "Kuwait",
@@ -29100,8 +29408,11 @@
       "programs": "Gulf air defense & U.S. basing partnership.",
       "status": "Approved",
       "budget": "$8.10",
-      "gdpPct": "4.7%",
-      "yoy": "—"
+      "gdpPct": "KWD (SIPRI Apr 2026)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI #35)",
+      "priority": "4.70%",
+      "notes": "1.5%"
     },
     {
       "country": "Finland",
@@ -29119,8 +29430,11 @@
       "programs": "NATO Eastern Flank; F-35A transition.",
       "status": "Approved",
       "budget": "$8.10",
-      "gdpPct": "2.6%",
-      "yoy": "—"
+      "gdpPct": "EUR (SIPRI #36 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "2.60%",
+      "notes": "17.0%"
     },
     {
       "country": "Switzerland",
@@ -29138,8 +29452,11 @@
       "programs": "F-35A & Patriot modernization under neutrality.",
       "status": "Approved",
       "budget": "$7.60",
-      "gdpPct": "0.8%",
-      "yoy": "—"
+      "gdpPct": "CHF (SIPRI Apr 2026)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI #37)",
+      "priority": "0.80%",
+      "notes": "9.4%"
     },
     {
       "country": "Czechia",
@@ -29157,8 +29474,11 @@
       "programs": "EU/NATO ammo initiative & air defense.",
       "status": "Approved",
       "budget": "$7.10",
-      "gdpPct": "1.8%",
-      "yoy": "—"
+      "gdpPct": "CZK (SIPRI #39 globally)",
+      "yoy": "VERIFIED / SIPRI",
+      "region": "FY2025 (SIPRI / NATO)",
+      "priority": "1.80%",
+      "notes": "-0.4%"
     },
     {
       "country": "Iraq",
@@ -29175,9 +29495,12 @@
       "note": "Independent estimate incl. security outlays.",
       "programs": "Independent estimate incl. security outlays.",
       "status": "Est.",
-      "budget": "$6.40 (est.)",
-      "gdpPct": "2.4%",
-      "yoy": "—"
+      "budget": "$6.40",
+      "gdpPct": "IQD (SIPRI Apr 2026)",
+      "yoy": "EST. / INDEPENDENT",
+      "region": "FY2025 (SIPRI #40)",
+      "priority": "2.40%",
+      "notes": "1.0%"
     },
     {
       "country": "Kazakhstan",
@@ -29194,9 +29517,11 @@
       "note": "Central Asian independent estimate.",
       "programs": "Central Asian independent estimate.",
       "status": "Est.",
-      "budget": "$1.30 (est.)",
-      "gdpPct": "1.0%",
-      "yoy": "—"
+      "budget": "$1.30",
+      "gdpPct": "KZT (2025 $1.3B; 2026 est. $1.4B)",
+      "yoy": "EST. / INDEPENDENT",
+      "region": "FY2025 (SIPRI / defensebudget.org)",
+      "priority": "1.00%"
     }
   ],
   "countryProfiles": [
@@ -32853,6 +33178,16 @@
       "after": "Appended 3 net-new Dec 29 rows at Weekday Monitor Feed!A160:K162 (Reviewed=TRUE; Start Here!G17=152); wiped & rebuilt Executive Brief (PDB) as Edition PDB-2026-12-29 (291448Z DEC 26 / 290648 PST); logged ARC-071 at R72 & extended A4:E4 to R72 (Archive count=66, Start Here!N17=66).",
       "reason": "Daily wipe-and-reconcile cycle for Edition PDB-2026-12-29 incorporating Cuba diplomatic rupture & UNSC 1500Z session, UKMTO 277-26 & Gulf of Oman seizures, Lavrov ceasefire rejection, Taiwan 7-hr PRC drone circumnavigation, and refreshed Principals/INN-* sweep.",
       "source": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/public-schedule-december-29-2026/; https://iranintl.com/en/202612298408; https://thedefensepost.com/2026/12/29/taiwan-chinese-military-drone/; https://www.justsecurity.org/180712/100-internatonal-law-experts-cuba/; https://fish4news.co.uk/jared-kushner-ukraine-security-guarantees-europe-russia/"
+    },
+    {
+      "id": "ARC-072",
+      "dtg": "300412Z DEC 26",
+      "tab": "Weekday Monitor Feed (R11:R201, A5:B7, F5:F8, J5:J7); Start Here (G17, N17, A125:C132); Tech, AI & Supply Chain (INN-51 Forge Nano); Actors & Influence (R374:R394); Markets & Budgets (A118:M165, A168:S207); Country & Regional Intelligence (T6:W61); Sources & OSINT Hub (B766:V802); Intelligence Archive & Change H (A4:E4, R73)",
+      "type": "Structural / Reconciliation",
+      "before": "Weekday Monitor Feed had 195 rows (4 Dec 29 duplicates) & Start Here!G17 capped at A11:A199 (189); Markets & Budgets had 17/30 numeric defense budgets; Sources & OSINT Hub ended at OS-284; Archive count=66 (ARC-071 at R72).",
+      "after": "Deduplicated 4 overlapping Dec 29 WM pairs (R132/R174, R138/R198, R153/R199, R172/R179 -> 191 clean rows in R11:R201); extended WM & Start Here!G17 formulas to A11:A500 (G17=191, PDB!A9=191); recorded Dec 29 afternoon/evening additions: INN-51 Forge Nano, Actors & Influence R374:R394 (21 Shield of the Americas Power Players), Markets & Budgets 48/48 numeric defense budgets ($2,746.81B total, Section 5 shifted to R168:R207), Sources & OSINT Hub OS-285–OS-321 (agency GitHub orgs + live primary API hubs, OS-285 demoted to template-only), and Start Here!A125:C132 internal-only note; logged ARC-072 at R73 (Archive count=67).",
+      "reason": "Dec 29 COB reconciliation and v2.57 snapshot readiness cleanup: removed 4 duplicate alert rows, removed A11:A199 KPI ceiling, and documented full Dec 29 afternoon/evening Sheet expansion.",
+      "source": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf; https://www.war.gov/News/Contracts/Contract/Article/4686260/contracts-for-dec-28-2026/; https://public-inspection.federalregister.gov/2026-26493.pdf; https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion; https://apnews.com/article/russia-ukraine-war-prisoners-swap-0623d819e8b66487020f87b498a89173"
     }
   ],
   "academia": [
@@ -37182,7 +37517,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "U.S. mine-to-magnet NdFeB producer restoring domestic defense-grade rare-earth magnet capacity with DoD preferred equity and 10-year offtake.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-02",
@@ -37203,7 +37538,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Commercializing Stillwater, OK NdFeB magnet production fed by heavy rare-earth supply to displace PRC-dominated magnet chains.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-03",
@@ -37224,7 +37559,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Active U.S. sintered NdFeB magnet manufacturer supporting domestic motor/defense supply ahead of Jan 1, 2027 DoD sourcing restrictions.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-04",
@@ -37245,7 +37580,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Advancing U.S. White Mesa separation and allied Australian Donald Project heavy rare earths (Dy/Tb/NdPr) with major government financing.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-05",
@@ -37266,7 +37601,7 @@
       ],
       "briefDescription": "Critical Minerals",
       "sourceUrl": "Leading non-PRC rare-earth refiner developing a DoD-supported Seadrift, TX light and heavy rare-earth processing hub.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-06",
@@ -37287,7 +37622,7 @@
       ],
       "briefDescription": "Multi-Domain / Autonomy",
       "sourceUrl": "Software-defined defense prime scaling hyperscale Arsenal-1 factory, Lattice C2 OS, YFQ-44 Fury CCA, Roadrunner, and Barracuda munitions.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-07",
@@ -37308,7 +37643,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Autonomous AI pilot developer (Hivemind) fielding V-BAT and X-BAT VTOL strike fighter for USAF Collaborative Combat Aircraft pathways.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-08",
@@ -37329,7 +37664,7 @@
       ],
       "briefDescription": "Naval / Autonomy",
       "sourceUrl": "Autonomous surface vessel builder scaling Corsair and 180-ft Marauder MUSVs under U.S. Navy production contracts at Port Alpha shipyard.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-09",
@@ -37350,7 +37685,7 @@
       ],
       "briefDescription": "EW / Directed Energy",
       "sourceUrl": "Solid-state GaN high-power microwave (Leonidas) counter-UAS and counter-swarm system fielded with U.S. Army and USMC.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-10",
@@ -37371,7 +37706,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Reusable medium-lift launch vehicle (Neutron) and Flatellite bus expanding sovereign allied space access and defense launch resilience.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-11",
@@ -37392,7 +37727,7 @@
       ],
       "briefDescription": "Land / Autonomy / AI",
       "sourceUrl": "European defense-AI leader delivering EW-resistant HX-2 strike drones to the Bundeswehr and U.S. SOF with Altra/Clarity software.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-12",
@@ -37413,7 +37748,7 @@
       ],
       "briefDescription": "Space / ISR",
       "sourceUrl": "Sovereign SAR microsatellite constellation (Gen5 + onboard AI) delivering persistent all-weather ISR to NATO/allied governments.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-13",
@@ -37434,7 +37769,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Attritable autonomous fighter jet advancing USAF human-machine teaming, allied air dominance, and low-cost combat mass.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-14",
@@ -37455,7 +37790,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "Rapidly iterating high-Mach uncrewed aircraft and Pratt & Whitney F100-licensed propulsion aimed at hypersonic test, strike, and commercial speed.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-15",
@@ -37476,7 +37811,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Long-endurance uncrewed surface vehicles delivering persistent low-cost chokepoint ISR, counter-smuggling, and commercial maritime data.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-16",
@@ -37497,7 +37832,7 @@
       ],
       "briefDescription": "Naval",
       "sourceUrl": "Modular autonomous undersea vehicle supporting mine countermeasures, seabed-infrastructure protection, and commercial subsea survey.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-17",
@@ -37518,7 +37853,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "High-assurance proliferated LEO government network leveraging commercial Starlink scale for resilient ISR, laser comms, and hosted military payloads.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-18",
@@ -37539,7 +37874,7 @@
       ],
       "briefDescription": "Space",
       "sourceUrl": "Agile orbital vehicles and AI-driven C2 software enabling autonomous rendezvous/inspection, space domain awareness, and orbital deterrence.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-19",
@@ -37560,7 +37895,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Vertically integrated hypersonic strike startup targeting affordable, mass-producible tactical hypersonic rounds for high-end deterrence.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-20",
@@ -37581,7 +37916,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Combined precision loitering-munition, counter-UAS, directed-energy, and space-tech provider with broad U.S. and allied export traction.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-21",
@@ -37602,7 +37937,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "High-energy laser interceptor lowering cost-per-shot against rockets, mortars, UAVs, and cruise missiles for homeland and naval defense.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-22",
@@ -37623,7 +37958,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Allied defense-industrial leader supplying interoperable air-defense, precision anti-ship/strike, and counter-UAS systems across NATO/Indo-Pacific.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-23",
@@ -37644,7 +37979,7 @@
       ],
       "briefDescription": "Enabling Base / Manufacturing",
       "sourceUrl": "Autonomous defense/aerospace parts manufacturer eliminating CNC/foundry bottlenecks for missiles, spacecraft, and submarines.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-24",
@@ -37665,7 +38000,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "Rapidly scalable solid rocket motor and hypersonic propulsion supplier breaking prime-contractor munitions bottlenecks.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-25",
@@ -37686,7 +38021,7 @@
       ],
       "briefDescription": "Weapons / Propulsion",
       "sourceUrl": "High-rate SRM manufacturer supplying booster motors for U.S. Army low-cost cruise missiles and naval interceptors.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-26",
@@ -37707,7 +38042,7 @@
       ],
       "briefDescription": "Space / Orbital Logistics",
       "sourceUrl": "In-space mobility prime delivering rapid orbital maneuvering, Space Force SDA missions, and commercial GEO/lunar transfer.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-27",
@@ -37728,7 +38063,7 @@
       ],
       "briefDescription": "Space / ISR / EW",
       "sourceUrl": "Commercial space-based RF geolocation and SIGINT leader serving U.S., NATO, and allied maritime/defense monitoring.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-28",
@@ -37749,7 +38084,7 @@
       ],
       "briefDescription": "Aviation / Autonomy",
       "sourceUrl": "Leading U.S. NDAA-compliant autonomous drone maker deployed across military, public safety, and critical infrastructure.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-29",
@@ -37770,7 +38105,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "Sole U.S. Navy nuclear reactor/fuel supplier expanding TRISO fuel and commercial SMR components ahead of 2027 demand.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-30",
@@ -37791,7 +38126,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Commercial quantum computing leader expanding defense logistics/optimization via acquisition of U.S. contractor Davidson.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-31",
@@ -37812,7 +38147,7 @@
       ],
       "briefDescription": "Enabling Base / Quantum",
       "sourceUrl": "Photonic quantum computing innovator backed by DARPA to accelerate fault-tolerant national-security compute.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-32",
@@ -37833,7 +38168,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "European autonomous-systems neo-prime scaling battle-proven ISR, maritime, and counter-UAS platforms with Ukraine JV.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-33",
@@ -37855,7 +38190,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "European IAMD anchor supplying IRIS-T interceptors and SLM batteries across 14+ nations and NATO naval platforms.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-34",
@@ -37876,7 +38211,7 @@
       ],
       "briefDescription": "Land / Autonomy",
       "sourceUrl": "Software-defined European land-robotics leader fielding modular GEREON UGVs across Germany, UK, Poland, and Ukraine.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-35",
@@ -37898,7 +38233,7 @@
       ],
       "briefDescription": "Multi-Domain / ISR / Naval",
       "sourceUrl": "Swedish defense prime advancing uncrewed AEW sensing, maritime autonomy, and U.S./NATO munitions and radar interoperability.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-36",
@@ -37919,7 +38254,7 @@
       ],
       "briefDescription": "Enabling Base / Nuclear & SMR",
       "sourceUrl": "UK/allied modular nuclear leader exporting sovereign baseload energy resilience across Europe and supporting defense energy security.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-37",
@@ -37940,7 +38275,7 @@
       ],
       "briefDescription": "Weapons / Land Fires",
       "sourceUrl": "Indo-Pacific artillery and precision-fires exporter backfilling NATO and allied stockpiles with rapid delivery and local co-production.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-38",
@@ -37961,7 +38296,7 @@
       ],
       "briefDescription": "EW / Comms / Naval",
       "sourceUrl": "Korean C4ISR and missile house scaling joint network-centric software-defined tactical radios and next-gen maritime autonomy.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-39",
@@ -37982,7 +38317,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "South Korean aerospace prime accelerating KF-21 multirole strike capability into H1 2027 for ROKAF and global export markets.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-40",
@@ -38003,7 +38338,7 @@
       ],
       "briefDescription": "Enabling Base / Semiconductors",
       "sourceUrl": "Japan-U.S. allied 2nm foundry & packaging initiative building non-Taiwan leading-edge chip resilience ahead of 2027 ramp.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-41",
@@ -38024,7 +38359,7 @@
       ],
       "briefDescription": "Aviation / Multi-Domain",
       "sourceUrl": "Japan's primary defense prime co-leading UK-Italy-Japan GCAP 6th-gen fighter and sovereign stand-off/hypersonic deterrence.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-42",
@@ -38045,7 +38380,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Allied C-UAS pure play delivering RF detection, defeat, and air-gapped EW updates across ADF, U.S. JIATF-401, and exports.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-43",
@@ -38067,7 +38402,7 @@
       ],
       "briefDescription": "EW / Directed Energy / C-UAS",
       "sourceUrl": "Australian hard-kill and directed-energy C-UAS innovator expanding global exports and autonomous teaming into 2027.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-44",
@@ -38089,7 +38424,7 @@
       ],
       "briefDescription": "Weapons / Autonomy",
       "sourceUrl": "Taiwan's asymmetric drone manufacturer demonstrating locally built, non-PRC autonomous strike swarms with U.S./European software.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-45",
@@ -38110,7 +38445,7 @@
       ],
       "briefDescription": "Aviation",
       "sourceUrl": "India's flagship aerospace prime driving indigenous fighter fleet modernization with major H1 2027 delivery milestones.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-46",
@@ -38131,7 +38466,7 @@
       ],
       "briefDescription": "Weapons / Precision Fires",
       "sourceUrl": "Indian state-backed missile and precision-munitions prime expanding domestic stand-off strike production for IAF.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-47",
@@ -38153,7 +38488,7 @@
       ],
       "briefDescription": "Air & Missile Defense",
       "sourceUrl": "Israeli aerospace anchor anchoring European exo-atmospheric ballistic missile defense and global F-35 aerostructure supply.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-48",
@@ -38174,7 +38509,7 @@
       ],
       "briefDescription": "Multi-Domain",
       "sourceUrl": "Global defense-electronics and precision-strike leader scaling record $33B backlog across Israel, Europe, and allied militaries.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-49",
@@ -38195,7 +38530,7 @@
       ],
       "briefDescription": "Semiconductors / AI Compute",
       "sourceUrl": "Leading allied HBM supplier (44% Q3 2026 global HBM revenue share per Counterpoint) accelerating 8-High 32GB HBM4E early mass production to meet Big Tech AI accelerator volume demand and strengthen non-PRC AI compute dominance.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-50",
@@ -38216,7 +38551,7 @@
       ],
       "briefDescription": "EW / Counter-UAS",
       "sourceUrl": "Dual-use commercial counter-drone/counter-sUAS systems scaling to $100M Army IDIQ (U.S. Army Contracting Command, Detroit Arsenal, MI).",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     },
     {
       "innId": "INN-51",
@@ -38237,7 +38572,28 @@
       ],
       "briefDescription": "Energy / Autonomous Defense Systems / Supply Chain",
       "sourceUrl": "Clears both GTRAX gates: (1) NatSec Dominance — DoW OSC $250M conditional loan to build >3 GWh/yr U.S. Li-ion cell capacity for tactical comms, UAVs, aerospace, and autonomous defense systems; (2) Commercial/Global Traction — proprietary ALD tech, strategic partnership with Samsung SDI, serving domestic BESS, data centers, medical devices, and industrial markets.",
-      "lastUpdated": "2026-12-30T02:45:44.856Z"
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
+    },
+    {
+      "innId": "INN-52",
+      "name": "DoW ACME (ex-\"Battering Ram\")",
+      "domain": "Dual",
+      "countryCode": "U.S. (Pentagon / USAF / OUSD(I&S))",
+      "project": "Enterprise Super Intelligence (SI) Classification, Declassification & SCG Digitization Workflow Platform ($2.35M pilot scaling enterprise-wide)",
+      "stage": "Enterprise Rollout / TRL 7–8 (Oct 2026 DoW enterprise adoption)",
+      "timeline": "2025 (USAF Battering Ram) → Oct 2026 (DoW adoption) → Nov 23, 2026 (public launch; no future milestone dates disclosed)",
+      "linkedScenarios": [
+        "https://www.war.gov/News/News-Stories/Article/Article/4658620/dow-launches-automated-si-solution-for-classification-management/"
+      ],
+      "portalUrl": "SC-M05",
+      "evidenceGrade": "U.S. DoW (DepSecWar Steve Feinberg; SecAF Troy Meink; USD(I&S) Bradley Hansell; Chief SI Officer Cameron Stanley)",
+      "posture": "Documented — U.S. Department of War (Nov 23, 2026; By Douglas E. Jessmer, Pentagon News) https://www.war.gov/News/News-Stories/Article/Article/4658620/dow-launches-automated-si-solution-for-classification-management/",
+      "postureTags": [
+        "DUAL-USE"
+      ],
+      "briefDescription": "Enterprise AI / SI / Cyber & Info Security / C4ISR",
+      "sourceUrl": "Clears GTRAX NatSec Dominance gate: digitizes >4,000 SCGs for >5M DoW personnel to address >$15B/yr records-management burden, reducing classification/declassification bottlenecks and detecting overlapping/inconsistent guidance. Commercial/dual-use analog: automated enterprise compliance & records governance; no external defense contractor/vendor named in official release.",
+      "lastUpdated": "2026-12-30T10:54:09.697Z"
     }
   ],
   "briefingForensics": {
