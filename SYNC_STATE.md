@@ -3,11 +3,11 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `6983cc6` (`feat(cop): expand GeoMap with Factbook dossiers, COP toggles, evidence cards & public-domain overlays`; base `e08ede6`)
+- **Last Synced Commit:** `2b27960` (`fix(ui): eliminate Defense Budgets empty-space overflow, split 37 Factbook macro baselines & optimize table density`; base `29be9d3`)
 - **Baseline Patch Verified:** `GTRAX-arc070-osint-enhancements-patch.zip` confirmed already applied & live in `5922f11` (prior to editing `js/tactical_map.js`)
 - **Latest Archive Revision:** `ARC-070` (`68` cumulative repo revisions; Sheet `R71` = `65`)
 - **Data Vintage:** Snapshot `2026-12-29T21:17:23Z` · OSINT Sweep `2026-12-29T23:43:19Z` · Factbook `CIA World Factbook (2024–2025 Public-Domain Archive)`
-- **Last Updated (UTC):** `2026-12-30T02:45:00Z` (`300245Z DEC 26`)
+- **Last Updated (UTC):** `2026-12-30T03:13:00Z` (`300313Z DEC 26`)
 - **Live Site:** https://huertamor.github.io/GTRAX/
 
 ## Dataset Snapshot Counts
@@ -46,6 +46,9 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
    `SOURCE: Gemini · ARC-XXX · base <sha> · <patch-zip-name>`
 
 ## Recent Sync Log
+- `2b27960` (2026-12-30) — `fix(ui): eliminate Defense Budgets empty-space overflow, split 37 Factbook macro baselines & optimize table density`
+- `29be9d3` (2026-12-30) — `chore(data): sync GTRAX 13-tab snapshot`
+- `ff1b946` (2026-12-30) — `chore(sync): update SYNC_STATE.md with 6983cc6`
 - `6983cc6` (2026-12-30) — `feat(cop): expand GeoMap with Factbook dossiers, COP toggles, evidence cards & public-domain overlays`
 - `e08ede6` (2026-12-29) — `chore(osint): automated sweep update`
 - `7630e73` (2026-12-29) — `chore(data): sync GTRAX 13-tab snapshot`
