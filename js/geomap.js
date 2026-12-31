@@ -1,18 +1,18 @@
 // GTRAX v5 — Austere Geostrategic World Map, Live Catalyst Calendar Rail & DTG Scrubber
 // Design references: S2 Underground ATAK-COP HUD, DeepStateMap theater presets/corridors, Military Summary DTG scrubber
 // Strictly unclassified, open-source, verified snapshot data — zero fabricated troop positions or fake live ticks.
-import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.62';
-import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.62';
-import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.62';
-import { trackEvent } from './analytics.js?v=2.62';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.62';
-import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.62';
+import { state, esc, parseDtgUtc, formatCountdown } from './utils.js?v=2.63';
+import { MAP_PROJ, WORLD_COUNTRY_PATHS } from './worlddata.js?v=2.63';
+import { openEquityDeepDive, extractTickerChipsHtml } from './equity.js?v=2.63';
+import { trackEvent } from './analytics.js?v=2.63';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=2.63';
+import { EVENT_DOMAIN_META, FLOW_TYPE_META, parseEventSymbols, deriveFlowCompromiseAlerts } from './geomap_intel.js?v=2.63';
 import {
   renderAirspaceMonitor, getAirspaceLayerSnapshot,
   activateAirspaceLayer, deactivateAirspaceLayer, registerAirspaceChangeListener,
   syncAirspaceToViewport, getFollowMapView, resolveAirspaceProxy
-} from './airspace_monitor.js?v=2.62';
-import { renderTacticalMap, destroyTacticalMap, panTacticalMapToTheater, focusAircraftOnTacticalMap } from './tactical_map.js?v=2.62';
+} from './airspace_monitor.js?v=2.63';
+import { renderTacticalMap, destroyTacticalMap, panTacticalMapToTheater, focusAircraftOnTacticalMap } from './tactical_map.js?v=2.63';
 
 const W = MAP_PROJ.width;
 const H = MAP_PROJ.height;

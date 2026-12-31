@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-31T16:50:00Z",
+    "snapshotTimestamp": "2026-12-31T18:22:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -15,9 +15,9 @@
       "globalTech": 33,
       "adjacentLayers": 14,
       "contracts": 14,
-      "powerPlayersUnique": 241,
-      "catalysts": 56,
-      "monitorFeed": 238,
+      "powerPlayersUnique": 242,
+      "catalysts": 59,
+      "monitorFeed": 257,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -66,7 +66,7 @@
       "cyberIncidents": 12,
       "cyberFeeds": 4,
       "cyberAdvisories": 6,
-      "powerPlayers": 241
+      "powerPlayers": 242
     },
     "modelVersion": "v2.50",
     "sheetTabs": [
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 238,
+    "monitorFeedCount": 257,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -5766,6 +5766,17 @@
       "newsUrl": "",
       "alertNotes": "Open/dark-web threat intelligence & OSINT fusion platform",
       "subscribed": false
+    },
+    {
+      "name": "Stephen Feinberg",
+      "title": "Deputy Secretary of Defense (took office March 2025); Co-Founder, Cerberus Capital Management",
+      "org": "U.S. Department of Defense / Department of War (DoD / DoW)",
+      "category": "U.S. Administration Principal / DoW",
+      "status": "U.S. — Active (Confirmed / Public Conflict-Screening Posture)",
+      "publicProfile": "Public clear-net records only (zero private/personal data). Conflict-screening posture: placed holdings into trusts benefiting adult children upon entering office (Mar 2025); in Sept 2026, Pentagon tapped Commerce Sec. Howard Lutnick to screen Cerberus-linked defense deals. Linked Cerberus defense portfolio tracked: M1 Support Services ($10B ceiling Army Flight School Next award, Aug 14, 2026), Stratolaunch ($90M), SubCom, and Republic Space (ex-Airbus U.S. Space Systems, closed Dec 17, 2026). High 120th Congress (Jan 3, 2027) oversight watch alongside Dec 30–31 Bloomberg Businessweek FSN scrutiny and DoW $1.5B equity investments (WM R275 / R299). Cross-ref: Cerberus Capital Management (R207).",
+      "sourceUrl": "https://www.briefs.co/news/pentagon-taps-howard-lutnick-to-screen-pentagon-deals-linked/",
+      "sources": "https://www.briefs.co/news/pentagon-taps-howard-lutnick-to-screen-pentagon-deals-linked/ | https://www.cerberus-supplychain.com/perspectives/team-m1-awarded-contract-for-army-flight-school-next | https://www.warren.senate.gov/wp-content/uploads/media/doc/warren_letter_to_feinberg_ahead_of_deputy_secretary_of_defense_nomination_hearing.pdf",
+      "lastUpdated": "2026-12-31T00:00:00Z"
     }
   ],
   "catalysts": [
@@ -6440,6 +6451,39 @@
       "sourceUrl": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says",
       "status": "Estimated / TBD",
       "reviewed": false
+    },
+    {
+      "id": "CF-R99",
+      "dtg": "07XXXXZ JAN 27",
+      "date": "2027-01-07",
+      "dateLabel": "Thu Jan 7, 2027 (Approx. — \"around January 7\")",
+      "event": "Russia–Ukraine 500-for-500 Prisoner-of-War (POW) Exchange — Follow-on U.S.-brokered exchange after Dec 30–31 swaps (700 per side). Indicator of diplomatic backchannel continuity ahead of planned January Abu Dhabi peace talks. (Evidence Grade: Documented — per Al Arabiya citing Ukrainian negotiator David Arakhamia)",
+      "domain": "[Layer 2] Europe / Ukraine–Russia",
+      "impact": "High / Geopolitical & Diplomatic",
+      "source": "Al Arabiya (https://english.alarabiya.net/News/world/2026/12/31/russia-ukraine-swap-350-pows-each-in-latest-exchange)",
+      "status": "Agreed / Scheduled"
+    },
+    {
+      "id": "CF-R100",
+      "dtg": "061700Z JAN 27",
+      "date": "2027-01-06",
+      "dateLabel": "Wed Jan 6, 2027, 9:00 AM PST (060900 PST)",
+      "event": "DHS S&T Small Business Innovation Solicitation (SBIR 27.1) — Q&A Posted to SAM.gov — Phase I ($175K–$265K) / Phase II ($1.0M–$1.5M) homeland security tech solicitation; questions closed Dec 30. (Evidence Grade: A1; timing research note only — not personalized financial advice.)",
+      "domain": "Layer 1 / U.S. Homeland Dual-Use R&D",
+      "impact": "Medium / R&D Solicitation",
+      "source": "DHS S&T (https://www.dhs.gov/science-and-technology/news/2026/12/11/dhs-opens-solicitation-small-businesses-accelerate-breakthrough-homeland-security-technologies)",
+      "status": "Confirmed"
+    },
+    {
+      "id": "CF-R102",
+      "dtg": "010500Z JAN 27",
+      "date": "2027-01-01",
+      "dateLabel": "Fri Jan 1, 2027 (Effective Date)",
+      "event": "South Africa & Rwanda Removed from U.S. AGOA Duty-Free Access — President Trump's Dec 30, 2026 proclamation removes South Africa and Rwanda from AGOA duty-free U.S. market access effective Jan 1, 2027 (extending AGOA through Dec 31, 2028 for remaining eligible states). Adds geoeconomic pressure tied to Rwanda/M23 & South Africa trade disputes.",
+      "domain": "[Layer 2] Africa / Trade Policy & Geoeconomics — Sub-Saharan Africa / South Africa & Rwanda (U.S. AGOA)",
+      "impact": "High / Trade Sanctions & Market-Access Catalyst",
+      "source": "AFP (https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal)",
+      "status": "Confirmed"
     }
   ],
   "monitorFeed": [
@@ -9941,6 +9985,291 @@
       "confidence": "Documented",
       "source": "GTRAX PDB-2026-12-31 Baseline",
       "sourceUrl": ""
+    },
+    {
+      "sheetRow": "R280",
+      "date": "2026-12-31",
+      "dtg": "311440Z DEC 26",
+      "section": "[Layer 2] U.S. Enacts 15-Year Statutory Ban on Chinese Vehicles (AP News)",
+      "region": "Indo-Pacific / North America (U.S. / China)",
+      "entity": "POTUS / U.S. Congress / Chinese Automakers (BYD, NIO, XPEV, etc.)",
+      "signalType": "[Cross-Domain] Economic Security, Trade Law & Supply-Chain Exclusion",
+      "headline": "Associated Press reported (Dec 31, 1440Z update) that President Trump signed legislation on Wednesday (Dec 30) banning Chinese cars from the U.S. market for at least 15 years. Separately, Financial Times (Dec 31) corroborated market impact from the new 15% tariff on refined copper, reporting copper prices surged following the announcement (follow-on to Dec 30 Section 232 fact sheet).",
+      "keyFigures": ">=15-year statutory U.S. market ban on Chinese vehicles (signed Dec 30, 2026); 15% refined-copper tariff (FT Dec 31 corroboration).",
+      "confidence": "Documented",
+      "source": "AP News (ES): https://apnews.com/article/eeuu-china-autos-prohibicion-mercado-ley-172a9a5bd3118f49eca72b7112a26651 | Financial Times: https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b?syn-25a6b1a6=1",
+      "sourceUrl": "https://apnews.com/article/eeuu-china-autos-prohibicion-mercado-ley-172a9a5bd3118f49eca72b7112a26651",
+      "notes": "Alignment (ARC-029): U.S., China (State-Influenced). Conflict Tier: Competition / Coercion. Evidence Grade: Documented (AP Tier-1 wire confirmation of enacted statute; FT Tier-2 financial press confirmation of copper surge). Market corollary note: correlation ≠ causation — copper price moves coincided with the 15% refined-metal tariff announcement. Compounds U.S.–China tech/supply-chain decoupling alongside the Export Controls Modernization Act deadline (Jan 1, 2027)."
+    },
+    {
+      "sheetRow": "R281",
+      "date": "2026-12-31",
+      "dtg": "311056Z DEC 26",
+      "section": "[Layer 2] Russia–Ukraine Complete 350-for-350 POW Swap on Dec 31; Next 500-for-500 Agreed for ~Jan 7",
+      "region": "Europe / Ukraine–Russia",
+      "entity": "Russian MoD / Ukrainian President Volodymyr Zelenskyy / David Arakhamia / U.S. Mediators",
+      "signalType": "[Territorial] Humanitarian Exchange & Truce-Track Confidence-Building",
+      "headline": "Russia and Ukraine each swapped 350 prisoners of war on Dec 31, completing the second consecutive day of exchanges (350 each on Dec 30 + 350 each on Dec 31 = 700 per side). Ukrainian President Zelenskyy thanked the U.S. for helping secure the agreements. Ukrainian negotiator David Arakhamia confirmed an additional 500-for-500 POW swap is agreed for \"around January 7, 2027.\"",
+      "keyFigures": "350-for-350 swapped Dec 31 (700 per side across Dec 30–31); 500-for-500 planned ~Jan 7, 2027; prior 502-for-502 (Dec 16) & 500-for-500 (Dec 15).",
+      "confidence": "Documented",
+      "source": "Al Arabiya: https://english.alarabiya.net/News/world/2026/12/31/russia-ukraine-swap-350-pows-each-in-latest-exchange",
+      "sourceUrl": "https://english.alarabiya.net/News/world/2026/12/31/russia-ukraine-swap-350-pows-each-in-latest-exchange",
+      "notes": "Alignment (ARC-029): Russia (State-Owned), Ukraine (U.S.-Aligned Partner), U.S. Conflict Tier: All-Out War (active 48-hr truce window Dec 31–Jan 2). Evidence Grade: Documented (confirmed by Russian MoD & President Zelenskyy). Demonstrates durable humanitarian backchannel despite continued mutual distrust and unresolved territorial/ceasefire disputes."
+    },
+    {
+      "sheetRow": "R282",
+      "date": "2026-12-31",
+      "dtg": "311500Z DEC 26",
+      "section": "[Layer 1] White House Enacts 4 Key NatSec/Supply-Chain/Space Laws (H.R. 8730, S. 257, H.R. 7273, H.R. 11424)",
+      "region": "North America / Global (U.S. / China / Space / Ports)",
+      "entity": "POTUS / U.S. Dept. of Commerce / NASA / U.S. Army Corps of Engineers / TRIA / EXIM Bank",
+      "signalType": "[Cross-Domain] Statutory Enactment — Connected Vehicles, Supply Chains, Space & Infrastructure",
+      "headline": "White House announced Dec 31 that President Trump signed 7 bills into law on Dec 30, including four major GTRAX statutes: (1) H.R. 8730, Connected Vehicle Security Act of 2026 (bans connected motor vehicles and related hardware/software controlled by or originating in adversarial countries — primary bill ID behind Row 280 AP report); (2) S. 257, Promoting Resilient Supply Chains Act of 2025 (mandates Commerce Supply Chain Resilience Working Group & National Strategy); (3) H.R. 7273, NASA Authorization Act (FY2027); and (4) H.R. 11424, Sam Graves WRDA 2026 (USACE navigation/flood-risk/port projects). Companion Dec 30 package also reauthorized Terrorism Risk Insurance (S. 4395 through CY 2034) and EXIM Bank (S. 5985 through 2031).",
+      "keyFigures": "7 bills announced Dec 31 (4 core GTRAX statutes); FY2027 NASA reauthorization; TRIA extended to CY 2034; EXIM Bank extended to 2031.",
+      "confidence": "Documented",
+      "source": "White House: https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/ | Companion Dec 30 Release: https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/",
+      "sourceUrl": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+      "notes": "Alignment (ARC-029): U.S. (Domestic Statutory Posture), China (State-Influenced — primary H.R. 8730 target). Conflict Tier: Competition. Evidence Grade: Documented (official White House primary release; ARC-050/ARC-051 official government record). Locks in durable statutory supply-chain, connected-vehicle, space, port-navigation, terrorism-insurance, and export-credit authorities ahead of the Jan 3, 2027 Congress transition."
+    },
+    {
+      "sheetRow": "R283",
+      "date": "2026-12-31",
+      "dtg": "311410Z DEC 26",
+      "section": "[Layer 1] Pentagon Ordered to Plan for Cuban Retaliation; EASA Cuban Airspace Warning Through Jan 4",
+      "region": "Western Hemisphere / Caribbean (Cuba / U.S. / EU Aviation)",
+      "entity": "DoD / Pentagon / POTUS / U.S. Congress / EASA / Miguel Díaz-Canel",
+      "signalType": "[Cross-Domain] Retaliation Contingency Planning & International Airspace Warning",
+      "headline": "NBC News (summarized Dec 31 via Around Prague) reported that following Wednesday talks among President Trump's national security team, the Defense Department was ordered to prepare updated contingency plans for potential Cuban retaliation. Trump's two-page War Powers letter cited commander-in-chief authority and stated no U.S. ground forces took part. Separately, the European Union Aviation Safety Agency (EASA) advisory tells airlines to avoid Cuban airspace at all altitudes through Jan 4, 2027 (subject to review).",
+      "keyFigures": "2-page War Powers letter (0 U.S. ground forces); EASA all-altitude avoidance advisory through Jan 4, 2027.",
+      "confidence": "Corroborated Inference",
+      "source": "Around Prague (citing NBC News / EU Perspectives): https://aroundprague.cz/en/news/world/cuba-news-today-december-31-2026-trump-sends-congress-war-powers-notice",
+      "sourceUrl": "https://aroundprague.cz/en/news/world/cuba-news-today-december-31-2026-trump-sends-congress-war-powers-notice",
+      "notes": "Alignment (ARC-029): U.S., Cuba (State-Aligned Adversary), EU (EASA). Conflict Tier: Coercion / Gray-Zone Warfare. Evidence Grade: Corroborated Inference (secondary summary citing NBC News & EU Perspectives; primary EASA CZIB/NOTAM text recommended for next check). Pairs with Row 267 (FAA carrier ban & stranded U.S. citizens/diplomats) as key NEO/aviation-risk monitoring indicators."
+    },
+    {
+      "sheetRow": "R284",
+      "date": "2026-12-31",
+      "dtg": "311038Z DEC 26",
+      "section": "[Layer 2] Iran Holds Funeral for Chemical Engineer Killed Dec 27 (IRNA Claim); PRC MFA Dec 31 Presser",
+      "region": "Middle East / Indo-Pacific (Iran / China / Russia / U.S.)",
+      "entity": "IRNA / Reza Shahrabi Farahani / Ali Asghar Abhari / PRC MFA (Mao Ning)",
+      "signalType": "[Cross-Domain] Covert-Strike Claim & Official Foreign-Ministry Messaging",
+      "headline": "Associated Press (Dec 31) reported Iranian state media (IRNA) held a funeral in Tehran for 27-year-old chemical-industries engineer Reza Shahrabi Farahani—killed Dec 27 in Safadasht (~40 km SW of Tehran) in what Tehran blamed on \"American-Zionist\" agents (Israel's PM office did not immediately comment). A second victim, scientist Ali Asghar Abhari, is slated for a Friday (Jan 1) funeral in Tabriz. Separately, PRC MFA spokesperson Mao Ning's Dec 31 presser addressed H.R. 8730 (Connected Vehicle Security Act), Russia–China space cooperation, and NYT allegations regarding a Chinese attorney seeking to compromise U.S. diplomats in Beijing.",
+      "keyFigures": "2 named Iranian technical/scientific fatalities (Dec 27 Safadasht); Tabriz funeral Jan 1, 2027.",
+      "confidence": "Unverified Claim",
+      "source": "AP News: https://apnews.com/article/mideast-iran-yemen-saudi-december-31-2026-a1b7ead821411f0d34101360d4d8e21c | PRC MFA: https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261231_12089481.html",
+      "sourceUrl": "https://apnews.com/article/mideast-iran-yemen-saudi-december-31-2026-a1b7ead821411f0d34101360d4d8e21c",
+      "notes": "Alignment (ARC-029): Iran (State/IRGC), China (State-Influenced), Russia (State-Owned), U.S. Conflict Tier: Gray-Zone Warfare / Competition. Evidence Grade: Unverified Claim (IRNA attribution of Safadasht killing uncorroborated; PRC MFA transcript Documented official government posture per ARC-050/ARC-051). Watch Jan 1 Tabriz funeral for potential IRGC retaliatory signaling."
+    },
+    {
+      "sheetRow": "R286",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 1 — U.S. Homeland / Cyber (Threats & Cyber x-ref)",
+      "region": "U.S. / Global Enterprise",
+      "entity": "CISA / Trellix / PaperCut / Broadcom VMware",
+      "signalType": "[Cyber] Actively Exploited Vulnerabilities (8 KEVs)",
+      "headline": "CISA added 8 net-new CVEs to the KEV Catalog on Dec 30 (distinct from Dec 28 & Dec 29 batches), all prioritized under BOD 26-04: Trellix HX Console (CVE-2026-13403 SSRF, CVE-2026-107101 auth bypass spoofing, CVE-2026-107105 alternate-path auth bypass), PaperCut NG/MF (CVE-2026-94182 weak auth, CVE-2026-160616 access control, CVE-2026-160618 path control, CVE-2026-160619 deserialization), and Broadcom VMware vCenter (CVE-2026-149566 OS command injection).",
+      "keyFigures": "8 net-new CVEs; BOD 26-04 prioritized",
+      "confidence": "Documented",
+      "source": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "notes": "Layer 1 Homeland Cyber. Grade: A1 (Primary CISA alert). Trellix HX Console (endpoint security) + VMware vCenter (hypervisor control plane) chain risks create elevated enterprise/defense-contractor lateral-movement exposure."
+    },
+    {
+      "sheetRow": "R287",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 1 — U.S. Defense Contracting",
+      "region": "U.S. CONUS",
+      "entity": "RTX (Raytheon Co.)",
+      "signalType": "[Naval] Major Navy Contract Award",
+      "headline": "War.gov Dec 30 contract announcement: Raytheon Co. (RTX, El Segundo, CA) awarded a $548,484,719 firm-fixed-price incentive contract (N0001927C1019) for the U.S. Navy.",
+      "keyFigures": "$548,484,719 FFP incentive",
+      "confidence": "Documented",
+      "source": "https://www.war.gov/News/Contracts/Contract/Article/4687653/contracts-for-dec-30-2026/",
+      "sourceUrl": "https://www.war.gov/News/Contracts/Contract/Article/4687653/contracts-for-dec-30-2026/",
+      "notes": "Grade: A1 (War.gov primary; full award line-items not fetched due to site access limit — verify workshare/program details on next sweep). Meaningful single-day naval prime backlog addition (~0.7% of RTX annualized revenue scale)."
+    },
+    {
+      "sheetRow": "R288",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 2 — Regional Theater / Western Hemisphere",
+      "region": "Cuba / U.S. / Caribbean",
+      "entity": "U.S. / Cuba / FAA / U.S. Embassy Havana",
+      "signalType": "[Cross-Domain] War Powers Notification, Airspace Ban & Diplomatic Expulsion",
+      "headline": "Pres. Trump formally notified Congress of the Cuba strikes, calling the attack \"limited, measured, planned\" (AP). A Cuban diplomat stated there is \"no negotiation\" with the U.S. post-strikes. Havana ordered U.S. diplomats to leave (also stranded). U.S. Embassy Havana issued its 3rd security alert urging shelter-in-place and noting routine consular services paused until after Jan 1. FAA banned U.S.-based airlines from Cuban airspace; rescue NGOs (Grey Bull Rescue, Project Dynamo) opened evacuation intake for thousands of stranded U.S. citizens.",
+      "keyFigures": "3rd Embassy security alert; FAA airspace ban; 0 routine consular ops until post-Jan 1",
+      "confidence": "Documented",
+      "source": "https://apnews.com/video/ap-top-stories-december-31-71f696b5886345cf851449afb962540a",
+      "sourceUrl": "https://apnews.com/video/ap-top-stories-december-31-71f696b5886345cf851449afb962540a",
+      "notes": "Split ARC-029: U.S. vs. Cuba (adversary/acute tension). Tier 1 Active Conflict. Grade: A2/B2 (AP War Powers notification + CNN live https://www.cnn.com/2026/12/30/politics/live-news/us-cuba-strikes-fallout + Sentinel Colorado AP wire https://sentinelcolorado.com/nation-world/nation/trump-formally-notifies-congress-of-cuba-strikes-calls-attack-limited-measured-planned/). ARC-050: AP Tier 1 baseline. Self-reporting gap: U.S. \"very good talks\" vs. Havana \"no negotiation\" — acute domestic-vs.-external divergence."
+    },
+    {
+      "sheetRow": "R289",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 2 — NATO / Defense Industrial",
+      "region": "Türkiye / U.S. / NATO",
+      "entity": "Türkiye / U.S. State Dept. / LMT (F-35)",
+      "signalType": "[Cross-Domain] Official U.S. Reaction to S-400 Departure",
+      "headline": "U.S. State Dept. publicly welcomed Türkiye's decision to dispossess its Russian S-400 system as \"significant progress on a longstanding U.S. national security priority\" strengthening NATO collective security, while seeking destination details. Turkish Defense Minister Yaşar Güler sent a formal letter Wednesday to U.S. Secretary of Defense Pete Hegseth confirming Ankara relinquished ownership and outlining expectations for sanctions relief and F-35 acquisition. Türkiye's MoD said Dec 31 it will not disclose the recipient country citing security concerns.",
+      "keyFigures": "Formal letter Güler -> Hegseth; destination undisclosed",
+      "confidence": "Documented",
+      "source": "https://www.turkishminute.com/2026/12/31/us-welcomes-turkeys-decision-to-give-up-s-400s-seeks-details/",
+      "sourceUrl": "https://www.turkishminute.com/2026/12/31/us-welcomes-turkeys-decision-to-give-up-s-400s-seeks-details/",
+      "notes": "Split ARC-029: Türkiye = U.S./NATO Ally (transactional autonomy). Grade: B2 (direct State Dept. spokesperson statement). Advances CAATSA/F-35 (`LMT`) resolution path, though undisclosed S-400 end-user remains a key U.S. verification gate before Congressional/export approvals."
+    },
+    {
+      "sheetRow": "R290",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 2 — Regional Theater / Europe",
+      "region": "Ukraine / Russia",
+      "entity": "Ukraine / Russia",
+      "signalType": "[Territorial] New Year's Ceasefire Begins & Day 2 POW Swap",
+      "headline": "Russia and Ukraine entered a shaky 2-day New Year's Eve ceasefire Dec 31 (scheduled to last until just after midnight local time Jan 2, 2027) while carrying out Day 2 of their mass POW exchange. Preceding Wednesday strikes knocked out power in 7 of 10 Kyiv districts. Next scheduled holiday truce: Russian Orthodox Christmas on Jan 7.",
+      "keyFigures": "2-day ceasefire (~Jan 2 expiration); 7/10 Kyiv districts hit prior day",
+      "confidence": "Documented",
+      "source": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/",
+      "sourceUrl": "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/",
+      "notes": "Split ARC-029: Ukraine = U.S./NATO-aligned partner; Russia = Adversary. Tier 1 Active Conflict. Grade: B2 (CBS/Reuters photo corroboration + AP Top Stories). Track ceasefire compliance through Jan 2 & Jan 7 windows."
+    },
+    {
+      "sheetRow": "R291",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 2 — Indo-Pacific / Maritime Gray-Zone",
+      "region": "Taiwan Strait / China",
+      "entity": "PLA / China Coast Guard / Taiwan MoD",
+      "signalType": "[Naval] Full-Year 2026 Sortie vs. Vessel Surge",
+      "headline": "Taiwan MoD full-year 2026 tally (through Dec 31): PLA military aircraft sorties roughly halved to 2,713 (vs. 5,448 in 2025), while detections of Chinese government ships MORE than tripled to 940 (vs. 286 in 2025). Context alongside Pentagon annual report finding China rehearsed counter-intervention ops in 2025 while expanding strike/blockade/seizure options.",
+      "keyFigures": "Aircraft 2,713 (vs 5,448 in 2025, -50%); Govt ships 940 (vs 286 in 2025, +229%)",
+      "confidence": "Documented",
+      "source": "https://primexbt.com/news/pentagon-says-china-rehearsed-keeping-us-forces-out-of-a-taiwan-conflict",
+      "sourceUrl": "https://primexbt.com/news/pentagon-says-china-rehearsed-keeping-us-forces-out-of-a-taiwan-conflict",
+      "notes": "Split ARC-029: China = Strategic Competitor; Taiwan = U.S. partner. Conflict Tier: Gray-Zone Warfare. Grade: B2 (Taiwan MoD tally cited in summary). Structural pivot from air-ADIZ pressure toward persistent maritime/coast-guard encirclement — key naval/maritime-insurance watch."
+    },
+    {
+      "sheetRow": "R292",
+      "date": "2026-12-31",
+      "dtg": "311715Z DEC 26",
+      "section": "Layer 2 — Market Corollary Basket & Critical-Mineral Tariff",
+      "region": "Global Cross-Asset / Iran / U.S.",
+      "entity": "SPX / SOX / VIX / DXY / 10Y / WTI / Brent / Copper (HG=F/CPER) / Gold",
+      "signalType": "[Cross-Domain] 15% Copper Tariff, Iran-Strike Oil Spike & FOMC Selloff",
+      "headline": "Wed Dec 30 close: S&P 500 7,331.44 (-0.84%, below 50/200-DMA), Dow 49,962.51 (-0.98%), Nasdaq 24,729.82 (-0.83%), Russell 2000 2,645.17 (-1.53%), SOX 9,491.35 (-1.49%), VIX 16.82 (+8.17%), 10Y 5.06%, 2Y 4.84%, 30Y 5.47%, DXY 106.98 (+0.21%), WTI settle $76.36 (-3.25%, 5th drop), Brent $87.03 (-2.62%), Gold $3,532.40 (-0.9%). Thu Dec 31 intraday shock: Copper jumped ~9% after U.S. announced a 15% tariff on refined copper imports; WTI surged 4.5–6% to ~$79.85–$80+ and Brent +4.2–6% to $87.85–$89+ with 10Y yield spiking +12bp to 5.177% on an UNCONFIRMED report Trump is weighing new Iran strikes (Pentagon declined comment; CNBC could not independently confirm).",
+      "keyFigures": "Copper +9% (15% tariff); WTI ~$79.85–$80+ (+4.5–6%); 10Y 5.177% (+12bp); VIX 16.82 (+8.17%)",
+      "confidence": "Unverified Claim",
+      "source": "https://qz.com/treasury-yield-oil-jumps-trump-iran-strikes-123126",
+      "sourceUrl": "https://qz.com/treasury-yield-oil-jumps-trump-iran-strikes-123126",
+      "notes": "Correlation != causation. Refined copper tariff = Documented critical-mineral supply shock (`CPER`, defense wire/munitions inputs). Iran-strike report = Unverified Claim driving thin-holiday oil/yield spike; secondary refs: https://pro.thestreet.com/stock-market-today/the-day-ahead-jobless-claims-and-an-early-bond-close-round-out-2026 and Dec 30 close https://buttondown.com/Ringside/archive/ringside-post-bell-december-30/ ."
+    },
+    {
+      "sheetRow": "R293",
+      "date": "2026-12-31",
+      "dtg": "311500Z DEC 26",
+      "section": "[Layer 2] Africa / Horn & Red Sea Escalation",
+      "region": "Horn of Africa / Sudan–Ethiopia Border (Metema–Gallabat / Gadarif)",
+      "entity": "SAF (Sudan); Ethiopia MFA; RSF; Eritrea; TPLF; Al Jazeera; UNSC",
+      "signalType": "[Cross-Domain] Cross-Border Shelling / Drone Strike & Diplomatic Rupture",
+      "headline": "Ethiopia accused Sudan's SAF of killing \"scores of civilians\" in shelling/drone strikes on border town Metema and alleged Eritrean brigades and TPLF \"Army 70\" moved to Doka (~80 km from Metema); Sudan rejected the claims as \"baseless,\" requested a UNSC independent fact-finding mission, and proposed a demilitarized border buffer zone. Separately, a drone strike hit Al-Rabwa hotel in Gadarif (Sudan), killing Al Jazeera cameraman Eltayib/Al-Tayeb Hassan (plus 2 other civilians per Sudan Tribune).",
+      "keyFigures": "\"scores of civilians\" alleged in Metema (no exact toll); ~80 km (Doka–Metema); 3 killed in Gadarif (incl. 1 Al Jazeera cameraman); >10,000 displaced from Gedaref since Dec 5 (IOM/AP)",
+      "confidence": "Unverified Claim",
+      "source": "https://www.cnbcafrica.com/2026/ethiopia-says-sudan-shelling-killed-scores-of-civilians-in-border-town | https://www.ifj.org/media-centre/news/detail/category/impunity-2026/article/38-journalists-and-media-workers-were-killed-in-2026-according-to-the-ifj | https://africacenter.org/daily-media-review/africa-media-review-for-december-31-2026/",
+      "sourceUrl": "https://www.cnbcafrica.com/2026/ethiopia-says-sudan-shelling-killed-scores-of-civilians-in-border-town",
+      "notes": "Major Horn spillover risk following Sudan recalling its Addis Ababa ambassador over RSF cross-border claims. ARC-029: Regional states (Sudan SAF vs. RSF / Ethiopia / Eritrea / TPLF; distinct from PRC/Russia). Conflict Tier: All-Out War (spillover risk). Evidence Grade: Documented (official mutual accusations, UNSC request, IFJ/Al Jazeera fatality); Unverified Claim (exact Metema toll, Eritrean/TPLF deployments). ARC-050/ARC-051: Reuters Tier 1 wire + IFJ + Africa Center."
+    },
+    {
+      "sheetRow": "R294",
+      "date": "2026-12-31",
+      "dtg": "311645Z DEC 26",
+      "section": "[Layer 2] Africa / Trade Policy & Geoeconomics",
+      "region": "Sub-Saharan Africa / South Africa & Rwanda (U.S. AGOA)",
+      "entity": "White House; USTR; South Africa; Rwanda; M23 (DRC)",
+      "signalType": "[Cross-Domain] Trade Sanctions / Market-Access Removal",
+      "headline": "President Trump signed a proclamation removing South Africa and Rwanda from AGOA duty-free U.S. market access effective Jan 1, 2027 (extending AGOA through Dec 31, 2028 for remaining eligible countries). Washington cited economic pressure on Rwanda over alleged M23 backing in eastern DRC and bilateral disputes with South Africa.",
+      "keyFigures": "Effective Jan 1, 2027; AGOA extended to Dec 31, 2028 for remaining states; SA 2025 AGOA exports $1.7B (down from $4B in 2024; 1% of total SA exports, 10% of SA–US exports); bilateral SA–US trade $28.8B",
+      "confidence": "Documented",
+      "source": "https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal | https://actualite.cd/2026/12/31/trump-retire-au-rwanda-son-acces-privilegie-au-marche-americain",
+      "sourceUrl": "https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal",
+      "notes": "Major U.S. geoeconomic lever across both Southern Africa (BRICS/critical-mineral hub) and the Great Lakes/M23 conflict. ARC-029: U.S.–South Africa / U.S.–Rwanda bilateral alignment pressure (state-specific). Conflict Tier: Coercion. Evidence Grade: Documented (official proclamation + AFP/Actualite.cd). ARC-050/ARC-051: AFP Tier 1 wire + Actualite.cd."
+    },
+    {
+      "sheetRow": "R295",
+      "date": "2026-12-31",
+      "dtg": "311630Z DEC 26",
+      "section": "[Layer 2] Africa / AFRICOM & Counterterrorism",
+      "region": "Horn of Africa / Somalia (Central/South & Puntland)",
+      "entity": "U.S. AFRICOM; al-Shabaab; ISSP; Turkey; UAE",
+      "signalType": "[Cross-Domain] Airstrike Tempo / Force Posture",
+      "headline": "FDD's Long War Journal reported U.S. AFRICOM conducted at least 105 airstrikes in Somalia in 2026 (72 vs. al-Shabaab, 33 vs. ISSP in Puntland; zero publicly claimed ground ops), bringing the second Trump term total to at least 237 strikes (~45% of all 525 U.S. strikes since 2007). Turkey (>=8 strikes in 2026) and UAE (>=26 cumulative in Puntland) also conducted strikes.",
+      "keyFigures": ">=105 U.S. strikes in 2026 (72 Shabaab / 33 ISSP); >=237 since Jan 2025; >=525 since 2007; >=8 Turkey (2026); >=26 UAE (Puntland)",
+      "confidence": "Documented",
+      "source": "https://www.longwarjournal.org/archives/2026/12/us-maintained-high-tempo-of-airstrikes-in-somalia-in-2026.php",
+      "sourceUrl": "https://www.longwarjournal.org/archives/2026/12/us-maintained-high-tempo-of-airstrikes-in-somalia-in-2026.php",
+      "notes": "Follows Dec 30 White House Somalia remittance ban EO (Row 256). High U.S. kinetic tempo has not halted al-Shabaab territorial recovery amid FGS political crises. ARC-029: U.S. AFRICOM / Turkey / UAE parallel CT ops (distinct state actors). Conflict Tier: All-Out War (CT campaign). Evidence Grade: Documented (LWJ dataset compiling official AFRICOM communiques; likely undercounts unreported Dec strikes). ARC-050/ARC-051: Specialist OSINT."
+    },
+    {
+      "sheetRow": "R296",
+      "date": "2026-12-31",
+      "dtg": "310957Z DEC 26",
+      "section": "[Layer 2] Africa / Eastern DRC Conflict & EW",
+      "region": "Central Africa / Eastern DRC (Goma, Kalemie, Uvira)",
+      "entity": "UN Group of Experts on DRC; RDF (Rwanda); AFC/M23; Vectus Global (Erik Prince)",
+      "signalType": "[Cross-Domain] Foreign Military Specialists / Electronic Warfare / GNSS Jamming",
+      "headline": "UN Group of Experts DRC midterm report found Rwanda reinforced its eastern DRC presence, Polish and Turkish specialists supported RDF and AFC/M23 (amid ongoing GNSS jamming/spoofing around Goma and an RDF \"undeniable aerial advantage\" after the May 24 Kisangani drone strike), and Kalemie emerged as the main foreign PMC hub. On the DRC side, ~200 additional contractors tied to Erik Prince's Vectus Global arrived in Uvira (South Kivu) in late July.",
+      "keyFigures": "~200 Vectus Global contractors (Uvira); May 24 Kisangani drone strike; ongoing Goma GNSS jamming/spoofing",
+      "confidence": "Documented",
+      "source": "https://www.radiookapi.net/2026/12/31/actualite/revue-de-presse/le-potentiel-guerre-electronique-dans-lest-de-la-rdc-lonu | https://actualite.cd/2026/12/30/rdc-des-specialistes-polonais-et-turcs-appuient-larmee-rwandaise-et-lafcm23-selon-des | https://actualite.cd/2026/12/31/conflit-dans-lest-de-la-rdc-kalemie-devient-la-principale-plaque-tournante-des-societes",
+      "sourceUrl": "https://www.radiookapi.net/2026/12/31/actualite/revue-de-presse/le-potentiel-guerre-electronique-dans-lest-de-la-rdc-lonu",
+      "notes": "Confirms escalating EW/GNSS-denial and foreign-PMC proxy competition on both sides of the DRC–Rwanda conflict (note UN did not directly link specific specialists to individual strikes or name the firms). ARC-029: Rwanda/AFC-M23 vs. DRC/FARDC (state-specific; distinct from PRC/Russia). Conflict Tier: Gray-Zone Warfare / All-Out War. Evidence Grade: Documented (UN Group of Experts midterm report via Radio Okapi & Actualite.cd). ARC-050/ARC-051: UN primary + local Africa outlets."
+    },
+    {
+      "sheetRow": "R297",
+      "date": "2026-12-31",
+      "dtg": "311303Z DEC 26",
+      "section": "[Layer 1] U.S. Homeland / Critical Minerals & Supply Chain",
+      "region": "CONUS / Minnesota (Ely — Near Boundary Waters)",
+      "entity": "U.S. Dept. of Interior / BLM; Twin Metals Minnesota (Antofagasta plc — ANTO.L)",
+      "signalType": "[Territorial] Federal Critical-Mineral Lease Reinstatement",
+      "headline": "DOI/BLM reinstated federal mineral leases MNES-001352 and MNES-001353 for Twin Metals' proposed underground copper-nickel mine near Ely, MN (does not yet authorize ground-disturbing activity; full NEPA/Tribal review required upon mine plan filing).",
+      "keyFigures": "2 leases (MNES-001352, MNES-001353); builds on May 2019 EA; complements Dec 30 Section 232 15% copper tariff",
+      "confidence": "Documented",
+      "source": "https://www.doi.gov/pressreleases/interior-reinstates-critical-mineral-leases-minnesota-taking-bold-step-support | https://www.mprnews.org/episode/2026/12/31/interior-department-reinstates-two-mining-leases-to-twin-metals",
+      "sourceUrl": "https://www.doi.gov/pressreleases/interior-reinstates-critical-mineral-leases-minnesota-taking-bold-step-support",
+      "notes": "Domestic upstream copper/nickel supply-chain shift pairing directly with White House Section 232 refined-copper tariffs (Row 260). ARC-029: U.S. domestic industrial policy. Conflict Tier: Competition. Evidence Grade: Documented (official DOI press release + MPR News). Correlation != causation on copper-miner equity moves. ARC-050/ARC-051: Official USG + local press."
+    },
+    {
+      "sheetRow": "R298",
+      "date": "2026-12-31",
+      "dtg": "311500Z DEC 26",
+      "section": "[Layer 2] Indo-Pacific / DPRK Cyber & Illicit Finance",
+      "region": "Global / DPRK (RGB Cyber Operations)",
+      "entity": "DPRK (Reconnaissance General Bureau); South Korea NIS; Binance (BNB); FBI",
+      "signalType": "[Cyber] State-Sponsored Cryptocurrency Theft / Sanctions Evasion",
+      "headline": "South Korea's intelligence agency (NIS) reported North Korea stole an unprecedented $7 billion (9.3T KRW) in cryptocurrency in 2026 — ~89% of all reported crypto hack losses per Chainalysis — including the Oct 29 ~$6B–$6.3B Binance hack attributed by the FBI to DPRK-linked hackers.",
+      "keyFigures": "$7B total 2026 haul (9.3T KRW); ~$6B–$6.3B Binance hack (Oct 29); ~89% share of global crypto hack losses (Chainalysis)",
+      "confidence": "Documented",
+      "source": "https://www.newvision.co.ug/category/science/north-korea-stole-record-7-billion-in-cryptoc-NV_246497_122026 | https://www.abs-cbn.com/news/business/2026/12/30/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul-1158",
+      "sourceUrl": "https://www.newvision.co.ug/category/science/north-korea-stole-record-7-billion-in-cryptoc-NV_246497_122026",
+      "notes": "Record sanctions-evasion cyber revenue funding DPRK WMD/defense programs. ARC-029: DPRK (distinct state actor; separate from Russia/China). Conflict Tier: Gray-Zone Warfare. Evidence Grade: Documented (official South Korean NIS statement + FBI Binance attribution + Chainalysis). ARC-050/ARC-051: AFP Tier 1 wire."
+    },
+    {
+      "sheetRow": "R299",
+      "date": "2026-12-31",
+      "dtg": "311800Z DEC 26",
+      "section": "[Layer 1] U.S. Defense Procurement / Oversight — Army Flight School Next (FSN) & Cerberus Defense Roll-Up",
+      "region": "North America (U.S. — Fort Rucker, AL / Pentagon)",
+      "entity": "M1 Support Services / Cerberus Capital Management (Private) / Deputy SecDef Stephen Feinberg / Robinson Helicopter Co. / General Dynamics (GD / GDIT) / Quantum Helicopters / UND Aerospace Foundation / Airbus (EPA: AIR — incumbent UH-72A)",
+      "signalType": "[Cross-Domain] Defense Contract Scrutiny, Conflict-Screening Governance & Prime Roll-Up",
+      "headline": "M1 Support Services — controlling stake acquired by Cerberus Capital Management in 2024 (~10 months before Cerberus co-founder Stephen Feinberg took office as Deputy Secretary of Defense in March 2025) — won the U.S. Army's Flight School Next (FSN) contract on Aug 14, 2026, a 25–26 year, $10B ceiling award to replace the Airbus UH-72A Lakota basic training fleet at Fort Rucker, AL. Team M1 comprises M1, Robinson Helicopter Company (R66 single-engine trainer), Quantum Helicopters, General Dynamics Information Technology (GDIT / GD), and UND Aerospace Foundation. On Dec 30–31, Bloomberg Businessweek (Big Take) scrutinized the deal, noting M1 lacked prior large-scale aviation-training prime experience and selected an inexpensive R66 helicopter not yet certified for bad-weather/IFR flight, quoting instructor-pilot readiness and safety concerns (framed strictly as press-reported criticism pending public Army/FAA IFR certification docs). On ethics/oversight, Feinberg placed holdings into trusts benefiting adult children upon entering office; in Sept 2026, the Pentagon tapped Commerce Sec. Howard Lutnick to screen Cerberus-linked deals. Separately, Cerberus closed its acquisition of Airbus's U.S. Space Systems business (Republic Space) on Dec 17, 2026.",
+      "keyFigures": "$10B contract ceiling (25–26 yr term, awarded Aug 14, 2026); 2024 Cerberus acquisition of M1 (~10 mo pre-Mar 2025 office entry); Sept 2026 Lutnick deal-screening designation; Dec 17, 2026 Republic Space / ex-Airbus U.S. Space Systems close; cross-ref R275 ($1.5B DoW equity investments).",
+      "confidence": "Unverified Claim",
+      "source": "Cerberus Supply Chain: https://www.cerberus-supplychain.com/perspectives/team-m1-awarded-contract-for-army-flight-school-next | M1 Services: https://www.m1services.com/news-press/robinson-helicopter-company-joins-team-m1-to-transform-u-s-army-flight-training | Briefs.co (Lutnick screen): https://www.briefs.co/news/pentagon-taps-howard-lutnick-to-screen-pentagon-deals-linked/ | Sen. Warren Letter (PDF): https://www.warren.senate.gov/wp-content/uploads/media/doc/warren_letter_to_feinberg_ahead_of_deputy_secretary_of_defense_nomination_hearing.pdf | Hype.aero FSN Storyline: https://hype.aero/storyline/army-flight-school-next/",
+      "sourceUrl": "https://www.cerberus-supplychain.com/perspectives/team-m1-awarded-contract-for-army-flight-school-next",
+      "notes": "Alignment (ARC-029): U.S. (DoW / Defense Industrial Base). Evidence Grade (ARC-050/ARC-051): Documented for contract award, corporate ownership, trust/Lutnick screening posture, and Dec 17 Republic Space close; Unverified / Reported Criticism for Bloomberg Businessweek R66 IFR/readiness allegations pending public Army/FAA IFR certification records. Cross-market corollary: GD (GDIT workshare) vs. Airbus (EPA: AIR — UH-72A incumbent displaced). High oversight relevance for the incoming 120th U.S. Congress (convening Jan 3, 2027) alongside DoW $1.5B equity investments (R275)."
     }
   ],
   "sources": [
@@ -41870,8 +42199,8 @@
     }
   ],
   "geoTaxonomy": {
-    "version": "2.62",
-    "updatedUtc": "2026-12-31T16:50:00Z",
+    "version": "2.63",
+    "updatedUtc": "2026-12-31T18:22:00Z",
     "continents": [
       "Africa",
       "Americas",
@@ -41922,271 +42251,501 @@
     ],
     "strategicIslandsAndOutliers": [
       {
+        "nodeId": "IS-01",
         "name": "Guam",
         "continent": "Oceania",
         "subregion": "Pacific Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Andersen AFB & Naval Base Guam; Second Island Chain hub"
+        "note": "Andersen AFB, Naval Base Guam, submarine/bomber hub, IAMD node",
+        "sovereignty": "U.S. Territory",
+        "status": "Active Watch"
       },
       {
-        "name": "Marshall Islands (RMI)",
+        "nodeId": "IS-02",
+        "name": "Marshall Islands",
         "continent": "Oceania",
         "subregion": "Pacific Islands",
+        "roleTag": "Both (Military / Basing & Financial / Registry)",
         "tags": [
           "BOTH"
         ],
-        "note": "COFA / Kwajalein RTS + major global open ship registry (flag of convenience)"
+        "note": "Kwajalein missile-defense test range (COFA) + major open ship registry (sanctions/shadow-fleet flag watch)",
+        "sovereignty": "Independent (U.S. COFA)",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-03",
         "name": "Palau",
         "continent": "Oceania",
         "subregion": "Pacific Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
-          "BOTH"
+          "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "COFA defense-denial zone + ship registry sanctions-evasion screening"
+        "note": "COFA defense access, over-the-horizon radar & Pacific sea-lane denial",
+        "sovereignty": "Independent (U.S. COFA)",
+        "status": "Active Watch"
       },
       {
-        "name": "FSM (Micronesia)",
+        "nodeId": "IS-04",
+        "name": "Federated States of Micronesia (FSM)",
         "continent": "Oceania",
         "subregion": "Pacific Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "COFA defense pact; western Pacific SLOCs"
+        "note": "COFA strategic denial & central Pacific air/maritime transit corridor",
+        "sovereignty": "Independent (U.S. COFA)",
+        "status": "Active Watch"
       },
       {
-        "name": "Diego Garcia / BIOT",
-        "continent": "Non-Continental / Outliers",
-        "subregion": "Indian Ocean & Atlantic Islands",
-        "tags": [
-          "MIL/BASING/CHOKEPOINT"
-        ],
-        "note": "Joint U.S./UK Indian Ocean bomber, submarine & logistics hub"
-      },
-      {
-        "name": "Socotra (Yemen)",
+        "nodeId": "IS-05",
+        "name": "Taiwan",
         "continent": "Asia",
-        "subregion": "Indian Ocean & Atlantic Islands",
+        "subregion": "East",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Gulf of Aden / Bab el-Mandeb eastern maritime approach"
+        "note": "First Island Chain chokepoint, leading-edge foundry (TSMC) & subsea cable hub",
+        "sovereignty": "Cross-ref: CP-07",
+        "status": "Active Watch"
       },
       {
-        "name": "Cyprus",
-        "continent": "Europe",
-        "subregion": "Mediterranean / Island Outliers",
+        "nodeId": "IS-06",
+        "name": "Singapore",
+        "continent": "Asia",
+        "subregion": "Southeast",
+        "roleTag": "Both (Military / Chokepoint & Financial / Registry)",
         "tags": [
           "BOTH"
         ],
-        "note": "UK Sovereign Base Areas (Akrotiri/Dhekelia) + EU ship registry & offshore finance"
+        "note": "Malacca Strait chokepoint, Changi Naval Base / U.S. logistics & premier Asian financial/maritime hub",
+        "sovereignty": "Cross-ref: CP-20",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-07",
+        "name": "Andaman & Nicobar Islands",
+        "continent": "Asia",
+        "subregion": "South",
+        "roleTag": "Military / Basing / Chokepoint",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "India's tri-service ANC overlooking Strait of Malacca western approaches",
+        "sovereignty": "India (Union Territory)",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-08",
+        "name": "Diego Garcia (BIOT)",
+        "continent": "Non-Continental / Special Outliers",
+        "subregion": "Indian Ocean Strategic Enclave",
+        "roleTag": "Military / Basing / Chokepoint",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Joint U.S.–UK long-range bomber, naval logistics & space/SIGINT enclave (UK-Mauritius sovereignty watch)",
+        "sovereignty": "UK BIOT / U.S. Base",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-09",
+        "name": "Socotra",
+        "continent": "Asia",
+        "subregion": "West / Middle East",
+        "roleTag": "Military / Basing / Chokepoint",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Arabian Sea / Gulf of Aden approaches; UAE/regional maritime presence watch",
+        "sovereignty": "Yemen",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-10",
+        "name": "Perim (Mayyun)",
+        "continent": "Asia",
+        "subregion": "West / Middle East",
+        "roleTag": "Military / Basing / Chokepoint",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Bab al-Mandeb Strait narrows chokepoint; airstrip & anti-ship surveillance value",
+        "sovereignty": "Yemen",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-11",
+        "name": "Cyprus (incl. Akrotiri & Dhekelia)",
+        "continent": "Asia",
+        "subregion": "West / Middle East (East Med / EU)",
+        "roleTag": "Both (Military / Basing & Financial / Registry)",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "UK Sovereign Base Areas (RAF Akrotiri / SIGINT), East Med staging & major ship-registry/corporate jurisdiction",
+        "sovereignty": "Republic of Cyprus (EU) / UK SBAs",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-12",
         "name": "Malta",
         "continent": "Europe",
-        "subregion": "Mediterranean / Island Outliers",
+        "subregion": "South",
+        "roleTag": "Both (Military / Chokepoint & Financial / Registry)",
         "tags": [
-          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+          "BOTH"
         ],
-        "note": "Major EU ship registry & financial services jurisdiction"
+        "note": "Central Mediterranean maritime corridor & major EU open ship registry (shadow-fleet flag watch)",
+        "sovereignty": "EU Member State",
+        "status": "Active Watch"
       },
       {
-        "name": "Azores (Portugal)",
+        "nodeId": "IS-13",
+        "name": "Azores (Lajes Field)",
         "continent": "Europe",
-        "subregion": "Indian Ocean & Atlantic Islands",
+        "subregion": "South (North Atlantic)",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Lajes Field mid-Atlantic staging, ASW & transatlantic air bridge"
+        "note": "Mid-Atlantic air-bridge refueling hub, ASW & transatlantic subsea cable relay",
+        "sovereignty": "Portugal (Autonomous Region)",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-14",
         "name": "Iceland",
-        "continent": "Non-Continental / Outliers",
-        "subregion": "Arctic / Nordic Outliers",
+        "continent": "Europe",
+        "subregion": "North",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "GIUK Gap ASW & NATO Keflavik air-policing anchor"
+        "note": "GIUK Gap ASW chokepoint, Keflavik air policing & Arctic/North Atlantic cable hub",
+        "sovereignty": "NATO Member",
+        "status": "Active Watch"
       },
       {
-        "name": "Greenland (Denmark)",
-        "continent": "Non-Continental / Outliers",
-        "subregion": "Arctic / Nordic Outliers",
+        "nodeId": "IS-15",
+        "name": "Greenland",
+        "continent": "Europe",
+        "subregion": "North (Arctic / Denmark)",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Pituffik Space Base missile warning & Arctic critical-mineral frontier"
+        "note": "Pituffik Space Base missile warning/SDA, Arctic shipping & rare-earth exposure",
+        "sovereignty": "Cross-ref: CP-33 (Denmark)",
+        "status": "Active Watch"
       },
       {
-        "name": "Svalbard (Norway)",
-        "continent": "Non-Continental / Outliers",
-        "subregion": "Arctic / Nordic Outliers",
+        "nodeId": "IS-16",
+        "name": "Svalbard",
+        "continent": "Europe",
+        "subregion": "North (Arctic)",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "High-Arctic satellite ground station (SvalSat) & Barents chokepoint"
+        "note": "High Arctic dual-use satellite ground station (SvalSat), subsea cable & Svalbard Treaty friction",
+        "sovereignty": "Norway (Treaty Zone)",
+        "status": "Active Watch"
       },
       {
-        "name": "Ascension Island (UK)",
-        "continent": "Non-Continental / Outliers",
-        "subregion": "Indian Ocean & Atlantic Islands",
+        "nodeId": "IS-17",
+        "name": "Ascension Island",
+        "continent": "Non-Continental / Special Outliers",
+        "subregion": "South Atlantic Strategic Enclave",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Wideawake Airfield South Atlantic staging & SIGINT/space tracking"
+        "note": "Mid-South Atlantic RAF/USSF relay, space tracking & South Atlantic transit staging",
+        "sovereignty": "UK BOT / U.S. Facility",
+        "status": "Active Watch"
       },
       {
-        "name": "Falkland Islands (UK)",
+        "nodeId": "IS-18",
+        "name": "Falkland Islands (Malvinas)",
         "continent": "Americas",
-        "subregion": "Indian Ocean & Atlantic Islands",
+        "subregion": "Atlantic Outliers",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "RAF Mount Pleasant & South Atlantic / Cape Horn approach"
+        "note": "RAF Mount Pleasant, South Atlantic/Drake Passage approaches & offshore energy watch",
+        "sovereignty": "UK BOT (disputed)",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-19",
         "name": "Cabo Verde",
         "continent": "Africa",
         "subregion": "Indian Ocean & Atlantic Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Mid-Atlantic West Africa MDA & counternarcotics/maritime corridor"
+        "note": "Mid-Atlantic maritime patrol, narcotics-interdiction corridor & NATO/EU/PRC engagement",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-20",
         "name": "São Tomé & Príncipe",
         "continent": "Africa",
         "subregion": "Indian Ocean & Atlantic Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Gulf of Guinea MDA & MDAT-GoG maritime security anchor"
+        "note": "Gulf of Guinea deepwater maritime-security hub overlooking oil/piracy corridor",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
       },
       {
-        "name": "Andaman & Nicobar Islands (India)",
-        "continent": "Asia",
+        "nodeId": "IS-21",
+        "name": "Comoros",
+        "continent": "Africa",
         "subregion": "Indian Ocean & Atlantic Islands",
+        "roleTag": "Military / Basing / Chokepoint",
         "tags": [
           "MIL/BASING/CHOKEPOINT"
         ],
-        "note": "Tri-service command overseeing Strait of Malacca western approach"
+        "note": "Mozambique Channel northern approaches & Indian Ocean LNG/SLOC watch",
+        "sovereignty": "Independent Union",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-22",
+        "name": "Cuba / Guantánamo Bay (GTMO)",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "roleTag": "Military / Basing / Chokepoint",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Florida Straits/Windward Passage chokepoint, U.S. Naval Station GTMO & SIGINT watch",
+        "sovereignty": "Cross-ref: CP-36",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-23",
         "name": "Cayman Islands",
         "continent": "Americas",
         "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Major offshore fund domicile, shell-entity & yacht/ship registry nexus"
+        "note": "Major offshore fund, SPV & banking domicile; sanctions-screening & beneficial-ownership watch",
+        "sovereignty": "UK BOT",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-24",
         "name": "British Virgin Islands (BVI)",
         "continent": "Americas",
         "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "High-volume IBC/beneficial-ownership & sanctions-evasion screening node"
+        "note": "High-volume shell-company & maritime holding-company registry; dual-use/sanctions evasion watch",
+        "sovereignty": "UK BOT",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-25",
         "name": "Bermuda",
         "continent": "Americas",
-        "subregion": "Indian Ocean & Atlantic Islands",
+        "subregion": "Atlantic Outliers",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Global reinsurance, corporate domicile & aviation/ship registry"
+        "note": "Global reinsurance, ILS & corporate domicile; legacy maritime/aviation registry",
+        "sovereignty": "UK BOT",
+        "status": "Active Watch"
       },
       {
-        "name": "Bahamas",
+        "nodeId": "IS-26",
+        "name": "The Bahamas",
         "continent": "Americas",
         "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
-          "BOTH"
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "AUTEC undersea testing range + major Bahamas Maritime Authority ship registry"
+        "note": "Major global open ship registry (flag-of-convenience), LNG/tanker & offshore banking hub",
+        "sovereignty": "Independent (Commonwealth)",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-27",
+        "name": "Curaçao & Aruba",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Caribbean refinery/bunkering, Venezuelan crude proximity & offshore financial domicile",
+        "sovereignty": "Kingdom of the Netherlands",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-28",
         "name": "Jersey",
         "continent": "Europe",
-        "subregion": "West Europe (Islands)",
+        "subregion": "West (Channel Islands)",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Crown Dependency offshore trust, fund & beneficial-ownership registry"
+        "note": "UK Crown Dependency trust, fund & wealth-management hub; Russian/sanctioned-asset freeze watch",
+        "sovereignty": "UK Crown Dependency",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-29",
         "name": "Guernsey",
         "continent": "Europe",
-        "subregion": "West Europe (Islands)",
+        "subregion": "West (Channel Islands)",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Crown Dependency offshore finance & captive-insurance jurisdiction"
+        "note": "UK Crown Dependency captive-insurance, fund & fiduciary domicile",
+        "sovereignty": "UK Crown Dependency",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-30",
         "name": "Isle of Man",
         "continent": "Europe",
-        "subregion": "West Europe (Islands)",
+        "subregion": "West (Irish Sea)",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Crown Dependency ship/aircraft registry & offshore corporate hub"
+        "note": "Business-jet, yacht & corporate/shipping registry; sanctions-enforcement watch",
+        "sovereignty": "UK Crown Dependency",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-31",
         "name": "Gibraltar",
         "continent": "Europe",
-        "subregion": "Mediterranean / Island Outliers",
+        "subregion": "South (Strait of Gibraltar)",
+        "roleTag": "Both (Military / Chokepoint & Financial / Registry)",
         "tags": [
           "BOTH"
         ],
-        "note": "Strait of Gibraltar naval chokepoint + offshore finance/bunkering hub"
+        "note": "Western Med / Strait of Gibraltar chokepoint, RN naval base & offshore financial/gaming/maritime hub",
+        "sovereignty": "UK BOT",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-32",
         "name": "Seychelles",
         "continent": "Africa",
         "subregion": "Indian Ocean & Atlantic Islands",
+        "roleTag": "Both (Military / Basing & Financial / Registry)",
         "tags": [
           "BOTH"
         ],
-        "note": "Western Indian Ocean maritime security + offshore IBC jurisdiction"
+        "note": "Western Indian Ocean maritime-patrol node (Assumption Island context) & offshore IBC registry",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-33",
         "name": "Mauritius",
         "continent": "Africa",
         "subregion": "Indian Ocean & Atlantic Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Africa–India offshore treaty/SPV & holding-company routing hub"
+        "note": "India–Africa tax-treaty/SPV gateway & financial hub; Chagos/Diego Garcia sovereignty linkage",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
       },
       {
+        "nodeId": "IS-34",
+        "name": "Barbados",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Offshore corporate/treaty hub & maritime flag registry in Eastern Caribbean",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-35",
+        "name": "St. Kitts & Nevis",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Citizenship-by-Investment (CBI), IBC & small open ship-registry sanctions-evasion watch",
+        "sovereignty": "Independent Federation",
+        "status": "Active Watch"
+      },
+      {
+        "nodeId": "IS-36",
         "name": "Vanuatu",
         "continent": "Oceania",
         "subregion": "Pacific Islands",
+        "roleTag": "Financial / Registry / Sanctions-Evasion",
         "tags": [
           "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
         ],
-        "note": "Open ship registry & citizenship-by-investment sanctions-screening risk"
-      },
-      {
-        "name": "Curaçao",
-        "continent": "Americas",
-        "subregion": "Caribbean Islands",
-        "tags": [
-          "BOTH"
-        ],
-        "note": "Dutch Caribbean forward operating location / refining hub + offshore finance"
+        "note": "Offshore IBC/CBI & open ship registry (IUU fishing / sanctions-evasion flag watch) + PRC influence",
+        "sovereignty": "Independent Republic",
+        "status": "Active Watch"
       }
     ],
     "roleTagLegend": {
       "MIL/BASING/CHOKEPOINT": "Military basing, ISR, missile warning, or maritime chokepoint control",
       "OFFSHORE/REGISTRY/SANCTIONS-EVASION": "Offshore financial domicile, open ship/aircraft registry, or sanctions-evasion screening nexus",
       "BOTH": "Dual military/chokepoint AND offshore financial/ship-registry relevance"
-    }
+    },
+    "nonContinentalEnclavesCount": 2
+  },
+  "congressRegistryMeta": {
+    "title": "Sitting U.S. Congress Registry (119th Congress — Dec 31, 2026)",
+    "arcRef": "ARC-076",
+    "updatedUtc": "2026-12-31T18:22:00Z",
+    "sessionFlag": "119th Sitting; 120th Jan 3, 2027 (assign. pending)",
+    "vacancies": 4,
+    "totalSitting": 537,
+    "chambers": {
+      "Sen": 100,
+      "Hse": 437
+    },
+    "parties": {
+      "R": 272,
+      "D": 262,
+      "I": 3
+    },
+    "withCommittees": 537,
+    "withFecId": 536,
+    "withPublicBio": 537,
+    "legend": "[C]=Chair, [RM]=Ranking Member, [V]=Vice Chair. Public clear-net records only (zero private/medical data).",
+    "pendingNote": "Donor-sector totals and 120th Congress (Jan 3, 2027) committee re-assignments are pending."
   }
 }
