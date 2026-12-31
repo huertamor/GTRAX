@@ -37,7 +37,7 @@
       "aiBots": 8,
       "deepLadders": 10,
       "scenarios": 23,
-      "supplyChain": 43,
+      "supplyChain": 44,
       "forecasts": 14,
       "defenseBudgets": 48,
       "countryProfiles": 55,
@@ -28678,6 +28678,30 @@
       "programs": "Smart cameras, ALPR, autonomous drones, counter-UAS edge analytics",
       "tickers": "NVDA, QCOM, AMBA, TSM, AXON, MSI",
       "vulnerability": 4
+    },
+    {
+      "id": "SC-M44",
+      "component": "Passive RF REMP Sensors & Anti-Jam MANET Radios (StreamCaster MINI 5200 / FASST 6000 / RFeye)",
+      "category": "EMSO / Counter-UAS",
+      "countries": "U.S., UK, Germany (NATO/EU)",
+      "suppliers": "Silvus Technologies (Motorola Solutions, NYSE: MSI), CRFS / RFeye (rebranded Silvus Nov 3, 2026), Rheinmetall Air Defence",
+      "concentration": "High (MN-MIMO waveform IP, FIPS 140-3 crypto modules, multi-node passive TDOA/geolocation arrays)",
+      "linkType": "Directly Documented",
+      "alternatives": "Alternative tactical MANET & passive RF ESM suppliers (limited drop-in Skynex/Skymaster integration)",
+      "substitutionDifficulty": "High",
+      "leadTimeMo": "9–18 mo (Skynex / Skymaster REMP integration & NATO/EU qualification)",
+      "restrictions": "ITAR / EAR Dual-Use · NATO/EU Air-Defense & Counter-UAS Modernization (Oct 30, 2026 agreement)",
+      "programs": "Rheinmetall Skynex / Skymaster REMP, NATO/EU Counter-UAS & IAMD",
+      "tickers": "MSI, RHM.DE",
+      "vulnerability": 4,
+      "evidenceTier": "Documented",
+      "vendorSpecsNote": "Vendor specs only: StreamCaster MINI 5200 (550+ nodes, up to 100 Mbps, AES-256 / FIPS 140-3, Spectrum Dominance 2.0); FASST 6000 / RFeye (3+ node passive RF triangulation).",
+      "sources": [
+        "https://silvustechnologies.com/resources/news/",
+        "https://silvustechnologies.com/products/streamcaster-mini-5200",
+        "https://www.rheinmetall.com/en/media/news-watch/news/2026/10/2026-10-30-rheinmetall-and-silvus-technologies-are-strengthening-airspace-security",
+        "https://www.govconexec.com/2026/11/rheinmetall-silvus-passive-rf-sensors-air-defense/"
+      ]
     }
   ],
   "forecasts": [
@@ -39135,6 +39159,35 @@
       "briefDescription": "C-sUAS / Autonomous Sensing / Terahertz",
       "sourceUrl": "Clears Gate 1 (NatSec Dominance): Counter-sUAS, UGV, Counter-USV, helicopter DVE landing; 20x resolution vs. comparable radar, low SWaP-C, no optical/EM signature at distance; built in USA (MA). Gate 2 (Commercial/Intl Traction): Dual-use terahertz chip & sensing systems commercializing across automotive ADAS + defense; international customer traction not yet verified in Dec 30 launch release.",
       "lastUpdated": "2026-12-31T00:30:36.412Z"
+    },
+    {
+      "innId": "INN-54",
+      "name": "Silvus Technologies (Motorola Solutions, NYSE: MSI) & RFeye (formerly CRFS)",
+      "domain": "EW / Counter-UAS",
+      "countryCode": "U.S. / UK (NATO)",
+      "project": "StreamCaster MINI 5200 MANET radio (MN-MIMO; vendor specs: 550+ nodes / up to 100 Mbps, AES-256 / FIPS 140-3, Spectrum Dominance 2.0) + FASST 6000 / RFeye passive RF sensors (3+ node triangulation) for Skynex / Skymaster REMP integration",
+      "stage": "Production / Contracted / TRL 8–9",
+      "timeline": "MSI acq. Silvus Aug 6, 2025 · MSI acq. CRFS/RFeye Sept 2025 · Rheinmetall agreement Oct 30, 2026 · CRFS rebranded to Silvus Technologies Nov 3, 2026",
+      "linkedScenarios": [
+        "SC-M44",
+        "NATO/EU Air-Defense & Counter-UAS Modernization"
+      ],
+      "portalUrl": "https://silvustechnologies.com/products/streamcaster-mini-5200",
+      "evidenceGrade": "Documented",
+      "posture": "Defensive / EMSO — Documented Oct 30 & Nov 3, 2026",
+      "postureTags": [
+        "DEFENSIVE",
+        "DUAL-USE"
+      ],
+      "briefDescription": "Passive RF sensing (FASST 6000 / RFeye, 3+ node triangulation) paired with anti-jam StreamCaster MINI 5200 MANET radios (vendor specs: 550+ nodes, up to 100 Mbps, AES-256 / FIPS 140-3, Spectrum Dominance 2.0). Throughput and node counts are vendor specifications, not independent field benchmarks.",
+      "sourceUrl": "https://www.rheinmetall.com/en/media/news-watch/news/2026/10/2026-10-30-rheinmetall-and-silvus-technologies-are-strengthening-airspace-security",
+      "sources": [
+        "https://silvustechnologies.com/resources/news/",
+        "https://silvustechnologies.com/products/streamcaster-mini-5200",
+        "https://www.rheinmetall.com/en/media/news-watch/news/2026/10/2026-10-30-rheinmetall-and-silvus-technologies-are-strengthening-airspace-security",
+        "https://www.govconexec.com/2026/11/rheinmetall-silvus-passive-rf-sensors-air-defense/"
+      ],
+      "lastUpdated": "2026-12-30T19:43:00Z"
     }
   ],
   "briefingForensics": {

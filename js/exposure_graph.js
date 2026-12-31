@@ -1,17 +1,21 @@
 // GTRAX — Critical-Mineral & Defense Export-Control Exposure Graph (Beachhead Feature)
-// Links SC-M01..SC-M43 bottlenecks -> export controls/deadlines -> defense platforms -> correlated tickers/FX
-// Strict Guardrail: CORRELATION ≠ CAUSATION · Zero fabricated live quotes.
-import { state, esc } from './utils.js?v=2.60';
-import { freshnessBadgeHtml } from './freshness.js?v=2.60';
+// Links SC-M01..SC-M44 bottlenecks -> export controls/deadlines -> defense platforms -> correlated tickers/FX
+// Includes verified EMSO / Counter-UAS partner link: MSI (Silvus/RFeye) <-> Rheinmetall Air Defence (Skynex / Skymaster)
+// Strict Guardrail: CORRELATION ≠ CAUSATION · Vendor specs labeled explicitly · Zero fabricated live quotes.
+import { state, esc, safeUrl } from './utils.js?v=2.61';
+import { freshnessBadgeHtml } from './freshness.js?v=2.61';
 
 const egState = {
-  filter: 'restricted', // 'all' | 'critical' | 'restricted' | 'deadlines'
+  filter: 'restricted', // 'all' | 'critical' | 'restricted' | 'deadlines' | 'emso'
   search: '',
   selectedId: null,
 };
 
 function parseRuleTag(r) {
-  const txt = `${r.restrictions || ''} ${r.component || ''} ${r.concentration || ''}`.toLowerCase();
+  const txt = `${r.restrictions || ''} ${r.component || ''} ${r.category || ''} ${r.concentration || ''}`.toLowerCase();
+  if (/skynex|skymaster|rfeye|silvus|remp|streamcaster|fasst\s*6000|emso/.test(txt)) {
+    return { label: 'NATO/EU Air-Defense & Counter-UAS (Oct 30, 2026)', tier: 'Documented', color: '#00d4ff', deadline: 'Active' };
+  }
   if (/ndfeb|smco|rare-earth|magnet/.test(txt)) {
     return { label: 'DoW Magnet Ban (Jan 1, 2027)', tier: 'Documented', color: '#E37A80', deadline: '2027-01-01' };
   }
@@ -31,6 +35,11 @@ function parseRuleTag(r) {
     return { label: String(r.restrictions).slice(0, 42) + (String(r.restrictions).length > 42 ? '…' : ''), tier: 'Official Claim', color: '#5D7F9E', deadline: 'Tracked' };
   }
   return { label: 'No Active Ban (Single-Source Watch)', tier: 'Est. / Watch', color: '#5E5E68', deadline: 'Watch' };
+}
+
+function isEmsoCuas(r) {
+  const txt = `${r.id || ''} ${r.component || ''} ${r.category || ''} ${r.programs || ''} ${r.suppliers || ''}`.toLowerCase();
+  return /sc-m44|emso|silvus|rfeye|skynex|skymaster|manet|counter-uas|c-uas|passive rf|ew\s*\/|remp/.test(txt);
 }
 
 function splitChips(raw, max = 3) {
@@ -68,11 +77,12 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
   const filtered = enriched.filter(r => {
     if (egState.filter === 'critical' && Number(r.vulnerability) < 4) return false;
     if (egState.filter === 'restricted' && !String(r.restrictions || '').trim()) return false;
+    if (egState.filter === 'emso' && !isEmsoCuas(r)) return false;
     if (egState.filter === 'deadlines' && r._rule.deadline === 'Watch' && r._rule.deadline !== '2027-01-01') {
-      return /2027|jan|ban|mofcom|no\.?\s*63|1260h|bis/i.test(`${r.restrictions || ''} ${r._rule.label}`);
+      return /2027|jan|ban|mofcom|no\.?\s*63|1260h|bis|oct 30, 2026/i.test(`${r.restrictions || ''} ${r._rule.label}`);
     }
     if (!q) return true;
-    return [r.id, r.component, r.countries, r.programs, r.tickers, r.restrictions, r._rule.label]
+    return [r.id, r.component, r.category, r.countries, r.suppliers, r.programs, r.tickers, r.restrictions, r._rule.label]
       .join(' ')
       .toLowerCase()
       .includes(q);
@@ -87,6 +97,7 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
   const icod = state.data?.meta?.snapshotTimestamp || '';
   const restrictedCount = enriched.filter(r => String(r.restrictions || '').trim()).length;
   const criticalCount = enriched.filter(r => Number(r.vulnerability) >= 4).length;
+  const emsoCount = enriched.filter(isEmsoCuas).length;
 
   const rulesList = [...new Map(visible.map(r => [r._rule.label, r._rule])).values()];
   const platformsList = [...new Set(visible.flatMap(r => splitChips(r.programs, 2)))].slice(0, 10);
@@ -94,6 +105,7 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
 
   const activePlatforms = new Set(splitChips(active?.programs, 4));
   const activeTickers = new Set(splitChips(active?.tickers, 4));
+  const activeSources = Array.isArray(active?.sources) ? active.sources.map(safeUrl).filter(Boolean) : [];
 
   host.innerHTML = `
     <section class="bg-[#0D0D10] border border-[#2A2A32] p-3 space-y-2.5">
@@ -111,11 +123,34 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
         </div>
       </div>
 
+      <div class="bg-[#07141A] border border-[#00d4ff]/40 px-2.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[10px]">
+        <div class="space-y-0.5 min-w-[260px] flex-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-[8.5px] px-1 py-0.5 border border-[#00d4ff]/60 bg-[#071A21] text-[#00d4ff] uppercase">INN-54 · SC-M44</span>
+            ${evidenceBadge('Documented')}
+            <span class="font-semibold text-[#E8E8EC]">MSI (Motorola Solutions) – Silvus / RFeye</span>
+            <span class="font-mono text-[#00d4ff]">↔</span>
+            <span class="font-semibold text-[#E8E8EC]">Rheinmetall Air Defence (Skynex / Skymaster REMP)</span>
+          </div>
+          <div class="font-mono text-[9px] text-[#A9B4DF]">
+            Silvus acq. Aug 6, 2025 · CRFS/RFeye acq. Sept 2025 (rebranded Silvus Nov 3, 2026) · Oct 30, 2026 Rheinmetall passive RF REMP agreement · <span class="text-[#E6C987]">Vendor specs:</span> StreamCaster MINI 5200 (550+ nodes / up to 100 Mbps, AES-256 / FIPS 140-3, Spectrum Dominance 2.0) &amp; FASST 6000 / RFeye (3+ node triangulation)
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[8.5px]">
+          <button type="button" data-eg-jump="SC-M44" class="px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] uppercase cursor-pointer hover:bg-[#0B2A36]">Trace SC-M44 ⌖</button>
+          <a href="https://www.rheinmetall.com/en/media/news-watch/news/2026/10/2026-10-30-rheinmetall-and-silvus-technologies-are-strengthening-airspace-security" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#00d4ff]">Rheinmetall</a>
+          <a href="https://silvustechnologies.com/products/streamcaster-mini-5200" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#00d4ff]">MINI 5200</a>
+          <a href="https://silvustechnologies.com/resources/news/" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#00d4ff]">Silvus News</a>
+          <a href="https://www.govconexec.com/2026/11/rheinmetall-silvus-passive-rf-sensors-air-defense/" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#00d4ff]">GovConExec</a>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px]">
         <div class="flex flex-wrap items-center gap-1">
           ${[
             ['restricted', `Export-Restricted (${restrictedCount})`],
             ['critical', `Critical Vuln 4–5 (${criticalCount})`],
+            ['emso', `EMSO / C-UAS (${emsoCount})`],
             ['deadlines', '2027 Deadlines & Rules'],
             ['all', `All Nodes (${rows.length})`],
           ].map(([k, lbl]) => `
@@ -201,6 +236,8 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
             </div>
             <div class="text-[#C7C7CF]"><span class="font-mono text-[9.5px] uppercase text-[#6E6E7A]">Restriction / Rule:</span> ${esc(active.restrictions || active._rule.label)}</div>
             <div class="text-[#8E8E98]"><span class="font-mono text-[9.5px] uppercase text-[#6E6E7A]">Concentration:</span> ${esc(active.countries || '—')} — ${esc(active.concentration || '—')}</div>
+            ${active.vendorSpecsNote ? `<div class="text-[10px] font-mono text-[#E6C987]">${esc(active.vendorSpecsNote)}</div>` : ''}
+            ${activeSources.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5 font-mono text-[8.5px]">${activeSources.map((u, idx) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-[#8BB4D9] hover:text-[#00d4ff] underline">Source ${idx + 1} ↗</a>`).join('')}</div>` : ''}
           </div>
           <div class="space-y-1 max-w-[340px]">
             <div class="font-mono text-[9px] uppercase text-[#6E6E7A]">Alternatives &amp; Exposed Programs</div>
@@ -215,6 +252,14 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
   host.querySelectorAll('[data-eg-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
       egState.filter = btn.dataset.egFilter || 'restricted';
+      renderExposureGraphPanel(hostId);
+    });
+  });
+  host.querySelectorAll('[data-eg-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      egState.filter = 'emso';
+      egState.search = '';
+      egState.selectedId = btn.dataset.egJump || 'SC-M44';
       renderExposureGraphPanel(hostId);
     });
   });
