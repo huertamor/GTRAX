@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="gtrax-goatcounter" content="" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GTRAX // Global Defense &amp; Cross-Market Intelligence</title>
-  <meta name="description" content="Austere multipolar defense, nuclear deterrence, AI/IC nexus, OSINT/SIGINT/HUMINT hub, and catalyst calendar terminal." />
+  <title>GTRAX · Global Defense &amp; Cross-Market Intelligence</title>
+  <meta name="description" content="Austere multipolar defense, nuclear deterrence, AI and IC nexus, OSINT/SIGINT/HUMINT hub, and catalyst calendar workspace." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
       theme: {
         extend: {
           colors: {
-            navy: { 800: '#121216', 850: '#0D0D10', 900: '#08080A', 950: '#050507' }
+            navy: { 800: '#151820', 850: '#0E1014', 900: '#090B0E', 950: '#07080A' }
           },
           fontFamily: {
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -28,60 +28,60 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=2.63" />
-  <script src="./assets/vendor/leaflet.js?v=2.63" defer></script>
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=3.0a" />
+  <script src="./assets/vendor/leaflet.js?v=3.0a" defer></script>
   <style>
-    .gtrax-tm-popup .leaflet-popup-content-wrapper { background: #0D0D10; color: #E8E8EC; border: 1px solid #2A2A32; border-radius: 2px; box-shadow: 0 4px 16px rgba(0,0,0,0.65); }
-    .gtrax-tm-popup .leaflet-popup-tip { background: #0D0D10; border: 1px solid #2A2A32; }
+    .gtrax-tm-popup .leaflet-popup-content-wrapper { background: #0E1014; color: #E8EBF0; border: 1px solid #2C3340; border-radius: 2px; }
+    .gtrax-tm-popup .leaflet-popup-tip { background: #0E1014; border: 1px solid #2C3340; }
     .gtrax-tm-plane-icon { background: transparent !important; border: none !important; }
-    .leaflet-container { background: #050507; }
+    .leaflet-container { background: #07080A; }
     .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%); }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=2.63" />
+  <link rel="stylesheet" href="./css/styles.css?v=3.0a" />
 </head>
-<body class="bg-[#050507] text-[#E8E8EC] min-h-screen flex flex-col antialiased">
+<body class="bg-[#07080A] text-[#E8EBF0] min-h-screen flex flex-col antialiased">
 
-  <header class="sticky top-0 z-30 border-b border-[#1E1E24] bg-[#08080A]">
+  <header class="sticky top-0 z-30 border-b border-[#1E222B] bg-[#090B0E]">
     <div class="relative max-w-[1640px] mx-auto px-3 lg:px-5 py-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button id="btn-nav-directory" type="button" aria-expanded="false" aria-controls="gtrax-nav-directory" title="Toggle GTRAX Navigation Directory" class="group inline-flex items-center gap-2 px-2 py-1 -ml-2 border border-transparent hover:border-[#2A2A32] hover:bg-[#0D0D10] transition cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-nav-directory" type="button" aria-expanded="false" aria-controls="gtrax-nav-directory" title="Toggle GTRAX Navigation Directory" class="group inline-flex items-center gap-2 px-2 py-1 -ml-2 border border-transparent hover:bg-[#0E1014] cursor-pointer">
             <img src="./assets/favicon.svg" alt="GTRAX" class="w-6 h-6 shrink-0" />
-            <h1 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#E8E8EC] group-hover:text-white">GTRAX</h1>
-            <span id="active-tab-pill" class="px-1.5 py-0.5 border border-[#2A3342] bg-[#0D1118] text-[9.5px] font-mono uppercase tracking-wider text-[#9EB8D4]">Overview</span>
-            <svg id="nav-dir-chevron" class="w-3 h-3 text-[#8E8E98] group-hover:text-[#E8E8EC] transition-transform duration-150" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25"/></svg>
+            <h1 class="text-[13px] font-semibold tracking-[0.06em] text-[#E8EBF0] group-hover:text-white">GTRAX</h1>
+            <span id="active-tab-pill" class="gt-chip">Overview</span>
+            <svg id="nav-dir-chevron" class="w-3 h-3 text-[#9BA3B0] group-hover:text-[#E8EBF0]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25"/></svg>
           </button>
-          <span class="hidden sm:inline-block px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[10px] font-mono text-[#8E8E98]">13T // v2.54 // COP</span>
+          <span class="hidden sm:inline-block gt-mono-data text-[11px] text-[#6E7685]">v3.0-alpha · ARC-077</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
-          <div id="lens-switcher" class="inline-flex items-center p-0.5 text-[10px]" role="group" aria-label="Perspective lens">
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="lens-switcher" class="inline-flex items-center p-0.5 text-[11px]" role="group" aria-label="Perspective lens">
             <button type="button" data-lens="all" class="lens-btn px-2 py-0.5 font-medium">All</button>
             <button type="button" data-lens="policymaker" class="lens-btn px-2 py-0.5 font-medium">Policymaker</button>
             <button type="button" data-lens="capital" class="lens-btn px-2 py-0.5 font-medium">Capital</button>
             <button type="button" data-lens="military" class="lens-btn px-2 py-0.5 font-medium">Military</button>
           </div>
-          <span id="lens-active-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] font-mono uppercase tracking-wider text-[#8E8E98]">LENS: ALL</span>
-          <div id="header-clock" class="hidden md:block font-mono text-[10px] text-[#8E8E98] bg-[#0D0D10] border border-[#1E1E24] px-2 py-1 tabular-nums">UTC --:--:--Z • PT --:--:--</div>
-          <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0D0D10] border border-[#1E1E24] text-[10px] font-mono text-[#8E8E98]">
-            <span id="sync-dot" class="w-1.5 h-1.5 bg-[#9E7A38]"></span>
+          <span id="lens-active-badge" class="hidden sm:inline-flex items-center text-[11px] text-[#9BA3B0]">Lens: All</span>
+          <div id="header-clock" class="hidden md:block gt-mono-data text-[11px] text-[#9BA3B0] px-2 py-1 tabular-nums">UTC --:--:--Z · PT --:--:--</div>
+          <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0E1014] text-[11px] text-[#9BA3B0]">
+            <span id="sync-dot" class="gt-dot gt-dot-warn"></span>
             <span id="sync-label">Snapshot</span>
           </div>
-          <button id="btn-sync" type="button" class="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider">Sync</button>
-          <button id="btn-sync-settings" type="button" class="px-2 py-1 border border-[#1E1E24] bg-[#0D0D10] hover:bg-[#121216] text-[#8E8E98] hover:text-[#E8E8EC] text-[10px] font-mono uppercase tracking-wider">Cfg</button>
+          <button id="btn-sync" type="button" class="px-2.5 py-1 text-[11px] font-medium">Sync</button>
+          <button id="btn-sync-settings" type="button" class="px-2 py-1 border border-[#1E222B] bg-[#0E1014] hover:bg-[#151820] text-[#9BA3B0] hover:text-[#E8EBF0] text-[11px] font-medium">Config</button>
         </div>
       </div>
 
       <!-- Collapsible GTRAX Navigation Directory (toggled by GTRAX logo button) -->
-      <nav id="gtrax-nav-directory" class="hidden absolute left-0 right-0 top-full z-40 border-b border-x border-[#2A2A32] bg-[#08090D]/95 backdrop-blur-md shadow-[0_20px_48px_rgba(0,0,0,0.85)] max-h-[75vh] overflow-y-auto thin-scroll" aria-label="GTRAX Navigation Directory">
+      <nav id="gtrax-nav-directory" class="hidden absolute left-0 right-0 top-full z-40 border-b border-x border-[#2C3340] bg-[#090B0E] max-h-[75vh] overflow-y-auto thin-scroll" aria-label="GTRAX Navigation Directory">
         <div class="px-3 lg:px-5 py-3 space-y-3">
-          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#1E1E24] font-mono text-[9.5px] uppercase tracking-wider text-[#6E7F96]">
-            <span>GTRAX Directory // 21 Intelligence Views</span>
-            <button id="btn-nav-directory-close" type="button" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]">ESC / ✕</button>
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#1E222B] text-[11px] text-[#9BA3B0]">
+            <span class="font-medium text-[#E8EBF0]">GTRAX Directory · 21 Intelligence Views</span>
+            <button id="btn-nav-directory-close" type="button" class="px-2 py-0.5 bg-[#0E1014] text-[#9BA3B0] hover:text-[#E8EBF0]">Esc</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="space-y-1.5">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-[#5D7F9E] px-1">Command &amp; Markets</div>
+              <div class="text-[11px] font-medium text-[#5D7F9E] px-1">Command &amp; Markets</div>
               <div class="grid grid-cols-2 gap-1">
                 <button type="button" data-tab="overview" class="tab-btn active">Overview</button>
                 <button type="button" data-tab="pdb" class="tab-btn">PDB</button>
@@ -92,7 +92,7 @@
               </div>
             </div>
             <div class="space-y-1.5">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-[#9E7A38] px-1">Intelligence &amp; Threats</div>
+              <div class="text-[11px] font-medium text-[#B58B3F] px-1">Intelligence &amp; Threats</div>
               <div class="grid grid-cols-2 gap-1">
                 <button type="button" data-tab="players" class="tab-btn">Power Players</button>
                 <button type="button" data-tab="threats_cyber" class="tab-btn">Threats &amp; Cyber</button>
@@ -103,7 +103,7 @@
               </div>
             </div>
             <div class="space-y-1.5">
-              <div class="font-mono text-[9px] uppercase tracking-widest text-[#2F7D57] px-1">Strategic &amp; Global</div>
+              <div class="text-[11px] font-medium text-[#3B8C64] px-1">Strategic &amp; Global</div>
               <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-1">
                 <button type="button" data-tab="scenarios" class="tab-btn">Scenarios</button>
                 <button type="button" data-tab="supply" class="tab-btn">Supply Chain</button>
@@ -147,15 +147,10 @@
     <section id="tab-nexus" class="tab-panel hidden space-y-3"></section>
   </main>
 
-  <footer class="border-t border-[#1E1E24] bg-[#08080A] py-2.5 px-3 lg:px-5 text-[10px] font-mono text-[#5E5E68]">
-    <div class="max-w-[1640px] mx-auto space-y-1">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="footer-meta">GTRAX v2.54 // Executive Brief (PDB) &amp; Geostrategic COP (13 consolidated tabs, read-only lagged snapshot — not a real-time or classified feed) • ./data/snapshot.json</div>
-        <div>NO COOKIES // AGGREGATE TELEMETRY &nbsp;•&nbsp; FORECAST LOG n=14 (BRIER: N/A — PENDING)</div>
-      </div>
-      <div class="text-[#6E6E7A] leading-snug">
-        UNCLASSIFIED PUBLIC OSINT ONLY — NO INVESTMENT, LEGAL, EXPORT-CONTROL (EAR/ITAR/OFAC), OR OPERATIONAL ADVICE OR GUARANTEE. Verify independently before acting. Paywalled/licensed full text excluded by default. Corrections &amp; methodology (48h SLA): <a href="mailto:gtrax-contact@yourdomain.com" class="underline hover:text-[#E8E8EC]">gtrax-contact@yourdomain.com</a>
-      </div>
+  <footer class="border-t border-[#1E222B] bg-[#090B0E] py-2.5 px-3 lg:px-5 text-[11px] text-[#6E7685]">
+    <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="footer-meta">GTRAX v3.0-alpha · ARC-077 · Read-only lagged OSINT snapshot (not real-time or classified) · data/snapshot.json</div>
+      <div>Unclassified public OSINT only · No investment, legal, or export-control advice · No cookies</div>
     </div>
   </footer>
 
@@ -163,69 +158,69 @@
 
   <div id="drawer-backdrop" class="hidden fixed inset-0 z-40"></div>
   <aside id="detail-drawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-xl flex flex-col">
-    <div class="flex items-start justify-between gap-3 px-4 py-3 border-b border-[#1E1E24]">
+    <div class="flex items-start justify-between gap-3 px-4 py-3 border-b border-[#1E222B]">
       <div class="min-w-0">
-        <h2 id="drawer-title" class="text-xs font-semibold uppercase tracking-wide text-[#E8E8EC]"></h2>
-        <p id="drawer-subtitle" class="text-[11px] font-mono text-[#8E8E98] mt-0.5"></p>
+        <h2 id="drawer-title" class="text-[13px] font-semibold text-[#E8EBF0]"></h2>
+        <p id="drawer-subtitle" class="text-[11px] text-[#9BA3B0] mt-0.5"></p>
         <div id="drawer-badges" class="flex flex-wrap gap-1.5 mt-2"></div>
       </div>
-      <button id="drawer-close" type="button" class="text-[#8E8E98] hover:text-[#E8E8EC] text-base leading-none px-2 py-0.5 border border-[#1E1E24]">&times;</button>
+      <button id="drawer-close" type="button" class="text-[#9BA3B0] hover:text-[#E8EBF0] text-base leading-none px-2 py-0.5">&times;</button>
     </div>
     <div id="drawer-body" class="flex-1 overflow-y-auto thin-scroll px-4 py-3 space-y-3 text-xs"></div>
   </aside>
 
   <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-start sm:items-center justify-center overflow-y-auto p-3 sm:p-4">
-    <div class="w-full max-w-lg bg-[#0D0D10] border border-[#2A2A32] my-auto max-h-[calc(100dvh-24px)] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1E1E24]">
+    <div class="w-full max-w-lg bg-[#0E1014] border border-[#2C3340] my-auto max-h-[calc(100dvh-24px)] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1E222B]">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Private Sync Config</h2>
-          <p class="text-[10px] font-mono text-[#5E5E68]">Stored strictly in browser localStorage</p>
+          <h2 class="text-[13px] font-semibold text-[#E8EBF0]">Private Sync Configuration</h2>
+          <p class="text-[11px] text-[#6E7685]">Stored strictly in browser localStorage</p>
         </div>
-        <button id="modal-close" type="button" aria-label="Close settings" class="text-[#8E8E98] hover:text-[#E8E8EC] px-2 py-0.5 border border-[#1E1E24]">&times;</button>
+        <button id="modal-close" type="button" aria-label="Close settings" class="text-[#9BA3B0] hover:text-[#E8EBF0] px-2 py-0.5">&times;</button>
       </div>
       <div class="p-4 space-y-3 text-xs overflow-y-auto thin-scroll">
         <div>
-          <label for="apps-script-url" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Apps Script Web App URL</label>
-          <input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+          <label for="apps-script-url" class="block text-[11px] text-[#9BA3B0] mb-1">Apps Script Web App URL</label>
+          <input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 text-xs gt-mono-data" />
         </div>
         <div>
-          <label for="apps-script-key" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Access Key (?key=)</label>
-          <input id="apps-script-key" type="password" placeholder="localStorage only" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+          <label for="apps-script-key" class="block text-[11px] text-[#9BA3B0] mb-1">Access Key (?key=)</label>
+          <input id="apps-script-key" type="password" placeholder="localStorage only" class="w-full px-2.5 py-1.5 text-xs gt-mono-data" />
         </div>
         <div>
-          <label for="sheet-id-input" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Sheet ID (GViz Fallback)</label>
-          <input id="sheet-id-input" type="text" placeholder="Optional if using Apps Script proxy" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+          <label for="sheet-id-input" class="block text-[11px] text-[#9BA3B0] mb-1">Sheet ID (GViz Fallback)</label>
+          <input id="sheet-id-input" type="text" placeholder="Optional if using Apps Script proxy" class="w-full px-2.5 py-1.5 text-xs gt-mono-data" />
         </div>
-        <div class="pt-2 border-t border-[#1E1E24]">
-          <label for="aisstream-key-input" class="block text-[10px] font-mono uppercase text-[#5D7F9E] mb-1">AISStream WebSocket API Key (Optional // Live Maritime AIS)</label>
-          <input id="aisstream-key-input" type="password" placeholder="Optional free key from aisstream.io (localStorage only)" class="w-full px-2.5 py-1.5 text-xs font-mono" />
-          <p class="text-[10px] font-mono text-[#5E5E68] mt-1">Keys stay strictly in your browser; never committed to GitHub.</p>
+        <div class="pt-2 border-t border-[#1E222B]">
+          <label for="aisstream-key-input" class="block text-[11px] text-[#5D7F9E] mb-1">AISStream WebSocket API Key (Optional · Live Maritime AIS)</label>
+          <input id="aisstream-key-input" type="password" placeholder="Optional free key from aisstream.io (localStorage only)" class="w-full px-2.5 py-1.5 text-xs gt-mono-data" />
+          <p class="text-[11px] text-[#6E7685] mt-1">Keys stay strictly in your browser; never committed to GitHub.</p>
         </div>
         <div>
-          <label for="auto-refresh-select" class="block text-[10px] font-mono uppercase text-[#8E8E98] mb-1">Auto-Refresh</label>
-          <select id="auto-refresh-select" class="w-full px-2.5 py-1.5 text-xs font-mono">
+          <label for="auto-refresh-select" class="block text-[11px] text-[#9BA3B0] mb-1">Auto-Refresh</label>
+          <select id="auto-refresh-select" class="w-full px-2.5 py-1.5 text-xs">
             <option value="0">Manual only</option>
             <option value="300">Every 5m</option>
             <option value="900">Every 15m</option>
             <option value="1800">Every 30m</option>
           </select>
         </div>
-        <div class="pt-2 border-t border-[#1E1E24] space-y-2">
+        <div class="pt-2 border-t border-[#1E222B] space-y-2">
           <div>
-            <label for="gc-endpoint-input" class="block text-[10px] font-mono uppercase text-[#2F7D57] mb-1">GoatCounter Endpoint (Optional // Cookieless Analytics)</label>
-            <input id="gc-endpoint-input" type="url" placeholder="https://yourcode.goatcounter.com/count" class="w-full px-2.5 py-1.5 text-xs font-mono" />
+            <label for="gc-endpoint-input" class="block text-[11px] text-[#3B8C64] mb-1">GoatCounter Endpoint (Optional · Cookieless Analytics)</label>
+            <input id="gc-endpoint-input" type="url" placeholder="https://yourcode.goatcounter.com/count" class="w-full px-2.5 py-1.5 text-xs gt-mono-data" />
           </div>
-          <div class="border border-[#1E1E24] bg-[#08080A] p-2 text-[10px] font-mono">
+          <div class="bg-[#090B0E] p-2 text-[11px]">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[#8E8E98]">LOCAL STATS (gtrax_usage_local_v1)</span>
-              <button id="btn-reset-local-stats" type="button" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC] text-[9px] uppercase">Reset Local Stats</button>
+              <span class="text-[#9BA3B0]">Local stats (<span class="gt-mono-data">gtrax_usage_local_v1</span>)</span>
+              <button id="btn-reset-local-stats" type="button" class="px-2 py-0.5 bg-[#0E1014] text-[#9BA3B0] hover:text-[#E8EBF0] text-[11px]">Reset</button>
             </div>
-            <div id="gc-local-stats-readout" class="text-[#5E5E68] max-h-24 overflow-y-auto thin-scroll">No events recorded yet.</div>
+            <div id="gc-local-stats-readout" class="text-[#6E7685] max-h-24 overflow-y-auto thin-scroll">No events recorded yet.</div>
           </div>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-[#1E1E24]">
-          <button id="btn-reset-snapshot" type="button" class="px-3 py-1.5 border border-[#2A2A32] bg-[#08080A] text-[#8E8E98] text-[10px] font-mono uppercase">Reset Snapshot</button>
-          <button id="btn-save-sync" type="button" class="px-4 py-1.5 border border-[#5D7F9E] bg-[#1A232C] text-[#E8E8EC] text-[10px] font-mono uppercase">Save Locally</button>
+        <div class="flex items-center justify-between pt-2 border-t border-[#1E222B]">
+          <button id="btn-reset-snapshot" type="button" class="px-3 py-1.5 bg-[#090B0E] text-[#9BA3B0] text-[11px]">Reset Snapshot</button>
+          <button id="btn-save-sync" type="button" class="px-4 py-1.5 border border-[#5D7F9E] bg-[#15202B] text-[#E8EBF0] text-[11px] font-medium">Save Locally</button>
         </div>
       </div>
     </div>
@@ -233,6 +228,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 left-3 sm:left-auto z-[60] flex flex-col gap-1.5 pointer-events-none sm:max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=2.63"></script>
+  <script type="module" src="./js/app.js?v=3.0a"></script>
 </body>
 </html>

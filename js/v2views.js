@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.63';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.63';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.63';
-import { renderInnovationPanel } from './innovation.js?v=2.63';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=2.63';
-import { freshnessBadgeHtml } from './freshness.js?v=2.63';
-import { formatCoordBlock } from './coords.js?v=2.63';
+import { state, esc, safeUrl } from './utils.js?v=3.0a';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0a';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0a';
+import { renderInnovationPanel } from './innovation.js?v=3.0a';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0a';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0a';
+import { formatCoordBlock } from './coords.js?v=3.0a';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=2.63', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=3.0a', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,7 +905,7 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=2.63', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=3.0a', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1000,7 +1000,7 @@ function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
     });
   };
   if (_strikeWavesCache) { render(_strikeWavesCache); return; }
-  fetch('./data/strike_waves.json?v=2.63', { cache: 'no-cache' })
+  fetch('./data/strike_waves.json?v=3.0a', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { waves: [] })
     .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });

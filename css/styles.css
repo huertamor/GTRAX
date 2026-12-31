@@ -1016,3 +1016,149 @@ body[data-lens="military"] .sc-card.sc-lens-match { border-left-color: #C2994A; 
   color: #6E7685;
 }
 .dossier-acc[open] .dossier-acc-chev { color: #A9B4DF; }
+
+/* =========================================================================
+ * GTRAX v3.0-alpha — Phase 1: Semantic Design Tokens & Restraint Layer
+ * Austere Bloomberg / FT / Linear-inspired defense-intel terminal defaults.
+ * ========================================================================= */
+:root {
+  --gt-bg: #07080A;
+  --gt-surface: #0E1014;
+  --gt-surface-raised: #151820;
+  --gt-hairline: #1E222B;
+  --gt-hairline-strong: #2C3340;
+  --gt-text: #E8EBF0;
+  --gt-text-muted: #9BA3B0;
+  --gt-text-subtle: #6E7685;
+  --gt-accent: #5D7F9E;
+  --gt-ok: #3B8C64;
+  --gt-warn: #B58B3F;
+  --gt-crit: #B34A51;
+}
+
+/* Global 11px readable type floor (preserves tight data density, eliminates 7-10px micro-text) */
+.text-\[7px\],
+.text-\[7\.5px\],
+.text-\[8px\],
+.text-\[8\.5px\],
+.text-\[9px\],
+.text-\[9\.5px\],
+.text-\[10px\],
+.text-\[10\.5px\] {
+  font-size: 11px !important;
+  line-height: 1.32 !important;
+}
+
+/* Reusable v3.0 restrained primitives (tonal layering & single-axis hairlines) */
+.gt-card {
+  background: var(--gt-surface);
+  border: 0;
+  border-top: 1px solid var(--gt-hairline);
+  border-radius: 2px;
+  padding: 0.75rem;
+}
+.gt-card-flat {
+  background: var(--gt-surface);
+  border: 0;
+  border-radius: 2px;
+  padding: 0.75rem;
+}
+.gt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--gt-hairline);
+}
+.gt-row:hover {
+  background: var(--gt-surface-raised);
+}
+.gt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--gt-text-muted);
+  background: var(--gt-surface-raised);
+  border: 1px solid var(--gt-hairline-strong);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.gt-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px !important;
+  background: var(--gt-text-subtle);
+  flex-shrink: 0;
+}
+.gt-dot-ok { background: var(--gt-ok); }
+.gt-dot-warn { background: var(--gt-warn); }
+.gt-dot-crit { background: var(--gt-crit); }
+.gt-dot-accent { background: var(--gt-accent); }
+
+.gt-mono-data {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.gt-section-title {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--gt-text);
+  text-transform: none;
+}
+.gt-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+.gt-table thead th {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gt-text-muted);
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--gt-hairline-strong);
+  white-space: nowrap;
+}
+.gt-table tbody td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--gt-hairline);
+  color: var(--gt-text);
+  vertical-align: top;
+}
+.gt-table tbody tr:hover {
+  background: var(--gt-surface-raised);
+}
+
+/* Calm steel-blue active states for nav directory (replaces neon cyan drift) */
+#btn-nav-directory[aria-expanded="true"] #nav-dir-chevron {
+  color: var(--gt-accent) !important;
+}
+#gtrax-nav-directory .tab-btn {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0 !important;
+  border: 0 !important;
+  border-left: 2px solid transparent !important;
+  background: var(--gt-surface) !important;
+  color: var(--gt-text-muted) !important;
+}
+#gtrax-nav-directory .tab-btn:hover {
+  background: var(--gt-surface-raised) !important;
+  color: var(--gt-text) !important;
+}
+#gtrax-nav-directory .tab-btn.active {
+  background: var(--gt-surface-raised) !important;
+  border-left: 2px solid var(--gt-accent) !important;
+  color: var(--gt-text) !important;
+  font-weight: 600;
+}
