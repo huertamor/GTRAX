@@ -1,7 +1,7 @@
 // GTRAX — Sitting U.S. Congress Registry (119th Sitting; 120th Jan 3, 2027 assign. pending)
 // Standalone loader backed by data/congress_members.json (537 members: 100 Sen, 431 voting Rep, 6 Del/RC).
 // Strictly public clear-net records only (zero private/medical data).
-import { esc } from './utils.js?v=3.0a';
+import { esc } from './utils.js?v=3.0a1';
 
 const cState = {
   loaded: false,
@@ -22,7 +22,7 @@ function isDelRc(m) {
 function ensureLoaded(hostId) {
   if (cState.loaded || cState.loading) return;
   cState.loading = true;
-  fetch('./data/congress_members.json?v=3.0a', { cache: 'no-cache' })
+  fetch('./data/congress_members.json?v=3.0a1', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -131,13 +131,13 @@ export function renderCongressPanel(hostId = 'congress-registry-panel') {
             <button type="button" data-cg-party="${k}" class="sc-hz-pill whitespace-nowrap ${cState.party === k ? 'active' : ''}">${lbl}</button>
           `).join('')}
         </div>
-        <div class="flex items-center gap-2">
-          <input id="cg-search" type="search" value="${esc(cState.search)}" placeholder="Search name, state, committee, Bioguide, FEC..." class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-64" />
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <input id="cg-search" type="search" value="${esc(cState.search)}" placeholder="Search name, state, committee, Bioguide, FEC..." class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-full sm:w-64" />
           <span class="text-slate-400 whitespace-nowrap">${shown.length} / ${filtered.length}</span>
         </div>
       </div>
 
-      <div class="overflow-x-auto thin-scroll max-h-[55vh]">
+      <div class="gt-table-scroll overflow-x-auto thin-scroll max-h-[60vh]">
         <table class="w-full text-left text-[11px]">
           <thead class="sticky top-0 z-10 border-b border-slate-800 bg-navy-950 text-[9.5px] font-mono uppercase text-slate-400">
             <tr>

@@ -2,8 +2,8 @@
 // Links SC-M01..SC-M44 bottlenecks -> export controls/deadlines -> defense platforms -> correlated tickers/FX
 // Includes verified EMSO / Counter-UAS partner link: MSI (Silvus/RFeye) <-> Rheinmetall Air Defence (Skynex / Skymaster)
 // Strict Guardrail: CORRELATION ≠ CAUSATION · Vendor specs labeled explicitly · Zero fabricated live quotes.
-import { state, esc, safeUrl } from './utils.js?v=3.0a';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a';
+import { state, esc, safeUrl } from './utils.js?v=3.0a1';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0a1';
 
 const egState = {
   filter: 'restricted', // 'all' | 'critical' | 'restricted' | 'deadlines' | 'emso'
@@ -161,7 +161,7 @@ export function renderExposureGraphPanel(hostId = 'exposure-graph-panel') {
       </div>
 
       <div class="relative overflow-x-auto thin-scroll">
-        <div id="eg-matrix" class="min-w-[820px] grid grid-cols-4 gap-3 relative py-1">
+        <div id="eg-matrix" class="grid grid-cols-1 md:grid-cols-4 md:min-w-[820px] gap-3 relative py-1">
           <!-- Column 1: Bottlenecks -->
           <div class="space-y-1.5 relative z-10">
             <div class="font-mono text-[9px] uppercase tracking-wider text-[#5D7F9E] border-b border-[#1E1E24] pb-1">1. Bottleneck Node (${visible.length}/${filtered.length})</div>

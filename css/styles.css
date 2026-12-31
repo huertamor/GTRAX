@@ -1162,3 +1162,133 @@ body[data-lens="military"] .sc-card.sc-lens-match { border-left-color: #C2994A; 
   color: var(--gt-text) !important;
   font-weight: 600;
 }
+
+/* =========================================================================
+ * GTRAX v3.0-alpha.1 — Mobile Responsiveness Hotfix (360px–430px portrait)
+ * Preserves sticky header via overflow-x: clip; zero horizontal page blowout.
+ * ========================================================================= */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.gt-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
+/* Smooth horizontal scroll-snap strips for filter pills & nav bars */
+.gt-scroll-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
+  gap: 0.35rem;
+}
+.gt-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  header, main, footer {
+    padding-left: max(0.75rem, env(safe-area-inset-left)) !important;
+    padding-right: max(0.75rem, env(safe-area-inset-right)) !important;
+  }
+  footer {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Prevent horizontal blowout inside flex/grid items */
+  main, section, article, .intel-card, .gt-card, .gt-card-flat {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Contain all wide tables inside their own horizontal scroll viewport */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Ensure comfortable 40px touch targets on buttons, tabs & pills */
+  header button,
+  header .lens-btn,
+  #gtrax-nav-directory .tab-btn,
+  .sc-hz-pill,
+  button[data-eg-filter],
+  button[data-eg-jump],
+  button[data-cg-chamber],
+  button[data-cg-party],
+  button[data-cp-subtab],
+  button[data-cp-cont],
+  button[data-cp-island-role] {
+    min-height: 40px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Keep pill bars as sleek single-row horizontal scroll strips on phones */
+  #v2-cp-continent-pills,
+  #v2-cp-region-pills,
+  #f-pp-super-pills,
+  #lens-switcher {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  #v2-cp-continent-pills::-webkit-scrollbar,
+  #v2-cp-region-pills::-webkit-scrollbar,
+  #f-pp-super-pills::-webkit-scrollbar,
+  #lens-switcher::-webkit-scrollbar {
+    display: none;
+  }
+  #v2-cp-continent-pills > *,
+  #v2-cp-region-pills > *,
+  #f-pp-super-pills > *,
+  #lens-switcher > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Prevent iOS Safari auto-zoom on focus */
+  input, select, textarea {
+    font-size: 16px !important;
+    min-height: 42px;
+    max-width: 100%;
+  }
+
+  /* Full-width dossier & detail drawers on phones */
+  #detail-drawer,
+  #gtrax-dossier-drawer-root aside,
+  #sync-modal > div {
+    width: 100% !important;
+    max-width: 100vw !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+
+  /* Responsive mobile map sizing (excludes small dossier inset mini-maps) */
+  #tactical-map,
+  #cop-map,
+  .gtrax-main-map {
+    height: 60vh !important;
+    min-height: 360px !important;
+  }
+
+  /* Ensure fixed-width search inputs stretch cleanly */
+  #v2-cp-search,
+  #f-pp-search,
+  #cg-search,
+  #eg-search {
+    width: 100% !important;
+  }
+}

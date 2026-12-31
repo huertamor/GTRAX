@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=3.0a';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0a';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0a';
-import { renderInnovationPanel } from './innovation.js?v=3.0a';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0a';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a';
-import { formatCoordBlock } from './coords.js?v=3.0a';
+import { state, esc, safeUrl } from './utils.js?v=3.0a1';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0a1';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0a1';
+import { renderInnovationPanel } from './innovation.js?v=3.0a1';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0a1';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0a1';
+import { formatCoordBlock } from './coords.js?v=3.0a1';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -482,7 +482,7 @@ export function buildContractQualityHtml(d) {
   return `
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 mt-3">
       <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC] mb-2">Contract &amp; Catalyst Quality Columns (v2.0 • L:R)</h3>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-[11px]">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=3.0a', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=3.0a1', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,7 +905,7 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=3.0a', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=3.0a1', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1000,7 +1000,7 @@ function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
     });
   };
   if (_strikeWavesCache) { render(_strikeWavesCache); return; }
-  fetch('./data/strike_waves.json?v=3.0a', { cache: 'no-cache' })
+  fetch('./data/strike_waves.json?v=3.0a1', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { waves: [] })
     .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1306,7 +1306,7 @@ export function renderSupplyChain() {
           </select>
         </div>
       </div>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
@@ -1420,7 +1420,7 @@ export function renderForecasts() {
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Forecast Audit &amp; Validation Ledger (${esc(firstFaId)}–${esc(lastFaId)})</h2>
         <span class="text-[10px] font-mono text-[#5E5E68]">Brier Scale: 0.00 = perfect • 0.25 = coin flip at 50% • lower is better</span>
       </div>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
@@ -1962,7 +1962,7 @@ export function renderCountries(subTab) {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (${esc(firstCpId)}–${esc(lastCpId)} // Unclassified IC)</h2>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, island, agency, HQ..." class="px-2 py-1 text-xs font-mono w-56" />
+          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, island, agency, HQ..." class="px-2 py-1 text-xs font-mono w-full sm:w-56" />
           <select id="v2-cp-subregion" class="px-2 py-1 text-xs font-mono" title="Filter by Subregion / Island Bucket">
             <option value="all">All Subregions</option>
             ${subregionsForCont.map(sr => `<option value="${esc(sr)}" ${subregion === sr ? 'selected' : ''}>${esc(sr)}</option>`).join('')}
@@ -1984,7 +1984,7 @@ export function renderCountries(subTab) {
           <button type="button" class="sc-hz-pill whitespace-nowrap ${regionPill === val ? 'active' : ''}" data-cp-pill="${val}">${lbl}</button>
         `).join('')}
       </div>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
@@ -2037,7 +2037,7 @@ export function renderCountries(subTab) {
           `).join('')}
         </div>
       </div>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-[11px]">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[9.5px] font-mono uppercase text-[#8E8E98]">
@@ -2123,7 +2123,7 @@ export function renderArchive() {
           ${types.map(t => `<option value="${esc(t)}" ${ctype === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
         </select>
       </div>
-      <div class="overflow-x-auto">
+      <div class="gt-table-scroll overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead>
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
