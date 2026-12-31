@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=2.61';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.61';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.61';
-import { renderInnovationPanel } from './innovation.js?v=2.61';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=2.61';
-import { freshnessBadgeHtml } from './freshness.js?v=2.61';
-import { formatCoordBlock } from './coords.js?v=2.61';
+import { state, esc, safeUrl } from './utils.js?v=2.62';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=2.62';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=2.62';
+import { renderInnovationPanel } from './innovation.js?v=2.62';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=2.62';
+import { freshnessBadgeHtml } from './freshness.js?v=2.62';
+import { formatCoordBlock } from './coords.js?v=2.62';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=2.61', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=2.62', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,7 +905,7 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=2.61', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=2.62', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1000,7 +1000,7 @@ function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
     });
   };
   if (_strikeWavesCache) { render(_strikeWavesCache); return; }
-  fetch('./data/strike_waves.json?v=2.61', { cache: 'no-cache' })
+  fetch('./data/strike_waves.json?v=2.62', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { waves: [] })
     .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1922,26 +1922,62 @@ export function renderCountries(subTab) {
   const q = (state.v2CpSearch || '').toLowerCase();
   const theater = state.v2CpTheater || 'all';
   const regionPill = state.v2CpRegionPill || 'all';
+  const continent = state.v2CpContinent || 'all';
+  const subregion = state.v2CpSubregion || 'all';
+  const islandRole = state.v2CpIslandRole || 'all';
+  const geoTax = state.data.geoTaxonomy || {};
+  const continents = Array.isArray(geoTax.continents) && geoTax.continents.length
+    ? geoTax.continents
+    : [...new Set(rows.map(r => r.continent).filter(Boolean))];
+  const subregionsForCont = [...new Set(
+    rows.filter(r => continent === 'all' || r.continent === continent).map(r => r.subregion).filter(Boolean)
+  )].sort();
   const theaters = [...new Set(rows.map(r => r.theater).filter(Boolean))];
   const filtered = rows.filter(r => {
+    if (continent !== 'all' && r.continent !== continent) return false;
+    if (subregion !== 'all' && r.subregion !== subregion) return false;
     if (theater !== 'all' && r.theater !== theater) return false;
     if (!_cpMatchesPill(r, regionPill)) return false;
     if (!q) return true;
-    return [r.id, r.country, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities, r.intelAgencies, r.intelLeadership, r.intelHq, r.intelOversight].join(' ').toLowerCase().includes(q);
+    return [r.id, r.country, r.continent, r.subregion, r.geoBucketType, r.theater, r.capabilities, r.alliances, r.flashpoints, r.priorities, r.intelAgencies, r.intelLeadership, r.intelHq, r.intelOversight].join(' ').toLowerCase().includes(q);
   });
+  const strategicIslands = Array.isArray(geoTax.strategicIslandsAndOutliers) ? geoTax.strategicIslandsAndOutliers : [];
+  const filteredIslands = strategicIslands.filter(it => {
+    if (continent !== 'all' && it.continent !== continent) return false;
+    if (subregion !== 'all' && it.subregion !== subregion) return false;
+    const t0 = (it.tags && it.tags[0]) || '';
+    if (islandRole !== 'all' && t0 !== islandRole) return false;
+    if (!q) return true;
+    return [it.name, it.continent, it.subregion, t0, it.note].join(' ').toLowerCase().includes(q);
+  });
+  const _islandTagBadge = t => {
+    if (t === 'BOTH') return `<span class="px-1 py-0.5 border border-[#c084fc]/60 bg-[#1B1024] text-[#d8b4fe] font-mono text-[8px] uppercase whitespace-nowrap">MIL + OFFSHORE</span>`;
+    if (t === 'OFFSHORE/REGISTRY/SANCTIONS-EVASION') return `<span class="px-1 py-0.5 border border-[#E6C987]/60 bg-[#1B1508] text-[#E6C987] font-mono text-[8px] uppercase whitespace-nowrap">OFFSHORE / REGISTRY</span>`;
+    return `<span class="px-1 py-0.5 border border-[#00d4ff]/60 bg-[#071A21] text-[#00d4ff] font-mono text-[8px] uppercase whitespace-nowrap">MIL / CHOKEPOINT</span>`;
+  };
 
   el.innerHTML = `
     ${subToggleHtml}
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (${esc(firstCpId)}–${esc(lastCpId)} // Unclassified IC)</h2>
-        <div class="flex items-center gap-2">
-          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, agency, leader, HQ..." class="px-2 py-1 text-xs font-mono w-56" />
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, island, agency, HQ..." class="px-2 py-1 text-xs font-mono w-56" />
+          <select id="v2-cp-subregion" class="px-2 py-1 text-xs font-mono" title="Filter by Subregion / Island Bucket">
+            <option value="all">All Subregions</option>
+            ${subregionsForCont.map(sr => `<option value="${esc(sr)}" ${subregion === sr ? 'selected' : ''}>${esc(sr)}</option>`).join('')}
+          </select>
           <select id="v2-cp-theater" class="px-2 py-1 text-xs font-mono">
             <option value="all">All Theaters</option>
             ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
           </select>
         </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 pb-0.5" id="v2-cp-continent-pills">
+        <span class="font-mono text-[9px] uppercase text-[#5E5E68] mr-1">Continent:</span>
+        ${['all', ...continents].map(c => `
+          <button type="button" class="sc-hz-pill whitespace-nowrap ${continent === c ? 'active' : ''}" data-cp-cont="${esc(c)}">${c === 'all' ? 'All' : esc(c)}</button>
+        `).join('')}
       </div>
       <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" id="v2-cp-region-pills">
         ${CP_REGION_PILLS.map(([val, lbl]) => `
@@ -1954,7 +1990,7 @@ export function renderCountries(subTab) {
             <tr class="border-b border-[#1E1E24] text-[10px] font-mono uppercase text-[#8E8E98]">
               <th class="py-1.5 pr-2">ID</th>
               <th class="py-1.5 pr-2">Country / Region</th>
-              <th class="py-1.5 pr-2">Theater</th>
+              <th class="py-1.5 pr-2">Continent → Subregion</th>
               <th class="py-1.5 pr-2">Flagship Capabilities</th>
               <th class="py-1.5 pr-2">Active Flashpoints</th>
               <th class="py-1.5 pr-2 min-w-[170px]">Primary Intel Agencies</th>
@@ -1969,7 +2005,7 @@ export function renderCountries(subTab) {
               <tr class="border-b border-[#1E1E24] hover:bg-[#121216] cursor-pointer v2-cp-row" data-idx="${i}">
                 <td class="py-1.5 pr-2 font-mono text-[#5D7F9E] whitespace-nowrap">${esc(r.id)}</td>
                 <td class="py-1.5 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(r.country)}</td>
-                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.theater)}</td>
+                <td class="py-1.5 pr-2 font-mono text-[10px] text-[#8E8E98] whitespace-nowrap">${esc(r.continent ? `${r.continent} → ${r.subregion}` : r.theater)}${r.geoBucketType === 'island' ? ' <span class="px-1 border border-[#00d4ff]/40 text-[#00d4ff] text-[8px]">ISLAND</span>' : (r.geoBucketType === 'outlier' ? ' <span class="px-1 border border-[#E6C987]/40 text-[#E6C987] text-[8px]">OUTLIER</span>' : '')}</td>
                 <td class="py-1.5 pr-2 text-[#8E8E98] max-w-[260px] truncate">${esc(r.capabilities)}</td>
                 <td class="py-1.5 pr-2 text-[#9E7A38] max-w-[220px] truncate">${esc(r.flashpoints)}</td>
                 <td class="py-1.5 pr-2 text-[#E8E8EC] max-w-[220px] truncate" title="${esc(r.intelAgencies)}">${esc(r.intelAgencies || 'Unverified')}</td>
@@ -1983,13 +2019,58 @@ export function renderCountries(subTab) {
         </table>
       </div>
     </div>
+    ${strategicIslands.length ? `
+    <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2 mt-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Strategic Islands, Archipelagos &amp; Enclaves (${filteredIslands.length}/${strategicIslands.length})</h3>
+          <span class="font-mono text-[9px] text-[#8E8E98]">Tagged for Military/Basing/Chokepoint &amp; Offshore Financial/Ship Registry/Sanctions-Evasion relevance</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1">
+          ${[
+            ['all', 'All'],
+            ['MIL/BASING/CHOKEPOINT', 'Mil / Chokepoint'],
+            ['OFFSHORE/REGISTRY/SANCTIONS-EVASION', 'Offshore / Registry'],
+            ['BOTH', 'Both'],
+          ].map(([k, lbl]) => `
+            <button type="button" class="sc-hz-pill whitespace-nowrap ${islandRole === k ? 'active' : ''}" data-cp-island-role="${k}">${lbl}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-[11px]">
+          <thead>
+            <tr class="border-b border-[#1E1E24] text-[9.5px] font-mono uppercase text-[#8E8E98]">
+              <th class="py-1 pr-2">Entity</th>
+              <th class="py-1 pr-2">Continent → Subregion</th>
+              <th class="py-1 pr-2">Strategic Tag</th>
+              <th class="py-1">Relevance Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredIslands.map(it => `
+              <tr class="border-b border-[#1E1E24]/70 hover:bg-[#121216]">
+                <td class="py-1 pr-2 text-[#E8E8EC] font-medium whitespace-nowrap">${esc(it.name)}</td>
+                <td class="py-1 pr-2 font-mono text-[9.5px] text-[#8E8E98] whitespace-nowrap">${esc(it.continent)} → ${esc(it.subregion)}</td>
+                <td class="py-1 pr-2">${_islandTagBadge((it.tags && it.tags[0]) || '')}</td>
+                <td class="py-1 text-[#C7C7CF]">${esc(it.note)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    ` : ''}
   `;
   el.querySelectorAll('[data-cp-subtab]').forEach(btn => btn.addEventListener('click', () => {
     state.v2CpSubTab = btn.dataset.cpSubtab || 'profiles';
     renderCountries();
   }));
   document.getElementById('v2-cp-search')?.addEventListener('input', e => { state.v2CpSearch = e.target.value; renderCountries(); });
+  document.getElementById('v2-cp-subregion')?.addEventListener('change', e => { state.v2CpSubregion = e.target.value; renderCountries(); });
   document.getElementById('v2-cp-theater')?.addEventListener('change', e => { state.v2CpTheater = e.target.value; renderCountries(); });
+  el.querySelectorAll('[data-cp-cont]').forEach(btn => btn.addEventListener('click', () => { state.v2CpContinent = btn.dataset.cpCont || 'all'; state.v2CpSubregion = 'all'; renderCountries(); }));
+  el.querySelectorAll('[data-cp-island-role]').forEach(btn => btn.addEventListener('click', () => { state.v2CpIslandRole = btn.dataset.cpIslandRole || 'all'; renderCountries(); }));
   el.querySelectorAll('[data-cp-pill]').forEach(btn => btn.addEventListener('click', () => { state.v2CpRegionPill = btn.dataset.cpPill || 'all'; renderCountries(); }));
   el.querySelectorAll('.v2-cp-row').forEach(tr => tr.addEventListener('click', () => {
     const r = filtered[Number(tr.dataset.idx)];

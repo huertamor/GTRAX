@@ -1,6 +1,6 @@
 {
   "version": "2.58",
-  "updatedUtc": "2026-12-30T05:28:00Z",
+  "updatedUtc": "2026-12-31T16:50:00Z",
   "classification": "UNCLASSIFIED // OSINT",
   "disclaimer": "Strictly public, unclassified facility & published alert coordinates only. Precision/confidence tags explicitly separate exact verified facilities from approximate corridors and unverified district-only claims. Zero fabricated pinpoint impact coordinates.",
   "points": [
@@ -26,7 +26,7 @@
       "name": "Strait of Hormuz — UKMTO Transit Corridor",
       "location": "Persian Gulf / Gulf of Oman",
       "lat": 26.5667,
-      "lon": 56.2500,
+      "lon": 56.25,
       "precisionTag": "NEAR / APPROXIMATE (~10 km)",
       "radiusKm": 10.0,
       "facilityType": "SLOC / Maritime Chokepoint",
@@ -89,8 +89,8 @@
       "scenarioId": "SC-05",
       "name": "Gulf of Finland Subsea Cable Watch Zone",
       "location": "Baltic Sea (Finland–Estonia)",
-      "lat": 59.8500,
-      "lon": 25.1000,
+      "lat": 59.85,
+      "lon": 25.1,
       "precisionTag": "NEAR / APPROXIMATE (~25 km)",
       "radiusKm": 25.0,
       "facilityType": "Subsea Fiber / Energy Corridor",
@@ -105,8 +105,8 @@
       "scenarioId": "SC-23",
       "name": "Havana Eastern Coastal Approach (District Only)",
       "location": "Havana Province, Cuba",
-      "lat": 23.1600,
-      "lon": -82.2500,
+      "lat": 23.16,
+      "lon": -82.25,
       "precisionTag": "UNVERIFIED CLAIM — DISTRICT ONLY",
       "radiusKm": 12.0,
       "facilityType": "Coastal / Reported Incident Sector",
@@ -115,6 +115,38 @@
       "source": "Unverified Social / Secondary OSINT Reporting",
       "sourceUrl": "https://apnews.com/",
       "notes": "Placeholder district-level centroid only. Public reporting does NOT confirm a pinpoint coordinate; do not cite as an exact hit."
+    },
+    {
+      "id": "POI-08",
+      "scenarioId": "SC-M45",
+      "name": "Tenke Fungurume Mining Hub (CMOC, Lualaba Province)",
+      "location": "Fungurume, Lualaba Province, DRC",
+      "lat": -10.6167,
+      "lon": 26.1833,
+      "precisionTag": "NEAR / APPROXIMATE (~km)",
+      "radiusKm": 4.0,
+      "facilityType": "Critical Minerals / Copper-Cobalt Mining Hub",
+      "bdaStatus": "MONITORED / UNCONFIRMED DETENTION-DEATHS REPORT",
+      "dtg": "311200Z DEC 26",
+      "source": "Actualité.cd citing ADID & Justicia Asbl (Unconfirmed by DRC Gov/ANR/TFM)",
+      "sourceUrl": "https://actualite.cd/2026/12/31/rdc-deux-organisations-de-defense-des-droits-de-lhomme-alertent-sur-le-deces-de-19",
+      "notes": "Public approximate township/hub centroid for Tenke Fungurume area (CMOC copper-cobalt concession). Dec 31, 2026 ADID/Justicia Asbl report of 19 ANR detention deaths / 3 survivors is unconfirmed by DRC Gov/ANR/TFM; mining-dispute link is unconfirmed."
+    },
+    {
+      "id": "POI-09",
+      "scenarioId": "SC-M45",
+      "name": "Lobito Corridor — Atlantic Rail-to-Port Terminus",
+      "location": "Lobito, Benguela Province, Angola",
+      "lat": -12.3644,
+      "lon": 13.5361,
+      "precisionTag": "NEAR / APPROXIMATE (~km)",
+      "radiusKm": 5.0,
+      "facilityType": "Strategic Logistics Corridor / Port-Rail Terminus",
+      "bdaStatus": "ACTIVE / CRITICAL-MINERAL EXPORT CORRIDOR",
+      "dtg": "311650Z DEC 26",
+      "source": "Public Port & Rail Registry / Lobito Corridor OSINT",
+      "sourceUrl": "https://www.jeuneafrique.com",
+      "notes": "Approximate corridor terminus connecting DRC/Zambia copper-cobalt belt via Benguela Railway to Atlantic deepwater export at Lobito."
     }
   ]
 }

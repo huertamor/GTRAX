@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-31T00:30:36.412Z",
+    "snapshotTimestamp": "2026-12-31T16:50:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,8 +17,8 @@
       "contracts": 14,
       "powerPlayersUnique": 241,
       "catalysts": 56,
-      "monitorFeed": 231,
-      "sourcesUnique": 248,
+      "monitorFeed": 238,
+      "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
       "precedents": 34,
@@ -37,7 +37,7 @@
       "aiBots": 8,
       "deepLadders": 10,
       "scenarios": 23,
-      "supplyChain": 44,
+      "supplyChain": 45,
       "forecasts": 14,
       "defenseBudgets": 48,
       "countryProfiles": 55,
@@ -61,7 +61,7 @@
       "pdbCoas": 5,
       "pdbWatchlist": 10,
       "cyberTotal": 74,
-      "sources": 248,
+      "sources": 258,
       "osintHub": 497,
       "cyberIncidents": 12,
       "cyberFeeds": 4,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 231,
+    "monitorFeedCount": 238,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -130,7 +130,7 @@
     "sheetSyncNote": "Start Here!A122:C123 Section 13 Tearline / BLUF + ICOD synced; Sheet Archive=65 at R71 (repo cumulative archive=68).",
     "copSchemaVersion": "1.0.0",
     "copFactbookVintage": "CIA World Factbook (2024–2025 Public-Domain Archive)",
-    "factbookMacroNote": "",
+    "factbookMacroNote": "Source & Vintage Note: CIA World Factbook (discontinued Feb 4, 2026; cia.gov/the-world-factbook/ offline). Final public-domain CC0-1.0 JSON snapshot (Jan 2026) archived at https://github.com/factbook/factbook.json and https://mozilladatacollective.com/datasets/cmll4w0ln00nemn07axe7mj09. Note lagged sub-field estimate years (e.g., 2016–2025 est.). Covers 30 Markets & Budgets core countries + 7 chokepoint/critical-mineral/conflict states (Ukraine, UAE, Qatar, Panama, Cuba, DR Congo, Peru) = 37 total.",
     "defenseBudgetsExcludedNote": "Low-transparency states with no comparable SIPRI current-USD figure (North Korea, Cuba, Belarus, Venezuela, Syria) are omitted from the bar chart rather than plotted with fabricated USD bars."
   },
   "corePrimes": [
@@ -9850,6 +9850,97 @@
       "eventDomain": "Space / Strategic",
       "flowType": "Capital / Cyber-Financial",
       "flowStatus": "Compromised"
+    },
+    {
+      "date": "2026-12-31",
+      "dtg": "311200Z DEC 26",
+      "section": "[Layer 2] Africa Theater / Critical Minerals & Human Rights",
+      "region": "Africa / DRC (Lualaba Province)",
+      "entity": "Fungurume ANR / ADID / Justicia Asbl / Tenke Fungurume (CMOC)",
+      "signalType": "[Human Rights / Security] Unconfirmed Detention Deaths",
+      "headline": "Rights groups ADID and Justicia Asbl reported 19 dead and 3 survivors linked to alleged ANR detention in Fungurume (Lualaba Province, DRC). Explicitly tagged: Unconfirmed by DRC Gov/ANR/TFM; any link to mining disputes remains unconfirmed.",
+      "keyFigures": "19 dead / 3 survivors (rights-group claim); Unconfirmed by DRC Gov/ANR/TFM",
+      "confidence": "Unverified Claim",
+      "source": "Actualité.cd citing ADID & Justicia Asbl",
+      "sourceUrl": "https://actualite.cd/2026/12/31/rdc-deux-organisations-de-defense-des-droits-de-lhomme-alertent-sur-le-deces-de-19"
+    },
+    {
+      "date": "2026-12-31",
+      "dtg": "310900Z DEC 26",
+      "section": "[Layer 1] Trade / Critical Minerals",
+      "region": "United States / Global",
+      "entity": "Section 232 Refined Copper Tariff",
+      "signalType": "[Economic Security] Tariff Escalation",
+      "headline": "PDB-2026-12-31 highlight: Section 232 refined copper tariff activates at 15% on Jan 1, 2027, stepping up to 30% on Jan 1, 2028 to incentivize domestic refining and reduce import vulnerability.",
+      "keyFigures": "15% eff. Jan 1, 2027 → 30% eff. Jan 1, 2028",
+      "confidence": "Documented",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
+    },
+    {
+      "date": "2026-12-31",
+      "dtg": "310830Z DEC 26",
+      "section": "[Layer 1] Space Policy & Doctrine",
+      "region": "United States / Space Domain",
+      "entity": "National Space Security Strategy (EO 14369)",
+      "signalType": "[Policy] Executive Order",
+      "headline": "PDB-2026-12-31 highlight: National Space Security Strategy issued under EO 14369 formalizing resilient orbital architecture, commercial integration, and counter-space deterrence priorities.",
+      "keyFigures": "EO 14369",
+      "confidence": "Documented",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
+    },
+    {
+      "date": "2026-12-31",
+      "dtg": "310800Z DEC 26",
+      "section": "[Layer 1] Defense-Industrial Base",
+      "region": "United States",
+      "entity": "Department of War (DoW)",
+      "signalType": "[Industrial Policy] Capital Allocation",
+      "headline": "PDB-2026-12-31 highlight: DoW announced $1.5B in targeted industrial-base investments spanning domestic energetics, castings/forgings, and bottleneck sub-tier suppliers.",
+      "keyFigures": "$1.5B DoW DIB investment",
+      "confidence": "Documented",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "302100Z DEC 26",
+      "section": "[Layer 1] Legislation / Connected Mobility",
+      "region": "United States",
+      "entity": "H.R. 8730 — Connected Vehicle Security Act",
+      "signalType": "[Regulatory / Cyber] Export & Supply-Chain Security",
+      "headline": "PDB-2026-12-31 highlight: H.R. 8730 (Connected Vehicle Security Act) tracks software/hardware restrictions on foreign-adversary connected-vehicle telemetry and telematics components.",
+      "keyFigures": "H.R. 8730",
+      "confidence": "Documented",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "301930Z DEC 26",
+      "section": "[Layer 2] Western Hemisphere / Cuba Crisis",
+      "region": "Americas / Cuba & U.S.",
+      "entity": "U.S. IC / Executive / Cuba Airspace",
+      "signalType": "[Assessment Gap / Aviation] Crisis Posture",
+      "headline": "PDB-2026-12-31 highlight: Persistent IC–Executive assessment gap flagged alongside active Cuba airspace ban restrictions.",
+      "keyFigures": "Active airspace ban; IC–Executive assessment divergence",
+      "confidence": "Corroborated Inference",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
+    },
+    {
+      "date": "2026-12-30",
+      "dtg": "301800Z DEC 26",
+      "section": "[Layer 2] MENA / Iran & Strait of Hormuz",
+      "region": "MENA / Iran & Persian Gulf",
+      "entity": "NSC (Mar-a-Lago) / UKMTO / Strait of Hormuz",
+      "signalType": "[Maritime / Strategic] Deterrence & Escalation",
+      "headline": "PDB-2026-12-31 highlight: Dec 30 Mar-a-Lago NSC meeting reviewed Iran posture following 12 UKMTO-reported attacks across the Strait of Hormuz.",
+      "keyFigures": "Dec 30 Mar-a-Lago NSC meeting; 12 UKMTO attacks",
+      "confidence": "Documented",
+      "source": "GTRAX PDB-2026-12-31 Baseline",
+      "sourceUrl": ""
     }
   ],
   "sources": [
@@ -12084,6 +12175,106 @@
       "frequency": "Event-driven / Daily",
       "lagRisk": "High opacity / State bias (Admiralty D–F for operational claims)",
       "signals": "Belarusian Armed Forces announcements (Min. Viktor Khrenin), joint Russia-Belarus exercises & posture."
+    },
+    {
+      "id": "OS-322",
+      "region": "Africa / DRC",
+      "name": "Actualité.cd",
+      "type": "Independent Regional Press",
+      "url": "https://actualite.cd",
+      "frequency": "Daily / Breaking",
+      "lagRisk": "Admiralty B–C; verify DRC gov/operator responses",
+      "signals": "DRC governance, Lualaba mining hub, ANR/security & human-rights reporting."
+    },
+    {
+      "id": "OS-323",
+      "region": "Africa / DRC",
+      "name": "Radio Okapi",
+      "type": "UN-Backed Public Broadcast",
+      "url": "https://www.radiookapi.net",
+      "frequency": "Daily / Breaking",
+      "lagRisk": "Admiralty B; MONUSCO-supported editorial desk",
+      "signals": "Nationwide DRC security, mining strikes, humanitarian & provincial updates."
+    },
+    {
+      "id": "OS-324",
+      "region": "Africa / DRC",
+      "name": "MONUSCO",
+      "type": "Multilateral Peacekeeping Mission",
+      "url": "https://monusco.unmissions.org",
+      "frequency": "Event-driven / Weekly",
+      "lagRisk": "Official UN mission primary record (Admiralty A–B)",
+      "signals": "Eastern DRC stabilization, protection-of-civilians & ceasefire compliance."
+    },
+    {
+      "id": "OS-325",
+      "region": "Africa / Continent-Wide",
+      "name": "RFI Afrique",
+      "type": "International Public Broadcaster",
+      "url": "https://www.rfi.fr/fr/afrique/",
+      "frequency": "Daily / Breaking",
+      "lagRisk": "Admiralty B; Francophone Africa depth",
+      "signals": "Sahel, Central Africa, DRC, Francophone defense & diplomatic shifts."
+    },
+    {
+      "id": "OS-326",
+      "region": "Africa / Continent-Wide",
+      "name": "Jeune Afrique",
+      "type": "Regional Specialist Press",
+      "url": "https://www.jeuneafrique.com",
+      "frequency": "Daily",
+      "lagRisk": "Admiralty B–C; strong mining/state-actor sourcing",
+      "signals": "African sovereign debt, mining concessions, Lobito Corridor & leadership dynamics."
+    },
+    {
+      "id": "OS-327",
+      "region": "Africa / Southern & Continent",
+      "name": "Daily Maverick",
+      "type": "Independent Investigative Press",
+      "url": "https://www.dailymaverick.co.za",
+      "frequency": "Daily",
+      "lagRisk": "Admiralty B; strong OSINT & corruption probes",
+      "signals": "South Africa defense, Wagner/Africa Corps, maritime & regional energy security."
+    },
+    {
+      "id": "OS-328",
+      "region": "Africa / Continent-Wide",
+      "name": "ICG Africa (International Crisis Group)",
+      "type": "Independent Conflict Think Tank",
+      "url": "https://www.crisisgroup.org/africa",
+      "frequency": "Weekly / Monthly",
+      "lagRisk": "Admiralty A–B analytical depth (slower cadence)",
+      "signals": "Early-warning conflict assessments across Sahel, Horn of Africa, Sudan & DRC."
+    },
+    {
+      "id": "OS-329",
+      "region": "Africa / U.S. Command",
+      "name": "U.S. AFRICOM",
+      "type": "Official Military Command",
+      "url": "https://www.africom.mil",
+      "frequency": "Event-driven / Weekly",
+      "lagRisk": "Official U.S. DoW primary release (Admiralty A for own ops)",
+      "signals": "U.S. posture, CT strikes, partner exercises & maritime domain cooperation."
+    },
+    {
+      "id": "OS-330",
+      "region": "Africa / Continent-Wide",
+      "name": "Reuters Africa",
+      "type": "Global Wire Service",
+      "url": "https://www.reuters.com/world/africa/",
+      "frequency": "Daily / Real-time",
+      "lagRisk": "Admiralty A–B baseline wire confirmation",
+      "signals": "Breaking commodities, sovereign actions, mining disruptions & diplomacy."
+    },
+    {
+      "id": "OS-331",
+      "region": "Africa / Gulf of Guinea",
+      "name": "MDAT-GoG",
+      "type": "Maritime Security Reporting Center",
+      "url": "https://gog-mdat.org",
+      "frequency": "Real-time / Weekly",
+      "lagRisk": "Official UK/French naval maritime alert center (Admiralty A)",
+      "signals": "Gulf of Guinea piracy, illegal boarding, AIS anomalies & maritime advisories."
     }
   ],
   "telegram": [
@@ -28702,6 +28893,23 @@
         "https://www.rheinmetall.com/en/media/news-watch/news/2026/10/2026-10-30-rheinmetall-and-silvus-technologies-are-strengthening-airspace-security",
         "https://www.govconexec.com/2026/11/rheinmetall-silvus-passive-rf-sensors-air-defense/"
       ]
+    },
+    {
+      "id": "SC-M45",
+      "component": "Refined Copper & Cobalt Hydroxide (Tenke Fungurume / Lobito Corridor)",
+      "category": "Critical Minerals / Africa",
+      "countries": "DRC (Lualaba Province), Angola (Lobito Port), Zambia, PRC (CMOC)",
+      "suppliers": "CMOC Group (Tenke Fungurume Mining / TFM), Lobito Atlantic Railway (LAR) consortium",
+      "concentration": "Very High (DRC >70% global cobalt mining; PRC-owned operator concentration)",
+      "linkType": "Directly Documented",
+      "alternatives": "Australia/Indonesia HPAL nickel-cobalt, North American copper recycling & Sec. 232 domestic refining",
+      "substitutionDifficulty": "High",
+      "leadTimeMo": "24–48 mo (corridor rail upgrades & non-PRC refining)",
+      "restrictions": "U.S. Section 232 Refined Copper Tariff (15% Jan 1, 2027 → 30% Jan 1, 2028) · FEOC / Forced-Labor Screening",
+      "programs": "EV/BESS defense traction motors, precision-guided munitions copper liners, Lobito Corridor critical-mineral logistics",
+      "tickers": "3993.HK, FCX, SCCO, COPX",
+      "vulnerability": 5,
+      "evidenceTier": "Documented"
     }
   ],
   "forecasts": [
@@ -30132,7 +30340,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.war.gov/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "North America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-02",
@@ -30196,7 +30407,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.fmprc.gov.cn/eng/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "East Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-03",
@@ -30260,7 +30474,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.sipri.org/"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "East Europe / Eurasia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-04",
@@ -30313,7 +30530,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.president.gov.ua/en"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "East Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-05",
@@ -30377,7 +30597,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.boi.org.il/en/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Levant / MENA)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-06",
@@ -30441,7 +30664,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Persian Gulf / MENA)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-07",
@@ -30494,7 +30720,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://english.president.gov.tw/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "East Asia (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-08",
@@ -30547,7 +30776,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://japan.kantei.go.jp/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "East Asia (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-09",
@@ -30600,7 +30832,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.mnd.go.kr/mbshome/mbs/mndEN/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "East Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-10",
@@ -30653,7 +30888,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.pm.gov.au/"
         }
-      ]
+      ],
+      "continent": "Oceania",
+      "subregion": "Australasia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-11",
@@ -30706,7 +30944,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gov.pl/web/primeminister"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "Central / East Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-12",
@@ -30759,7 +31000,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.tccb.gov.tr/en/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia / Transcontinental",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-13",
@@ -30812,7 +31056,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.spa.gov.sa/en"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Gulf)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-14",
@@ -30865,7 +31112,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gov.br/planalto/en"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-15",
@@ -30918,7 +31168,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gob.mx/presidencia"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "North America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-16",
@@ -30971,7 +31224,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.canada.ca/en/department-national-defence.html"
         }
-      ]
+      ],
+      "continent": "Non-Continental / Outliers",
+      "subregion": "Arctic / Nordic Outliers",
+      "geoBucketType": "outlier"
     },
     {
       "id": "CP-17",
@@ -31024,7 +31280,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://pco.gov.ph/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Southeast Asia (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-18",
@@ -31077,7 +31336,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/country/drc"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "Central Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-19",
@@ -31130,7 +31392,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.pmindia.gov.in/en/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "South Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-20",
@@ -31183,7 +31448,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.pmo.gov.sg/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Southeast Asia (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-21",
@@ -31236,7 +31504,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.presidenri.go.id/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Southeast Asia (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-22",
@@ -31289,7 +31560,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://en.baochinhphu.vn/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Southeast Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-23",
@@ -31342,7 +31616,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.akorda.kz/en"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Central Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-24",
@@ -31395,7 +31672,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.casarosada.gob.ar/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-25",
@@ -31448,7 +31728,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gob.cl/en/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-26",
@@ -31501,7 +31784,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gob.pe/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-27",
@@ -31554,7 +31840,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://op.gov.gy/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-28",
@@ -31607,7 +31896,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.presidency.eg/en"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "North Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-29",
@@ -31660,7 +31952,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/country/djibouti"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "East Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-30",
@@ -31713,7 +32008,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/region/afr"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "West Africa (Sahel / AES)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-31",
@@ -31766,7 +32064,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/region/mena"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "North Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-32",
@@ -31819,7 +32120,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.thepresidency.gov.za/"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "South Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-33",
@@ -31872,7 +32176,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://english.stm.dk/"
         }
-      ]
+      ],
+      "continent": "Non-Continental / Outliers",
+      "subregion": "Arctic / Nordic Outliers",
+      "geoBucketType": "outlier"
     },
     {
       "id": "CP-34",
@@ -31925,7 +32232,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.forumsec.org/"
         }
-      ]
+      ],
+      "continent": "Oceania",
+      "subregion": "Pacific Islands",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-35",
@@ -31978,7 +32288,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/region/eca"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Caucasus)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-36",
@@ -32042,7 +32355,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "Caribbean Islands",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-37",
@@ -32095,7 +32411,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "West Europe (Islands)",
+      "geoBucketType": "island"
     },
     {
       "id": "CP-38",
@@ -32148,7 +32467,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.elysee.fr/en/"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "West Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-39",
@@ -32201,7 +32523,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.bundesregierung.de/breg-en"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "Central / West Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-40",
@@ -32254,7 +32579,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.governo.it/en"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "South Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-41",
@@ -32307,7 +32635,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://u.ae/en"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Gulf)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-42",
@@ -32360,7 +32691,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://pmo.gov.pk/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "South Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-43",
@@ -32413,7 +32747,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/"
         }
-      ]
+      ],
+      "continent": "Europe",
+      "subregion": "East Europe",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-44",
@@ -32466,7 +32803,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://statehouse.gov.ng/"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "West Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-45",
@@ -32519,7 +32859,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.pmo.gov.et/"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "East Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-46",
@@ -32572,7 +32915,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.cancilleria.gov.co/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "South America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-47",
@@ -32625,7 +32971,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.presidencia.gob.pa/"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "Central America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-48",
@@ -32678,7 +33027,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "East Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-49",
@@ -32731,7 +33083,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/country/nicaragua"
         }
-      ]
+      ],
+      "continent": "Americas",
+      "subregion": "Central America",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-50",
@@ -32784,7 +33139,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Levant / MENA)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-51",
@@ -32837,7 +33195,10 @@
           "evidenceGrade": "Official Claim",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "West Asia (Arabian Peninsula)",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-52",
@@ -32890,7 +33251,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/country/myanmar"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Southeast Asia",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-53",
@@ -32943,7 +33307,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/securitycouncil/"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "North / East Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-54",
@@ -32996,7 +33363,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.un.org/"
         }
-      ]
+      ],
+      "continent": "Africa",
+      "subregion": "East Africa",
+      "geoBucketType": "mainland"
     },
     {
       "id": "CP-55",
@@ -33049,7 +33419,10 @@
           "evidenceGrade": "Documented",
           "sourceUrl": "https://www.worldbank.org/en/country/afghanistan"
         }
-      ]
+      ],
+      "continent": "Asia",
+      "subregion": "Central / South Asia",
+      "geoBucketType": "mainland"
     }
   ],
   "archive": [
@@ -37399,10 +37772,10 @@
   ],
   "pdbMeta": {
     "disclaimer": "UNCLASSIFIED // OPEN-SOURCE INTELLIGENCE (OSINT) ONLY — NOT AN OFFICIAL U.S. GOVERNMENT INTELLIGENCE PRODUCT",
-    "headline": "GTRAX EXECUTIVE BRIEF (PDB) — EDITION PDB-2026-12-30 | 301428Z DEC 26 (300628 PST)",
-    "livingBanner": "LIVING DAILY EDITION — WIPED & REBUILT FRESH; STRICTLY PRIVATE SHEET (NO SHARING CHANGES); PRIOR EDITION (PDB-2026-12-29) LOGGED TO INTELLIGENCE ARCHIVE",
-    "editionId": "PDB-2026-12-30",
-    "dtg": "301428Z DEC 26 (300628 PST)",
+    "headline": "GTRAX EXECUTIVE BRIEF (PDB) — EDITION PDB-2026-12-31 | 311650Z DEC 26 (310850 PST)",
+    "livingBanner": "LIVING DAILY EDITION — WIPED & REBUILT FRESH; STRICTLY PRIVATE SHEET (NO SHARING CHANGES); PRIOR EDITION (PDB-2026-12-30) LOGGED TO INTELLIGENCE ARCHIVE",
+    "editionId": "PDB-2026-12-31",
+    "dtg": "311650Z DEC 26 (310850 PST)",
     "audience": "Executive Decision-Makers // Policymakers, Capital Power Players & Military Leaders",
     "priorityLevel": "CRITICAL",
     "openCriticalCatalysts": "40",
@@ -40725,6 +41098,13 @@
       "primaryNode": "Hsinchu, TW / Santa Clara, CA (§889 Edge-AI)",
       "cpId": "CP-07",
       "catalystKeyword": "Megaspeed"
+    },
+    "SC-M45": {
+      "lat": -10.6167,
+      "lon": 26.1833,
+      "primaryNode": "Tenke Fungurume (Lualaba, DRC) → Lobito Corridor (Angola)",
+      "cpId": "CP-18",
+      "catalystKeyword": "copper"
     }
   },
   "copReferenceOverlays": {
@@ -41488,5 +41868,325 @@
       "debtPctGdp": "35.2% of GDP (2021 est.)",
       "currentAccount": "$6.39 billion (2024 est.)"
     }
-  ]
+  ],
+  "geoTaxonomy": {
+    "version": "2.62",
+    "updatedUtc": "2026-12-31T16:50:00Z",
+    "continents": [
+      "Africa",
+      "Americas",
+      "Asia",
+      "Europe",
+      "Oceania",
+      "Non-Continental / Outliers"
+    ],
+    "specialBuckets": [
+      "Caribbean Islands",
+      "Indian Ocean & Atlantic Islands",
+      "Pacific Islands",
+      "Arctic / Nordic Outliers",
+      "Polar / Maritime Commons",
+      "Multilateral Bodies"
+    ],
+    "nonContinentalEntities": [
+      {
+        "name": "Antarctica",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Polar / Maritime Commons",
+        "type": "commons"
+      },
+      {
+        "name": "Diego Garcia / BIOT",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "type": "territory"
+      },
+      {
+        "name": "European Union (EU)",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Multilateral Bodies",
+        "type": "multilateral"
+      },
+      {
+        "name": "NATO",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Multilateral Bodies",
+        "type": "multilateral"
+      },
+      {
+        "name": "African Union (AU)",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Multilateral Bodies",
+        "type": "multilateral"
+      }
+    ],
+    "strategicIslandsAndOutliers": [
+      {
+        "name": "Guam",
+        "continent": "Oceania",
+        "subregion": "Pacific Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Andersen AFB & Naval Base Guam; Second Island Chain hub"
+      },
+      {
+        "name": "Marshall Islands (RMI)",
+        "continent": "Oceania",
+        "subregion": "Pacific Islands",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "COFA / Kwajalein RTS + major global open ship registry (flag of convenience)"
+      },
+      {
+        "name": "Palau",
+        "continent": "Oceania",
+        "subregion": "Pacific Islands",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "COFA defense-denial zone + ship registry sanctions-evasion screening"
+      },
+      {
+        "name": "FSM (Micronesia)",
+        "continent": "Oceania",
+        "subregion": "Pacific Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "COFA defense pact; western Pacific SLOCs"
+      },
+      {
+        "name": "Diego Garcia / BIOT",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Joint U.S./UK Indian Ocean bomber, submarine & logistics hub"
+      },
+      {
+        "name": "Socotra (Yemen)",
+        "continent": "Asia",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Gulf of Aden / Bab el-Mandeb eastern maritime approach"
+      },
+      {
+        "name": "Cyprus",
+        "continent": "Europe",
+        "subregion": "Mediterranean / Island Outliers",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "UK Sovereign Base Areas (Akrotiri/Dhekelia) + EU ship registry & offshore finance"
+      },
+      {
+        "name": "Malta",
+        "continent": "Europe",
+        "subregion": "Mediterranean / Island Outliers",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Major EU ship registry & financial services jurisdiction"
+      },
+      {
+        "name": "Azores (Portugal)",
+        "continent": "Europe",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Lajes Field mid-Atlantic staging, ASW & transatlantic air bridge"
+      },
+      {
+        "name": "Iceland",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Arctic / Nordic Outliers",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "GIUK Gap ASW & NATO Keflavik air-policing anchor"
+      },
+      {
+        "name": "Greenland (Denmark)",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Arctic / Nordic Outliers",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Pituffik Space Base missile warning & Arctic critical-mineral frontier"
+      },
+      {
+        "name": "Svalbard (Norway)",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Arctic / Nordic Outliers",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "High-Arctic satellite ground station (SvalSat) & Barents chokepoint"
+      },
+      {
+        "name": "Ascension Island (UK)",
+        "continent": "Non-Continental / Outliers",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Wideawake Airfield South Atlantic staging & SIGINT/space tracking"
+      },
+      {
+        "name": "Falkland Islands (UK)",
+        "continent": "Americas",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "RAF Mount Pleasant & South Atlantic / Cape Horn approach"
+      },
+      {
+        "name": "Cabo Verde",
+        "continent": "Africa",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Mid-Atlantic West Africa MDA & counternarcotics/maritime corridor"
+      },
+      {
+        "name": "São Tomé & Príncipe",
+        "continent": "Africa",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Gulf of Guinea MDA & MDAT-GoG maritime security anchor"
+      },
+      {
+        "name": "Andaman & Nicobar Islands (India)",
+        "continent": "Asia",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "MIL/BASING/CHOKEPOINT"
+        ],
+        "note": "Tri-service command overseeing Strait of Malacca western approach"
+      },
+      {
+        "name": "Cayman Islands",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Major offshore fund domicile, shell-entity & yacht/ship registry nexus"
+      },
+      {
+        "name": "British Virgin Islands (BVI)",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "High-volume IBC/beneficial-ownership & sanctions-evasion screening node"
+      },
+      {
+        "name": "Bermuda",
+        "continent": "Americas",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Global reinsurance, corporate domicile & aviation/ship registry"
+      },
+      {
+        "name": "Bahamas",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "AUTEC undersea testing range + major Bahamas Maritime Authority ship registry"
+      },
+      {
+        "name": "Jersey",
+        "continent": "Europe",
+        "subregion": "West Europe (Islands)",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Crown Dependency offshore trust, fund & beneficial-ownership registry"
+      },
+      {
+        "name": "Guernsey",
+        "continent": "Europe",
+        "subregion": "West Europe (Islands)",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Crown Dependency offshore finance & captive-insurance jurisdiction"
+      },
+      {
+        "name": "Isle of Man",
+        "continent": "Europe",
+        "subregion": "West Europe (Islands)",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Crown Dependency ship/aircraft registry & offshore corporate hub"
+      },
+      {
+        "name": "Gibraltar",
+        "continent": "Europe",
+        "subregion": "Mediterranean / Island Outliers",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "Strait of Gibraltar naval chokepoint + offshore finance/bunkering hub"
+      },
+      {
+        "name": "Seychelles",
+        "continent": "Africa",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "Western Indian Ocean maritime security + offshore IBC jurisdiction"
+      },
+      {
+        "name": "Mauritius",
+        "continent": "Africa",
+        "subregion": "Indian Ocean & Atlantic Islands",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Africa–India offshore treaty/SPV & holding-company routing hub"
+      },
+      {
+        "name": "Vanuatu",
+        "continent": "Oceania",
+        "subregion": "Pacific Islands",
+        "tags": [
+          "OFFSHORE/REGISTRY/SANCTIONS-EVASION"
+        ],
+        "note": "Open ship registry & citizenship-by-investment sanctions-screening risk"
+      },
+      {
+        "name": "Curaçao",
+        "continent": "Americas",
+        "subregion": "Caribbean Islands",
+        "tags": [
+          "BOTH"
+        ],
+        "note": "Dutch Caribbean forward operating location / refining hub + offshore finance"
+      }
+    ],
+    "roleTagLegend": {
+      "MIL/BASING/CHOKEPOINT": "Military basing, ISR, missile warning, or maritime chokepoint control",
+      "OFFSHORE/REGISTRY/SANCTIONS-EVASION": "Offshore financial domicile, open ship/aircraft registry, or sanctions-evasion screening nexus",
+      "BOTH": "Dual military/chokepoint AND offshore financial/ship-registry relevance"
+    }
+  }
 }
