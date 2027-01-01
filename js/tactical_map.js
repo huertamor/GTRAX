@@ -2799,6 +2799,12 @@ function renderBorderPostureLayer() {
   if (statusEl) {
     statusEl.textContent = `17 USBP Sectors + AK Seam · 6 Chokepoints · Aggregate OSINT only`;
   }
+  document.querySelectorAll('#tm-border-posture-bar [data-bp-filter]').forEach(btn => {
+    const isAct = (btn.dataset.bpFilter || 'ALL') === f;
+    btn.style.borderColor = isAct ? '#43d98a' : '#2A2A32';
+    btn.style.color = isAct ? '#43d98a' : '#C7C7CF';
+    btn.style.background = isAct ? '#0D1E16' : '#08080A';
+  });
 }
 
 function syncAllLayers({ panToSector = false } = {}) {
@@ -2813,6 +2819,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderSupplyChainLayer();
   renderHqsLayer();
   renderUsBasesLayer();
+  renderBorderPostureLayer();
   renderScenarioNodesLayer();
   renderRestrictionsLayer();
   renderRefNgaPortsLayer();
@@ -3112,7 +3119,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
       updateUsBasesBarUI();
       renderUsBasesLayer();
     }
-    if (key === 'borderPosture') {
+    else if (k === 'borderPosture') {
       renderBorderPostureLayer();
     }
     else if (k === 'scenario') renderScenarioNodesLayer();
