@@ -1,0 +1,183 @@
+{
+  "id": "SC-24 / SC-25",
+  "title": "U.S. Border Security Posture \u2014 North, South & Alaska Seam (Layer 1 Homeland)",
+  "asOfDtg": "011605Z JAN 27",
+  "horizon": "0\u201390D / Structural",
+  "evidenceGrade": "Documented",
+  "admiralty": "B2",
+  "classificationBanner": "UNCLASSIFIED // OSINT \u2014 AGGREGATE POSTURE ONLY",
+  "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
+  "arcRef": "ARC-080",
+  "lastUpdated": "2027-01-01T16:05:00Z",
+  "disclaimer": "Strictly unclassified published OSINT. Aggregate unit/sector staffing only \u2014 individual real-time personnel tracking is unavailable and out of scope. Live ADS-B/AIS feeds show only publicly broadcasting transponders.",
+  "summary": "Consolidated Layer 1 Homeland border security dossier linking all 9 Southern Border USBP sectors (SC-24), all 8 Northern Border USBP sectors plus the Alaska/Yukon NORAD seam (SC-25), cross-linked USCG/NORTHCOM/JTF-North installations from us_bases.json, public sensor/barrier/NII infrastructure segments, CBP Border Wait Times & FAA TFR links, and active DHS/CBP procurement frameworks.",
+  "keySignals": [
+    "Southern Border (SC-24): 9 USBP sectors, Smart Wall / AST / RVSS / NII expansion, cartel C-UAS & fentanyl interdiction, Eagle Pass & Laredo rail-bridge trade sensitivity.",
+    "Northern Border (SC-25): 8 USBP sectors + 1,538-mi Alaska/Yukon seam, Enbridge Line 5 & Keystone/Mainline crude chokepoints, Detroit/Buffalo auto-tariff friction.",
+    "Procurement Trackers: DHS $1.5B C-UAS IDIQ, $440.7M Biometric Capture Device GWAC, ongoing Smart Wall / AST / NII awards.",
+    "Live Public Feeds: adsb.lol (CBP|OMA|TROY|DHS filter), Open Waters AIS (USCGC/CUSTOMS/BORDER; aisstream.io deprecated Dec 31, 2026), CBP BWT, FAA TFRs/NOTAMs."
+  ],
+  "mapFocus": {
+    "lat": 37.0,
+    "lon": -97.0,
+    "zoom": 4,
+    "label": "CONUS / North & South Border Posture"
+  },
+  "aoLabel": "U.S. Southern, Northern & Alaska/Yukon Borders",
+  "tabs": {
+    "defenseTerrain": {
+      "label": "Sectors & Force Posture",
+      "netBalance": "Southern Border carries highest tactical density (physical barriers, AST/RVSS, NII portals, JTF-North / Title 10 support, C-UAS demand), while Northern Border & Alaska prioritize critical energy/rail/auto chokepoints (Line 5, Mainline, Ambassador/Gordie Howe), Swanton transit corridor monitoring, and NORAD/Arctic air-approach seams.",
+      "metrics": [
+        {
+          "item": "Southern Border \u2014 9 USBP Sectors",
+          "echelon": [
+            "operational",
+            "ground"
+          ],
+          "grade": "DOC",
+          "detail": "San Diego (60 mi), El Centro (70 mi), Yuma (126 mi), Tucson (262 mi), El Paso (268 mi; JTF-North Fort Bliss), Big Bend (517 mi), Del Rio (245 mi; Eagle Pass), Laredo (171 mi; World Trade Bridge), Rio Grande Valley (277 mi)."
+        },
+        {
+          "item": "Northern Border \u2014 8 USBP Sectors",
+          "echelon": [
+            "operational",
+            "ground"
+          ],
+          "grade": "DOC",
+          "detail": "Blaine (430 mi), Spokane (307 mi), Havre (456 mi), Grand Forks (861 mi), Detroit (863 mi; Line 5/auto corridor), Buffalo (341 mi), Swanton (295 mi; Fort Drum adjacent), Houlton (611 mi)."
+        },
+        {
+          "item": "Alaska / Yukon Seam",
+          "echelon": [
+            "strategic",
+            "operational"
+          ],
+          "grade": "DOC",
+          "detail": "1,538-mi seam anchored by Alcan/Beaver Creek, JBER (US-CONUS-40), NORAD Alaskan Region radar coverage, and Pituffik (US-OCONUS-NC01) northern warning."
+        },
+        {
+          "item": "Aggregate Staffing & Title 10/32",
+          "echelon": [
+            "strategic",
+            "operational"
+          ],
+          "grade": "DOC",
+          "detail": "USBP ~19,000\u201320,000 agents (aggregate published FY26\u2013FY27 baseline). Title 10 / JTF-North & Title 32 support tracked as aggregate published allocations only; individual live personnel tracking is out of scope."
+        },
+        {
+          "item": "DHS/CBP Border Infrastructure",
+          "echelon": [
+            "ground"
+          ],
+          "grade": "DOC",
+          "detail": "Smart Wall / linear barrier segments (SD, EC, YU, TC, EP, RGV), AST/RVSS autonomous towers (AZ/TX/selective north), and high-throughput NII portals at commercial POEs."
+        }
+      ],
+      "caveat": "Cross-linked to 8 existing us_bases.json installations (US-CONUS-07, -08, -15, -34, -37, -38, -40, US-OCONUS-NC01) to avoid duplicate pins."
+    },
+    "narrativeFraming": {
+      "label": "Live Feeds & OPSEC",
+      "sourcingRule": [
+        {
+          "tier": "Air (adsb.lol)",
+          "role": "Live public transponders",
+          "assessment": "Wired in js/airspace_monitor.js with new CBP|OMA|TROY|DHS callsign filter alongside MIL/USCG prefixes. Shows only publicly broadcasting aircraft."
+        },
+        {
+          "tier": "Marine (Open Waters AIS)",
+          "role": "Live GeoJSON (<64 sq deg)",
+          "assessment": "Wired in js/maritime_monitor.js for Pacific, Gulf, Atlantic, and Great Lakes flanks matching COAST GUARD/CUSTOMS/BORDER. Do not use aisstream.io (shut down Dec 31, 2026)."
+        },
+        {
+          "tier": "POE / Airspace / Env",
+          "role": "CBP BWT, FAA TFRs, USGS",
+          "assessment": "Direct public references: bwt.cbp.gov/api/bwtnew (commercial/passenger wait times), tfr.faa.gov (border & C-UAS TFRs), waterservices.usgs.gov (Rio Grande/Great Lakes gauges)."
+        }
+      ],
+      "propagandaLens": [
+        {
+          "check": "OPSEC Separation",
+          "status": "Enforced",
+          "note": "Zero individual agent/soldier telemetry, zero street/home pins, zero private API keys stored in repo."
+        }
+      ],
+      "groundIndicators": [
+        {
+          "indicator": "Eagle Pass / Laredo Rail Bridge Flow",
+          "status": "Watch",
+          "detail": "Track CBP BWT spikes and freight-rail disruption notices for immediate auto/ag/industrial supply-chain impact."
+        },
+        {
+          "indicator": "Enbridge Line 5 / Mainline Continuity",
+          "status": "Watch",
+          "detail": "Monitor Northern Border tariff/regulatory actions affecting PADD 2 heavy crude and Midwest NGL flows."
+        }
+      ],
+      "dec28FramingSplit": "Separate official DHS/CBP/USNORTHCOM releases (solid markers) from approximate corridor bands and procurement estimates (dashed segments)."
+    },
+    "marketsTickers": {
+      "label": "Procurement & Tickers",
+      "disclaimer": "Unclassified procurement tracking and public-market corollary context only \u2014 not investment advice.",
+      "scenarios": [
+        {
+          "case": "DHS $1.5B C-UAS IDIQ",
+          "impact": "Counter-drone detection, passive RF triangulation, and defeat ecosystems (link INN-54 Silvus/RFeye, RTX, AVAV, KTOS, LMT)."
+        },
+        {
+          "case": "Biometric Capture Device GWAC ($440.7M)",
+          "impact": "Identity/enrollment hardware at high-volume POEs and USBP sector processing facilities."
+        },
+        {
+          "case": "Smart Wall / AST / NII Buildout",
+          "impact": "Border tech primes, autonomous surveillance towers, non-intrusive X-ray/gamma inspection portals (OSIS, LDOS, MSI, PLTR, Anduril private watch)."
+        },
+        {
+          "case": "Northern Tariff / Energy Chokepoints",
+          "impact": "Cross-border auto supply chains (GM, F, STLA) & Canadian crude/pipeline exposure (ENB, TRP, CNQ) tied to SC-25."
+        }
+      ],
+      "watchlist": [
+        "OSIS",
+        "LDOS",
+        "MSI",
+        "RTX",
+        "LMT",
+        "AVAV",
+        "KTOS",
+        "PLTR",
+        "ENB",
+        "TRP",
+        "UNP",
+        "CP",
+        "CNI"
+      ],
+      "dec28Note": "Links directly to USAspending.gov public API for award-level verification."
+    },
+    "contingencies": {
+      "label": "North vs. South Risk Matrix",
+      "options": [
+        {
+          "option": "SC-24 \u2014 Southern Border Posture",
+          "trigger": "Cartel C-UAS escalation, fentanyl interdiction surge, Eagle Pass/Laredo rail-bridge closure, Title 10 surge reallocation."
+        },
+        {
+          "option": "SC-25 \u2014 Northern Border Friction",
+          "trigger": "Canada 35% auto tariff disruption, Enbridge Line 5/Mainline interruption, Swanton irregular-transit spike, Arctic/NORAD seam incursion."
+        }
+      ],
+      "parallels": [
+        {
+          "case": "Eagle Pass / El Paso Rail Interruptions (2023\u20132024)",
+          "lesson": "Short multi-day rail-bridge closures rapidly bottleneck North American auto parts, grain, and intermodal freight."
+        }
+      ],
+      "tripwires": [
+        "FAA issues new persistent border-security or C-UAS TFR cluster over AZ/TX sectors.",
+        "USNORTHCOM / JTF-North announces aggregate Title 10 force-allocation shift.",
+        "CBP suspends commercial rail/truck lanes at Laredo, Eagle Pass, Ambassador Bridge, or Champlain.",
+        "Line 5 / Mainline regulatory or physical outage disrupts U.S. Midwest refinery feedstock."
+      ]
+    }
+  }
+}

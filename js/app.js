@@ -1,24 +1,24 @@
-import { renderAutonomousSystems } from './autonomous_systems.js?v=3.0a2';
-import { renderCrossCultural } from './cross_cultural.js?v=3.0a2';
-import { initBriefLab } from './brief_lab.js?v=3.0a2';
-import { renderBriefingForensics } from './briefing_forensics.js?v=3.0a2';
+import { renderAutonomousSystems } from './autonomous_systems.js?v=3.0a3';
+import { renderCrossCultural } from './cross_cultural.js?v=3.0a3';
+import { initBriefLab } from './brief_lab.js?v=3.0a3';
+import { renderBriefingForensics } from './briefing_forensics.js?v=3.0a3';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=3.0a2';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=3.0a2';
-import { onProxyConfigSaved } from './airspace_monitor.js?v=3.0a2';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=3.0a2';
-import { applyLensToGeoMap } from './geomap.js?v=3.0a2';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=3.0a2';
-import { renderCatalysts } from './calendar.js?v=3.0a2';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=3.0a2';
+} from './utils.js?v=3.0a3';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=3.0a3';
+import { onProxyConfigSaved } from './airspace_monitor.js?v=3.0a3';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=3.0a3';
+import { applyLensToGeoMap } from './geomap.js?v=3.0a3';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=3.0a3';
+import { renderCatalysts } from './calendar.js?v=3.0a3';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=3.0a3';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=3.0a2';
+} from './renderers.js?v=3.0a3';
 
 function setNavDirectoryOpen(open) {
   const dir = document.getElementById('gtrax-nav-directory');
@@ -142,14 +142,47 @@ function setPerspectiveLens(lens) {
 }
 window.__gtraxSetLens = setPerspectiveLens;
 
+const GTRAX_SEC_TZ_KEY = 'gtrax_secondary_tz';
+
+function getSecondaryTzValue() {
+  try { return localStorage.getItem(GTRAX_SEC_TZ_KEY) || ''; } catch (_) { return ''; }
+}
+
+function initSecondaryTzSelector() {
+  const sel = document.getElementById('header-tz-select');
+  if (!sel || sel.dataset.tzBound) return;
+  sel.dataset.tzBound = '1';
+  const saved = getSecondaryTzValue();
+  if (saved) sel.value = saved;
+  sel.addEventListener('change', () => {
+    try {
+      if (sel.value) localStorage.setItem(GTRAX_SEC_TZ_KEY, sel.value);
+      else localStorage.removeItem(GTRAX_SEC_TZ_KEY);
+    } catch (_) {}
+    updateClocksAndCountdowns();
+  });
+}
+
 function updateClocksAndCountdowns() {
+  initSecondaryTzSelector();
   const now = new Date();
   const utc = now.toISOString().slice(11, 19) + 'Z';
   const pt = now.toLocaleTimeString('en-US', {
     timeZone: 'America/Los_Angeles', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
   });
+  let clockStr = `UTC ${utc} · PT ${pt}`;
+  const secVal = getSecondaryTzValue();
+  if (secVal && secVal.includes('|')) {
+    const [tzZone, tzLbl] = secVal.split('|');
+    try {
+      const secTime = now.toLocaleTimeString('en-US', {
+        timeZone: tzZone, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      clockStr += ` · ${tzLbl} ${secTime}`;
+    } catch (_) {}
+  }
   const clk = document.getElementById('header-clock');
-  if (clk) clk.textContent = `UTC ${utc} • PT ${pt}`;
+  if (clk) clk.textContent = clockStr;
 
   document.querySelectorAll('.dtg-countdown').forEach(el => {
     const cd = formatCountdown(parseDtgUtc(el.dataset.dtg));
@@ -251,7 +284,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=3.0a2', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=3.0a3', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -277,7 +310,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=3.0a2', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=3.0a3', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -318,7 +351,7 @@ async function init() {
       mainEl.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
         <div class="font-semibold">GTRAX Render Error (Recovered)</div>
         <p class="text-xs text-[#C7C7CF] font-mono">${String(err?.message || err)}</p>
-        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=3.0a2</code>.</p>
+        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=3.0a3</code>.</p>
       </div>`;
     }
   }

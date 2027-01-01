@@ -28,8 +28,8 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=3.0a2" />
-  <script src="./assets/vendor/leaflet.js?v=3.0a2" defer></script>
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=3.0a3" />
+  <script src="./assets/vendor/leaflet.js?v=3.0a3" defer></script>
   <style>
     .gtrax-tm-popup .leaflet-popup-content-wrapper { background: #0E1014; color: #E8EBF0; border: 1px solid #2C3340; border-radius: 2px; }
     .gtrax-tm-popup .leaflet-popup-tip { background: #0E1014; border: 1px solid #2C3340; }
@@ -37,7 +37,7 @@
     .leaflet-container { background: #07080A; }
     .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%); }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=3.0a2" />
+  <link rel="stylesheet" href="./css/styles.css?v=3.0a3" />
 </head>
 <body class="bg-[#07080A] text-[#E8EBF0] min-h-screen flex flex-col antialiased">
 
@@ -51,7 +51,7 @@
             <span id="active-tab-pill" class="gt-chip">Overview</span>
             <svg id="nav-dir-chevron" class="w-3 h-3 text-[#9BA3B0] group-hover:text-[#E8EBF0]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25"/></svg>
           </button>
-          <span class="hidden sm:inline-block gt-mono-data text-[11px] text-[#6E7685]">v3.0-alpha.1 · ARC-078</span>
+          <span class="hidden sm:inline-block gt-mono-data text-[11px] text-[#6E7685]">v3.0-alpha.3 · ARC-080</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -62,7 +62,7 @@
             <button type="button" data-lens="military" class="lens-btn px-2 py-0.5 font-medium">Military</button>
           </div>
           <span id="lens-active-badge" class="hidden sm:inline-flex items-center text-[11px] text-[#9BA3B0]">Lens: All</span>
-          <div id="header-clock" class="hidden md:block gt-mono-data text-[11px] text-[#9BA3B0] px-2 py-1 tabular-nums">UTC --:--:--Z · PT --:--:--</div>
+          <div id="header-clock-wrap" class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-[var(--gt-text-muted,#9BA3B0)]"><span id="header-clock" class="gt-mono-data px-1.5 py-0.5 tabular-nums whitespace-nowrap">UTC --:--:--Z · PT --:--:--</span><select id="header-tz-select" aria-label="Additional theater time zone" class="bg-[var(--gt-surface,#0E1014)] border border-[var(--gt-hairline,#1E222B)] text-[var(--gt-text,#E8EBF0)] text-[11px] gt-mono-data px-1.5 py-0.5 max-w-[116px]"><option value="">+ TZ</option><option value="America/Los_Angeles|PT">PT · LA</option><option value="America/New_York|ET">ET · DC</option><option value="Pacific/Honolulu|HST">HST · HNL</option><option value="America/Anchorage|AKST">AK · ANC</option><option value="Europe/Brussels|CET">CET · BRU</option><option value="Asia/Tehran|IRST">IRST · THR</option><option value="Asia/Riyadh|AST">AST · RUH</option><option value="Asia/Shanghai|CST">CST · BJS</option><option value="Asia/Tokyo|JST">JST · TYO</option></select></div>
           <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0E1014] text-[11px] text-[#9BA3B0]">
             <span id="sync-dot" class="gt-dot gt-dot-warn"></span>
             <span id="sync-label">Snapshot</span>
@@ -149,7 +149,7 @@
 
   <footer class="border-t border-[#1E222B] bg-[#090B0E] py-2.5 px-3 lg:px-5 text-[11px] text-[#6E7685]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta">GTRAX v3.0-alpha.1 · ARC-078 · Read-only lagged OSINT snapshot (not real-time or classified) · data/snapshot.json</div>
+      <div id="footer-meta">GTRAX v3.0-alpha.3 · ARC-080 · Read-only lagged OSINT snapshot (not real-time or classified) · data/snapshot.json</div>
       <div>Unclassified public OSINT only · No investment, legal, or export-control advice · No cookies</div>
     </div>
   </footer>
@@ -228,6 +228,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 left-3 sm:left-auto z-[60] flex flex-col gap-1.5 pointer-events-none sm:max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=3.0a2"></script>
+  <script type="module" src="./js/app.js?v=3.0a3"></script>
 </body>
 </html>

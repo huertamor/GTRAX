@@ -3,41 +3,48 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `8e725ab` (`feat(ui): Phase 1 v3.0-alpha semantic tokens, 11px floor & clean shell (ARC-077)`; base for `v3.0-alpha.1` merged overlay)
-- **Patch Version:** `GTRAX-v3.0-alpha.1-mobile-patch.zip` (cumulative, superseding `v2.57`–`v3.0-alpha`; **Mobile Responsiveness Hotfix** for `360px`–`430px` portrait phones; `?v=3.0a1` cache-busters normalized repo-wide)
-- **Verified Base Commit:** `8e725ab` (ahead of `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
-- **Latest Archive Revision:** `ARC-078` (`v3.0-alpha.1` Mobile Hotfix on top of `v3.0-alpha` Phase 1 tokens & `v2.63` Congress/Actors/IS-01–36/Africa/Silvus + `6a32839` dossier workspace + `45aebba` 13-tab sync baseline)
-- **Data Vintage:** Snapshot `2026-12-31T18:22:00Z` (preserved `37c72c5` / `45aebba` merged sync) · `PDB-2026-12-31` · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
-- **Last Updated (UTC):** `2026-12-31T23:34:00Z` (`312334Z DEC 26`)
+- **Last Synced Commit:** `9d6baf4` (`chore(osint): automated sweep update` over `4b82ab1` `v3.0-alpha.2`; base for `v3.0-alpha.3` merged overlay)
+- **Patch Version:** `GTRAX-v3.0-alpha.3-border-posture-patch.zip` (cumulative, superseding `v2.57`–`v3.0-alpha.2`; **Layer 1 Homeland Border Posture** + **SC-24/SC-25** + **Configurable Secondary Clock TZ**; `?v=3.0a3` cache-busters normalized repo-wide)
+- **Verified Base Commit:** `9d6baf4` (ahead of `4b82ab1` / `cfb1d4b` / `8e725ab` / `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
+- **Latest Archive Revision:** `ARC-080` (`v3.0-alpha.3` Border Posture Layer & Dossier + SC-24/SC-25 + Secondary Clock TZ on top of `v3.0-alpha.2` mobile sizing & Scenarios reorder, `v3.0-alpha.1` mobile hotfix, `v3.0-alpha` Phase 1 tokens, `6a32839` dossier workspace & `45aebba`/`37c72c5` 13-tab sync baseline)
+- **Data Vintage:** Snapshot `2027-01-01T16:05:00Z` (merged over `37c72c5`/`45aebba` sync) · `PDB-2026-12-31` · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
+- **Last Updated (UTC):** `2027-01-01T16:10:00Z` (`011610Z JAN 27`)
 - **Live Site:** https://huertamor.github.io/GTRAX/
 
-## Mobile Fixes Shipped in `v3.0-alpha.1` (`ARC-078`)
-- **`css/styles.css` (MERGED):** Preserved `6a32839` `.dossier-*` workspace rules & `v3.0-alpha` Phase 1 tokens, and appended `.gt-table-scroll` (`overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; overscroll-behavior-x: contain`), `.gt-scroll-strip`, `html, body { overflow-x: clip; max-width: 100%; }` preserving sticky headers, plus `@media (max-width: 640px)` rules for safe-area insets (`env(safe-area-inset-*)`), `min-height: 40px` touch targets on buttons/tabs/pills, single-row horizontal scroll strips for pill bars (`#v2-cp-continent-pills`, `#v2-cp-region-pills`, `#f-pp-super-pills`, `#lens-switcher`), `font-size: 16px` on inputs/selects/textareas (preventing iOS auto-zoom), full-width drawers (`#detail-drawer`, `#gtrax-dossier-drawer-root aside`, `#sync-modal > div`), and `60vh` / `min-height: 360px` mobile map sizing.
-- **`js/exposure_graph.js`:** Fixed `min-w-[820px] grid-cols-4` blowout → **`grid-cols-1 md:grid-cols-4 md:min-w-[820px]`** so the 4-column Exposure Graph stacks vertically on phones `<768px`.
-- **`js/congress.js`:** Fixed hardcoded `w-64` on `#cg-search` → `w-full sm:w-64`, added `flex-wrap` to search bar wrapper, and wrapped the 537-member table in `.gt-table-scroll`.
-- **`js/v2views.js` & `js/renderers.js`:** Made `#v2-cp-search` & `#f-pp-search` `w-full sm:w-56` and wrapped wide tables (Country Profiles, Strategic Islands `IS-01`–`IS-36`, Power Players, Registries, Contracts/Catalysts, Forecast Audit, etc.) in `.gt-table-scroll`.
-- **`js/dossiers.js` (MERGED):** Preserved `6a32839` resizable scenario dossier workspace & satellite event inset rework; bumped `?v=3.0a` → `?v=3.0a1`.
-- **`index.html`:** Updated version label to `v3.0-alpha.1 · ARC-078` and bumped all CSS/JS refs to `?v=3.0a1`.
+## Changes Shipped in `v3.0-alpha.3` (`ARC-080`)
+- **`data/border_posture.json` (New Standalone Layer):** Exhaustive Layer 1 Homeland dataset covering all **9 Southern Border USBP sectors**, **8 Northern Border USBP sectors**, **1 Alaska/Yukon NORAD seam**, **6 energy/rail/pipeline chokepoints** (Enbridge Line 5, Keystone/Mainline, Eagle Pass Rail Bridge, Laredo International Rail Bridge, Ambassador/Gordie Howe, Alcan/Yukon), **7 documented Smart Wall / AST / RVSS / NII / seam corridor segments** (solid = documented, dashed = approximate corridor), **8 cross-linked `us_bases.json` nodes** (zero duplicate pins), **5 DHS/CBP procurement frameworks** (`$1.5B` C-UAS IDIQ, `$440.7M` Biometric Capture Device GWAC, Smart Wall, AST/RVSS, NII), and **6 public live feed definitions**. Aggregate staffing only; zero individual personnel telemetry.
+- **`js/tactical_map.js`:** Added opt-in **`BORDER POSTURE`** toggle layer (`borderPosture`), filter bar (`ALL | SOUTH | NORTH | ALASKA | CHOKEPOINTS`), unclassified MIL-STD-2525D/E markers, solid vs. dashed corridor polylines, CBP BWT / FAA TFR popup links, and direct **`Dossier →`** trigger.
+- **`js/airspace_monitor.js`:** Added **`BORDER_GOV_PREFIX_RE = /^(CBP|OMA|TROY|DHS)/i`** and included it in `MIL_GOV_PREFIX_RE` so broadcasting DHS/CBP AMO transponders highlight in live `adsb.lol` sweeps.
+- **`data/dossiers/border-posture.json` & `data/dossiers/index.json`:** Dedicated Border Posture Dossier linked to both **`SC-24`** and **`SC-25`** (North vs. South comparison, all 17 USBP sectors + Alaska seam, live feed controls/OPSEC, aggregate force posture, and procurement tracker).
+- **`data/risk_matrix.json` & `data/snapshot.json` (MERGED):** Added **`SC-24` — U.S. Southern Border Security, Cartel / C-UAS & Fentanyl Posture** (`76/100`) and **`SC-25` — U.S. Northern Border Asymmetric, Infrastructure & Tariff Friction** (`64/100`), bringing total scenarios to **`25`**, plus Dec 31 `latestShift` updates on 7 core scenarios and IMEC catalyst/monitor entries while preserving all `45aebba`/`37c72c5` synced counts.
+- **`js/v2views.js` & `js/risk_matrix.js` (MERGED):** Risk Calculus Matrix placed on **TOP** of Scenarios tab with Scenario Cards underneath (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`, `.gt-table-scroll`), while preserving `4b82ab1` Countries 2-column mobile filter grid.
+- **`index.html` & `js/app.js` (Additional Clock Time Zone):** Kept `UTC` + `PT` readout and added compact user-configurable secondary theater timezone selector (`#header-tz-select`, persisted in `localStorage` under `gtrax_secondary_tz`).
+- **Preserved `4b82ab1` & `6a32839` UI Work:** Kept `css/styles.css` (sticky first-column fix, uniform `32px` mobile header/pills, `6a32839` `.dossier-*` workspace rules), `js/dossiers.js` (`6a32839` resizable dossier workspace), `js/renderers.js` (Power Players 2-col filter grid + `min-w-[145px]` Company header), and `js/utils.js` (single-line `alignBadge`/`biasBadge`).
+- **Cache-Busters & Version:** Updated header/footer label to `v3.0-alpha.3 · ARC-080` and normalized all cache-buster refs to `?v=3.0a3`.
 
-## Preserved `v2.57`–`v3.0-alpha` Dataset Snapshot Counts
+## Preserved `v2.57`–`v3.0-alpha.3` Dataset Snapshot Counts
 - **Backing Tabs:** `13` (private Google Sheet; `meta.spreadsheetId` strictly redacted as `<YOUR_PRIVATE_SHEET_ID>`)
-- **Sitting U.S. Congress Registry (`data/congress_members.json` + `js/congress.js`):** **`537`** members (`100` Sen, `431` voting Rep, `6` Del/RC; `272R / 262D / 3I`; `4` House vacancies; `536/537` FEC ID; `537/537` public bio)
-- **Strategic Islands & Offshore Nodes (`geoTaxonomy.strategicIslandsAndOutliers`):** **`36`** (`IS-01`–`IS-36`) · **Actors / Power Players:** **`242`** (incl. Stephen Feinberg) · **Monitor Feed:** **`257`** · **Catalysts:** **`59`** · **Country Profiles:** `55` · **Supply Chain:** `45` (`SC-M44`, `SC-M45`) · **Innovation Portfolio:** `54` (`INN-54`) · **Impact Points:** `9` · **Strike Waves:** `4` (`6` vectors, `2` CAP zones, `4` infra links) · **Dossier Timelines:** `4` · **U.S. Bases:** `81` · **Defense Budgets:** `48` (`$2,746.81B USD`, `0` nulls) · **Unified Hub:** `497` · **Archive:** `68` · **Sources:** `258`.
+- **Scenarios / Risk Matrix:** **`25`** (`SC-01`–`SC-25`, incl. built `SC-23`, `SC-24`, `SC-25`)
+- **Border Posture Layer (`data/border_posture.json`):** **`17`** USBP sectors (`9` South, `8` North) + **`1`** AK/Yukon NORAD seam + **`6`** chokepoints + **`7`** corridor segments
+- **Sitting U.S. Congress Registry:** **`537`** members · **Strategic Islands:** **`36`** (`IS-01`–`IS-36`) · **Actors / Power Players:** **`242`** (incl. Stephen Feinberg) · **Monitor Feed:** **`258`** · **Catalysts:** **`60`** · **Country Profiles:** `55` · **Supply Chain:** `45` (`SC-M44`, `SC-M45`) · **Innovation Portfolio:** `54` (`INN-54`) · **Sources:** `258` · **Impact Points:** `9` · **Strike Waves:** `4` · **Dossier Timelines:** `4` · **U.S. Bases:** `81` · **Defense Budgets:** `48` (`$2,746.81B USD`, `0` nulls) · **Unified Hub:** `497` · **Archive:** `68`.
 
 ## Untouched Guardrailed Files
 - `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml`
 
 ## Active Merge-Conflict Surfaces
-- `css/styles.css`, `index.html`, `js/exposure_graph.js`, `js/congress.js`, `js/v2views.js`, `js/renderers.js`, `js/dossiers.js`, `data/snapshot.json`, `js/tactical_map.js`, `data/impact_points.json`, `SYNC_STATE.md`
-- **Conflict-free standalone files:** `data/congress_members.json`, `data/strike_waves.json`, `data/dossier_timelines.json`, `data/us_bases.json`, `js/coords.js`
+- `js/tactical_map.js`, `js/airspace_monitor.js`, `js/app.js`, `index.html`, `data/risk_matrix.json`, `data/snapshot.json`, `data/dossiers/index.json`, `js/risk_matrix.js`, `js/v2views.js`, `css/styles.css`, `js/exposure_graph.js`, `js/renderers.js`, `js/dossiers.js`, `data/impact_points.json`, `SYNC_STATE.md`
+- **Conflict-free standalone files:** `data/border_posture.json`, `data/dossiers/border-posture.json`, `data/congress_members.json`, `data/strike_waves.json`, `data/dossier_timelines.json`, `data/us_bases.json`, `js/coords.js`
 
 ## Verification Checks Run (Pre-Push)
 - **JS Syntax Check:** `node --input-type=module --check` on all `30` `js/*.js` files — **PASSED (`0` errors)**.
-- **Cache-Busters:** `0` leftover `?v=2.50`–`2.63` / `?v=3.0a` refs (`92` refs normalized to `?v=3.0a1`) — **PASSED**.
-- **Mobile Fixes:** Exposure Graph stacks on `<768px` (`grid-cols-1 md:grid-cols-4 md:min-w-[820px]`), `#cg-search` is `w-full sm:w-64`, `.gt-table-scroll` wraps wide tables, `16px` input font-size & `40px` touch targets at `<=640px`, `.dossier-*` rules preserved — **PASSED**.
-- **OPSEC & Guardrails:** `meta.spreadsheetId` = `<YOUR_PRIVATE_SHEET_ID>`, `0` OPSEC hits, `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml` untouched — **PASSED**.
+- **JSON Validation:** All `data/*.json` & `data/dossiers/*.json` files parsed cleanly (`0` errors); `meta.spreadsheetId` verified as `<YOUR_PRIVATE_SHEET_ID>` — **PASSED**.
+- **Cache-Busters:** `0` leftover `?v=2.50`–`3.0a2` refs (all normalized to `?v=3.0a3`) — **PASSED**.
+- **OPSEC & Guardrails:** `0` OPSEC hits; `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml` untouched — **PASSED**.
 
 ## Recent Sync Log
+- `9d6baf4` (2027-01-01) — `chore(osint): automated sweep update`
+- `4b82ab1` (2026-12-31) — `fix(mobile): fix sticky first-column collapse, badge wrapping, 2-col filter grids & balanced mobile control sizing (v3.0-alpha.2)`
+- `cfb1d4b` (2026-12-31) — `fix(mobile): v3.0-alpha.1 responsive tables, Exposure Graph stack, touch targets & drawer widths (ARC-078)`
 - `8e725ab` (2026-12-31) — `feat(ui): Phase 1 v3.0-alpha semantic tokens, 11px floor & clean shell (ARC-077)`
 - `75e4581` (2026-12-31) — `chore(osint): automated sweep update`
 - `37c72c5` (2026-12-31) — `feat(actors): add 537-member U.S. Congress registry, IS-01..IS-36 & Dec 31 sync (v2.63, ARC-076)`

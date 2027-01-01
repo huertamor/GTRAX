@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0a2';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0a3';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,12 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=3.0a2';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0a2';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0a2';
-import { fetchDossier } from './dossiers.js?v=3.0a2';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0a2';
-import { formatCoordBlock } from './coords.js?v=3.0a2';
+} from './airspace_monitor.js?v=3.0a3';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0a3';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0a3';
+import { fetchDossier } from './dossiers.js?v=3.0a3';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0a3';
+import { formatCoordBlock } from './coords.js?v=3.0a3';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -31,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=3.0a2';
+} from './maritime_monitor.js?v=3.0a3';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -55,6 +55,7 @@ const tmState = {
     supplyChain: false,
     hqs: false,
     usBases: false,
+    borderPosture: false,
     impactPoints: false,
     strikeVectors: false,
     infraLinks: false,
@@ -115,6 +116,11 @@ const tmState = {
   impactPointsGroup: null,
   impactMarkers: new Map(),
   usBasesGroup: null,
+  borderPostureData: null,
+  borderPostureLoading: false,
+  borderPostureError: null,
+  borderPostureFilter: 'ALL',
+  borderPostureGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   restrictionsGroup: null,
@@ -1432,7 +1438,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=3.0a2', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=3.0a3', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2272,7 +2278,7 @@ async function ensureStrikeWavesLoaded() {
   if (tmState.strikeWavesData || tmState.strikeWavesLoading) return;
   tmState.strikeWavesLoading = true;
   try {
-    const resp = await fetch('./data/strike_waves.json?v=3.0a2', { cache: 'no-cache' });
+    const resp = await fetch('./data/strike_waves.json?v=3.0a3', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.strikeWavesData = await resp.json();
   } catch (_) {
@@ -2444,7 +2450,7 @@ async function ensureImpactPointsLoaded() {
   if (tmState.impactPointsData || tmState.impactPointsLoading) return;
   tmState.impactPointsLoading = true;
   try {
-    const resp = await fetch('./data/impact_points.json?v=3.0a2', { cache: 'no-cache' });
+    const resp = await fetch('./data/impact_points.json?v=3.0a3', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.impactPointsData = await resp.json();
   } catch (_) {
@@ -2579,7 +2585,7 @@ async function ensureUsBasesLoaded() {
   if (tmState.usBasesData || tmState.usBasesLoading) return;
   tmState.usBasesLoading = true;
   try {
-    const resp = await fetch('./data/us_bases.json?v=3.0a2', { cache: 'no-cache' });
+    const resp = await fetch('./data/us_bases.json?v=3.0a3', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.usBasesData = await resp.json();
     tmState.usBasesError = null;
@@ -2589,6 +2595,7 @@ async function ensureUsBasesLoaded() {
     tmState.usBasesLoading = false;
     if (tmState.layers.usBases) {
       renderUsBasesLayer();
+  renderBorderPostureLayer();
   renderImpactPointsLayer();
       updateUsBasesBarUI();
     }
@@ -2675,6 +2682,125 @@ function renderUsBasesLayer() {
   updateUsBasesBarUI();
 }
 
+
+async function loadBorderPostureData() {
+  if (tmState.borderPostureData || tmState.borderPostureLoading) return;
+  tmState.borderPostureLoading = true;
+  try {
+    const resp = await fetch('./data/border_posture.json?v=3.0a3', { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.borderPostureData = await resp.json();
+    tmState.borderPostureError = null;
+  } catch (err) {
+    tmState.borderPostureError = err?.message || 'Unable to load data/border_posture.json';
+  } finally {
+    tmState.borderPostureLoading = false;
+    if (tmState.layers.borderPosture) {
+      renderBorderPostureLayer();
+    }
+  }
+}
+
+function renderBorderPostureLayer() {
+  if (!tmState.map || !tmState.borderPostureGroup) return;
+  tmState.borderPostureGroup.clearLayers();
+  const bar = document.getElementById('tm-border-posture-bar');
+  if (bar) bar.classList.toggle('hidden', !tmState.layers.borderPosture);
+  if (!tmState.layers.borderPosture) return;
+
+  if (!tmState.borderPostureData) {
+    loadBorderPostureData();
+    return;
+  }
+
+  const d = tmState.borderPostureData;
+  const f = tmState.borderPostureFilter || 'ALL';
+  const showSectors = f === 'ALL' || f === 'SOUTH' || f === 'NORTH' || f === 'ALASKA';
+  const showChokes = f === 'ALL' || f === 'CHOKEPOINTS';
+  const showSegs = f !== 'CHOKEPOINTS';
+
+  // Infrastructure segments (solid = documented, dashed = approximate corridor)
+  if (showSegs) {
+    (d.infrastructureSegments || []).forEach(seg => {
+      if (f !== 'ALL' && seg.flank !== f.toLowerCase()) return;
+      const isSolid = seg.lineStyle === 'solid';
+      const col = seg.flank === 'south' ? '#43d98a' : (seg.flank === 'alaska' ? '#00d4ff' : '#4aa3ff');
+      const line = window.L.polyline(seg.coords, {
+        color: col,
+        weight: isSolid ? 3 : 2,
+        opacity: 0.85,
+        dashArray: isSolid ? null : '6 5',
+      });
+      line.bindPopup(`<div class="font-mono text-[11px] space-y-1">
+        <div class="font-semibold text-[#E8E8EC]">${esc(seg.name)}</div>
+        <div class="text-[#9BA3B0]">Style: ${isSolid ? 'Solid (Documented)' : 'Dashed (Corridor)'}</div>
+        <div class="text-[#C7C7CF]">${esc(seg.note || '')}</div>
+      </div>`, { maxWidth: getResponsivePopupWidth(300) });
+      line.addTo(tmState.borderPostureGroup);
+    });
+  }
+
+  // USBP Sectors (9 South + 8 North + Alaska/Yukon Seam)
+  if (showSectors) {
+    (d.sectors || []).forEach(sec => {
+      if (f === 'SOUTH' && sec.flank !== 'south') return;
+      if (f === 'NORTH' && sec.flank !== 'north') return;
+      if (f === 'ALASKA' && sec.flank !== 'alaska') return;
+      const col = sec.flank === 'south' ? '#43d98a' : (sec.flank === 'alaska' ? '#00d4ff' : '#4aa3ff');
+      const marker = window.L.marker([sec.lat, sec.lon], {
+        icon: window.L.divIcon({
+          className: 'gt-bp-icon',
+          html: `<div style="width:14px;height:14px;background:${col};border:1.5px solid #050507;transform:rotate(${sec.flank === 'alaska' ? 45 : 0}deg);box-shadow:0 0 0 1px ${col}66;"></div>`,
+          iconSize: [14, 14],
+          iconAnchor: [7, 7],
+        }),
+      });
+      const poes = (sec.primaryPoes || []).join(', ');
+      const sensors = (sec.sensors || []).join(', ');
+      marker.bindPopup(`<div class="font-mono text-[11px] space-y-1">
+        <div class="font-semibold" style="color:${col};">${esc(sec.id)} · ${esc(sec.name)}</div>
+        <div class="text-[#9BA3B0]">${esc(sec.state)} · ~${esc(String(sec.frontageMi))} mi · 2525: ${esc(sec.symbol || 'SFGP----')}</div>
+        <div><span class="text-[#8E8E98]">POEs:</span> ${esc(poes)}</div>
+        <div><span class="text-[#8E8E98]">Sensors:</span> ${esc(sensors)}</div>
+        <div class="text-[#9BA3B0]">${esc(sec.aggStaffing || '')}</div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="${esc(sec.bwtUrl || 'https://bwt.cbp.gov/')}" target="_blank" rel="noopener" class="text-[#4aa3ff] underline">CBP BWT ↗</a>
+          <a href="https://tfr.faa.gov/" target="_blank" rel="noopener" class="text-[#f5c542] underline">FAA TFRs ↗</a>
+          <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(sec.linkedSc || 'SC-24')}')" class="text-[#43d98a] underline">Open Dossier →</button>
+        </div>
+      </div>`, { maxWidth: getResponsivePopupWidth(320) });
+      marker.addTo(tmState.borderPostureGroup);
+    });
+  }
+
+  // Cross-border energy/rail/pipeline chokepoints
+  if (showChokes) {
+    (d.chokepoints || []).forEach(cp => {
+      const marker = window.L.marker([cp.lat, cp.lon], {
+        icon: window.L.divIcon({
+          className: 'gt-bp-choke',
+          html: `<div style="width:12px;height:12px;background:#f5c542;border:1.5px solid #050507;transform:rotate(45deg);"></div>`,
+          iconSize: [12, 12],
+          iconAnchor: [6, 6],
+        }),
+      });
+      marker.bindPopup(`<div class="font-mono text-[11px] space-y-1">
+        <div class="font-semibold text-[#f5c542]">${esc(cp.id)} · ${esc(cp.name)}</div>
+        <div class="text-[#C7C7CF]">${esc(cp.detail || '')}</div>
+        <div class="pt-1">
+          <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('${esc(cp.linkedSc || 'SC-25')}')" class="text-[#43d98a] underline">Open Border Posture Dossier →</button>
+        </div>
+      </div>`, { maxWidth: getResponsivePopupWidth(300) });
+      marker.addTo(tmState.borderPostureGroup);
+    });
+  }
+
+  const statusEl = document.getElementById('tm-bp-status');
+  if (statusEl) {
+    statusEl.textContent = `17 USBP Sectors + AK Seam · 6 Chokepoints · Aggregate OSINT only`;
+  }
+}
+
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderCountriesLayer();
@@ -2737,6 +2863,7 @@ export function destroyTacticalMap() {
     tmState.supplyChainGroup = null;
     tmState.hqGroup = null;
     tmState.usBasesGroup = null;
+    tmState.borderPostureGroup = null;
     tmState.impactPointsGroup = null;
     tmState.strikeVectorsGroup = null;
     tmState.infraLinksGroup = null;
@@ -2857,6 +2984,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="maritime">MARITIME (AIS) <span id="tm-ais-count" class="ml-0.5 text-[#4aa3ff]">${getMaritimeLayerSnapshot().filtered.length}</span></button>
           <button type="button" data-tm-layer="scenario">SCENARIO <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
           <button type="button" data-tm-layer="usBases" title="Toggle 81 major unclassified U.S. military bases (CONUS &amp; OCONUS) with MIL-STD-2525D/E symbology">US BASES <span id="tm-usbases-count" class="ml-0.5 text-[#4aa3ff]">81</span></button>
+          <button type="button" data-tm-layer="borderPosture" title="Toggle U.S. Border Posture (9 South + 8 North USBP Sectors, AK/Yukon seam, chokepoints, Smart Wall/AST/NII)">BORDER POSTURE <span id="tm-bp-count" class="ml-0.5 text-[#43d98a]">18</span></button>
           <button type="button" data-tm-layer="impactPoints" title="Toggle unclassified precision target &amp; point-of-impact coordinates (DD/DMS/MGRS + confidence tags)">IMPACT PTS <span id="tm-impact-count" class="ml-0.5 text-[#E37A80]">7</span></button>
           <button type="button" data-tm-layer="strikeVectors" title="Toggle origin-to-target corridor arcs (solid = Documented, dashed = Inference/Unverified)">STRIKE VECTORS <span id="tm-vectors-count" class="ml-0.5 text-[#E6C987]">6</span></button>
           <button type="button" data-tm-layer="infraLinks" title="Toggle cascading energy/grid/maritime infrastructure dependency links">INFRA LINKS <span id="tm-infra-count" class="ml-0.5 text-[#E37A80]">4</span></button>
@@ -2899,6 +3027,18 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           </select>
         </div>
         <span id="tm-usbases-status" class="text-[#8E8E98] text-[8.5px]">Major unclassified installations (DoD BSR / NTAD MIRTA / CRS)</span>
+      </div>
+
+      <!-- Toggleable Border Posture (Layer 1 Homeland) Filter Bar -->
+      <div id="tm-border-posture-bar" class="${tmState.layers.borderPosture ? '' : 'hidden '}px-3 py-1.5 border-b border-[#1E1E24] bg-[#070B0A] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[#43d98a] font-semibold">Border Posture:</span>
+          ${['ALL', 'SOUTH', 'NORTH', 'ALASKA', 'CHOKEPOINTS'].map(fl => `<button type="button" data-bp-filter="${fl}" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#FFFFFF]">${fl}</button>`).join('')}
+          <button type="button" id="tm-bp-dossier-btn" class="px-2 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#FFFFFF]">Dossier →</button>
+          <a href="https://bwt.cbp.gov/" target="_blank" rel="noopener" class="px-1.5 py-0.5 text-[#4aa3ff] underline">CBP BWT ↗</a>
+          <a href="https://tfr.faa.gov/" target="_blank" rel="noopener" class="px-1.5 py-0.5 text-[#f5c542] underline">FAA TFRs ↗</a>
+        </div>
+        <span id="tm-bp-status" class="text-[#8E8E98]">Aggregate published OSINT · Zero individual telemetry</span>
       </div>
 
       <!-- Public-Domain Reference Overlays Drawer Strip (Opt-in OFF by default, Graceful Fallback) -->
@@ -2971,6 +3111,9 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     else if (k === 'usBases') {
       updateUsBasesBarUI();
       renderUsBasesLayer();
+    }
+    if (key === 'borderPosture') {
+      renderBorderPostureLayer();
     }
     else if (k === 'scenario') renderScenarioNodesLayer();
     else if (k === 'restrictions' || k === 'showInactiveRestrictions' || k === 'showUnverifiedExtensions') renderRestrictionsLayer();
@@ -3098,6 +3241,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.diplomaticGroup = window.L.layerGroup().addTo(map);
   tmState.hqGroup = window.L.layerGroup().addTo(map);
   tmState.usBasesGroup = window.L.layerGroup().addTo(map);
+  tmState.borderPostureGroup = window.L.layerGroup().addTo(map);
   tmState.impactPointsGroup = window.L.layerGroup().addTo(map);
   tmState.strikeVectorsGroup = window.L.layerGroup().addTo(map);
   tmState.infraLinksGroup = window.L.layerGroup().addTo(map);
@@ -3136,6 +3280,14 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   }
   syncAllLayers({ panToSector: false });
   mountMaritimeMonitorPanel();
+  host.querySelectorAll('[data-bp-filter]').forEach(btn => btn.addEventListener('click', () => {
+    tmState.borderPostureFilter = btn.dataset.bpFilter || 'ALL';
+    renderBorderPostureLayer();
+  }));
+  const bpDosBtn = document.getElementById('tm-bp-dossier-btn');
+  if (bpDosBtn) bpDosBtn.addEventListener('click', () => {
+    if (typeof window.__gtraxOpenDossier === 'function') window.__gtraxOpenDossier('SC-24');
+  });
   try { map.invalidateSize(false); } catch (_) {}
   requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
   setTimeout(() => {

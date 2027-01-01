@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=3.0a2';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0a2';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0a2';
-import { renderInnovationPanel } from './innovation.js?v=3.0a2';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0a2';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a2';
-import { formatCoordBlock } from './coords.js?v=3.0a2';
+import { state, esc, safeUrl } from './utils.js?v=3.0a3';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0a3';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0a3';
+import { renderInnovationPanel } from './innovation.js?v=3.0a3';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0a3';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0a3';
+import { formatCoordBlock } from './coords.js?v=3.0a3';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=3.0a2', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=3.0a3', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,7 +905,7 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=3.0a2', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=3.0a3', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1000,7 +1000,7 @@ function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
     });
   };
   if (_strikeWavesCache) { render(_strikeWavesCache); return; }
-  fetch('./data/strike_waves.json?v=3.0a2', { cache: 'no-cache' })
+  fetch('./data/strike_waves.json?v=3.0a3', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { waves: [] })
     .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1060,9 +1060,6 @@ export function renderScenarios() {
   const lensLabel = activeLens === 'all' ? 'ALL LENSES' : `LENS: ${activeLens.toUpperCase()}`;
 
   el.innerHTML = `
-    <div id="impact-points-inset-panel" class="mb-3"></div>
-    <div id="strike-waves-panel" class="mb-3"></div>
-    <div id="dossier-timelines-panel" class="mb-3"></div>
     <div id="dossier-risk-matrix-panel" class="mb-3"></div>
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
       <div class="bg-[#0D0D10] border border-[#1E1E24] p-2.5"><div class="text-[9px] font-mono uppercase text-[#8E8E98]">Total</div><div class="text-lg font-mono tabular-nums text-[#E8E8EC]">${rows.length}</div></div>
@@ -1085,7 +1082,7 @@ export function renderScenarios() {
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <input id="v2-sc-search" type="search" value="${esc(state.v2ScSearch || '')}" placeholder="Search SC-ID, title, tickers, TH-*, paths..." class="px-2.5 py-1.5 text-xs font-mono flex-1 min-w-[200px]" />
+        <input id="v2-sc-search" type="search" value="${esc(state.v2ScSearch || '')}" placeholder="Search SC-ID, title, tickers, TH-*, paths..." class="px-2.5 py-1.5 text-xs font-mono w-full sm:w-auto sm:flex-1 sm:min-w-[200px]" />
         <div class="flex items-center gap-1 flex-wrap" id="v2-sc-hz-pills">
           ${[['all', `All (${rows.length})`], ['0-30D', `0-30D (${hz030})`], ['1-6M', `1-6M (${hz16m})`], ['6-24M', `6-24M (${hz624})`]].map(([val, lbl]) => `
             <button type="button" class="sc-hz-pill ${hz === val ? 'active' : ''}" data-hz="${val}">${lbl}</button>
@@ -1113,7 +1110,7 @@ export function renderScenarios() {
       </div>
     </div>
 
-    <div class="sc-grid">
+    <div class="sc-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
       ${filtered.length ? filtered.map(({ r, ls }) => {
         const probPct = `${Math.round((Number(r.probability) || 0) * 100)}%`;
         const lensCls = ls.match === 'primary' ? 'sc-lens-match' : ls.match === 'dim' ? 'sc-lens-dim' : '';
@@ -1193,8 +1190,8 @@ export function renderScenarios() {
 
             <div class="sc-card-footer pt-2 border-t border-[#1E1E24]">
               <div class="flex flex-wrap items-center gap-2">
-                ${getDossierFileSync(r) ? `<button type="button" class="sc-action-btn border-[#4aa3ff]/60 bg-[#0E1824] text-[#4aa3ff] hover:text-[#E8E8EC] sc-dossier-btn" data-sc-dossier="${esc(r.id)}" data-sc-dfile="${esc(getDossierFileSync(r))}">Open Dossier</button><button type="button" class="sc-action-btn border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#E8E8EC] sc-focus-btn" data-sc-focus="${esc(r.id)}">Focus on Map</button>` : (hasCoords ? `<button type="button" class="sc-action-btn sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : '')}
-                <button type="button" class="sc-action-btn sc-sources-toggle ${isOpen ? 'active' : ''}" data-sc-src-toggle="${esc(r.id)}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="sc-src-panel-${esc(r.id)}">SOURCES ${isOpen ? '▴' : '▾'}</button>
+                ${getDossierFileSync(r) ? `<button type="button" class="sc-action-btn min-h-[40px] sm:min-h-[30px] px-3 py-1.5 font-semibold border-[#4aa3ff]/60 bg-[#0E1824] text-[#4aa3ff] hover:text-[#E8E8EC] sc-dossier-btn" data-sc-dossier="${esc(r.id)}" data-sc-dfile="${esc(getDossierFileSync(r))}">Open Dossier</button><button type="button" class="sc-action-btn min-h-[40px] sm:min-h-[30px] px-3 py-1.5 border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#E8E8EC] sc-focus-btn" data-sc-focus="${esc(r.id)}">Focus on Map</button>` : (hasCoords ? `<button type="button" class="sc-action-btn min-h-[40px] sm:min-h-[30px] px-3 py-1.5 sc-map-btn" data-sc-map="${esc(r.id)}">MAP →</button>` : '')}
+                <button type="button" class="sc-action-btn min-h-[40px] sm:min-h-[30px] px-3 py-1.5 sc-sources-toggle ${isOpen ? 'active' : ''}" data-sc-src-toggle="${esc(r.id)}" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="sc-src-panel-${esc(r.id)}">SOURCES ${isOpen ? '▴' : '▾'}</button>
               </div>
             </div>
 
@@ -1232,6 +1229,9 @@ export function renderScenarios() {
         `;
       }).join('') : `<div class="bg-[#0D0D10] border border-[#1E1E24] p-6 text-center text-xs font-mono text-[#8E8E98]">No scenarios match the current filters.</div>`}
     </div>
+    <div id="impact-points-inset-panel" class="mt-4 mb-3"></div>
+    <div id="strike-waves-panel" class="mb-3"></div>
+    <div id="dossier-timelines-panel" class="mb-3"></div>
   `;
 
   hydrateImpactInsets('impact-points-inset-panel');

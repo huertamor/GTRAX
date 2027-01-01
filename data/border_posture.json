@@ -1,0 +1,855 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "ARC-080",
+  "asOfDtg": "011605Z JAN 27",
+  "classification": "UNCLASSIFIED // OSINT",
+  "layerLabel": "U.S. Border Posture (Layer 1 Homeland)",
+  "opsecNote": "Strictly unclassified published OSINT. Aggregate unit/sector staffing only \u2014 individual real-time personnel tracking is unavailable and out of scope. Zero street/home pins.",
+  "doctrineStandard": "MIL-STD-2525D/E (unclassified friendly/neutral/infrastructure symbology). Solid lines = verified published locations; dashed lines = approximate corridors/seam zones.",
+  "summary": {
+    "southernSectors": 9,
+    "northernSectors": 8,
+    "alaskaSeam": 1,
+    "majorPoes": 14,
+    "chokepoints": 6,
+    "infrastructureSegments": 7,
+    "linkedUsBases": 8,
+    "aggregateStaffing": {
+      "usbpTotalPublished": "~19,000\u201320,000 agents (aggregate DHS/CBP published FY26\u2013FY27 baseline)",
+      "title10Support": "Aggregate published USNORTHCOM / JTF-North border support allocations (~1,500\u20139,000 surge range across public FY25\u2013FY26 releases; not live headcount)",
+      "title32Support": "State National Guard border support (aggregate state-announced allocations; no unit-level movement telemetry)",
+      "individualTracking": "UNAVAILABLE / OUT OF SCOPE (unclassified OSINT)"
+    }
+  },
+  "sectors": [
+    {
+      "id": "SBP-SD",
+      "name": "San Diego Sector",
+      "flank": "south",
+      "state": "CA",
+      "lat": 32.5762,
+      "lon": -117.0226,
+      "frontageMi": 60,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "San Ysidro",
+        "Otay Mesa"
+      ],
+      "sensors": [
+        "Smart Wall (primary/secondary)",
+        "AST",
+        "RVSS",
+        "NII portals"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-EC",
+      "name": "El Centro Sector",
+      "flank": "south",
+      "state": "CA",
+      "lat": 32.792,
+      "lon": -115.5631,
+      "frontageMi": 70,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Calexico East",
+        "Calexico West"
+      ],
+      "sensors": [
+        "Smart Wall",
+        "RVSS",
+        "AST"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-YU",
+      "name": "Yuma Sector",
+      "flank": "south",
+      "state": "AZ",
+      "lat": 32.6927,
+      "lon": -114.6277,
+      "frontageMi": 126,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "San Luis",
+        "Andrade"
+      ],
+      "sensors": [
+        "Smart Wall",
+        "AST",
+        "NII portals"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-TC",
+      "name": "Tucson Sector",
+      "flank": "south",
+      "state": "AZ",
+      "lat": 32.1656,
+      "lon": -110.9265,
+      "frontageMi": 262,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Nogales (Mariposa/DeConcini)",
+        "Lukeville"
+      ],
+      "sensors": [
+        "IFT/AST towers",
+        "RVSS",
+        "Smart Wall segments",
+        "NII portals"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-EP",
+      "name": "El Paso Sector",
+      "flank": "south",
+      "state": "TX/NM",
+      "lat": 31.7619,
+      "lon": -106.485,
+      "frontageMi": 268,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Bridge of the Americas",
+        "Ysleta",
+        "Santa Teresa"
+      ],
+      "sensors": [
+        "Smart Wall",
+        "AST",
+        "RVSS",
+        "NII portals"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27); adjacent JTF-North (Fort Bliss)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "usBaseRef": "US-CONUS-07",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-BB",
+      "name": "Big Bend Sector",
+      "flank": "south",
+      "state": "TX",
+      "lat": 30.3585,
+      "lon": -103.661,
+      "frontageMi": 517,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Presidio"
+      ],
+      "sensors": [
+        "Remote mobile surveillance",
+        "AST (selective)",
+        "Riverine watch"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-DR",
+      "name": "Del Rio Sector",
+      "flank": "south",
+      "state": "TX",
+      "lat": 29.3627,
+      "lon": -100.8968,
+      "frontageMi": 245,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Eagle Pass (I & II)",
+        "Del Rio"
+      ],
+      "sensors": [
+        "RVSS",
+        "AST",
+        "Eagle Pass Rail Bridge NII"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-LR",
+      "name": "Laredo Sector",
+      "flank": "south",
+      "state": "TX",
+      "lat": 27.5306,
+      "lon": -99.4803,
+      "frontageMi": 171,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "World Trade Bridge",
+        "Colombia Solidarity",
+        "Laredo Rail Bridge"
+      ],
+      "sensors": [
+        "High-throughput NII portals",
+        "RVSS",
+        "Smart Wall segments"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "SBP-RGV",
+      "name": "Rio Grande Valley Sector",
+      "flank": "south",
+      "state": "TX",
+      "lat": 26.2034,
+      "lon": -98.23,
+      "frontageMi": 277,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "McAllen-Hidalgo",
+        "Pharr",
+        "Brownsville (Veterans/Los Indios)"
+      ],
+      "sensors": [
+        "Smart Wall",
+        "RVSS",
+        "AST",
+        "Aerostat/AMO corridor",
+        "NII portals"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP sector baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-24",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-BL",
+      "name": "Blaine Sector",
+      "flank": "north",
+      "state": "WA",
+      "lat": 48.9937,
+      "lon": -122.7471,
+      "frontageMi": 430,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Peace Arch",
+        "Pacific Highway",
+        "Sumas"
+      ],
+      "sensors": [
+        "Coastal/Salish Sea AIS",
+        "NII portals",
+        "Remote cameras"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-SP",
+      "name": "Spokane Sector",
+      "flank": "north",
+      "state": "WA/ID/MT",
+      "lat": 47.6588,
+      "lon": -117.426,
+      "frontageMi": 307,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Eastport",
+        "Laurier"
+      ],
+      "sensors": [
+        "Remote mountain corridors",
+        "Selective aerial/sensor patrols"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-HV",
+      "name": "Havre Sector",
+      "flank": "north",
+      "state": "MT",
+      "lat": 48.55,
+      "lon": -109.6841,
+      "frontageMi": 456,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Sweet Grass"
+      ],
+      "sensors": [
+        "Plains remote sensors",
+        "Energy pipeline corridor watch"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-GF",
+      "name": "Grand Forks Sector",
+      "flank": "north",
+      "state": "ND/MN",
+      "lat": 47.9253,
+      "lon": -97.0329,
+      "frontageMi": 861,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Pembina",
+        "International Falls"
+      ],
+      "sensors": [
+        "Long-range prairie watch",
+        "Pipeline/rail corridor monitoring"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-DT",
+      "name": "Detroit Sector",
+      "flank": "north",
+      "state": "MI/OH/IN/IL",
+      "lat": 42.3314,
+      "lon": -83.0458,
+      "frontageMi": 863,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Ambassador Bridge",
+        "Gordie Howe (commissioning watch)",
+        "Blue Water Bridge",
+        "Sault Ste. Marie"
+      ],
+      "sensors": [
+        "Great Lakes AIS",
+        "NII portals",
+        "Enbridge Line 5 seam"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-BF",
+      "name": "Buffalo Sector",
+      "flank": "north",
+      "state": "NY/PA",
+      "lat": 42.9869,
+      "lon": -78.8784,
+      "frontageMi": 341,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Peace Bridge",
+        "Lewiston-Queenston",
+        "Rainbow Bridge"
+      ],
+      "sensors": [
+        "Great Lakes AIS",
+        "NII portals",
+        "Hydro grid interconnect watch"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-SW",
+      "name": "Swanton Sector",
+      "flank": "north",
+      "state": "VT/NY/NH",
+      "lat": 44.9181,
+      "lon": -73.1243,
+      "frontageMi": 295,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Champlain",
+        "Highgate Springs",
+        "Derby Line"
+      ],
+      "sensors": [
+        "High-priority northern transit corridor",
+        "NII portals",
+        "Cold-weather remote sensors"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27); adjacent Fort Drum",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "usBaseRef": "US-CONUS-08",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-HT",
+      "name": "Houlton Sector",
+      "flank": "north",
+      "state": "ME",
+      "lat": 46.1262,
+      "lon": -67.8403,
+      "frontageMi": 611,
+      "lineStyle": "solid",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Houlton",
+        "Calais",
+        "Madawaska"
+      ],
+      "sensors": [
+        "Forested corridor watch",
+        "Maritime Atlantic flank"
+      ],
+      "aggStaffing": "Aggregate DHS/CBP northern baseline (published FY26/FY27)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "symbol": "SFGP----"
+    },
+    {
+      "id": "NBP-AK",
+      "name": "Alaska / Yukon Seam (Alcan & NORAD Alaskan Region)",
+      "flank": "alaska",
+      "state": "AK",
+      "lat": 62.6161,
+      "lon": -141.0014,
+      "frontageMi": 1538,
+      "lineStyle": "dashed",
+      "evidenceGrade": "Documented",
+      "primaryPoes": [
+        "Alcan / Beaver Creek",
+        "Skagway",
+        "Dalton Cache"
+      ],
+      "sensors": [
+        "NORAD Alaskan Region radar seam",
+        "Arctic/sub-Arctic remote corridor"
+      ],
+      "aggStaffing": "Joint JBER / NORAD Alaskan Region posture (cross-linked US-CONUS-40)",
+      "bwtUrl": "https://bwt.cbp.gov/",
+      "linkedSc": "SC-25",
+      "usBaseRef": "US-CONUS-40",
+      "symbol": "SFAP----"
+    }
+  ],
+  "linkedUsBases": [
+    {
+      "usBaseId": "US-CONUS-07",
+      "role": "JTF-North HQ / Title 10 Southern Border Support (Fort Bliss)",
+      "flank": "south",
+      "command": "USNORTHCOM / JTF-North"
+    },
+    {
+      "usBaseId": "US-CONUS-34",
+      "role": "NORAD / USNORTHCOM HQ (Peterson SFB)",
+      "flank": "both",
+      "command": "NORAD / USNORTHCOM"
+    },
+    {
+      "usBaseId": "US-CONUS-40",
+      "role": "NORAD Alaskan Region / 11th AF (JBER)",
+      "flank": "alaska",
+      "command": "NORAD / USNORTHCOM"
+    },
+    {
+      "usBaseId": "US-CONUS-15",
+      "role": "Pacific Maritime Flank / San Diego Naval Complex",
+      "flank": "south",
+      "command": "USN / Maritime"
+    },
+    {
+      "usBaseId": "US-CONUS-37",
+      "role": "USCG Pacific Area / District 11\u201313 Flank (Alameda)",
+      "flank": "both",
+      "command": "USCG / DHS"
+    },
+    {
+      "usBaseId": "US-CONUS-38",
+      "role": "USCG District 7 / Florida Straits Flank (Miami Beach)",
+      "flank": "south",
+      "command": "USCG / DHS"
+    },
+    {
+      "usBaseId": "US-CONUS-08",
+      "role": "Northeast CONUS Rapid Response (Fort Drum)",
+      "flank": "north",
+      "command": "USA / NORTHCOM"
+    },
+    {
+      "usBaseId": "US-OCONUS-NC01",
+      "role": "Arctic / Northern Approach Warning (Pituffik Space Base)",
+      "flank": "alaska",
+      "command": "USSF / NORAD"
+    }
+  ],
+  "chokepoints": [
+    {
+      "id": "BCP-01",
+      "name": "Enbridge Line 5 (Straits of Mackinac / Great Lakes)",
+      "type": "pipeline",
+      "flank": "north",
+      "lat": 45.8174,
+      "lon": -84.7278,
+      "lineStyle": "solid",
+      "detail": "Cross-border crude/NGL pipeline serving U.S. Midwest & Ontario; major northern energy friction node.",
+      "linkedSc": "SC-25"
+    },
+    {
+      "id": "BCP-02",
+      "name": "Keystone / Enbridge Mainline Crossing (Gretna\u2013Pembina)",
+      "type": "pipeline",
+      "flank": "north",
+      "lat": 49.0005,
+      "lon": -97.5582,
+      "lineStyle": "solid",
+      "detail": "Primary Western Canadian heavy crude export gateway into U.S. PADD 2 refineries; tariff-sensitive.",
+      "linkedSc": "SC-25"
+    },
+    {
+      "id": "BCP-03",
+      "name": "Eagle Pass International Rail Bridge",
+      "type": "rail",
+      "flank": "south",
+      "lat": 28.698,
+      "lon": -100.511,
+      "lineStyle": "solid",
+      "detail": "Critical UP/BNSF cross-border freight rail bridge; prior closure events disrupted ag/auto supply chains.",
+      "linkedSc": "SC-24"
+    },
+    {
+      "id": "BCP-04",
+      "name": "Laredo International Rail & World Trade Bridge Complex",
+      "type": "rail",
+      "flank": "south",
+      "lat": 27.596,
+      "lon": -99.537,
+      "lineStyle": "solid",
+      "detail": "Largest inland North American trade port by value; heavy NII portal deployment.",
+      "linkedSc": "SC-24"
+    },
+    {
+      "id": "BCP-05",
+      "name": "Ambassador / Gordie Howe Detroit River Corridor",
+      "type": "auto_trade",
+      "flank": "north",
+      "lat": 42.3118,
+      "lon": -83.074,
+      "lineStyle": "solid",
+      "detail": "North American auto-manufacturing artery exposed to Canada 35% auto tariff friction.",
+      "linkedSc": "SC-25"
+    },
+    {
+      "id": "BCP-06",
+      "name": "Alcan / Yukon Highway Corridor",
+      "type": "corridor",
+      "flank": "alaska",
+      "lat": 62.6161,
+      "lon": -141.0014,
+      "lineStyle": "dashed",
+      "detail": "Primary overland supply corridor connecting Lower 48 to Alaska; Arctic/NORAD seam.",
+      "linkedSc": "SC-25"
+    }
+  ],
+  "infrastructureSegments": [
+    {
+      "id": "BIS-01",
+      "name": "Smart Wall \u2014 San Diego / El Centro / Yuma Segments",
+      "kind": "smart_wall",
+      "flank": "south",
+      "lineStyle": "solid",
+      "coords": [
+        [
+          32.534,
+          -117.12
+        ],
+        [
+          32.62,
+          -116.1
+        ],
+        [
+          32.68,
+          -114.7
+        ]
+      ],
+      "note": "Documented physical barrier + sensors + roads (public DHS/CBP releases)."
+    },
+    {
+      "id": "BIS-02",
+      "name": "AST / RVSS Tower Corridor \u2014 Tucson / Nogales",
+      "kind": "ast_rvss",
+      "flank": "south",
+      "lineStyle": "dashed",
+      "coords": [
+        [
+          31.83,
+          -112.81
+        ],
+        [
+          31.34,
+          -110.94
+        ],
+        [
+          31.34,
+          -109.55
+        ]
+      ],
+      "note": "Autonomous Surveillance Towers & RVSS coverage band (approximate public corridor)."
+    },
+    {
+      "id": "BIS-03",
+      "name": "Smart Wall & NII \u2014 El Paso / Santa Teresa",
+      "kind": "nii_smart_wall",
+      "flank": "south",
+      "lineStyle": "solid",
+      "coords": [
+        [
+          31.8,
+          -106.7
+        ],
+        [
+          31.75,
+          -106.45
+        ],
+        [
+          31.42,
+          -106.1
+        ]
+      ],
+      "note": "Physical barrier + high-throughput NII portals at commercial POEs."
+    },
+    {
+      "id": "BIS-04",
+      "name": "Smart Wall / RVSS / Aerostat \u2014 Del Rio to RGV",
+      "kind": "smart_wall",
+      "flank": "south",
+      "lineStyle": "dashed",
+      "coords": [
+        [
+          29.36,
+          -100.9
+        ],
+        [
+          27.53,
+          -99.48
+        ],
+        [
+          26.2,
+          -98.23
+        ],
+        [
+          25.95,
+          -97.15
+        ]
+      ],
+      "note": "Combined riverine watch, barrier segments, Laredo/RGV NII portals, and AMO surveillance."
+    },
+    {
+      "id": "BIS-05",
+      "name": "Northern Corridor Sensor Watch \u2014 Swanton / Champlain",
+      "kind": "sensor_watch",
+      "flank": "north",
+      "lineStyle": "dashed",
+      "coords": [
+        [
+          45.01,
+          -74.6
+        ],
+        [
+          45.01,
+          -73.35
+        ],
+        [
+          45.01,
+          -71.5
+        ]
+      ],
+      "note": "High-priority northern transit corridor remote sensors & NII portals."
+    },
+    {
+      "id": "BIS-06",
+      "name": "Great Lakes Maritime & Energy Seam",
+      "kind": "maritime_energy",
+      "flank": "north",
+      "lineStyle": "dashed",
+      "coords": [
+        [
+          46.5,
+          -84.35
+        ],
+        [
+          45.82,
+          -84.73
+        ],
+        [
+          42.33,
+          -83.05
+        ],
+        [
+          42.9,
+          -78.88
+        ]
+      ],
+      "note": "USCG/AIS Great Lakes watch corridor + Line 5 & Detroit/Buffalo POEs."
+    },
+    {
+      "id": "BIS-07",
+      "name": "Alaska\u2013Yukon NORAD Seam",
+      "kind": "air_defense_seam",
+      "flank": "alaska",
+      "lineStyle": "dashed",
+      "coords": [
+        [
+          69.0,
+          -141.0
+        ],
+        [
+          62.62,
+          -141.0
+        ],
+        [
+          60.2,
+          -139.0
+        ]
+      ],
+      "note": "Approximate land/air approach seam linked to NORAD Alaskan Region."
+    }
+  ],
+  "procurementAwards": [
+    {
+      "id": "PROC-BP-01",
+      "program": "DHS Counter-UAS (C-UAS) IDIQ",
+      "ceiling": "$1.5B",
+      "scope": "Counter-drone detection, tracking, and defeat architecture across homeland & border sectors",
+      "flank": "both",
+      "status": "Active watch / published award framework",
+      "source": "Public DHS/SAM.gov disclosures"
+    },
+    {
+      "id": "PROC-BP-02",
+      "program": "Biometric Capture Device GWAC",
+      "ceiling": "$440.7M",
+      "scope": "Next-gen biometric identity/enrollment hardware supporting CBP POEs & USBP sector processing",
+      "flank": "both",
+      "status": "Active watch / published GWAC framework",
+      "source": "Public DHS/USAspending disclosures"
+    },
+    {
+      "id": "PROC-BP-03",
+      "program": "Smart Wall / Physical Barrier & Integrated Tech",
+      "ceiling": "Multi-billion FY25\u2013FY27",
+      "scope": "Southern Border physical barrier completion, linear ground detection, roads, and lighting",
+      "flank": "south",
+      "status": "Sector-linked (SD, EC, YU, TC, EP, RGV)",
+      "source": "Public CBP/USACE releases"
+    },
+    {
+      "id": "PROC-BP-04",
+      "program": "AST / RVSS Autonomous Surveillance Towers",
+      "ceiling": "Ongoing multi-award",
+      "scope": "AI-enabled persistent perimeter imaging towers across Arizona, Texas, and selective northern corridors",
+      "flank": "both",
+      "status": "Active deployment",
+      "source": "Public CBP procurement releases"
+    },
+    {
+      "id": "PROC-BP-05",
+      "program": "NII (Non-Intrusive Inspection) Commercial Portals",
+      "ceiling": "Ongoing multi-year",
+      "scope": "Drive-through X-ray/gamma scanning portals at high-volume POEs (Laredo, Otay Mesa, Nogales, Eagle Pass, Champlain, Ambassador)",
+      "flank": "both",
+      "status": "Active installation",
+      "source": "Public CBP/DHS releases"
+    }
+  ],
+  "publicFeeds": [
+    {
+      "id": "FEED-ADSB",
+      "name": "adsb.lol Public Transponders",
+      "type": "Live Air",
+      "cadence": "Viewport pan / 15\u201360s manual",
+      "filter": "CBP|OMA|TROY|DHS + MIL/USCG callsigns",
+      "url": "https://adsb.lol/",
+      "wiredIn": "js/airspace_monitor.js"
+    },
+    {
+      "id": "FEED-AIS",
+      "name": "Open Waters AIS",
+      "type": "Live Marine",
+      "cadence": "Viewport query (<64 sq deg)",
+      "filter": "COAST GUARD / CUSTOMS / BORDER / USCGC",
+      "url": "https://ais.openwaters.io/v1/vessels",
+      "wiredIn": "js/maritime_monitor.js"
+    },
+    {
+      "id": "FEED-BWT",
+      "name": "CBP Border Wait Times (BWT)",
+      "type": "POE Operations",
+      "cadence": "5\u201315 min poll / manual",
+      "filter": "Commercial, passenger & pedestrian lanes",
+      "url": "https://bwt.cbp.gov/",
+      "apiHint": "https://bwt.cbp.gov/api/bwtnew",
+      "wiredIn": "Linked (client link / CORS-safe)"
+    },
+    {
+      "id": "FEED-TFR",
+      "name": "FAA TFRs & NOTAMs",
+      "type": "Airspace Restrictions",
+      "cadence": "15\u201360 min / on-demand",
+      "filter": "Border security & C-UAS TFRs",
+      "url": "https://tfr.faa.gov/",
+      "wiredIn": "js/airspace_monitor.js"
+    },
+    {
+      "id": "FEED-USGS",
+      "name": "USGS Water Services (River Gauges)",
+      "type": "Environment",
+      "cadence": "15\u201360 min",
+      "filter": "Rio Grande / Great Lakes flood stages",
+      "url": "https://waterservices.usgs.gov/",
+      "wiredIn": "Public link"
+    },
+    {
+      "id": "FEED-USASP",
+      "name": "USAspending.gov Public API",
+      "type": "Procurement",
+      "cadence": "Weekly / manual sync",
+      "filter": "DHS/CBP Smart Wall, C-UAS, NII, Biometric",
+      "url": "https://api.usaspending.gov/",
+      "wiredIn": "Public link"
+    }
+  ]
+}

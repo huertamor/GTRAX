@@ -1,6 +1,6 @@
 // GTRAX — Shared Data Freshness, Decay & Delta Utility
 // Computes age relative to current UTC time and emits crisp LIVE / ≤7d / AGING >14d / STALE >30d pills.
-import { esc, parseDtgUtc } from './utils.js?v=3.0a2';
+import { esc, parseDtgUtc } from './utils.js?v=3.0a3';
 
 const MONTH_MAP = {
   JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5,

@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2026-12-31T18:22:00Z",
+    "snapshotTimestamp": "2027-01-01T16:05:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 242,
-      "catalysts": 59,
-      "monitorFeed": 257,
+      "catalysts": 60,
+      "monitorFeed": 258,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -36,7 +36,7 @@
       "aiRecommendations": 12,
       "aiBots": 8,
       "deepLadders": 10,
-      "scenarios": 23,
+      "scenarios": 25,
       "supplyChain": 45,
       "forecasts": 14,
       "defenseBudgets": 48,
@@ -103,7 +103,7 @@
     "archiveCount": 68,
     "tabCount": 25,
     "dtg": "282236Z DEC 26",
-    "scenariosCount": 23,
+    "scenariosCount": 25,
     "osintHubCount": 497,
     "powerPlayersCount": 241,
     "sourcesCount": 248,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 257,
+    "monitorFeedCount": 258,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -6484,9 +6484,34 @@
       "impact": "High / Trade Sanctions & Market-Access Catalyst",
       "source": "AFP (https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal)",
       "status": "Confirmed"
+    },
+    {
+      "id": "CF-IMEC-1231",
+      "dtg": "312000Z DEC 26",
+      "date": "2026-12-31",
+      "dateLabel": "120-day committee window (2027)",
+      "event": "IMEC / Eastern Mediterranean Gateway Act — Lapid–Meridor 120-day committee milestone & Gulf→Haifa overland corridor watch (note: Ben Gurion Canal is unfunded Suez-bypass concept, not active Hormuz-bypass).",
+      "domain": "[Layer 2] Geoeconomics / Chokepoints & Corridors",
+      "impact": "Medium–High / Strategic Corridor & Energy Logistics",
+      "source": "FT (Dec 10, 2026) / GTRAX Dec 31 Sync",
+      "status": "Active Watch"
     }
   ],
   "monitorFeed": [
+    {
+      "date": "2026-12-31",
+      "dtg": "312000Z DEC 26",
+      "section": "[Layer 2] Geoeconomics / Corridors & Chokepoint Alternatives",
+      "region": "Middle East / Mediterranean / India–Europe",
+      "entity": "IMEC / Eastern Mediterranean Gateway Act / Lapid–Meridor Committee / Gulf→Haifa Corridor",
+      "signalType": "[Corridor / Legislation] Maritime-Overland Bypass",
+      "headline": "IMEC / Eastern Mediterranean Gateway Act: Lapid–Meridor 120-day committee & Dec 10 FT Gulf→Haifa overland corridor; note Ben Gurion Canal is an unfunded Suez-bypass concept, not an active Hormuz-bypass.",
+      "keyFigures": "120-day Lapid–Meridor committee; Dec 10 FT Gulf→Haifa overland corridor; Ben Gurion Canal = unfunded Suez-bypass concept (NOT active Hormuz-bypass)",
+      "confidence": "Documented",
+      "source": "FT (Dec 10, 2026) / Eastern Mediterranean Gateway Act tracking",
+      "sourceUrl": "https://www.ft.com/",
+      "notes": "Analysts must separate the active/funded overland corridor track (Gulf→Haifa) from the unfunded Ben Gurion Canal concept."
+    },
     {
       "date": "2026-12-23",
       "dtg": "240655Z DEC 26",
@@ -27853,7 +27878,7 @@
       "primaryLens": "Cross-Lens",
       "status": "Active Watch",
       "deescalation": "Bilateral trade truce extension past Jan 2027; de-conflicted hotline revival and pullback of PLA median-line drills",
-      "baseline": "Limited grey-zone customs inspection & ADIZ pressure without kinetic quarantine; TSMC diversification ramp",
+      "baseline": "Limited grey-zone customs inspection & ADIZ pressure without kinetic quarantine; TSMC diversification ramp | Dec 31 shift: PORCUPINE Act tracked + PRC Dec totals (152 aircraft / 249 vessels).",
       "escalation": "PLA joint encirclement exercises escalating into maritime quarantine; S. 6088 enactment & CoWoS/foundry supply halt",
       "tickers": "TSM, ASML, NVDA, LMT, RTX, NOC, HII | SC-M03, SC-M04, SC-M09, SC-M20",
       "mapTheater": "24.1500, 119.5000",
@@ -27865,7 +27890,8 @@
       "hubRefs": "BP-09 (Weibo/Douyin), BP-34 (MarineTraffic), TG-34 (SCMP), TG-19 (OSINTtechnical)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Coercion",
-      "evidenceGrade": "Corroborated Inference"
+      "evidenceGrade": "Corroborated Inference",
+      "latestShift": "Dec 31 shift: PORCUPINE Act tracked + PRC Dec totals (152 aircraft / 249 vessels)."
     },
     {
       "id": "SC-02",
@@ -27911,7 +27937,7 @@
       "primaryLens": "Cross-Lens",
       "status": "Escalating",
       "deescalation": "Verified Gulf shipping de-escalation; maritime coalition ceasefire & reopening of tanker lanes",
-      "baseline": "Contained maritime harassment with naval escort convoys; elevated tanker war-risk premia & tacit backchannel pause",
+      "baseline": "Contained maritime harassment with naval escort convoys; elevated tanker war-risk premia & tacit backchannel pause | Dec 31 shift: 22 JMIC December Hormuz strikes, Sohar (Oman) tanker blast, Brent $90.33/bbl, Trump stated \"nothing imminent\".",
       "escalation": "Closure/mining/seizure in Hormuz; escalation of U.S. naval blockade & ballistic/drone salvo exchanges spiking Brent/LNG",
       "tickers": "XLE, USO, RTX, LMT, ESLT, NOC | SC-M05, SC-M10, SC-M16",
       "mapTheater": "26.5667, 56.2500",
@@ -27923,7 +27949,8 @@
       "hubRefs": "BP-11 (Arabic/Persian Feeds), BP-34 (MarineTraffic), TG-03 (IDF), TG-29 (Israel War Live)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Gray-Zone Warfare",
-      "evidenceGrade": "Corroborated Inference"
+      "evidenceGrade": "Corroborated Inference",
+      "latestShift": "Dec 31 shift: 22 JMIC December Hormuz strikes, Sohar (Oman) tanker blast, Brent $90.33/bbl, Trump stated \"nothing imminent\"."
     },
     {
       "id": "SC-04",
@@ -27940,7 +27967,7 @@
       "primaryLens": "Military",
       "status": "Active Watch",
       "deescalation": "Verified sustained ceasefire & withdrawal/monitoring agreement following Dec 24-25 talks",
-      "baseline": "Frozen front line with sporadic drone/artillery exchanges & protracted ceasefire negotiations",
+      "baseline": "Frozen front line with sporadic drone/artillery exchanges & protracted ceasefire negotiations | Dec 31 shift: EU Russian LNG ban takes effect Jan 1, 2027.",
       "escalation": "Collapse of Dec 24-25, 2026 ceasefire; intensified grid/rail strikes, NATO-border sabotage & 155mm/GBAD supercycle",
       "tickers": "RHM.DE, BA.L, LMT, RTX, KTOS | SC-M05, SC-M06, SC-M12, SC-M19",
       "mapTheater": "48.4500, 35.0500",
@@ -27952,7 +27979,8 @@
       "hubRefs": "TG-04 (Ukraine MoD), TG-06 (MoD Russia), TG-21 (DeepState UA), TG-27 (Rybar ES)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "All-Out War",
-      "evidenceGrade": "Documented"
+      "evidenceGrade": "Documented",
+      "latestShift": "Dec 31 shift: EU Russian LNG ban takes effect Jan 1, 2027."
     },
     {
       "id": "SC-05",
@@ -27998,7 +28026,7 @@
       "primaryLens": "Cross-Lens",
       "status": "Escalating",
       "deescalation": "Widespread zero-trust/PQC adoption, CISA BOD 26-04 compliance & automated AI defender parity",
-      "baseline": "Contained enterprise breaches with rapid KEV patching and zero systemic OT/ICS disruption",
+      "baseline": "Contained enterprise breaches with rapid KEV patching and zero systemic OT/ICS disruption | Dec 31 shift: HaloPSA KEV added & d0wnp0ur iOS exploit reported.",
       "escalation": "Weaponized multi-agent LLM loops automating n-day discovery & exfiltration across CUI/OT forcing emergency cyber spend",
       "tickers": "CRWD, PANW, ZS, FTNT, PLTR, LDOS, CACI | SC-M03, SC-M09",
       "mapTheater": "38.8719, -77.0563",
@@ -28010,7 +28038,8 @@
       "hubRefs": "BP-40 (Cloudflare/Shodan), BP-70 (Techmeme), TG-20 (OSINT Industries)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Gray-Zone Warfare",
-      "evidenceGrade": "Documented"
+      "evidenceGrade": "Documented",
+      "latestShift": "Dec 31 shift: HaloPSA KEV added & d0wnp0ur iOS exploit reported."
     },
     {
       "id": "SC-07",
@@ -28085,7 +28114,7 @@
       "primaryLens": "Policymaker",
       "status": "Elevated",
       "deescalation": "Diversified Western/Indian defense financing & diplomatic counter-offers",
-      "baseline": "Commercial-only aerospace sales without sovereign basing or ISR data-link integration",
+      "baseline": "Commercial-only aerospace sales without sovereign basing or ISR data-link integration | Dec 31 shift: DRC–FRN 1-month humanitarian pause & Canada 35% auto tariffs.",
       "escalation": "Bangladesh–China J-10CE G2G delivery & expanded PRC dual-use basing/CETC UAV transfers shifting regional deterrence",
       "tickers": "HAL.NS, LMT, BA, AM.PA | SC-M17, SC-M28",
       "mapTheater": "23.8103, 90.4125",
@@ -28097,7 +28126,8 @@
       "hubRefs": "BP-52 (India MoD/Australia), BP-48 (Brazil Def), TG-34 (SCMP)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Competition",
-      "evidenceGrade": "Corroborated Inference"
+      "evidenceGrade": "Corroborated Inference",
+      "latestShift": "Dec 31 shift: DRC–FRN 1-month humanitarian pause & Canada 35% auto tariffs."
     },
     {
       "id": "SC-10",
@@ -28433,7 +28463,7 @@
       "primaryLens": "Capital",
       "status": "Escalating",
       "deescalation": "Targeted Singapore court penalties without broader ASEAN compute-licensing restrictions",
-      "baseline": "Dec 28, 2026 Singapore Megaspeed hearing drives stricter KYC/end-user verification on AI servers",
+      "baseline": "Dec 28, 2026 Singapore Megaspeed hearing drives stricter KYC/end-user verification on AI servers | Dec 31 shift: China cellular modules Hidden Control supply-chain security watch.",
       "escalation": "Expanded DOJ/BIS transshipment indictments & ASEAN AI-datacenter export-quota caps",
       "tickers": "NVDA, SMCI, AVGO, TSM, PLTR | SC-M03, SC-M04, SC-M09",
       "mapTheater": "1.3521, 103.8198",
@@ -28445,7 +28475,8 @@
       "hubRefs": "BP-23 (Prime IR), BP-70 (Techmeme), TG-34 (SCMP)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Coercion",
-      "evidenceGrade": "Documented"
+      "evidenceGrade": "Documented",
+      "latestShift": "Dec 31 shift: China cellular modules Hidden Control supply-chain security watch."
     },
     {
       "id": "SC-22",
@@ -28491,7 +28522,7 @@
       "primaryLens": "Cross-Lens",
       "status": "Active Watch",
       "deescalation": "Diplomatic off-ramp eases oil-blockade enforcement and lowers Guantánamo/Caribbean amphibious exercise tempo without kinetic strikes",
-      "baseline": "RUNG 1 — Limited Punitive / Standoff Strike (Realized Dec 28, 2026: F-35 precision strike on Havana naval shipyard, 32 PGMs, 1 injured reported; FAA KICZ A0059/26 & EASA Jan 4 warnings; no follow-on strikes planned unless Cuba retaliates). Sustained fuel interdiction & diplomatic coercion continue.",
+      "baseline": "RUNG 1 — Limited Punitive / Standoff Strike (Realized Dec 28, 2026: F-35 precision strike on Havana naval shipyard, 32 PGMs, 1 injured reported; FAA KICZ A0059/26 & EASA Jan 4 warnings; no follow-on strikes planned unless Cuba retaliates). Sustained fuel interdiction & diplomatic coercion continue. | Dec 31 shift: Havana armored deployments reported, Communist Control Act memo signed, active evacuation posture.",
       "escalation": "RUNG 2 — Full Intervention / Regime Change (Distinct higher rung: sustained multi-day air campaign, formal maritime quarantine/blockade enforcement, or amphibious/ground operation—triggered by Cuban retaliation, major maritime/air incident, or explicit regime-change directive) | Monroe Doctrine Hemisphere Spillover (Panama Canal + Venezuela + Cuba, 00:05:40) & Florida Straits commercial shipping-lane chokepoint rationale (00:04:30).",
       "tickers": "XLE, CVX, XOM, CCL, RCL, TSX: S, AAL, LUV, DAL, JBLU, UAL, HAV reroutes (KICZ A0059/26 & EASA Jan 4), NOC, LMT | SC-M24, SC-M26",
       "mapTheater": "21.5218, -77.7812",
@@ -28507,7 +28538,70 @@
       "aarCalibrationNotes": [
         "Note 3 (ARC-065): Added Monroe Doctrine Hemisphere Spillover & Florida Straits commercial/naval chokepoint rationale cited during Dec 28 Mar-a-Lago briefing (00:04:30 & 00:05:40).",
         "Note 4 (ARC-065): Post-remarks Q&A concession ('no imminent attack' intel) + Sen. Warner not briefed elevates War Powers (Jan 3, 2027) and allied legal-basis friction; monitor post-00:10:50 full-mirror captions."
-      ]
+      ],
+      "latestShift": "Dec 31 shift: Havana armored deployments reported, Communist Control Act memo signed, active evacuation posture."
+    },
+    {
+      "id": "SC-24",
+      "title": "U.S. Southern Border Security, Cartel / C-UAS & Fentanyl Posture",
+      "region": "Americas / U.S. Southern Border (9 USBP Sectors: CA / AZ / NM / TX)",
+      "linkedVectors": "TH-12, TH-20",
+      "severityLabel": "High",
+      "severity": 76,
+      "probability": 0.55,
+      "marketOdds": "No liquid market / Unverified",
+      "trend": "↑",
+      "horizon": "0-90D",
+      "confidence": "B",
+      "primaryLens": "Cross-Lens",
+      "status": "Active Watch",
+      "deescalation": "Reduced cartel C-UAS/narco-incursion tempo, normal commercial rail/POE flow at Laredo & Eagle Pass, stable Title 10 support.",
+      "baseline": "Layer 1 Homeland posture across all 9 Southern Border USBP sectors (SD, EC, YU, TC, EP, BB, DR, LR, RGV), cross-linked to JTF-North (Fort Bliss, US-CONUS-07) & USCG flanks. Active procurement: DHS $1.5B C-UAS IDIQ, $440.7M Biometric Capture Device GWAC, Smart Wall / AST / RVSS / NII portals. Aggregate staffing only (zero individual live personnel tracking).",
+      "escalation": "Cartel C-UAS escalation over AZ/TX sectors, persistent FAA security TFR clusters, Eagle Pass or Laredo rail-bridge shutdown disrupting auto/ag freight, or expanded Title 10 surge reallocation.",
+      "tickers": "OSIS, LDOS, MSI, RTX, LMT, AVAV, KTOS, PLTR, UNP | INN-54",
+      "mapTheater": "31.7619, -106.4850",
+      "lat": 30.2,
+      "lon": -105.5,
+      "xUrl": "https://x.com/search?q=USBP%20CBP%20southern%20border%20C-UAS&f=live",
+      "bskyUrl": "https://bsky.app/search?q=CBP%20border%20security%20Texas%20Arizona",
+      "newsTerms": "DHS C-UAS IDIQ, CBP Smart Wall AST RVSS NII, Eagle Pass Laredo rail bridge, JTF-North Fort Bliss, fentanyl precursor interdiction",
+      "hubRefs": "DHS/CBP Border Wait Times (bwt.cbp.gov), FAA TFRs (tfr.faa.gov), USAspending.gov",
+      "lastDtg": "011605Z JAN 27",
+      "conflictTier": "Homeland",
+      "evidenceGrade": "Documented",
+      "dossierFile": "border-posture.json",
+      "latestShift": "Added Layer 1 Homeland Border Posture map layer, 9 Southern USBP sectors, CBP/OMA/TROY/DHS ADS-B callsign filter, and dedicated Border Posture Dossier."
+    },
+    {
+      "id": "SC-25",
+      "title": "U.S. Northern Border Asymmetric, Infrastructure & Tariff Friction",
+      "region": "Americas / U.S. Northern Border (8 USBP Sectors + Alaska / Yukon Seam)",
+      "linkedVectors": "TH-12, TH-17",
+      "severityLabel": "Moderate",
+      "severity": 64,
+      "probability": 0.4,
+      "marketOdds": "No liquid market / Unverified",
+      "trend": "→",
+      "horizon": "30-180D",
+      "confidence": "B",
+      "primaryLens": "Cross-Lens",
+      "status": "Active Watch",
+      "deescalation": "Normalized U.S.–Canada auto/energy trade flow, uninterrupted Enbridge Line 5 & Mainline transit, low irregular crossing activity.",
+      "baseline": "Layer 1 Homeland posture across 8 Northern Border USBP sectors (Blaine, Spokane, Havre, Grand Forks, Detroit, Buffalo, Swanton, Houlton) plus the 1,538-mi Alaska/Yukon seam (NORAD Alaskan Region / JBER, US-CONUS-40). Focus on Enbridge Line 5, Keystone/Mainline crude gateways, Ambassador/Gordie Howe auto corridor, and Swanton transit corridor.",
+      "escalation": "Canada 35% auto tariff escalation disrupting Detroit/Buffalo crossings, Line 5/Mainline interruption hitting PADD 2 refineries, sharp Swanton irregular-transit surge, or Arctic/NORAD seam airspace incursion (cross-link SC-14).",
+      "tickers": "ENB, TRP, CNQ, GM, F, STLA, CP, CNI",
+      "mapTheater": "45.8174, -84.7278",
+      "lat": 47.0,
+      "lon": -93.0,
+      "xUrl": "https://x.com/search?q=Swanton%20sector%20OR%20Enbridge%20Line%205%20border&f=live",
+      "bskyUrl": "https://bsky.app/search?q=US%20Canada%20border%20Line%205%20tariffs",
+      "newsTerms": "Enbridge Line 5 Mackinac, Keystone Mainline Pembina, Ambassador Bridge Gordie Howe auto tariff, Swanton sector USBP, NORAD Alaskan Region Alcan",
+      "hubRefs": "DHS/CBP Border Wait Times (bwt.cbp.gov), FAA TFRs (tfr.faa.gov), NORAD/USNORTHCOM public releases",
+      "lastDtg": "011605Z JAN 27",
+      "conflictTier": "Homeland",
+      "evidenceGrade": "Documented",
+      "dossierFile": "border-posture.json",
+      "latestShift": "Added Layer 1 Homeland Border Posture map layer, 8 Northern USBP sectors + Alaska/Yukon seam, Enbridge Line 5 / Mainline chokepoints, and dedicated Border Posture Dossier."
     }
   ],
   "supplyChain": [
