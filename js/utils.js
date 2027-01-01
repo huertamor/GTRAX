@@ -275,17 +275,17 @@ const SPREADSHEET_URL = getSpreadsheetUrl();
     }
     function alignBadge(a) {
       const s = String(a || '');
-      if (s === 'U.S.') return `<span class="rounded border border-sky-500/35 bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-300">U.S.</span>`;
-      if (/ally/i.test(s)) return `<span class="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">${esc(s)}</span>`;
-      if (/non-aligned/i.test(s)) return `<span class="rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">${esc(s)}</span>`;
-      if (/near-peer|state/i.test(s)) return `<span class="rounded border border-rose-500/35 bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-300">${esc(s)}</span>`;
-      return `<span class="rounded border border-slate-700 bg-slate-800/70 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(s || '—')}</span>`;
+      if (s === 'U.S.') return `<span class="inline-flex items-center whitespace-nowrap rounded border border-sky-500/35 bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-300">U.S.</span>`;
+      if (/ally/i.test(s)) return `<span class="inline-flex items-center whitespace-nowrap rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">${esc(s)}</span>`;
+      if (/non-aligned/i.test(s)) return `<span class="inline-flex items-center whitespace-nowrap rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">${esc(s)}</span>`;
+      if (/near-peer|state/i.test(s)) return `<span class="inline-flex items-center whitespace-nowrap rounded border border-rose-500/35 bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-300">${esc(s)}</span>`;
+      return `<span class="inline-flex items-center whitespace-nowrap rounded border border-slate-700 bg-slate-800/70 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(s || '—')}</span>`;
     }
     function biasBadge(b) {
       const s = String(b || '');
-      if (/official primary/i.test(s)) return `<span class="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">${esc(s)}</span>`;
-      if (/triangulate|partisan|noise/i.test(s)) return `<span class="rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">${esc(s)}</span>`;
-      return `<span class="rounded border border-sky-500/25 bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-200">${esc(s || '—')}</span>`;
+      if (/official primary/i.test(s)) return `<span class="inline-flex items-center whitespace-nowrap rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300">${esc(s)}</span>`;
+      if (/triangulate|partisan|noise/i.test(s)) return `<span class="inline-flex items-center whitespace-nowrap rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">${esc(s)}</span>`;
+      return `<span class="inline-flex items-center whitespace-nowrap rounded border border-sky-500/25 bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-200">${esc(s || '—')}</span>`;
     }
 
     // =========================================================================

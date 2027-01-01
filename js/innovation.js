@@ -1,8 +1,8 @@
 // GTRAX Innovation Portfolio (INN-01..INN-48 · ARC-058) — Living Workspace Directory
 // Prefers live state.data.innovationPortfolio when synced, with fallback to ./data/innovation_portfolio.json.
 // Zero personal contacts; public corporate/IR portals only.
-import { state, esc, safeUrl } from './utils.js?v=3.0a1';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a1';
+import { state, esc, safeUrl } from './utils.js?v=3.0a2';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0a2';
 
 function domainStyle(domain) {
   const d = String(domain || '').toUpperCase();
@@ -67,7 +67,7 @@ function ensureLoaded(hostId) {
   if (hydrateFromLiveSnapshot()) return;
   if (innState.loaded || innState.loading) return;
   innState.loading = true;
-  fetch('./data/innovation_portfolio.json?v=3.0a1', { cache: 'no-cache' })
+  fetch('./data/innovation_portfolio.json?v=3.0a2', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();

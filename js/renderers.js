@@ -1,8 +1,8 @@
-import { renderCongressPanel } from './congress.js?v=3.0a1';
-import { renderGeoMapCommand } from './geomap.js?v=3.0a1';
-import { renderPulseStripHtml } from './pulse_strip.js?v=3.0a1';
-import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0a1';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0a1';
+import { renderCongressPanel } from './congress.js?v=3.0a2';
+import { renderGeoMapCommand } from './geomap.js?v=3.0a2';
+import { renderPulseStripHtml } from './pulse_strip.js?v=3.0a2';
+import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0a2';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0a2';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -10,10 +10,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=3.0a1';
-import { renderCyber } from './v2views.js?v=3.0a1';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0a1';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0a1';
+} from './utils.js?v=3.0a2';
+import { renderCyber } from './v2views.js?v=3.0a2';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0a2';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0a2';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -837,26 +837,28 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1.5 mb-1.5" id="f-pp-super-pills">
           ${SP_PILLS.map(lbl => `<button type="button" class="sc-hz-pill whitespace-nowrap ${spPill === lbl ? 'active' : ''}" data-pp-pill="${esc(lbl)}">${esc(lbl)} <span class="text-[9px] opacity-70">(${alCount(lbl)})</span></button>`).join('')}
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
           <input id="f-pp-search" type="text" value="${esc(state.playerSearch || '')}" placeholder="Search company, ticker, tier…" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-full sm:w-56" />
-          <select id="f-pp-align" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
-            <option value="All">All Alignments</option>
-            ${aligns.map(a => `<option value="${esc(a)}" ${state.filters.playerAlign===a?'selected':''}>${esc(a)}</option>`).join('')}
-          </select>
-          <select id="f-pp-region" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
-            <option value="All">All Regions</option>
-            ${regions.map(r => `<option value="${esc(r)}" ${state.filters.playerRegion===r?'selected':''}>${esc(r)}</option>`).join('')}
-          </select>
-          <select id="f-pp-tier" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
-            <option value="All">All Tiers</option>
-            ${tiers.map(t => `<option value="${esc(t)}" ${state.filters.playerTier===t?'selected':''}>${esc(t)}</option>`).join('')}
-          </select>
-          <select id="f-pp-alert" class="rounded-lg border border-slate-700 bg-navy-850 px-2.5 py-1.5 text-slate-200">
-            <option value="All">All Entities</option>
-            <option value="IR" ${state.filters.playerAlert==='IR'?'selected':''}>Has Verified IR URL</option>
-            <option value="Enriched" ${state.filters.playerAlert==='Enriched'?'selected':''}>Cross-Enriched (Live Quotes)</option>
-          </select>
-          <span class="text-slate-400 ml-auto font-mono">${rows.length} / ${d.powerPlayers.length} entities</span>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+            <select id="f-pp-align" class="w-full sm:w-auto rounded-lg border border-slate-700 bg-navy-850 px-2 py-1 text-slate-200">
+              <option value="All">All Alignments</option>
+              ${aligns.map(a => `<option value="${esc(a)}" ${state.filters.playerAlign===a?'selected':''}>${esc(a)}</option>`).join('')}
+            </select>
+            <select id="f-pp-region" class="w-full sm:w-auto rounded-lg border border-slate-700 bg-navy-850 px-2 py-1 text-slate-200">
+              <option value="All">All Regions</option>
+              ${regions.map(r => `<option value="${esc(r)}" ${state.filters.playerRegion===r?'selected':''}>${esc(r)}</option>`).join('')}
+            </select>
+            <select id="f-pp-tier" class="w-full sm:w-auto rounded-lg border border-slate-700 bg-navy-850 px-2 py-1 text-slate-200">
+              <option value="All">All Tiers</option>
+              ${tiers.map(t => `<option value="${esc(t)}" ${state.filters.playerTier===t?'selected':''}>${esc(t)}</option>`).join('')}
+            </select>
+            <select id="f-pp-alert" class="w-full sm:w-auto rounded-lg border border-slate-700 bg-navy-850 px-2 py-1 text-slate-200">
+              <option value="All">All Entities</option>
+              <option value="IR" ${state.filters.playerAlert==='IR'?'selected':''}>Has Verified IR URL</option>
+              <option value="Enriched" ${state.filters.playerAlert==='Enriched'?'selected':''}>Cross-Enriched (Live Quotes)</option>
+            </select>
+          </div>
+          <span class="text-slate-400 ml-auto font-mono text-[11px]">${rows.length} / ${d.powerPlayers.length} entities</span>
         </div>
 
         <div class="intel-card rounded-xl overflow-hidden">
@@ -864,7 +866,7 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
             <table class="w-full text-left text-xs">
               <thead class="sticky top-0 z-10 border-b border-slate-800 bg-navy-950 text-[10px] uppercase tracking-wider text-slate-400">
                 <tr>
-                  <th class="px-3.5 py-2.5 sortable" data-sort="players:company">Company${sortArrow('players','company')}</th>
+                  <th class="px-3.5 py-2.5 min-w-[145px] sortable" data-sort="players:company">Company${sortArrow('players','company')}</th>
                   <th class="px-3.5 py-2.5 sortable" data-sort="players:ticker">Ticker / Exchange${sortArrow('players','ticker')}</th>
                   <th class="px-3.5 py-2.5 sortable" data-sort="players:region">Region${sortArrow('players','region')}</th>
                   <th class="px-3.5 py-2.5 sortable" data-sort="players:alignment">Alignment${sortArrow('players','alignment')}</th>
