@@ -2,18 +2,18 @@
   "schema": "gtrax.osint_feeds.v1",
   "revision": "ARC-070",
   "classification": "UNCLASSIFIED // OSINT",
-  "generatedAtUtc": "2027-01-01T07:02:17.220Z",
+  "generatedAtUtc": "2027-01-01T19:56:28.399Z",
   "sweepDelta": {
-    "newItems": 4,
+    "newItems": 3,
     "escalated": 0,
     "deescalated": 0,
-    "unchangedCount": 3,
+    "unchangedCount": 5,
     "tierCounts": {
       "FLASH": 0,
-      "PRIORITY": 5,
-      "ROUTINE": 2
+      "PRIORITY": 4,
+      "ROUTINE": 4
     },
-    "generatedAtUtc": "2027-01-01T07:02:17.220Z"
+    "generatedAtUtc": "2027-01-01T19:56:28.399Z"
   },
   "feedHealth": [
     {
@@ -23,7 +23,7 @@
       "configured": false,
       "itemCount": 0,
       "note": "FIRMS_MAP_KEY not configured — pending key (no live feed yet).",
-      "checkedAtUtc": "2027-01-01T07:02:17.221Z"
+      "checkedAtUtc": "2027-01-01T19:56:28.400Z"
     },
     {
       "sourceId": "opensanctions",
@@ -32,7 +32,7 @@
       "configured": false,
       "itemCount": 1,
       "note": "OFAC SDN keyless catalog live (20,617 entities) · screening API pending key.",
-      "checkedAtUtc": "2027-01-01T07:02:17.221Z"
+      "checkedAtUtc": "2027-01-01T19:56:28.400Z"
     },
     {
       "sourceId": "opensky",
@@ -40,8 +40,8 @@
       "status": "ok",
       "configured": true,
       "itemCount": 1,
-      "note": "FL Straits / Cuba box: 10 airborne (10 total tracks).",
-      "checkedAtUtc": "2027-01-01T07:02:17.258Z"
+      "note": "FL Straits / Cuba box: 141 airborne (147 total tracks).",
+      "checkedAtUtc": "2027-01-01T19:56:28.476Z"
     },
     {
       "sourceId": "noaa_swpc",
@@ -50,28 +50,28 @@
       "configured": true,
       "itemCount": 5,
       "note": "Fetched 5 recent SWPC space-weather alert(s).",
-      "checkedAtUtc": "2027-01-01T07:02:17.259Z"
+      "checkedAtUtc": "2027-01-01T19:56:28.477Z"
     },
     {
       "sourceId": "gps_quality_daily",
       "label": "GNSS Integrity (adsb.lol, ODbL 1.0)",
       "status": "ok",
       "configured": true,
-      "itemCount": 0,
-      "note": "3/3 boxes · 98 AC eval · 2 steep-turn skipped · 64 sparse/single-AC cells suppressed (min 10 AC, ≥2 degraded) · ODbL 1.0",
-      "checkedAtUtc": "2027-01-01T07:02:17.261Z"
+      "itemCount": 1,
+      "note": "3/3 boxes · 379 AC eval · 1 steep-turn skipped · 226 sparse/single-AC cells suppressed (min 10 AC, ≥2 degraded) · ODbL 1.0",
+      "checkedAtUtc": "2027-01-01T19:56:28.478Z"
     }
   ],
   "items": [
     {
-      "id": "opensky-fl-cuba-2027-01-01T07",
-      "source": "opensky",
-      "theater": "Florida Straits / Cuba",
-      "title": "OpenSky FL/Cuba watch-box: 10 airborne tracks",
-      "summary": "Anonymous state-vector snapshot (10 total reported; absence != clear).",
+      "id": "swpc-K04W-20270101165057897",
+      "source": "noaa_swpc",
+      "theater": "Space Weather / C4ISR",
+      "title": "Space Weather Message Code: WARK04 — Serial Number: 5482",
+      "summary": "Product K04W issued 2027-01-01 16:50:57.897 (HF/GPS/SATCOM context).",
       "severity": "PRIORITY",
-      "url": "https://opensky-network.org/",
-      "detectedAtUtc": "2027-01-01T07:02:17.258Z",
+      "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+      "detectedAtUtc": "2027-01-01 16:50:57.897",
       "tier": "PRIORITY"
     },
     {
@@ -108,25 +108,25 @@
       "tier": "PRIORITY"
     },
     {
-      "id": "swpc-K04W-20261231120344800",
-      "source": "noaa_swpc",
-      "theater": "Space Weather / C4ISR",
-      "title": "Space Weather Message Code: WARK04 — Serial Number: 5479",
-      "summary": "Product K04W issued 2026-12-31 12:03:44.800 (HF/GPS/SATCOM context).",
-      "severity": "PRIORITY",
-      "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-      "detectedAtUtc": "2026-12-31 12:03:44.800",
-      "tier": "PRIORITY"
-    },
-    {
       "id": "ofac-sdn-2027-01-01",
       "source": "opensanctions",
       "theater": "Global Sanctions / OFAC",
       "title": "US OFAC SDN dataset refreshed (20,617 entities)",
-      "summary": "Latest OpenSanctions export timestamp: 2027-01-01T06:33:26. Public dataset: us_ofac_sdn.",
+      "summary": "Latest OpenSanctions export timestamp: 2027-01-01T18:10:04. Public dataset: us_ofac_sdn.",
       "severity": "ROUTINE",
       "url": "https://www.opensanctions.org/datasets/us_ofac_sdn/",
-      "detectedAtUtc": "2027-01-01T06:33:26",
+      "detectedAtUtc": "2027-01-01T18:10:04",
+      "tier": "ROUTINE"
+    },
+    {
+      "id": "opensky-fl-cuba-2027-01-01T19",
+      "source": "opensky",
+      "theater": "Florida Straits / Cuba",
+      "title": "OpenSky FL/Cuba watch-box: 141 airborne tracks",
+      "summary": "Anonymous state-vector snapshot (147 total reported; absence != clear).",
+      "severity": "ROUTINE",
+      "url": "https://opensky-network.org/",
+      "detectedAtUtc": "2027-01-01T19:56:28.476Z",
       "tier": "ROUTINE"
     },
     {
@@ -138,6 +138,22 @@
       "severity": "ROUTINE",
       "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
       "detectedAtUtc": "2027-01-01 05:01:35.243",
+      "tier": "ROUTINE"
+    },
+    {
+      "id": "gps-quality-hormuz-2027-01-01",
+      "source": "gps_quality_daily",
+      "sourceRef": "OS-284",
+      "admiralty": "B / 2",
+      "license": "ODbL-1.0",
+      "attribution": "Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.",
+      "crossCheck": "Cross-check NOAA SWPC Kp index and active GNSS NOTAMs before assessing interference.",
+      "theater": "Strait of Hormuz / Gulf of Oman",
+      "title": "ADS-B spoofing candidate flag: Strait of Hormuz / Gulf of Oman (1 AC)",
+      "summary": "139 AC evaluated (0 steep-turn skipped, 96 sparse/single-AC cells suppressed; 1 spoofing candidate flag). Cross-check Kp index & GNSS NOTAMs — NO perpetrator attribution. Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.",
+      "severity": "ROUTINE",
+      "url": "https://adsb.lol/",
+      "detectedAtUtc": "2027-01-01T19:56:28.478Z",
       "tier": "ROUTINE"
     }
   ],
