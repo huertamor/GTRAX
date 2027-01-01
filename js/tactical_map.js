@@ -2922,6 +2922,11 @@ function applyTmLayerButtonStyles(host) {
     refNoaaHms: ['border-[#E09F3E] bg-[#1D1508] text-[#E09F3E]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     refFaaAirspace: ['border-[#5D7F9E] bg-[#0D131B] text-[#9EB8D4]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     refDodMirta: ['border-[#43d98a] bg-[#0D1E16] text-[#43d98a]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    usBases: ['border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    borderPosture: ['border-[#43d98a] bg-[#0D1E16] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    impactPoints: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    strikeVectors: ['border-[#E6C987] bg-[#221B10] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    infraLinks: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
   };
   host.querySelectorAll('[data-tm-layer]').forEach(btn => {
     const k = btn.dataset.tmLayer;
