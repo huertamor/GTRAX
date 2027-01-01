@@ -2,18 +2,18 @@
   "schema": "gtrax.osint_feeds.v1",
   "revision": "ARC-070",
   "classification": "UNCLASSIFIED // OSINT",
-  "generatedAtUtc": "2026-12-31T19:55:07.656Z",
+  "generatedAtUtc": "2027-01-01T07:02:17.220Z",
   "sweepDelta": {
-    "newItems": 6,
+    "newItems": 4,
     "escalated": 0,
     "deescalated": 0,
-    "unchangedCount": 2,
+    "unchangedCount": 3,
     "tierCounts": {
       "FLASH": 0,
       "PRIORITY": 5,
-      "ROUTINE": 3
+      "ROUTINE": 2
     },
-    "generatedAtUtc": "2026-12-31T19:55:07.656Z"
+    "generatedAtUtc": "2027-01-01T07:02:17.220Z"
   },
   "feedHealth": [
     {
@@ -23,7 +23,7 @@
       "configured": false,
       "itemCount": 0,
       "note": "FIRMS_MAP_KEY not configured — pending key (no live feed yet).",
-      "checkedAtUtc": "2026-12-31T19:55:07.657Z"
+      "checkedAtUtc": "2027-01-01T07:02:17.221Z"
     },
     {
       "sourceId": "opensanctions",
@@ -32,7 +32,7 @@
       "configured": false,
       "itemCount": 1,
       "note": "OFAC SDN keyless catalog live (20,617 entities) · screening API pending key.",
-      "checkedAtUtc": "2026-12-31T19:55:07.657Z"
+      "checkedAtUtc": "2027-01-01T07:02:17.221Z"
     },
     {
       "sourceId": "opensky",
@@ -40,8 +40,8 @@
       "status": "ok",
       "configured": true,
       "itemCount": 1,
-      "note": "FL Straits / Cuba box: 124 airborne (131 total tracks).",
-      "checkedAtUtc": "2026-12-31T19:55:07.702Z"
+      "note": "FL Straits / Cuba box: 10 airborne (10 total tracks).",
+      "checkedAtUtc": "2027-01-01T07:02:17.258Z"
     },
     {
       "sourceId": "noaa_swpc",
@@ -50,19 +50,41 @@
       "configured": true,
       "itemCount": 5,
       "note": "Fetched 5 recent SWPC space-weather alert(s).",
-      "checkedAtUtc": "2026-12-31T19:55:07.703Z"
+      "checkedAtUtc": "2027-01-01T07:02:17.259Z"
     },
     {
       "sourceId": "gps_quality_daily",
       "label": "GNSS Integrity (adsb.lol, ODbL 1.0)",
       "status": "ok",
       "configured": true,
-      "itemCount": 1,
-      "note": "3/3 boxes · 340 AC eval · 2 steep-turn skipped · 151 sparse/single-AC cells suppressed (min 10 AC, ≥2 degraded) · ODbL 1.0",
-      "checkedAtUtc": "2026-12-31T19:55:07.704Z"
+      "itemCount": 0,
+      "note": "3/3 boxes · 98 AC eval · 2 steep-turn skipped · 64 sparse/single-AC cells suppressed (min 10 AC, ≥2 degraded) · ODbL 1.0",
+      "checkedAtUtc": "2027-01-01T07:02:17.261Z"
     }
   ],
   "items": [
+    {
+      "id": "opensky-fl-cuba-2027-01-01T07",
+      "source": "opensky",
+      "theater": "Florida Straits / Cuba",
+      "title": "OpenSky FL/Cuba watch-box: 10 airborne tracks",
+      "summary": "Anonymous state-vector snapshot (10 total reported; absence != clear).",
+      "severity": "PRIORITY",
+      "url": "https://opensky-network.org/",
+      "detectedAtUtc": "2027-01-01T07:02:17.258Z",
+      "tier": "PRIORITY"
+    },
+    {
+      "id": "swpc-K04W-20261231230657070",
+      "source": "noaa_swpc",
+      "theater": "Space Weather / C4ISR",
+      "title": "Space Weather Message Code: WARK04 — Serial Number: 5481",
+      "summary": "Product K04W issued 2026-12-31 23:06:57.070 (HF/GPS/SATCOM context).",
+      "severity": "PRIORITY",
+      "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+      "detectedAtUtc": "2026-12-31 23:06:57.070",
+      "tier": "PRIORITY"
+    },
     {
       "id": "swpc-K04A-20261231180710077",
       "source": "noaa_swpc",
@@ -97,63 +119,25 @@
       "tier": "PRIORITY"
     },
     {
-      "id": "swpc-K04W-20261230222255750",
-      "source": "noaa_swpc",
-      "theater": "Space Weather / C4ISR",
-      "title": "Space Weather Message Code: WARK04 — Serial Number: 5478",
-      "summary": "Product K04W issued 2026-12-30 22:22:55.750 (HF/GPS/SATCOM context).",
-      "severity": "PRIORITY",
-      "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-      "detectedAtUtc": "2026-12-30 22:22:55.750",
-      "tier": "PRIORITY"
-    },
-    {
-      "id": "gps-quality-hormuz-2026-12-31",
-      "source": "gps_quality_daily",
-      "sourceRef": "OS-284",
-      "admiralty": "B / 2",
-      "license": "ODbL-1.0",
-      "attribution": "Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.",
-      "crossCheck": "Cross-check NOAA SWPC Kp index and active GNSS NOTAMs before assessing interference.",
-      "theater": "Strait of Hormuz / Gulf of Oman",
-      "title": "ADS-B GNSS quality anomaly: Strait of Hormuz / Gulf of Oman (1 cell ≥2%)",
-      "summary": "Peak ~28×28 km cell 15.2% [HIGH] (6/33 AC degraded). 90 AC evaluated (2 steep-turn skipped, 30 sparse/single-AC cells suppressed; 9 spoofing candidate flags). Cross-check Kp index & GNSS NOTAMs — NO perpetrator attribution. Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.",
-      "severity": "PRIORITY",
-      "url": "https://adsb.lol/",
-      "detectedAtUtc": "2026-12-31T19:55:07.704Z",
-      "tier": "PRIORITY"
-    },
-    {
-      "id": "ofac-sdn-2026-12-31",
+      "id": "ofac-sdn-2027-01-01",
       "source": "opensanctions",
       "theater": "Global Sanctions / OFAC",
       "title": "US OFAC SDN dataset refreshed (20,617 entities)",
-      "summary": "Latest OpenSanctions export timestamp: 2026-12-31T18:53:45. Public dataset: us_ofac_sdn.",
+      "summary": "Latest OpenSanctions export timestamp: 2027-01-01T06:33:26. Public dataset: us_ofac_sdn.",
       "severity": "ROUTINE",
       "url": "https://www.opensanctions.org/datasets/us_ofac_sdn/",
-      "detectedAtUtc": "2026-12-31T18:53:45",
+      "detectedAtUtc": "2027-01-01T06:33:26",
       "tier": "ROUTINE"
     },
     {
-      "id": "opensky-fl-cuba-2026-12-31T19",
-      "source": "opensky",
-      "theater": "Florida Straits / Cuba",
-      "title": "OpenSky FL/Cuba watch-box: 124 airborne tracks",
-      "summary": "Anonymous state-vector snapshot (131 total reported; absence != clear).",
-      "severity": "ROUTINE",
-      "url": "https://opensky-network.org/",
-      "detectedAtUtc": "2026-12-31T19:55:07.702Z",
-      "tier": "ROUTINE"
-    },
-    {
-      "id": "swpc-EF3A-20261231120015473",
+      "id": "swpc-EF3A-20270101050135243",
       "source": "noaa_swpc",
       "theater": "Space Weather / C4ISR",
-      "title": "Space Weather Message Code: ALTEF3 — Serial Number: 3797",
-      "summary": "Product EF3A issued 2026-12-31 12:00:15.473 (HF/GPS/SATCOM context).",
+      "title": "Space Weather Message Code: ALTEF3 — Serial Number: 3798",
+      "summary": "Product EF3A issued 2027-01-01 05:01:35.243 (HF/GPS/SATCOM context).",
       "severity": "ROUTINE",
       "url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-      "detectedAtUtc": "2026-12-31 12:00:15.473",
+      "detectedAtUtc": "2027-01-01 05:01:35.243",
       "tier": "ROUTINE"
     }
   ],
