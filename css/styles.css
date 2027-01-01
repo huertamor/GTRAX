@@ -1323,3 +1323,35 @@ html, body {
     width: 100% !important;
   }
 }
+
+/* GTRAX v3.0 Executive Print / Export Brief & Final Un-Slop Polish */
+@media print {
+  header, nav, #gtrax-nav-directory, #sync-modal, #detail-drawer,
+  #gtrax-dossier-drawer-root, .print-hide, #btn-print-brief,
+  #lens-switcher, #btn-sync, #btn-sync-settings, #header-tz-select,
+  footer details {
+    display: none !important;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+  #executive-brief-strip, .tab-panel section, table, th, td {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border-color: #CBD5E1 !important;
+  }
+  #executive-brief-strip {
+    border: 1px solid #94A3B8 !important;
+    page-break-inside: avoid;
+  }
+  .gt-table-scroll {
+    overflow: visible !important;
+  }
+}
+
+/* Final v3.0 Restraint: calm borders & clean executive spacing */
+#executive-brief-strip strong {
+  font-weight: 600;
+}

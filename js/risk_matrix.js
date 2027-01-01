@@ -1,8 +1,8 @@
 // GTRAX Risk-Calculus & Dossier Priority Matrix (SC-01..SC-23)
 // Pure inline SVG quadrant scatter plot (zero external chart library), mobile-light & read-only.
-import { state, esc } from './utils.js?v=3.0a3';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a3';
-import { openScenarioDossier } from './dossiers.js?v=3.0a3';
+import { state, esc } from './utils.js?v=3.0b1';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0b1';
+import { openScenarioDossier } from './dossiers.js?v=3.0b1';
 
 const TIER_META = {
   BUILT:  { label: 'BUILT',  color: '#43d98a', badge: 'border-[#43d98a]/70 bg-[#0D1E16] text-[#43d98a]' },
@@ -46,7 +46,7 @@ function ensureLoaded(hostId) {
   if (hydrateFromLiveSnapshot()) return;
   if (rmState.loaded || rmState.loading) return;
   rmState.loading = true;
-  fetch('./data/risk_matrix.json?v=3.0a3', { cache: 'no-cache' })
+  fetch('./data/risk_matrix.json?v=3.0b1', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -208,6 +208,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                   <div class="bg-[#0D0D10] border ${lens === 'military' ? 'border-[#9E7A38]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">Catalyst (15%)</span><strong class="text-[#E8E8EC]">${selected.subScores.nearTermCatalyst}/5</strong></div>
                   <div class="bg-[#0D0D10] border ${lens === 'policymaker' ? 'border-[#5D7F9E]/70' : 'border-[#1E1E24]'} p-1.5"><span class="text-[#5E5E68] block">OSINT Edge (10%)</span><strong class="text-[#E8E8EC]">${selected.subScores.osintEdge}/5</strong></div>
                   <div class="bg-[#0D0D10] border border-[#1E1E24] p-1.5"><span class="text-[#5E5E68] block">Build Eff. (10%)</span><strong class="text-[#E8E8EC]">${selected.subScores.buildEfficiency}/5</strong></div>
+                  <div class="bg-[#0D0D10] border border-[#ff5a5f]/40 p-1.5 col-span-3"><span class="text-[#8E8E98]">CI Exposure (overlay, 0–5):</span> <strong class="text-[#ff8a8e]">${selected.subScores.ciExposure ?? 3}/5</strong></div>
                 </div>
                 <div class="space-y-1 text-[9.5px] leading-relaxed">
                   <div><span class="text-[#5E5E68]">Key DTG:</span> <span class="${lens === 'military' ? 'text-[#E6C987] font-semibold' : 'text-[#E6C987]'}">${esc(selected.keyDtg)}</span></div>
@@ -224,6 +225,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                 <tr>
                   <th class="py-1.5 px-2">Scenario</th>
                   <th class="py-1.5 px-2 text-right">Score</th>
+                  <th class="py-1.5 px-2 text-right hidden sm:table-cell">CI</th>
                   <th class="py-1.5 px-2">Tier</th>
                   <th class="py-1.5 px-2 hidden sm:table-cell">Key DTG</th>
                   <th class="py-1.5 px-2 hidden md:table-cell">Primary Tickers</th>
@@ -237,6 +239,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                   return `<tr class="rm-row cursor-pointer ${isSel ? 'bg-[#111922]' : 'bg-[#0A0B0F] hover:bg-[#111319]'}" data-rm-id="${esc(s.scId)}">
                     <td class="py-1.5 px-2 text-[#E8E8EC]"><strong style="color:${tm.color};">${esc(s.scId)}</strong> ${esc(s.title)}</td>
                     <td class="py-1.5 px-2 text-right tabular-nums font-semibold" style="color:${tm.color};">${s.totalScore}</td>
+                    <td class="py-1.5 px-2 text-right tabular-nums text-[#ff8a8e] hidden sm:table-cell">${s.subScores?.ciExposure ?? 3}/5</td>
                     <td class="py-1.5 px-2"><span class="px-1 py-0.5 border text-[8.5px] whitespace-nowrap ${tm.badge}">${esc(s.tier)}</span></td>
                     <td class="py-1.5 px-2 text-[#E6C987] hidden sm:table-cell">${esc(s.keyDtg)}</td>
                     <td class="py-1.5 px-2 text-[#A9B4DF] hidden md:table-cell">${esc(s.primaryTickers)}</td>

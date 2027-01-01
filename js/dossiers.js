@@ -1,6 +1,6 @@
 // GTRAX v2.58 — Reusable Scenario-as-Entrypoint Dossier Workspace & Satellite Event Inset
 // Any SC-* scenario plugs in automatically by adding data/dossiers/<file>.json + an entry in index.json (or snapshot dossierFile).
-import { esc } from './utils.js?v=3.0a3';
+import { esc } from './utils.js?v=3.0b1';
 
 const LS_SIZE_KEY = 'gtrax_dossier_size_v1';
 const LS_SPLIT_KEY = 'gtrax_dossier_split_v1';
@@ -51,7 +51,7 @@ function savePref(key, val) {
 export async function loadDossierManifest() {
   if (_manifest) return _manifest;
   if (!_manifestPromise) {
-    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0a3', { cache: 'no-store' })
+    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0b1', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then(data => {
@@ -75,7 +75,7 @@ export async function fetchDossier(scId, explicitFile) {
   const manifest = await loadDossierManifest();
   const file = String(explicitFile || manifest[key] || '').trim();
   if (!file) return null;
-  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0a3`, { cache: 'no-store' });
+  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0b1`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`Dossier HTTP ${resp.status}`);
   const data = await resp.json();
   _dossierCache.set(key, data);

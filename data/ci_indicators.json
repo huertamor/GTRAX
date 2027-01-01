@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "ARC-081",
+  "asOfDtg": "011847Z JAN 27",
+  "classification": "UNCLASSIFIED // OSINT",
+  "opsecNote": "Strictly unclassified clear-net indicators. Allies and partners experiencing friction are strictly separated under actorTier='Ally/Partner Friction' or 'Non-Aligned' \u2014 never conflated with hostile adversaries.",
+  "enums": {
+    "ciVector": [
+      "HUMINT",
+      "SIGINT-EW",
+      "CYBER-INSIDER",
+      "SUPPLY-CHAIN",
+      "FIN-EVASION",
+      "IO-PROVENANCE",
+      "TECH-TRANSFER"
+    ],
+    "ciConfidence": [
+      "Confirmed",
+      "Corroborated",
+      "Indicator",
+      "Unverified"
+    ],
+    "ciStatus": [
+      "Active",
+      "Archival",
+      "Mitigated"
+    ],
+    "actorTier": [
+      "Adversary",
+      "Proxy/High-Friction",
+      "Ally/Partner Friction",
+      "Non-Aligned"
+    ]
+  },
+  "indicators": [
+    {
+      "id": "CI-01",
+      "sector": "Homeland/Borders",
+      "title": "Cross-Border Cartel Spotters & Small-UAS Reconnaissance",
+      "actor": "Transnational Criminal Orgs (TCOs) / Cartel Networks",
+      "actorTier": "Proxy/High-Friction",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-24"
+      ],
+      "lat": 31.33,
+      "lon": -110.94,
+      "summary": "Documented CBP/DHS public warnings on cartel hilltop spotters and commercial sUAS tracking USBP patrol movements along AZ/TX border corridors.",
+      "source": "Public DHS/CBP FY26\u2013FY27 briefings"
+    },
+    {
+      "id": "CI-02",
+      "sector": "Homeland/Borders",
+      "title": "PRC Connected-Vehicle Software & Hardware Ban (Jan 1, 2027)",
+      "actor": "China (PRC / MSS telemetry risk)",
+      "actorTier": "Adversary",
+      "ciVector": "SUPPLY-CHAIN",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-24",
+        "SC-25",
+        "SC-21"
+      ],
+      "lat": 38.89,
+      "lon": -77.03,
+      "summary": "U.S. BIS connected-vehicle software restrictions taking effect Jan 1, 2027 targeting PRC/Russian VCS & ADS supply-chain telemetry risks across North American corridors.",
+      "source": "U.S. Dept. of Commerce / BIS Final Rule"
+    },
+    {
+      "id": "CI-03",
+      "sector": "Bases/Force Protection",
+      "title": "PSAB E-3G (81-0005) Loss \u2014 Archival Shahed-136 Clip Provenance",
+      "actor": "Iran (IRGC-IO / Shargh Daily \u2192 Fars News)",
+      "actorTier": "Adversary",
+      "ciVector": "IO-PROVENANCE",
+      "ciConfidence": "Indicator",
+      "grade": "C",
+      "ciStatus": "Archival",
+      "linkedSc": [
+        "SC-03"
+      ],
+      "lat": 24.06,
+      "lon": 47.58,
+      "summary": "March 27, 2026 USAF E-3G 81-0005 loss at Prince Sultan Air Base (Grade B loss) resurfaced Jan 1, 2027 via 5.8s archival Shahed-136 clip (~9-month delay; Shargh Daily \u2192 Fars News). Archival release timing reflects IO/propaganda provenance risk (Grade C).",
+      "source": "Public OSINT / Shargh Daily / Fars News archival attribution"
+    },
+    {
+      "id": "CI-04",
+      "sector": "DIB/R&D/Supply Chain",
+      "title": "PRC Cellular Modules \u2014 'Hidden Control' Embedded Firmware Watch",
+      "actor": "China (PRC state-linked OEMs)",
+      "actorTier": "Adversary",
+      "ciVector": "SUPPLY-CHAIN",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-21",
+        "SC-01"
+      ],
+      "lat": 31.23,
+      "lon": 121.47,
+      "summary": "Public national-security assessments flagging cellular IoT/modem modules manufactured in China for potential remote disablement, firmware hijacking, and dual-use data exfiltration.",
+      "source": "FCC / Congressional Select Committee public reports"
+    },
+    {
+      "id": "CI-05",
+      "sector": "DIB/R&D/Supply Chain",
+      "title": "Export-Control Circumvention & Academic/Contractor Vetting",
+      "actor": "Russia / China procurement fronts",
+      "actorTier": "Adversary",
+      "ciVector": "TECH-TRANSFER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-16",
+        "SC-21"
+      ],
+      "lat": 42.36,
+      "lon": -71.06,
+      "summary": "Ongoing DOJ/BIS enforcement targeting front-company transshipment of dual-use avionics, FPGA/AI chips, and defense-funded academic R&D talent recruitment.",
+      "source": "DOJ / BIS Entity List public filings"
+    },
+    {
+      "id": "CI-06",
+      "sector": "Cyber/Insider",
+      "title": "HaloPSA 'Halo2Shell' (CVE-2026-160777) \u2014 BOD 26-04 Jan 3 Deadline",
+      "actor": "Opportunistic / State-Aligned Exploitation",
+      "actorTier": "Adversary",
+      "ciVector": "CYBER-INSIDER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-06",
+        "SC-22"
+      ],
+      "lat": 38.8,
+      "lon": -77.15,
+      "summary": "CISA KEV addition and BOD 26-04 federal remediation deadline (Jan 3, 2027) targeting HaloPSA MSP supply-chain access affecting defense/IT contractors.",
+      "source": "CISA KEV / BOD 26-04 public directive"
+    },
+    {
+      "id": "CI-07",
+      "sector": "Cyber/Insider",
+      "title": "DPRK Remote IT-Worker Infiltration of U.S. Tech & DIB Contractors",
+      "actor": "DPRK (RGB / Munitions Industry Dept.)",
+      "actorTier": "Adversary",
+      "ciVector": "CYBER-INSIDER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-06",
+        "SC-10"
+      ],
+      "lat": 39.03,
+      "lon": 125.75,
+      "summary": "Documented FBI/DOJ/OFAC advisories on fraudulent DPRK remote IT workers using stolen identities and laptop farms to generate revenue and gain insider network access.",
+      "source": "FBI / DOJ / Treasury OFAC public advisories"
+    },
+    {
+      "id": "CI-08",
+      "sector": "Cyber/Insider",
+      "title": "Handala Insider-Leak Solicitation Campaign",
+      "actor": "Iran-aligned persona (Handala)",
+      "actorTier": "Proxy/High-Friction",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Unverified",
+      "grade": "D",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-03",
+        "SC-06"
+      ],
+      "lat": 32.08,
+      "lon": 34.78,
+      "summary": "Telegram/darknet solicitation claims offering payment for defense/corporate insider leaks. Treated strictly as Unverified (Grade D) IO/HUMINT solicitation.",
+      "source": "Public cyber-TI monitoring"
+    },
+    {
+      "id": "CI-09",
+      "sector": "Critical Infra/Maritime/Subsea",
+      "title": "Strait of Hormuz & Persian Gulf GNSS/GPS Interference",
+      "actor": "Iran / Regional EW actors",
+      "actorTier": "Adversary",
+      "ciVector": "SIGINT-EW",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-03",
+        "SC-08"
+      ],
+      "lat": 26.56,
+      "lon": 56.25,
+      "summary": "Recurring ADS-B/AIS NIC degradation and spoofing clusters in the Strait of Hormuz corridor affecting tanker routing and aviation safety.",
+      "source": "adsb.lol GNSS integrity / UKMTO public notices"
+    },
+    {
+      "id": "CI-10",
+      "sector": "Critical Infra/Maritime/Subsea",
+      "title": "Enbridge Line 5 & Great Lakes Port Telemetry Exposure",
+      "actor": "Foreign State / Ransomware Reconnaissance",
+      "actorTier": "Adversary",
+      "ciVector": "CYBER-INSIDER",
+      "ciConfidence": "Indicator",
+      "grade": "C",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-25"
+      ],
+      "lat": 45.82,
+      "lon": -84.73,
+      "summary": "OT/SCADA and cross-border pipeline/port telemetry attack-surface monitoring linked to Northern Border energy chokepoint resilience.",
+      "source": "CISA ICS advisories (public)"
+    },
+    {
+      "id": "CI-11",
+      "sector": "Critical Infra/Maritime/Subsea",
+      "title": "Baltic & Indo-Pacific Subsea Cable Anchor-Drag / Proximity Watch",
+      "actor": "Russia / PRC-linked shadow vessels",
+      "actorTier": "Adversary",
+      "ciVector": "SIGINT-EW",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-05",
+        "SC-04"
+      ],
+      "lat": 59.5,
+      "lon": 24.5,
+      "summary": "AIS dark-fleet loitering and repeated subsea telecom/power cable disruption patterns in the Gulf of Finland and Taiwan Strait approaches.",
+      "source": "NATO / Nordic maritime public releases"
+    },
+    {
+      "id": "CI-12",
+      "sector": "Illicit Finance/Shell Networks",
+      "title": "CENTCOM $475M Iranian Crypto Seizure & Evasion Rails",
+      "actor": "Iran (IRGC / sanctioned facilitators)",
+      "actorTier": "Adversary",
+      "ciVector": "FIN-EVASION",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Mitigated",
+      "linkedSc": [
+        "SC-03",
+        "SC-20"
+      ],
+      "lat": 35.69,
+      "lon": 51.39,
+      "summary": "Publicly reported $475M Iranian-linked cryptocurrency seizure highlighting persistent stablecoin and shadow-broker networks bypassing OFAC controls.",
+      "source": "Public DOJ / CENTCOM / OFAC disclosures"
+    },
+    {
+      "id": "CI-13",
+      "sector": "Illicit Finance/Shell Networks",
+      "title": "Offshore Ship-Registry & Transshipment Shell Nodes (IS-01\u2013IS-36)",
+      "actor": "Russia / Iran / DPRK evasion brokers",
+      "actorTier": "Adversary",
+      "ciVector": "FIN-EVASION",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-04",
+        "SC-03",
+        "SC-21"
+      ],
+      "lat": 19.31,
+      "lon": -81.25,
+      "summary": "Cross-reference to GTRAX IS-01\u2013IS-36 offshore registry and financial jurisdictions flagged for flag-hopping, opaque beneficial ownership, and sanctioned oil/chip transshipment.",
+      "source": "OFAC / EU Sanctions / OpenSanctions"
+    },
+    {
+      "id": "CI-14",
+      "sector": "State CI Profile",
+      "title": "Iran \u2014 MOIS & IRGC-IO Intelligence Apparatus",
+      "actor": "Iran (MOIS / IRGC-IO)",
+      "actorTier": "Adversary",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-03",
+        "SC-13",
+        "SC-20"
+      ],
+      "lat": 35.72,
+      "lon": 51.42,
+      "summary": "Primary Iranian foreign intelligence, counterintelligence, diaspora intimidation, proxy coordination, and cyber/IO services.",
+      "source": "Public U.S./allied threat assessments"
+    },
+    {
+      "id": "CI-15",
+      "sector": "State CI Profile",
+      "title": "Cuba \u2014 DI / DCI Western Hemisphere Collection",
+      "actor": "Cuba (DI / MININT)",
+      "actorTier": "Adversary",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-23"
+      ],
+      "lat": 23.11,
+      "lon": -82.37,
+      "summary": "Cuban Directorate of Intelligence (DI) long-standing HUMINT recruitment, diplomatic-cover collection, and Russia/PRC SIGINT hosting posture.",
+      "source": "DOJ historical indictments / ODNI Annual Threat Assessment"
+    },
+    {
+      "id": "CI-16",
+      "sector": "State CI Profile",
+      "title": "China \u2014 MSS, MPS & United Front Work Dept.",
+      "actor": "China (MSS / MPS / UFWD)",
+      "actorTier": "Adversary",
+      "ciVector": "TECH-TRANSFER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-01",
+        "SC-02",
+        "SC-16",
+        "SC-21"
+      ],
+      "lat": 39.9,
+      "lon": 116.4,
+      "summary": "Integrated state/commercial intelligence ecosystem targeting dual-use tech, semiconductor supply chains, diaspora communities, and political influence.",
+      "source": "ODNI ATA / FBI / DOJ public reports"
+    },
+    {
+      "id": "CI-17",
+      "sector": "State CI Profile",
+      "title": "Russia \u2014 FSB, SVR & GRU Hybrid Operations",
+      "actor": "Russia (FSB / SVR / GRU)",
+      "actorTier": "Adversary",
+      "ciVector": "CYBER-INSIDER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-04",
+        "SC-05",
+        "SC-22"
+      ],
+      "lat": 55.75,
+      "lon": 37.62,
+      "summary": "Multi-service doctrine spanning domestic CI/border pressure (FSB), foreign cover/cyber (SVR), and military sabotage/EW/kinetic proxies (GRU).",
+      "source": "ODNI ATA / NATO / EU public disclosures"
+    },
+    {
+      "id": "CI-18",
+      "sector": "State CI Profile",
+      "title": "DPRK \u2014 Reconnaissance General Bureau (RGB)",
+      "actor": "DPRK (RGB)",
+      "actorTier": "Adversary",
+      "ciVector": "FIN-EVASION",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-10",
+        "SC-06"
+      ],
+      "lat": 39.04,
+      "lon": 125.76,
+      "summary": "Primary foreign intelligence and revenue-generating cyber/crypto heist directorate funding WMD/missile programs.",
+      "source": "UN Panel of Experts / OFAC / FBI"
+    },
+    {
+      "id": "CI-19",
+      "sector": "State CI Profile",
+      "title": "Venezuela \u2014 SEBIN & DGCIM Regime Security",
+      "actor": "Venezuela (SEBIN / DGCIM)",
+      "actorTier": "Adversary",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-15",
+        "SC-23"
+      ],
+      "lat": 10.48,
+      "lon": -66.9,
+      "summary": "Civilian and military counterintelligence services closely advised by Cuban/Russian counterparts; regional Caribbean & diaspora friction.",
+      "source": "UN Fact-Finding Mission / U.S. State Dept. public reports"
+    },
+    {
+      "id": "CI-20",
+      "sector": "State CI Profile",
+      "title": "Belarus \u2014 KGB Border & Hybrid Alignment",
+      "actor": "Belarus (KGB)",
+      "actorTier": "Adversary",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-04"
+      ],
+      "lat": 53.9,
+      "lon": 27.56,
+      "summary": "Tightly integrated with Russian FSB/GRU; NATO eastern-flank border pressure, migrant weaponization, and transit-hub CI risk.",
+      "source": "EU / Polish & Baltic border agency public releases"
+    },
+    {
+      "id": "CI-21",
+      "sector": "Partner/Ally CI Friction",
+      "title": "Israel \u2014 Operational Compartmentalization & Commercial Spyware",
+      "actor": "Israel (Ally \u2014 tech/op friction)",
+      "actorTier": "Ally/Partner Friction",
+      "ciVector": "TECH-TRANSFER",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-03",
+        "SC-13"
+      ],
+      "lat": 32.07,
+      "lon": 34.78,
+      "summary": "Close security ally; analytical CI friction strictly scoped to operational compartmentalization and U.S. Entity List restrictions on specific commercial spyware vendors.",
+      "source": "U.S. Commerce BIS / public policy disclosures"
+    },
+    {
+      "id": "CI-22",
+      "sector": "Partner/Ally CI Friction",
+      "title": "T\u00fcrkiye \u2014 Strategic Hedging & Diaspora Monitoring",
+      "actor": "T\u00fcrkiye (NATO Ally \u2014 hedging friction)",
+      "actorTier": "Ally/Partner Friction",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Corroborated",
+      "grade": "B",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-04",
+        "SC-13"
+      ],
+      "lat": 39.93,
+      "lon": 32.86,
+      "summary": "NATO ally maintaining dual-track Russia/West economic/defense hedging and documented diaspora monitoring friction in Europe/North America.",
+      "source": "Public NATO/European parliamentary & DOJ records"
+    },
+    {
+      "id": "CI-23",
+      "sector": "Partner/Ally CI Friction",
+      "title": "India \u2014 North America Transnational-Repression Friction",
+      "actor": "India (Strategic Partner \u2014 legal/diplomatic friction)",
+      "actorTier": "Ally/Partner Friction",
+      "ciVector": "HUMINT",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-25",
+        "SC-12"
+      ],
+      "lat": 45.42,
+      "lon": -75.7,
+      "summary": "Key Indo-Pacific partner; discrete CI friction documented strictly per public U.S. DOJ indictments and Canadian RCMP statements regarding alleged transnational repression.",
+      "source": "Public U.S. DOJ & Canadian RCMP disclosures"
+    },
+    {
+      "id": "CI-24",
+      "sector": "Partner/Ally CI Friction",
+      "title": "Gulf Host-Nation Verification & Dual-Use Transshipment Limits",
+      "actor": "Gulf Partners (GCC \u2014 non-aligned hedging)",
+      "actorTier": "Non-Aligned",
+      "ciVector": "FIN-EVASION",
+      "ciConfidence": "Indicator",
+      "grade": "C",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-03",
+        "SC-21"
+      ],
+      "lat": 25.2,
+      "lon": 55.27,
+      "summary": "Verification limits on re-export/end-use compliance for dual-use electronics and sanctioned energy/financial flows transiting regional hubs.",
+      "source": "Public U.S. Treasury / BIS outreach notices"
+    },
+    {
+      "id": "CI-25",
+      "sector": "Partner/Ally CI Friction",
+      "title": "EU / Five Eyes Privacy & Intelligence-Sharing Silos",
+      "actor": "EU / Five Eyes (Allies \u2014 regulatory friction)",
+      "actorTier": "Ally/Partner Friction",
+      "ciVector": "CYBER-INSIDER",
+      "ciConfidence": "Confirmed",
+      "grade": "A",
+      "ciStatus": "Active",
+      "linkedSc": [
+        "SC-22",
+        "SC-06"
+      ],
+      "lat": 50.85,
+      "lon": 4.35,
+      "summary": "Structural legal friction (GDPR, national classification caveats, commercial-data restrictions) slowing rapid cross-border cyber/CI indicator sharing among allies.",
+      "source": "Public EU/NATO/Five Eyes policy frameworks"
+    }
+  ]
+}

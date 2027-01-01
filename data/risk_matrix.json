@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfDtg": "011605Z JAN 27",
+  "asOfDtg": "011847Z JAN 27",
   "sourceNote": "Read-only mirror of GTRAX Dossier Priority & Risk-Calculus Matrix (SC-01 to SC-23). Informational research only \u2014 not personalized financial advice.",
   "weights": {
     "capitalImpact": 25,
@@ -27,7 +27,8 @@
         "buyerPull": 5,
         "nearTermCatalyst": 5,
         "osintEdge": 5,
-        "buildEfficiency": 5
+        "buildEfficiency": 5,
+        "ciExposure": 4
       },
       "xVal": 86.2,
       "yVal": 85.3,
@@ -52,7 +53,8 @@
         "buyerPull": 5,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 5
       },
       "xVal": 100.0,
       "yVal": 70.5,
@@ -77,7 +79,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 5,
         "osintEdge": 5,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 5
       },
       "xVal": 100.0,
       "yVal": 80.8,
@@ -102,7 +105,8 @@
         "buyerPull": 5,
         "nearTermCatalyst": 5,
         "osintEdge": 5,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 5
       },
       "xVal": 75.0,
       "yVal": 84.6,
@@ -127,7 +131,8 @@
         "buyerPull": 4,
         "nearTermCatalyst": 4,
         "osintEdge": 5,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 4
       },
       "xVal": 75.0,
       "yVal": 67.7,
@@ -152,7 +157,8 @@
         "buyerPull": 4,
         "nearTermCatalyst": 5,
         "osintEdge": 3,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 5
       },
       "xVal": 75.0,
       "yVal": 87.8,
@@ -177,7 +183,8 @@
         "buyerPull": 5,
         "nearTermCatalyst": 2,
         "osintEdge": 3,
-        "buildEfficiency": 5
+        "buildEfficiency": 5,
+        "ciExposure": 4
       },
       "xVal": 75.0,
       "yVal": 31.6,
@@ -202,7 +209,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 2,
         "osintEdge": 4,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 5
       },
       "xVal": 100.0,
       "yVal": 23.9,
@@ -227,7 +235,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 5
       },
       "xVal": 75.0,
       "yVal": 67.0,
@@ -252,7 +261,8 @@
         "buyerPull": 4,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 5
+        "buildEfficiency": 5,
+        "ciExposure": 4
       },
       "xVal": 72.0,
       "yVal": 78.0,
@@ -277,7 +287,8 @@
         "buyerPull": 4,
         "nearTermCatalyst": 4,
         "osintEdge": 5,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 4
       },
       "xVal": 50.0,
       "yVal": 65.5,
@@ -302,7 +313,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 4,
         "osintEdge": 2,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 2
       },
       "xVal": 88.8,
       "yVal": 64.9,
@@ -327,7 +339,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 2
       },
       "xVal": 61.3,
       "yVal": 65.5,
@@ -352,7 +365,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 4,
         "osintEdge": 5,
-        "buildEfficiency": 5
+        "buildEfficiency": 5,
+        "ciExposure": 4
       },
       "xVal": 50.0,
       "yVal": 61.0,
@@ -377,7 +391,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 3,
         "osintEdge": 3,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 3
       },
       "xVal": 66.0,
       "yVal": 56.0,
@@ -402,7 +417,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 4
       },
       "xVal": 50.0,
       "yVal": 66.3,
@@ -427,7 +443,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 3,
         "osintEdge": 4,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 4
       },
       "xVal": 50.0,
       "yVal": 47.2,
@@ -452,7 +469,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 2,
         "osintEdge": 3,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 5
       },
       "xVal": 63.8,
       "yVal": 26.1,
@@ -477,7 +495,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 4,
         "osintEdge": 4,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 3
       },
       "xVal": 50.0,
       "yVal": 68.0,
@@ -502,7 +521,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 2,
         "osintEdge": 3,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 3
       },
       "xVal": 63.8,
       "yVal": 41.4,
@@ -527,7 +547,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 3,
         "osintEdge": 4,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 3
       },
       "xVal": 50.0,
       "yVal": 44.8,
@@ -552,7 +573,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 3,
         "osintEdge": 3,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 4
       },
       "xVal": 50.0,
       "yVal": 46.5,
@@ -577,7 +599,8 @@
         "buyerPull": 3,
         "nearTermCatalyst": 2,
         "osintEdge": 3,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 3
       },
       "xVal": 25.0,
       "yVal": 29.5,
@@ -602,7 +625,8 @@
         "buyerPull": 2,
         "nearTermCatalyst": 2,
         "osintEdge": 3,
-        "buildEfficiency": 4
+        "buildEfficiency": 4,
+        "ciExposure": 3
       },
       "xVal": 25.0,
       "yVal": 37.2,
@@ -627,7 +651,8 @@
         "buyerPull": 1,
         "nearTermCatalyst": 1,
         "osintEdge": 2,
-        "buildEfficiency": 3
+        "buildEfficiency": 3,
+        "ciExposure": 3
       },
       "xVal": 25.0,
       "yVal": 10.5,

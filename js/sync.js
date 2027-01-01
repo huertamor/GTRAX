@@ -4,7 +4,7 @@ import {
   SHEET_TABS, STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, esc, normalizeKey, extractFirstUrl, cleanNum,
   deduplicateAndNormalize, showToast
-} from './utils.js?v=3.0a3';
+} from './utils.js?v=3.0b1';
 
 let _onSyncComplete = () => {};
 export function registerSyncCallback(fn) {
@@ -505,7 +505,13 @@ function renderActiveTab() { _onSyncComplete(); }
       }
       if (footer) {
         const ds = (state.data && state.data.meta && state.data.meta.dedupStats) || {};
-        footer.textContent = `Source of Truth: Global Defense & Cross-Market Intelligence Tracker (${state.data.meta?.tabsRead || 13} consolidated tabs, read-only lagged snapshot) • ${ds.powerPlayersUnique || state.data.powerPlayers.length} entities • ${ds.unifiedHub || (state.data.unifiedHub||[]).length} unified hub • ${(state.data.nuclearEntities||[]).length} nuclear • ${(state.data.aiEntities||[]).length} AI/IC • ${ds.telegramUnique || state.data.telegram.length} Telegram channels.`;
+        const primarySpan = footer.querySelector(':scope > span');
+        const summaryText = `GTRAX v3.0 · ${state.data.meta?.tabsRead || 13} tabs · ${ds.powerPlayersUnique || state.data.powerPlayers.length} entities · ${ds.unifiedHub || (state.data.unifiedHub||[]).length} hub · ${(state.data.nuclearEntities||[]).length} nuclear · ${(state.data.aiEntities||[]).length} AI/IC`;
+        if (primarySpan) {
+          primarySpan.textContent = summaryText;
+        } else {
+          footer.textContent = summaryText;
+        }
       }
     }
 

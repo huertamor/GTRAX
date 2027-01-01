@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-01T16:05:00Z",
+    "snapshotTimestamp": "2027-01-01T18:50:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 242,
-      "catalysts": 60,
-      "monitorFeed": 258,
+      "catalysts": 64,
+      "monitorFeed": 266,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 258,
+    "monitorFeedCount": 266,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -6495,9 +6495,125 @@
       "impact": "Medium–High / Strategic Corridor & Energy Logistics",
       "source": "FT (Dec 10, 2026) / GTRAX Dec 31 Sync",
       "status": "Active Watch"
+    },
+    {
+      "id": "CAT-J01-01",
+      "date": "2027-01-03",
+      "dtg": "031800Z JAN 27",
+      "title": "Crude Futures Reopen & Tehran 5-FM Summit",
+      "theater": "CENTCOM / Global Energy",
+      "impact": "High",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "CAT-J01-02",
+      "date": "2027-01-15",
+      "dtg": "152359Z JAN 27",
+      "title": "U.S. Battery Supply-Chain Public Comment Deadline",
+      "theater": "U.S. / Global Minerals",
+      "impact": "Medium",
+      "linkedScenario": "SC-02"
+    },
+    {
+      "id": "CAT-J01-03",
+      "date": "2027-02-01",
+      "dtg": "010000Z FEB 27",
+      "title": "Ukraine Gripen Milestone Window (Feb 2027)",
+      "theater": "Europe / Ukraine",
+      "impact": "High",
+      "linkedScenario": "SC-04"
+    },
+    {
+      "id": "CAT-CI-01",
+      "date": "2027-01-03",
+      "dtg": "032359Z JAN 27",
+      "title": "CISA BOD 26-04 HaloPSA (CVE-2026-160777) Remediation Deadline",
+      "theater": "U.S. Federal / DIB",
+      "impact": "High",
+      "linkedScenario": "SC-06"
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-J01-01",
+      "dtg": "011844Z JAN 27",
+      "title": "AP Report: Cuba IC-Briefing Gap & Severed Diplomatic Ties",
+      "theater": "Americas / Caribbean",
+      "category": "Diplomatic / Posture",
+      "summary": "Associated Press reports Intelligence Community briefing gap prior to Cuba escalation alongside severed diplomatic ties and heightened regional readiness.",
+      "linkedScenario": "SC-23",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-J01-02",
+      "dtg": "011844Z JAN 27",
+      "title": "Refined Copper Tariff Step-Up: 15% → 30% ($6.09/lb Surge)",
+      "theater": "Global / Commodities",
+      "category": "Trade / Critical Minerals",
+      "summary": "Refined copper tariff schedule steps from 15% to 30%, driving spot/futures surge to $6.09/lb with direct industrial, grid, and defense-electronics cost impact.",
+      "linkedScenario": "SC-02",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-J01-03",
+      "dtg": "011844Z JAN 27",
+      "title": "U.S.–Canada Connected Vehicle Advisory (CVSA Border Check)",
+      "theater": "Americas / Northern Border",
+      "category": "Homeland / Supply Chain",
+      "summary": "Joint border compliance watch as U.S. BIS connected-vehicle software restrictions take effect Jan 1, 2027 across cross-border commercial corridors.",
+      "linkedScenario": "SC-25",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-J01-04",
+      "dtg": "011844Z JAN 27",
+      "title": "CENTCOM / UKMTO / IMO / UAE 2026 Maritime Tallies (Hormuz)",
+      "theater": "CENTCOM / Strait of Hormuz",
+      "category": "Maritime / Chokepoint",
+      "summary": "Year-end 2026 aggregated maritime security tallies confirm sustained tanker/commercial threat tempo in the Strait of Hormuz and Gulf of Oman.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-J01-05",
+      "dtg": "011844Z JAN 27",
+      "title": "Ukraine Air Power: 100 F-16 Talks & Feb 2027 Gripen Window",
+      "theater": "Europe / Ukraine",
+      "category": "Force Posture / Aviation",
+      "summary": "Discussions reported around expanding Ukrainian F-16 fleet pathway toward 100 airframes alongside a prospective February 2027 Gripen delivery/milestone window.",
+      "linkedScenario": "SC-04",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-J01-06",
+      "dtg": "312359Z DEC 26",
+      "title": "Dec 31 U.S. Naval Contract Awards ($210.9M Base)",
+      "theater": "U.S. DIB / Naval",
+      "category": "Procurement / DIB",
+      "summary": "Year-end DoD/Navy contract announcements totaling $210.9M in base awards supporting fleet sustainment and maritime defense readiness.",
+      "linkedScenario": "SC-19",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-CI-02",
+      "dtg": "011847Z JAN 27",
+      "title": "HaloPSA 'Halo2Shell' (CVE-2026-160777) — CISA BOD 26-04 Jan 3 Deadline",
+      "theater": "Global / U.S. DIB",
+      "category": "CI / Cyber-Insider",
+      "summary": "Active exploitation KEV alert affecting MSP/IT contractor environments; federal BOD 26-04 remediation deadline Jan 3, 2027.",
+      "linkedScenario": "SC-06",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-CI-01",
+      "dtg": "011847Z JAN 27",
+      "title": "PSAB E-3G (81-0005) Archival Shahed-136 Clip (Grade B Loss / Grade C Provenance)",
+      "theater": "CENTCOM / Saudi Arabia",
+      "category": "CI / IO-Provenance",
+      "summary": "March 27, 2026 USAF E-3G 81-0005 loss resurfaced Jan 1, 2027 via 5.8s archival clip (~9-month delay; Shargh Daily -> Fars News). Loss assessed Grade B; release provenance/timing assessed Grade C.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Corroborated / Indicator"
+    },
     {
       "date": "2026-12-31",
       "dtg": "312000Z DEC 26",

@@ -2,8 +2,8 @@
 // Links SC-M01..SC-M44 bottlenecks -> export controls/deadlines -> defense platforms -> correlated tickers/FX
 // Includes verified EMSO / Counter-UAS partner link: MSI (Silvus/RFeye) <-> Rheinmetall Air Defence (Skynex / Skymaster)
 // Strict Guardrail: CORRELATION ≠ CAUSATION · Vendor specs labeled explicitly · Zero fabricated live quotes.
-import { state, esc, safeUrl } from './utils.js?v=3.0a3';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0a3';
+import { state, esc, safeUrl } from './utils.js?v=3.0b1';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0b1';
 
 const egState = {
   filter: 'restricted', // 'all' | 'critical' | 'restricted' | 'deadlines' | 'emso'

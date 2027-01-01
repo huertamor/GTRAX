@@ -1,7 +1,7 @@
 // GTRAX — International Cross-Market Corollary & Exposure Directory (119 public instruments)
 // Exposure & Corollary Directory ONLY — zero fabricated live quotes; correlation != causation.
-import { state, esc, safeUrl } from './utils.js?v=3.0a3';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0a3';
+import { state, esc, safeUrl } from './utils.js?v=3.0b1';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b1';
 
 const mdState = {
   loaded: false,
@@ -69,7 +69,7 @@ function lensBorderCls(it, lens) {
 function ensureLoaded(hostId) {
   if (mdState.loaded || mdState.loading) return;
   mdState.loading = true;
-  fetch('./data/markets_directory.json?v=3.0a3', { cache: 'no-cache' })
+  fetch('./data/markets_directory.json?v=3.0b1', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();

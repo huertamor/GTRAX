@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0a3';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0b1';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,12 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=3.0a3';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0a3';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0a3';
-import { fetchDossier } from './dossiers.js?v=3.0a3';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0a3';
-import { formatCoordBlock } from './coords.js?v=3.0a3';
+} from './airspace_monitor.js?v=3.0b1';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0b1';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0b1';
+import { fetchDossier } from './dossiers.js?v=3.0b1';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b1';
+import { formatCoordBlock } from './coords.js?v=3.0b1';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -31,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=3.0a3';
+} from './maritime_monitor.js?v=3.0b1';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -56,6 +56,7 @@ const tmState = {
     hqs: false,
     usBases: false,
     borderPosture: false,
+    ciLayer: false,
     impactPoints: false,
     strikeVectors: false,
     infraLinks: false,
@@ -121,6 +122,11 @@ const tmState = {
   borderPostureError: null,
   borderPostureFilter: 'ALL',
   borderPostureGroup: null,
+  ciData: null,
+  ciLoading: false,
+  ciError: null,
+  ciFilter: 'ALL',
+  ciGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   restrictionsGroup: null,
@@ -1438,7 +1444,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=3.0a3', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=3.0b1', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2278,7 +2284,7 @@ async function ensureStrikeWavesLoaded() {
   if (tmState.strikeWavesData || tmState.strikeWavesLoading) return;
   tmState.strikeWavesLoading = true;
   try {
-    const resp = await fetch('./data/strike_waves.json?v=3.0a3', { cache: 'no-cache' });
+    const resp = await fetch('./data/strike_waves.json?v=3.0b1', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.strikeWavesData = await resp.json();
   } catch (_) {
@@ -2450,7 +2456,7 @@ async function ensureImpactPointsLoaded() {
   if (tmState.impactPointsData || tmState.impactPointsLoading) return;
   tmState.impactPointsLoading = true;
   try {
-    const resp = await fetch('./data/impact_points.json?v=3.0a3', { cache: 'no-cache' });
+    const resp = await fetch('./data/impact_points.json?v=3.0b1', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.impactPointsData = await resp.json();
   } catch (_) {
@@ -2585,7 +2591,7 @@ async function ensureUsBasesLoaded() {
   if (tmState.usBasesData || tmState.usBasesLoading) return;
   tmState.usBasesLoading = true;
   try {
-    const resp = await fetch('./data/us_bases.json?v=3.0a3', { cache: 'no-cache' });
+    const resp = await fetch('./data/us_bases.json?v=3.0b1', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.usBasesData = await resp.json();
     tmState.usBasesError = null;
@@ -2596,6 +2602,7 @@ async function ensureUsBasesLoaded() {
     if (tmState.layers.usBases) {
       renderUsBasesLayer();
   renderBorderPostureLayer();
+  renderCiLayer();
   renderImpactPointsLayer();
       updateUsBasesBarUI();
     }
@@ -2687,7 +2694,7 @@ async function loadBorderPostureData() {
   if (tmState.borderPostureData || tmState.borderPostureLoading) return;
   tmState.borderPostureLoading = true;
   try {
-    const resp = await fetch('./data/border_posture.json?v=3.0a3', { cache: 'no-store' });
+    const resp = await fetch('./data/border_posture.json?v=3.0b1', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.borderPostureData = await resp.json();
     tmState.borderPostureError = null;
@@ -2807,6 +2814,85 @@ function renderBorderPostureLayer() {
   });
 }
 
+
+async function loadCiIndicatorsData() {
+  if (tmState.ciData || tmState.ciLoading) return;
+  tmState.ciLoading = true;
+  try {
+    const resp = await fetch('./data/ci_indicators.json?v=3.0b1', { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.ciData = await resp.json();
+    tmState.ciError = null;
+  } catch (err) {
+    tmState.ciError = err?.message || 'Unable to load data/ci_indicators.json';
+  } finally {
+    tmState.ciLoading = false;
+    if (tmState.layers.ciLayer) {
+      renderCiLayer();
+    }
+  }
+}
+
+function renderCiLayer() {
+  if (!tmState.map || !tmState.ciGroup) return;
+  tmState.ciGroup.clearLayers();
+  const bar = document.getElementById('tm-ci-bar');
+  if (bar) bar.classList.toggle('hidden', !tmState.layers.ciLayer);
+  if (!tmState.layers.ciLayer) return;
+
+  if (!tmState.ciData) {
+    loadCiIndicatorsData();
+    return;
+  }
+
+  const all = tmState.ciData.indicators || [];
+  const f = tmState.ciFilter || 'ALL';
+  const filtered = all.filter(it => {
+    if (f === 'ADVERSARY') return it.actorTier === 'Adversary' || it.actorTier === 'Proxy/High-Friction';
+    if (f === 'PARTNER') return it.actorTier === 'Ally/Partner Friction' || it.actorTier === 'Non-Aligned';
+    if (f === 'ARCHIVAL') return it.ciStatus === 'Archival';
+    return true;
+  });
+
+  filtered.forEach(it => {
+    if (!Number.isFinite(it.lat) || !Number.isFinite(it.lon)) return;
+    const isPartner = it.actorTier === 'Ally/Partner Friction' || it.actorTier === 'Non-Aligned';
+    const isProxy = it.actorTier === 'Proxy/High-Friction';
+    const isLowConf = it.ciConfidence === 'Indicator' || it.ciConfidence === 'Unverified';
+    const col = isPartner ? '#4aa3ff' : (isProxy ? '#f5c542' : '#ff5a5f');
+    const borderStyle = isLowConf ? `1.5px dashed ${col}` : `1.5px solid #050507`;
+    const bg = isLowConf ? `${col}33` : col;
+
+    const marker = window.L.marker([it.lat, it.lon], {
+      icon: window.L.divIcon({
+        className: 'gt-ci-icon',
+        html: `<div style="width:13px;height:13px;background:${bg};border:${borderStyle};border-radius:2px;box-shadow:0 0 0 1px ${col}66;"></div>`,
+        iconSize: [13, 13],
+        iconAnchor: [6, 6],
+      }),
+    });
+    const scList = (it.linkedSc || []).join(', ');
+    marker.bindPopup(`<div class="font-mono text-[11px] space-y-1">
+      <div class="font-semibold" style="color:${col};">${esc(it.id)} · ${esc(it.title)}</div>
+      <div class="text-[#9BA3B0]">Tier: <strong>${esc(it.actorTier)}</strong> · ${esc(it.ciVector)}</div>
+      <div class="text-[#9BA3B0]">Conf: ${esc(it.ciConfidence)} (Grade ${esc(it.grade || '?')}) · Status: ${esc(it.ciStatus)}</div>
+      <div class="text-[#C7C7CF] leading-snug">${esc(it.summary || '')}</div>
+      ${scList ? `<div class="text-[#8E8E98]">Scenarios: ${esc(scList)}</div>` : ''}
+      <div class="text-[#8E8E98]">Source: ${esc(it.source || 'Public OSINT')}</div>
+    </div>`, { maxWidth: getResponsivePopupWidth(320) });
+    marker.addTo(tmState.ciGroup);
+  });
+
+  const statusEl = document.getElementById('tm-ci-status');
+  if (statusEl) statusEl.textContent = `${filtered.length}/${all.length} CI indicators · Solid=Grade A/B, Dashed=Grade C/D`;
+  document.querySelectorAll('#tm-ci-bar [data-ci-filter]').forEach(btn => {
+    const isAct = (btn.dataset.ciFilter || 'ALL') === f;
+    btn.style.borderColor = isAct ? '#ff8a8e' : '#2A2A32';
+    btn.style.color = isAct ? '#ff8a8e' : '#C7C7CF';
+    btn.style.background = isAct ? '#1F0F12' : '#08080A';
+  });
+}
+
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderCountriesLayer();
@@ -2820,6 +2906,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderHqsLayer();
   renderUsBasesLayer();
   renderBorderPostureLayer();
+  renderCiLayer();
   renderScenarioNodesLayer();
   renderRestrictionsLayer();
   renderRefNgaPortsLayer();
@@ -2871,6 +2958,7 @@ export function destroyTacticalMap() {
     tmState.hqGroup = null;
     tmState.usBasesGroup = null;
     tmState.borderPostureGroup = null;
+    tmState.ciGroup = null;
     tmState.impactPointsGroup = null;
     tmState.strikeVectorsGroup = null;
     tmState.infraLinksGroup = null;
@@ -2924,6 +3012,7 @@ function applyTmLayerButtonStyles(host) {
     refDodMirta: ['border-[#43d98a] bg-[#0D1E16] text-[#43d98a]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     usBases: ['border-[#4aa3ff] bg-[#0E1824] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     borderPosture: ['border-[#43d98a] bg-[#0D1E16] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    ciLayer: ['border-[#ff8a8e] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     impactPoints: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     strikeVectors: ['border-[#E6C987] bg-[#221B10] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     infraLinks: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
@@ -2997,6 +3086,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="scenario">SCENARIO <span class="ml-0.5 text-[#4aa3ff]">${esc(tmState.activeScenarioId)}</span></button>
           <button type="button" data-tm-layer="usBases" title="Toggle 81 major unclassified U.S. military bases (CONUS &amp; OCONUS) with MIL-STD-2525D/E symbology">US BASES <span id="tm-usbases-count" class="ml-0.5 text-[#4aa3ff]">81</span></button>
           <button type="button" data-tm-layer="borderPosture" title="Toggle U.S. Border Posture (9 South + 8 North USBP Sectors, AK/Yukon seam, chokepoints, Smart Wall/AST/NII)">BORDER POSTURE <span id="tm-bp-count" class="ml-0.5 text-[#43d98a]">18</span></button>
+          <button type="button" data-tm-layer="ciLayer" title="Toggle Cross-Sector Counterintelligence Layer (Adversaries &amp; Partner Friction clearly separated)">CI LAYER <span id="tm-ci-count" class="ml-0.5 text-[#ff8a8e]">25</span></button>
           <button type="button" data-tm-layer="impactPoints" title="Toggle unclassified precision target &amp; point-of-impact coordinates (DD/DMS/MGRS + confidence tags)">IMPACT PTS <span id="tm-impact-count" class="ml-0.5 text-[#E37A80]">7</span></button>
           <button type="button" data-tm-layer="strikeVectors" title="Toggle origin-to-target corridor arcs (solid = Documented, dashed = Inference/Unverified)">STRIKE VECTORS <span id="tm-vectors-count" class="ml-0.5 text-[#E6C987]">6</span></button>
           <button type="button" data-tm-layer="infraLinks" title="Toggle cascading energy/grid/maritime infrastructure dependency links">INFRA LINKS <span id="tm-infra-count" class="ml-0.5 text-[#E37A80]">4</span></button>
@@ -3051,6 +3141,15 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <a href="https://tfr.faa.gov/" target="_blank" rel="noopener" class="px-1.5 py-0.5 text-[#f5c542] underline">FAA TFRs ↗</a>
         </div>
         <span id="tm-bp-status" class="text-[#8E8E98]">Aggregate published OSINT · Zero individual telemetry</span>
+      </div>
+
+      <!-- Toggleable Cross-Sector Counterintelligence (CI) Filter Bar -->
+      <div id="tm-ci-bar" class="${tmState.layers.ciLayer ? '' : 'hidden '}px-3 py-1.5 border-b border-[#1E1E24] bg-[#10090B] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[#ff8a8e] font-semibold">CI Layer:</span>
+          ${[['ALL', 'ALL'], ['ADVERSARY', 'ADVERSARY'], ['PARTNER', 'PARTNER FRICTION'], ['ARCHIVAL', 'ARCHIVAL']].map(([k, lbl]) => `<button type="button" data-ci-filter="${k}" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#C7C7CF] hover:text-[#FFFFFF]">${lbl}</button>`).join('')}
+        </div>
+        <span id="tm-ci-status" class="text-[#8E8E98]">Red=Adversary · Amber=Proxy · Blue=Ally/Partner Friction (separate)</span>
       </div>
 
       <!-- Public-Domain Reference Overlays Drawer Strip (Opt-in OFF by default, Graceful Fallback) -->
@@ -3126,6 +3225,9 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     }
     else if (k === 'borderPosture') {
       renderBorderPostureLayer();
+    }
+    else if (k === 'ciLayer') {
+      renderCiLayer();
     }
     else if (k === 'scenario') renderScenarioNodesLayer();
     else if (k === 'restrictions' || k === 'showInactiveRestrictions' || k === 'showUnverifiedExtensions') renderRestrictionsLayer();
@@ -3254,6 +3356,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.hqGroup = window.L.layerGroup().addTo(map);
   tmState.usBasesGroup = window.L.layerGroup().addTo(map);
   tmState.borderPostureGroup = window.L.layerGroup().addTo(map);
+  tmState.ciGroup = window.L.layerGroup().addTo(map);
   tmState.impactPointsGroup = window.L.layerGroup().addTo(map);
   tmState.strikeVectorsGroup = window.L.layerGroup().addTo(map);
   tmState.infraLinksGroup = window.L.layerGroup().addTo(map);
@@ -3300,6 +3403,10 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   if (bpDosBtn) bpDosBtn.addEventListener('click', () => {
     if (typeof window.__gtraxOpenDossier === 'function') window.__gtraxOpenDossier('SC-24');
   });
+  host.querySelectorAll('[data-ci-filter]').forEach(btn => btn.addEventListener('click', () => {
+    tmState.ciFilter = btn.dataset.ciFilter || 'ALL';
+    renderCiLayer();
+  }));
   try { map.invalidateSize(false); } catch (_) {}
   requestAnimationFrame(() => { try { map.invalidateSize(false); } catch (_) {} });
   setTimeout(() => {
