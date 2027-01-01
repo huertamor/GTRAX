@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "ARC-083",
+  "asOfDtg": "012235Z JAN 27",
+  "disclaimer": "Analytic Model Range \u00b7 Correlation \u2260 Causation \u00b7 Not Financial Advice",
+  "maritimeAttrition": [
+    {
+      "source": "CENTCOM",
+      "metric": "323 redirected \u00b7 17 disabled"
+    },
+    {
+      "source": "UKMTO",
+      "metric": "236 incidents \u00b7 212 damage \u00b7 138 casualties \u00b7 6 vessels lost (since Aug)"
+    },
+    {
+      "source": "IMO",
+      "metric": "192 incidents \u00b7 33 fatalities"
+    },
+    {
+      "source": "UAE NG",
+      "metric": "584 SAR ops \u00b7 135 rescued"
+    }
+  ],
+  "defenseEquipmentLoss": [
+    {
+      "item": "USAF E-3G Sentry (81-0005, Mar 27, 2026)",
+      "value": "CBO $500M \u00b7 1 of 16 remaining Sentries (~56% MC rate)"
+    },
+    {
+      "item": "Dec 31 U.S. Naval Awards",
+      "value": "$210.9M base"
+    }
+  ],
+  "macroBaseline": [
+    {
+      "indicator": "Brent Crude",
+      "value": "~$90.33/bbl (vs. Reuters 29-analyst 2027 poll $82.33/bbl)"
+    },
+    {
+      "indicator": "WTI Crude",
+      "value": "~$80.87/bbl"
+    },
+    {
+      "indicator": "Refined Copper",
+      "value": "+12.1% to $6.09/lb (15%\u219230% tariff)"
+    },
+    {
+      "indicator": "U.S. 10Y Yield",
+      "value": "~5.07\u20135.21%"
+    },
+    {
+      "indicator": "DXY Dollar Index",
+      "value": "~107"
+    }
+  ],
+  "sensitivityBands": [
+    {
+      "band": "Baseline",
+      "brentRange": "$82\u201395/bbl",
+      "freightInsurance": "Elevated war-risk baseline; selective diversions",
+      "ratesInflation": "Sticky 10Y ~5.0\u20135.2%; modest energy pass-through",
+      "sectorCorollaries": "Energy majors resilient; defense primes steady (LMT, RTX, NOC, XLE)"
+    },
+    {
+      "band": "Contained Flare",
+      "brentRange": "$95\u2013112/bbl",
+      "freightInsurance": "Acute Sohar/Hormuz surcharge spikes; tanker reroutes",
+      "ratesInflation": "+15\u201335 bps upside pressure on breakevens & front-end rates",
+      "sectorCorollaries": "Tankers/LNG/defense bid; airlines & chemicals margin squeeze (FRO, STNG, LNG, AAL)"
+    },
+    {
+      "band": "Prolonged Hormuz Disruption",
+      "brentRange": "$115\u2013140+/bbl",
+      "freightInsurance": "Severe insurance withdrawal; sustained maritime chokepoint closure",
+      "ratesInflation": "Stagflation shock; material central-bank policy dilemma, DXY spike",
+      "sectorCorollaries": "Broad risk-off equity drawdown; energy/gold/defense outperform (XOM, CVX, GLD, RTX)"
+    }
+  ]
+}

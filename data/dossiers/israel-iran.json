@@ -1,0 +1,165 @@
+{
+  "id": "SC-13",
+  "title": "Israel\u2013Iran Strategic Rivalry, PM Eisenkot Govt & Regional Corridor",
+  "asOfDtg": "012235Z JAN 27",
+  "horizon": "0\u201390D / Structural",
+  "evidenceGrade": "Documented / Corroborated",
+  "admiralty": "B2",
+  "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
+  "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
+  "arcRef": "ARC-083",
+  "lastUpdated": "2027-01-01T22:35:00Z",
+  "disclaimer": "Strictly unclassified open-source analysis. Israel is tracked as a close U.S. security ally with discrete operational-compartmentalization/tech-vendor CI friction strictly separated from hostile adversaries.",
+  "summary": "Traces the shift from pre-1979 Periphery Doctrine to shadow war to 2024\u20132027 direct exchanges, PM Gadi Eisenkot's government (Dec 10, 2026) and Dec 31 call with Trump, Mossad/Aman/Unit 8200 vs. MOIS/IRGC-IO CI asymmetry, Jan 1 Handala CCTV debunk, Gaza/UNIFIL wind-down, and IMEC/EMGA corridor dynamics.",
+  "keySignals": [
+    "PM Gadi Eisenkot govt (installed Dec 10, 2026) held Dec 31 call with Trump; maximal alert posture while calibrated to U.S. lead.",
+    "Jan 1 Handala CCTV debunk: purported sensitive breach clip traced to Kibbutz Hatzerim museum (Grade D / debunked IO).",
+    "Gaza Jan 1 strikes & Lebanon UNIFIL wind-down reshaping northern/southern buffer requirements.",
+    "IMEC / Eastern Mediterranean Gateway Act (Gulf -> Haifa overland corridor) advancing strategic diversification alongside Suez-bypass concepts."
+  ],
+  "mapFocus": {
+    "lat": 32.0,
+    "lon": 36.0,
+    "zoom": 6,
+    "label": "Levant / Israel / Eastern Mediterranean"
+  },
+  "aoLabel": "Israel, Lebanon, Gaza, Red Sea & Eastern Mediterranean",
+  "tabs": {
+    "defenseTerrain": {
+      "label": "Posture & Doctrine Arc",
+      "netBalance": "Israel balances maximal air-defense/readiness alert and independent intelligence superiority against coalition alignment with Washington and ongoing Gaza/Lebanon stabilization demands.",
+      "metrics": [
+        {
+          "item": "Historical Arc (Pre-1979 \u2192 2027)",
+          "echelon": [
+            "strategic"
+          ],
+          "grade": "DOC",
+          "detail": "Pre-1979 Periphery Doctrine -> post-1979 shadow war & counter-proliferation -> 2024\u20132027 direct missile/UAV/air exchanges."
+        },
+        {
+          "item": "PM Gadi Eisenkot Govt (Dec 10, 2026)",
+          "echelon": [
+            "strategic"
+          ],
+          "grade": "DOC",
+          "detail": "Dec 31 call with Trump reinforces U.S.\u2013Israel coordination: maximal readiness while generally following U.S. escalation sequencing."
+        },
+        {
+          "item": "Mossad / Aman / 8200 vs. MOIS / IRGC-IO",
+          "echelon": [
+            "operational"
+          ],
+          "grade": "DOC",
+          "detail": "Marked CI asymmetry favoring Israeli technical/HUMINT reach inside Iran, countered by Iranian diaspora/cyber/IO campaigns and commercial-leak attempts."
+        },
+        {
+          "item": "Gaza & Lebanon UNIFIL Wind-Down",
+          "echelon": [
+            "ground"
+          ],
+          "grade": "DOC",
+          "detail": "Jan 1 Gaza strike tempo alongside UNIFIL wind-down requires persistent northern/southern ISR and air-defense interceptor replenishment."
+        },
+        {
+          "item": "IMEC / EMGA Corridor",
+          "echelon": [
+            "strategic"
+          ],
+          "grade": "DOC",
+          "detail": "Lapid\u2013Meridor 120-day committee & Dec 10 FT Gulf\u2192Haifa overland corridor (Ben Gurion Canal remains unfunded Suez-bypass concept, not active Hormuz-bypass)."
+        }
+      ],
+      "caveat": "Partner CI friction (compartmentalization / specific commercial spyware Entity List items) is logged separately from hostile adversary indicators."
+    },
+    "narrativeFraming": {
+      "label": "IO Debunks & CI Asymmetry",
+      "sourcingRule": [
+        {
+          "tier": "Primary / Official",
+          "role": "IDF / Israeli PMO / White House",
+          "assessment": "Tracks Dec 31 Trump\u2013Eisenkot alignment and Jan 1 Gaza operational disclosures."
+        },
+        {
+          "tier": "Verification / Debunk",
+          "role": "OSINT Geolocation",
+          "assessment": "Jan 1 Handala CCTV clip claimed as active breach geolocated to Kibbutz Hatzerim museum \u2014 logged as debunked IO / Grade D."
+        },
+        {
+          "tier": "Regional Corridor",
+          "role": "FT / EMGA / Parliamentary records",
+          "assessment": "Separates funded overland Gulf\u2192Haifa rail concepts from unfunded Suez-bypass canal proposals."
+        }
+      ],
+      "propagandaLens": [
+        {
+          "check": "Handala CCTV Leak Claim",
+          "status": "Debunked",
+          "note": "Jan 1 video misattributed as live sensitive facility breach; verified as Kibbutz Hatzerim museum footage."
+        }
+      ],
+      "groundIndicators": [
+        {
+          "indicator": "Interceptor Stockpile & Nevatim Tempo",
+          "status": "Watch",
+          "detail": "Sustained multi-theater alert stresses Arrow/David's Sling/Iron Dome replenishment timelines."
+        },
+        {
+          "indicator": "UNIFIL Withdrawal Seam",
+          "status": "Watch",
+          "detail": "Southern Lebanon monitoring handoff increases border miscalculation risk."
+        }
+      ],
+      "dec28FramingSplit": "Allied/partner coordination notes are separated from adversary IO claims."
+    },
+    "marketsTickers": {
+      "label": "Defense & Corridor Exposure",
+      "disclaimer": "Analytic Model Range \u00b7 Correlation \u2260 Causation \u00b7 Not Financial Advice.",
+      "scenarios": [
+        {
+          "case": "Air-Defense & ISR Demand",
+          "impact": "Persistent demand for integrated missile defense, radars, and EW (ESLT, RTX, LMT, NOC)."
+        },
+        {
+          "case": "Eastern Med Energy & Shipping",
+          "impact": "Haifa/Ashdod port resilience, EastMed gas fields, and IMEC rail-corridor investment sensitivity."
+        }
+      ],
+      "watchlist": [
+        "ESLT",
+        "RTX",
+        "LMT",
+        "NOC",
+        "ZIM",
+        "CHKP",
+        "CYBR"
+      ],
+      "dec28Note": "Cross-linked to SC-03 (Iran/Hormuz) and data/iran_econ_stats.json."
+    },
+    "contingencies": {
+      "label": "Escalation Tripwires",
+      "options": [
+        {
+          "option": "Coordinated U.S.\u2013Israel Response",
+          "trigger": "Escalation following Tehran 5-FM summit failure or major maritime/base casualty."
+        },
+        {
+          "option": "Unilateral Preemption",
+          "trigger": "Acute intelligence on imminent Iranian nuclear breakout or mass-casualty strike."
+        }
+      ],
+      "parallels": [
+        {
+          "case": "2024\u20132026 Direct Exchange Cycles",
+          "lesson": "Coalition air-defense integration sharply blunts mass-raid damage but drives rapid interceptor drawdown."
+        }
+      ],
+      "tripwires": [
+        "Emergency NOTAM / Ben Gurion airspace closure or diversion surge.",
+        "Confirmed strikes against Nevatim, Haifa, or Iranian nuclear/energy nodes.",
+        "Formal UNIFIL exit triggering renewed northern front artillery/UAS exchanges.",
+        "Breakdown of Dec 31 U.S.\u2013Israel escalation coordination channel."
+      ]
+    }
+  }
+}

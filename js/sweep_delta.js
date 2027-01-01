@@ -1,7 +1,7 @@
 // GTRAX — Compact Sweep Delta & OSINT Feed Health Strip (ARC-068)
 // Strictly read-only client-side loader for ./data/osint_feeds.json.
 // Never synthesizes fake live readings; honestly displays "Pending key" / "No live feed yet".
-import { esc } from './utils.js?v=3.0b1';
+import { esc } from './utils.js?v=3.0b2';
 
 const STATUS_STYLE = {
   ok: 'border-[#2F7D57] bg-[#102019] text-[#54A47D]',
@@ -29,7 +29,7 @@ async function fetchOsintFeeds() {
   if (_loading) return null;
   _loading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=3.0b1', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=3.0b2', { cache: 'no-store' });
     if (!resp.ok) return null;
     _cachedFeeds = await resp.json();
     return _cachedFeeds;

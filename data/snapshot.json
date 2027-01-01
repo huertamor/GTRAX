@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-01T18:50:00Z",
+    "snapshotTimestamp": "2027-01-01T22:35:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 242,
       "catalysts": 64,
-      "monitorFeed": 266,
+      "monitorFeed": 272,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 266,
+    "monitorFeedCount": 272,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -6534,6 +6534,66 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-J01PM-01",
+      "dtg": "012230Z JAN 27",
+      "title": "UK Withdraws Embassy Staff from Tehran Ahead of Jan 3 Summit",
+      "theater": "CENTCOM / Iran",
+      "category": "Diplomatic / Evacuation",
+      "summary": "UK diplomatic withdrawal amid U.S. pressure on 5 states participating in the Jan 3 Tehran summit and Trump's 2nd NSC meeting in 3 days.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-J01PM-02",
+      "dtg": "012215Z JAN 27",
+      "title": "Two UKMTO Tanker Incidents Off Sohar, Oman (9nm & 10nm)",
+      "theater": "Gulf of Oman / Hormuz",
+      "category": "Maritime / Chokepoint",
+      "summary": "Dual Jan 1 maritime security incidents reported 9nm and 10nm off Sohar, Oman; Rezaei X warning issued same day.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-J01PM-03",
+      "dtg": "012145Z JAN 27",
+      "title": "Handala CCTV Claim Debunked (Kibbutz Hatzerim Museum)",
+      "theater": "Israel / IO",
+      "category": "CI / IO-Provenance",
+      "summary": "Purported live breach footage promoted by Iran-aligned Handala persona verified as Kibbutz Hatzerim museum imagery (Grade D / debunked).",
+      "linkedScenario": "SC-13",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-J01PM-04",
+      "dtg": "012120Z JAN 27",
+      "title": "Cuba: 5-Page IC Letter Flagged Post-Briefing Gap",
+      "theater": "Americas / Caribbean",
+      "category": "Oversight / Diplomatic",
+      "summary": "Follow-on reporting cites a 5-page Intelligence Community letter detailing briefing gaps surrounding Cuba escalation.",
+      "linkedScenario": "SC-23",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-J01PM-05",
+      "dtg": "012100Z JAN 27",
+      "title": "DRC 1-Month Ceasefire Extended Through Jan 31, 2027",
+      "theater": "Africa / Great Lakes",
+      "category": "Conflict / Minerals",
+      "summary": "Humanitarian ceasefire covering key Great Lakes corridors extended through January 31, 2027.",
+      "linkedScenario": "SC-09",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-J01PM-06",
+      "dtg": "012050Z JAN 27",
+      "title": "CISA CVE-2026-149358 (CAREL boss) Remediation Deadline Jan 1",
+      "theater": "Global / OT-ICS",
+      "category": "Cyber / Critical Infra",
+      "summary": "Building-management / HVAC OT vulnerability CVE-2026-149358 reaches Jan 1, 2027 CISA remediation deadline.",
+      "linkedScenario": "SC-06",
+      "evidenceGrade": "Confirmed"
+    },
     {
       "id": "MF-J01-01",
       "dtg": "011844Z JAN 27",
@@ -28066,7 +28126,8 @@
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "Gray-Zone Warfare",
       "evidenceGrade": "Corroborated Inference",
-      "latestShift": "Dec 31 shift: 22 JMIC December Hormuz strikes, Sohar (Oman) tanker blast, Brent $90.33/bbl, Trump stated \"nothing imminent\"."
+      "latestShift": "Jan 1 PM: UK Tehran withdrawal, U.S. pressure on 5 states over Jan 3 summit, 2nd NSC mtg in 3 days, Rezaei warning, 2 UKMTO Sohar tanker incidents.",
+      "dossierFile": "us-iran.json"
     },
     {
       "id": "SC-04",
@@ -28359,7 +28420,9 @@
       "hubRefs": "BP-11 (Arabic Feeds), TG-03 (IDF), TG-29 (Israel War Live), TG-30 (Israel RealTime)",
       "lastDtg": "252135Z DEC 26",
       "conflictTier": "All-Out War",
-      "evidenceGrade": "Documented"
+      "evidenceGrade": "Documented",
+      "dossierFile": "israel-iran.json",
+      "latestShift": "Jan 1 PM: PM Eisenkot govt (Dec 10) / Dec 31 Trump call; Handala CCTV debunk (Kibbutz Hatzerim museum); Gaza strikes & UNIFIL wind-down."
     },
     {
       "id": "SC-14",

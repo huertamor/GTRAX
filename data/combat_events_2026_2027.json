@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "ARC-083",
+  "asOfDtg": "012235Z JAN 27",
+  "classification": "UNCLASSIFIED // OSINT",
+  "disclaimer": "Strictly unclassified open-source records. Dashed rings represent Analytic Exposure Zones \u2014 Open-Source Assessment ONLY, NOT operational target lists.",
+  "documentedEvents": [
+    {
+      "id": "CE-01",
+      "date": "2026-03-27",
+      "name": "PSAB E-3G (81-0005) Attack",
+      "lat": 24.06,
+      "lon": 47.58,
+      "grade": "B",
+      "kind": "air_base",
+      "linkedSc": "SC-03",
+      "note": "Documented Mar 27, 2026 loss (CBO $500M). Jan 1, 2027 archival 5.8s Shahed-136 clip (~9-mo lag, Grade C provenance)."
+    },
+    {
+      "id": "CE-02",
+      "date": "2027-01-01",
+      "name": "Oman / Sohar UKMTO Tanker Incident #1 (9nm)",
+      "lat": 24.58,
+      "lon": 56.78,
+      "grade": "B",
+      "kind": "maritime",
+      "linkedSc": "SC-03",
+      "note": "UKMTO-reported incident 9nm off Sohar, Oman on Jan 1, 2027."
+    },
+    {
+      "id": "CE-03",
+      "date": "2027-01-01",
+      "name": "Oman / Sohar UKMTO Tanker Incident #2 (10nm)",
+      "lat": 24.62,
+      "lon": 56.83,
+      "grade": "B",
+      "kind": "maritime",
+      "linkedSc": "SC-03",
+      "note": "Second Jan 1 UKMTO-reported incident 10nm off Sohar, Oman."
+    },
+    {
+      "id": "CE-04",
+      "date": "2026-12-31",
+      "name": "Red Sea Houthi USV / Mine Watch Zone",
+      "lat": 13.5,
+      "lon": 42.6,
+      "grade": "B",
+      "kind": "maritime",
+      "linkedSc": "SC-20",
+      "note": "Sustained commercial/naval USV and mine-hazard reporting across southern Red Sea."
+    },
+    {
+      "id": "CE-05",
+      "date": "2027-01-01",
+      "name": "Gaza Jan 1 Strikes",
+      "lat": 31.42,
+      "lon": 34.38,
+      "grade": "B",
+      "kind": "strike",
+      "linkedSc": "SC-13",
+      "note": "Documented Jan 1 strike activity in Gaza theater."
+    },
+    {
+      "id": "CE-06",
+      "date": "2027-01-01",
+      "name": "Zaporizhzhia Truce Breach",
+      "lat": 47.84,
+      "lon": 35.14,
+      "grade": "B",
+      "kind": "breach",
+      "linkedSc": "SC-04",
+      "note": "Jan 1 reported truce breach along Zaporizhzhia sector."
+    },
+    {
+      "id": "CE-07",
+      "date": "2027-01-01",
+      "name": "Belgorod Truce Breach",
+      "lat": 50.6,
+      "lon": 36.59,
+      "grade": "B",
+      "kind": "breach",
+      "linkedSc": "SC-04",
+      "note": "Jan 1 reported cross-border truce breach near Belgorod."
+    },
+    {
+      "id": "CE-08",
+      "date": "2026-12-28",
+      "name": "Havana Shipyard Strike (SC-23 Pilot)",
+      "lat": 23.13,
+      "lon": -82.34,
+      "grade": "B",
+      "kind": "strike",
+      "linkedSc": "SC-23",
+      "note": "Dec 28, 2026 F-35 precision strike on Havana naval shipyard (pilot dossier)."
+    },
+    {
+      "id": "CE-09",
+      "date": "2027-01-01",
+      "name": "Metemma, Ethiopia \u2014 Regional Security Note",
+      "lat": 12.96,
+      "lon": 36.16,
+      "grade": "C",
+      "kind": "regional",
+      "linkedSc": "SC-09",
+      "note": "Horn of Africa border/corridor security note."
+    },
+    {
+      "id": "CE-10",
+      "date": "2027-01-01",
+      "name": "Zamfara, Nigeria \u2014 Regional Security Note",
+      "lat": 12.17,
+      "lon": 6.66,
+      "grade": "C",
+      "kind": "regional",
+      "linkedSc": "SC-09",
+      "note": "Northwest Nigeria / Sahel spillover regional security note."
+    }
+  ],
+  "exposureZones": [
+    {
+      "id": "EZ-01",
+      "name": "Strait of Hormuz Narrows",
+      "lat": 26.56,
+      "lon": 56.25,
+      "radiusKm": 55,
+      "category": "Maritime Chokepoint",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-02",
+      "name": "Kharg Island Terminal",
+      "lat": 29.23,
+      "lon": 50.32,
+      "radiusKm": 35,
+      "category": "Energy Export",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-03",
+      "name": "Bandar Abbas Naval Zone",
+      "lat": 27.14,
+      "lon": 56.21,
+      "radiusKm": 40,
+      "category": "Naval Infrastructure",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-04",
+      "name": "Natanz / Pickaxe Mountain / Fordow / Isfahan Corridor",
+      "lat": 33.72,
+      "lon": 51.73,
+      "radiusKm": 110,
+      "category": "Nuclear Corridor",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-05",
+      "name": "Bushehr Coastal Node",
+      "lat": 28.83,
+      "lon": 50.89,
+      "radiusKm": 30,
+      "category": "Nuclear / Energy",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-06",
+      "name": "Fujairah Energy Hub",
+      "lat": 25.13,
+      "lon": 56.34,
+      "radiusKm": 30,
+      "category": "Energy Export",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-07",
+      "name": "Abqaiq Processing Hub",
+      "lat": 25.94,
+      "lon": 49.68,
+      "radiusKm": 35,
+      "category": "Energy Infrastructure",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-08",
+      "name": "Jizan Port & Energy Node",
+      "lat": 16.89,
+      "lon": 42.55,
+      "radiusKm": 30,
+      "category": "Energy / Maritime",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-09",
+      "name": "Al Udeid Regional Air Hub",
+      "lat": 25.12,
+      "lon": 51.32,
+      "radiusKm": 30,
+      "category": "Coalition Air Hub",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-10",
+      "name": "Nevatim Airbase",
+      "lat": 31.21,
+      "lon": 35.01,
+      "radiusKm": 25,
+      "category": "Allied Air Hub",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    },
+    {
+      "id": "EZ-11",
+      "name": "Haifa Port & Corridor",
+      "lat": 32.82,
+      "lon": 35.0,
+      "radiusKm": 25,
+      "category": "Maritime / IMEC Hub",
+      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+    }
+  ]
+}

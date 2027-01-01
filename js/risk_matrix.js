@@ -1,8 +1,8 @@
 // GTRAX Risk-Calculus & Dossier Priority Matrix (SC-01..SC-23)
 // Pure inline SVG quadrant scatter plot (zero external chart library), mobile-light & read-only.
-import { state, esc } from './utils.js?v=3.0b1';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0b1';
-import { openScenarioDossier } from './dossiers.js?v=3.0b1';
+import { state, esc } from './utils.js?v=3.0b2';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0b2';
+import { openScenarioDossier } from './dossiers.js?v=3.0b2';
 
 const TIER_META = {
   BUILT:  { label: 'BUILT',  color: '#43d98a', badge: 'border-[#43d98a]/70 bg-[#0D1E16] text-[#43d98a]' },
@@ -46,7 +46,7 @@ function ensureLoaded(hostId) {
   if (hydrateFromLiveSnapshot()) return;
   if (rmState.loaded || rmState.loading) return;
   rmState.loading = true;
-  fetch('./data/risk_matrix.json?v=3.0b1', { cache: 'no-cache' })
+  fetch('./data/risk_matrix.json?v=3.0b2', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -122,6 +122,69 @@ function buildQuadrantSvg(scenarios, selectedId) {
   </svg>`;
 }
 
+
+let _econStatsCache = null;
+let _econStatsLoading = false;
+function ensureEconStats(hostId) {
+  if (_econStatsCache || _econStatsLoading) return;
+  _econStatsLoading = true;
+  fetch('./data/iran_econ_stats.json?v=3.0b2', { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { _econStatsCache = d; })
+    .catch(() => { _econStatsCache = null; })
+    .finally(() => {
+      _econStatsLoading = false;
+      if (_econStatsCache) renderRiskMatrixPanel(hostId);
+    });
+}
+function renderEconStatsBlock(d) {
+  if (!d) return '';
+  return `
+    <div class="mt-3 border-t border-[#1E1E24] pt-3 space-y-2.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="text-[11px] font-semibold text-[#E8E8EC]">Iran / Hormuz Statistical &amp; Economic Impact Baseline</div>
+        <div class="text-[11px] text-[#8E8E98]">${esc(d.disclaimer || 'Analytic Model Range · Correlation ≠ Causation · Not Financial Advice')}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+        <div class="bg-[#08080A] border border-[#1E1E24] p-2 space-y-1">
+          <div class="font-semibold text-[#4aa3ff]">Maritime Attrition (2026)</div>
+          ${(d.maritimeAttrition || []).map(x => `<div><strong class="text-[#E8E8EC]">${esc(x.source)}:</strong> <span class="text-[#C7C7CF]">${esc(x.metric)}</span></div>`).join('')}
+        </div>
+        <div class="bg-[#08080A] border border-[#1E1E24] p-2 space-y-1">
+          <div class="font-semibold text-[#ff8a8e]">Defense / Equipment Loss</div>
+          ${(d.defenseEquipmentLoss || []).map(x => `<div><strong class="text-[#E8E8EC]">${esc(x.item)}:</strong> <span class="text-[#C7C7CF]">${esc(x.value)}</span></div>`).join('')}
+        </div>
+        <div class="bg-[#08080A] border border-[#1E1E24] p-2 space-y-1">
+          <div class="font-semibold text-[#43d98a]">Macro / Commodity Baseline</div>
+          ${(d.macroBaseline || []).map(x => `<div><strong class="text-[#E8E8EC]">${esc(x.indicator)}:</strong> <span class="text-[#C7C7CF]">${esc(x.value)}</span></div>`).join('')}
+        </div>
+      </div>
+      <div class="gt-table-scroll overflow-x-auto border border-[#1E1E24]">
+        <table class="w-full text-left font-mono text-[11px] border-collapse">
+          <thead class="bg-[#08080A] text-[#8E8E98] border-b border-[#1E1E24]">
+            <tr>
+              <th class="py-1.5 px-2">Scenario Band</th>
+              <th class="py-1.5 px-2">Brent Range</th>
+              <th class="py-1.5 px-2">Freight / Insurance</th>
+              <th class="py-1.5 px-2">Rates / Inflation</th>
+              <th class="py-1.5 px-2">Corollaries</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1E1E24]">
+            ${(d.sensitivityBands || []).map(b => `<tr class="bg-[#0A0B0F]">
+              <td class="py-1.5 px-2 font-semibold text-[#E8E8EC] whitespace-nowrap">${esc(b.band)}</td>
+              <td class="py-1.5 px-2 text-[#f5c542] whitespace-nowrap">${esc(b.brentRange)}</td>
+              <td class="py-1.5 px-2 text-[#C7C7CF]">${esc(b.freightInsurance)}</td>
+              <td class="py-1.5 px-2 text-[#C7C7CF]">${esc(b.ratesInflation)}</td>
+              <td class="py-1.5 px-2 text-[#A9B4DF]">${esc(b.sectorCorollaries)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
   const host = document.getElementById(hostId);
   if (!host) return;
@@ -144,6 +207,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
   const selected = all.find(s => s.scId === rmState.selectedId) || filtered[0] || all[0];
   const selMeta = selected ? (TIER_META[selected.tier] || TIER_META['TIER 3']) : TIER_META['TIER 3'];
   const lens = state.lens || 'all';
+  ensureEconStats(hostId);
   const freshBadge = freshnessBadgeHtml(rmState.data.generatedAt || rmState.data.asOfDtg);
 
   const counts = {
@@ -258,6 +322,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
             <span>Informational research only — not personalized financial advice. Correlation ≠ causation.</span>
             ${filtered.length > 6 ? `<button type="button" id="rm-toggle-all-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#A9B4DF] hover:text-[#E8E8EC]">${rmState.showAllRows ? 'Show Top 6' : `Show All ${filtered.length}`}</button>` : ''}
           </div>
+          ${renderEconStatsBlock(_econStatsCache)}
         </div>
       `}
     </section>

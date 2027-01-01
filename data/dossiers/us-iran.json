@@ -1,0 +1,175 @@
+{
+  "id": "SC-03",
+  "title": "U.S.\u2013Iran Escalation, Hormuz Maritime Attrition & Nuclear Hardening",
+  "asOfDtg": "012235Z JAN 27",
+  "horizon": "0\u201390D / Structural",
+  "evidenceGrade": "Documented / Corroborated",
+  "admiralty": "B2",
+  "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
+  "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
+  "arcRef": "ARC-083",
+  "lastUpdated": "2027-01-01T22:35:00Z",
+  "disclaimer": "Strictly unclassified open-source analysis. Contingency/exposure zones are open-source assessments only \u2014 not operational target lists.",
+  "summary": "Tracks historical roots (1953, 1979, Tanker War, 2003, JCPOA/2018, 2020), Axis of Resistance and domestic economic constraints, the 3-year U.S. operations audit (2024\u2013Jan 1, 2027) including Operation Epic Fury (Feb 28, 2026) and the PSAB E-3G 81-0005 loss (Mar 27, 2026), and the Jan 1, 2027 flashpoint.",
+  "keySignals": [
+    "Jan 1 flashpoint: UK embassy withdrawal from Tehran, U.S. pressure on 5 states over Jan 3 summit, Trump's 2nd NSC meeting in 3 days, Rezaei X warning.",
+    "Oman/Sohar: 2 UKMTO tanker incidents (9nm & 10nm) on Jan 1 amid year-end 2026 Hormuz attrition tallies.",
+    "3-Year Audit: Feb 28, 2026 Operation Epic Fury; Mar 27, 2026 PSAB E-3G 81-0005 loss (CBO $500M; 1 of 16 Sentries, ~56% MC rate) + Jan 1 archival 5.8s Shahed-136 clip (~9-mo delay, Grade C provenance).",
+    "Financial CI: CENTCOM $475M Iranian cryptocurrency seizure; Pickaxe Mountain deep-burial nuclear hardening."
+  ],
+  "mapFocus": {
+    "lat": 26.2,
+    "lon": 55.2,
+    "zoom": 5,
+    "label": "Persian Gulf / Strait of Hormuz / Iran"
+  },
+  "aoLabel": "Persian Gulf, Strait of Hormuz, Iran & Arabian Peninsula",
+  "tabs": {
+    "defenseTerrain": {
+      "label": "3-Year Ops Audit & Roots",
+      "netBalance": "Direct U.S.\u2013Iran friction has shifted from shadow-proxy deterrence into sustained maritime attrition, periodic long-range standoff operations, and hardened nuclear infrastructure competition.",
+      "metrics": [
+        {
+          "item": "Historical Arc (1953\u20132020)",
+          "echelon": [
+            "strategic"
+          ],
+          "grade": "DOC",
+          "detail": "1953 Mosaddegh coup -> 1979 Islamic Revolution & Embassy crisis -> 1987\u201388 Tanker War (Earnest Will / Praying Mantis) -> 2003 Iraq shift -> 2018 JCPOA withdrawal -> 2020 Soleimani strike & ballistic retaliation."
+        },
+        {
+          "item": "Feb 28, 2026 \u2014 Operation Epic Fury",
+          "echelon": [
+            "strategic",
+            "operational"
+          ],
+          "grade": "DOC",
+          "detail": "Key milestone in the 2024\u20132027 direct U.S.\u2013Iran escalation cycle elevating Gulf air-defense, maritime, and retaliation tempos."
+        },
+        {
+          "item": "Mar 27, 2026 \u2014 PSAB E-3G (81-0005) Loss",
+          "echelon": [
+            "operational",
+            "ground"
+          ],
+          "grade": "B/C",
+          "detail": "USAF E-3G 81-0005 lost at Prince Sultan Air Base (CBO ~$500M; 1 of 16 remaining Sentries, ~56% MC rate). Grade B loss; Jan 1, 2027 5.8s Shahed-136 archival clip (Shargh Daily -> Fars News, ~9-mo delay) assessed Grade C provenance."
+        },
+        {
+          "item": "Pickaxe Mountain & Hardened Sites",
+          "echelon": [
+            "strategic",
+            "ground"
+          ],
+          "grade": "DOC",
+          "detail": "Deep-tunnel nuclear hardening near Natanz/Isfahan corridor complicates conventional munitions defeat timelines."
+        },
+        {
+          "item": "Axis of Resistance & Domestic Constraints",
+          "echelon": [
+            "strategic"
+          ],
+          "grade": "DOC",
+          "detail": "Degraded Levant/proxy buffers offset by Houthi maritime nuisance capacity, acute inflation/FX strain, and succession pressures inside Tehran."
+        }
+      ],
+      "caveat": "All locations in data/combat_events_2026_2027.json are unclassified open-source assessments."
+    },
+    "narrativeFraming": {
+      "label": "Jan 1 Flashpoint & CI",
+      "sourcingRule": [
+        {
+          "tier": "Primary Maritime",
+          "role": "UKMTO / CENTCOM / IMO / UAE NG",
+          "assessment": "Confirmed year-end 2026 attrition tallies and Jan 1 Sohar (Oman) 9nm & 10nm tanker incidents."
+        },
+        {
+          "tier": "Diplomatic / Executive",
+          "role": "UK FCDO / NSC / Tehran 5-FM Summit",
+          "assessment": "UK embassy withdrawal from Tehran, U.S. pressure on 5 states ahead of Jan 3 summit, and 2nd NSC meeting in 3 days."
+        },
+        {
+          "tier": "IO / Provenance Watch",
+          "role": "Rezaei X warning / Archival clips",
+          "assessment": "Separate official deterrence rhetoric and delayed archival footage (9-mo lag) from real-time kinetic battle damage."
+        }
+      ],
+      "propagandaLens": [
+        {
+          "check": "Delayed Clip Attribution",
+          "status": "Flagged",
+          "note": "Jan 1 Shahed-136 clip (~9 months post-Mar 27 loss) timed to maximize pre-Jan 3 summit psychological effect."
+        }
+      ],
+      "groundIndicators": [
+        {
+          "indicator": "Oman / Sohar Tanker Security",
+          "status": "Active",
+          "detail": "Two UKMTO-logged incidents (9nm & 10nm off Sohar) on Jan 1 indicate risk extending beyond Hormuz narrows into Gulf of Oman."
+        },
+        {
+          "indicator": "GNSS Spoofing / Interference",
+          "status": "Active",
+          "detail": "Recurring NIC degradation documented via adsb.lol / UKMTO across Persian Gulf approaches."
+        }
+      ],
+      "dec28FramingSplit": "Solid map markers denote documented incidents; dashed rings denote unclassified analytic exposure zones."
+    },
+    "marketsTickers": {
+      "label": "Energy & Econ Impact",
+      "disclaimer": "Analytic Model Range \u00b7 Correlation \u2260 Causation \u00b7 Not Financial Advice.",
+      "scenarios": [
+        {
+          "case": "Baseline (Brent ~$82\u201392/bbl)",
+          "impact": "Spot Brent ~$90.33/bbl vs. Reuters 29-analyst 2027 poll ($82.33/bbl); WTI ~$80.87/bbl."
+        },
+        {
+          "case": "Contained Flare (Brent ~$95\u2013110/bbl)",
+          "impact": "War-risk insurance surcharge & tanker re-routing spikes; defense primes bid (LMT, RTX, NOC, GD)."
+        },
+        {
+          "case": "Prolonged Hormuz Disruption ($115\u2013140+/bbl)",
+          "impact": "Acute global inflation/rate shock (U.S. 10Y already ~5.07\u20135.21%, DXY ~107), LNG diversion, tanker/freight surge."
+        }
+      ],
+      "watchlist": [
+        "XLE",
+        "CVX",
+        "XOM",
+        "LNG",
+        "FRO",
+        "STNG",
+        "LMT",
+        "RTX",
+        "NOC",
+        "GD"
+      ],
+      "dec28Note": "See data/iran_econ_stats.json for full maritime attrition & sensitivity bands."
+    },
+    "contingencies": {
+      "label": "Contingency Tripwires",
+      "options": [
+        {
+          "option": "Jan 3 Tehran 5-FM Summit",
+          "trigger": "Diplomatic alignment vs. breakdown following U.S. pressure on 5 participating states."
+        },
+        {
+          "option": "Hormuz Transit Threshold",
+          "trigger": "Sustained multi-vessel closures or war-risk insurance withdrawal beyond Sohar/Hormuz narrows."
+        }
+      ],
+      "parallels": [
+        {
+          "case": "1987\u201388 Tanker War",
+          "lesson": "Sustained asymmetric mine/fast-boat attrition drives disproportionate insurance and escort costs even without total strait closure."
+        }
+      ],
+      "tripwires": [
+        "Additional UKMTO tanker strikes south of Hormuz narrows (Sohar/Fujairah/Gulf of Oman).",
+        "Follow-on Western embassy evacuations from Tehran or Gulf capitals.",
+        "Crude futures gap higher at Jan 3 reopen above $95/bbl.",
+        "Confirmed strikes or cyber disruptions affecting Gulf export terminals or desalination/grid hubs."
+      ]
+    }
+  }
+}

@@ -1,9 +1,9 @@
 // GTRAX — Decision-Workspace Pulse Strip ("What Changed + Next 30/90-Day Catalysts")
 // Integrates freshness/decay badges, net-new 24h/7d deltas, upcoming catalyst countdowns,
 // ARC-050/ARC-051 framing cue, and Role-Based Lens emphasis (ALL | MILITARY | CAPITAL | POLICY).
-import { esc } from './utils.js?v=3.0b1';
-import { computeDeltaCounts, freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b1';
-import { hydrateSweepDeltaSlot } from './sweep_delta.js?v=3.0b1';
+import { esc } from './utils.js?v=3.0b2';
+import { computeDeltaCounts, freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b2';
+import { hydrateSweepDeltaSlot } from './sweep_delta.js?v=3.0b2';
 
 function inferMomentum(text) {
   const s = String(text || '').toLowerCase();
