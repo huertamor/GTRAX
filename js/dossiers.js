@@ -1,6 +1,6 @@
 // GTRAX v2.58 — Reusable Scenario-as-Entrypoint Dossier Workspace & Satellite Event Inset
 // Any SC-* scenario plugs in automatically by adding data/dossiers/<file>.json + an entry in index.json (or snapshot dossierFile).
-import { esc } from './utils.js?v=3.0b5';
+import { esc } from './utils.js?v=3.0b6';
 
 const LS_SIZE_KEY = 'gtrax_dossier_size_v1';
 const LS_SPLIT_KEY = 'gtrax_dossier_split_v1';
@@ -22,6 +22,7 @@ let _summaryExpanded = false;
 let _escBound = false;
 let _satMap = null;
 let _satOverlayGroup = null;
+let _satLiveGroup = null;
 let _resizeObserver = null;
 
 function loadPref(key, fallback, allowed) {
@@ -51,7 +52,7 @@ function savePref(key, val) {
 export async function loadDossierManifest() {
   if (_manifest) return _manifest;
   if (!_manifestPromise) {
-    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0b5', { cache: 'no-store' })
+    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0b6', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then(data => {
@@ -75,7 +76,7 @@ export async function fetchDossier(scId, explicitFile) {
   const manifest = await loadDossierManifest();
   const file = String(explicitFile || manifest[key] || '').trim();
   if (!file) return null;
-  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0b5`, { cache: 'no-store' });
+  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0b6`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`Dossier HTTP ${resp.status}`);
   const data = await resp.json();
   _dossierCache.set(key, data);
@@ -101,6 +102,7 @@ function destroySatMap() {
     try { _satMap.remove(); } catch {}
     _satMap = null;
     _satOverlayGroup = null;
+    _satLiveGroup = null;
   }
 }
 
@@ -383,6 +385,7 @@ function renderSatelliteInsetShell(d) {
             <button type="button" data-sat-size="md" title="Standard map height" class="px-1.5 py-0.5 border-l border-[#2A2A32] ${_mapSize === 'md' ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">M</button>
             <button type="button" data-sat-size="lg" title="Tall map height" class="px-1.5 py-0.5 border-l border-[#2A2A32] ${_mapSize === 'lg' ? 'bg-[#172330] text-[#E8E8EC]' : 'text-[#8E8E98] hover:text-[#E8E8EC]'}">L</button>
           </div>
+          <button type="button" id="gen-inset-live-btn" title="Query public adsb.lol and Open Waters AIS transponders inside inset viewport" class="px-1.5 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#FFFFFF] uppercase">Live ADS-B / AIS</button>
           <button type="button" id="dossier-sat-expand-btn" title="${_mapExpandedModal ? 'Restore map inset' : 'Enlarge map inset'}" class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E] hover:text-white">${_mapExpandedModal ? '⤡' : '⤢'}</button>
         </div>
       </div>
@@ -402,16 +405,17 @@ function renderSatelliteInsetShell(d) {
         </div>
       </div>
 
-      <!-- Minimal Bottom Event Key & GeoMap Launch Bar -->
-      <div class="px-3 py-1.5 bg-[#07090D] border-t border-[#1E2430] flex flex-wrap items-center justify-between gap-2 font-mono text-[8.5px]">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[#8E8E98]">
-          <span><span class="inline-block w-2 h-2 border border-dashed border-[#ff5a5f] bg-[#ff5a5f]/25 mr-1 align-middle"></span>Approx. Impact / Restriction</span>
-          <span><span class="inline-block w-3 border-t border-dashed border-[#4aa3ff] mr-1 align-middle"></span>Standoff / Staging</span>
-          <span class="text-[#9E7A38]">OSINT APPROX. · NOT FOR TARGETING</span>
+      <!-- Minimal Bottom Event Key, EMCON Badge & GeoMap Launch Bar -->
+      <div class="px-3 py-1.5 bg-[#07090D] border-t border-[#1E2430] space-y-1 font-mono text-[8.5px]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[#8E8E98]">
+            <span id="gen-inset-live-status" class="text-[#B4BCC8]">Showing ${(d.nodes || d.markers || []).length} nodes &amp; ${(d.strikeZones || []).length} zones · Solid = Grade A/B · Dashed = Grade C unverified</span>
+            <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542]" title="Combat aircraft and warships typically disable transponders">EMCON: combat aircraft &amp; warships typically disable transponders</span>
+          </div>
+          <button type="button" id="dossier-open-cuba-geomap-btn" class="px-2 py-0.5 border border-[#54A47D]/70 bg-[#102019] hover:bg-[#162D23] text-[8.5px] uppercase tracking-wider text-[#54A47D] hover:text-[#E8E8EC] shrink-0">
+            Open Full GeoMap →
+          </button>
         </div>
-        <button type="button" id="dossier-open-cuba-geomap-btn" class="px-2 py-0.5 border border-[#54A47D]/70 bg-[#102019] hover:bg-[#162D23] text-[8.5px] uppercase tracking-wider text-[#54A47D] hover:text-[#E8E8EC] shrink-0">
-          Open Full GeoMap →
-        </button>
       </div>
     </div>
   `;
@@ -424,6 +428,69 @@ function populateSatelliteLayers(d) {
 
   const sz = getPrimaryStrikeZone(d);
   const isSc23 = d.id === 'SC-23';
+
+  if (!isSc23) {
+    // Generic multi-node dossier inset (SC-03, SC-13, IRAN-NUC, SC-24/SC-25, etc.)
+    if (_mapView === 'site') {
+      const sf = d.siteFocus || sz || d.mapFocus;
+      if (sf && Number.isFinite(sf.lat) && Number.isFinite(sf.lon)) {
+        _satMap.setView([sf.lat, sf.lon], sf.zoom || 9, { animate: false });
+      }
+    } else if (Array.isArray(d.aoBounds) && d.aoBounds.length === 2) {
+      _satMap.fitBounds(d.aoBounds, { padding: [18, 18], animate: false });
+    } else if (d.mapFocus && Number.isFinite(d.mapFocus.lat) && Number.isFinite(d.mapFocus.lon)) {
+      _satMap.setView([d.mapFocus.lat, d.mapFocus.lon], d.mapFocus.zoom || 5, { animate: false });
+    }
+
+    (d.strikeZones || []).forEach(zone => {
+      if (!Number.isFinite(zone.lat) || !Number.isFinite(zone.lon)) return;
+      const isDash = Boolean(zone.dashed);
+      const col = isDash ? '#f5c542' : '#ff5a5f';
+      L.circle([zone.lat, zone.lon], {
+        radius: Number(zone.radiusMeters) || 15000,
+        color: col,
+        weight: 1.5,
+        dashArray: isDash ? '6 5' : null,
+        fillColor: col,
+        fillOpacity: isDash ? 0.12 : 0.16,
+      })
+        .bindPopup(
+          `<div class="font-mono text-[10.5px] leading-snug max-w-[250px] space-y-0.5">
+            <div class="font-semibold" style="color:${col};">${esc(zone.name)}</div>
+            ${zone.detail ? `<div class="text-[#E8E8EC]">${esc(zone.detail)}</div>` : ''}
+            ${zone.bdaStatus ? `<div class="text-[#E6C987] text-[9.5px]">${esc(zone.bdaStatus)}</div>` : ''}
+            <div class="text-[#9BA3B0] text-[9px]">${esc(zone.precisionLabel || '')}</div>
+          </div>`,
+          { className: 'gtrax-tm-popup' }
+        )
+        .addTo(_satOverlayGroup);
+    });
+
+    (d.nodes || d.markers || []).forEach(n => {
+      if (!Number.isFinite(n.lat) || !Number.isFinite(n.lon)) return;
+      const isUnv = n.affiliation === 'unverified';
+      const isFr = n.affiliation === 'friendly';
+      const col = isUnv ? '#f5c542' : (isFr ? '#4aa3ff' : (n.affiliation === 'neutral' ? '#43d98a' : '#ff5a5f'));
+      L.circleMarker([n.lat, n.lon], {
+        radius: 5.5,
+        color: isUnv ? '#f5c542' : '#050507',
+        weight: isUnv ? 2 : 1.3,
+        dashArray: isUnv ? '3 2' : null,
+        fillColor: col,
+        fillOpacity: 0.9,
+      })
+        .bindPopup(
+          `<div class="font-mono text-[10.5px] space-y-0.5 max-w-[250px]">
+            <div class="font-semibold" style="color:${col};">${esc(n.id || '')} · ${esc(n.name || '')}</div>
+            <div class="text-[#E8E8EC]">${esc(n.role || '')}</div>
+            <div class="text-[#9BA3B0] text-[9.5px]">${esc(n.grade || '')}${n.status ? ` · ${esc(n.status)}` : ''}</div>
+          </div>`,
+          { className: 'gtrax-tm-popup' }
+        )
+        .addTo(_satOverlayGroup);
+    });
+    return;
+  }
 
   if (_mapView === 'site' && sz) {
     // High-resolution satellite site view centered on actual event area with clear framing
@@ -695,7 +762,56 @@ function mountSatelliteInset(d) {
     L.control.scale({ metric: true, imperial: false, maxWidth: 90, position: 'bottomleft' }).addTo(_satMap);
 
     _satOverlayGroup = L.layerGroup().addTo(_satMap);
+    _satLiveGroup = L.layerGroup().addTo(_satMap);
     populateSatelliteLayers(d);
+
+    const liveBtn = document.getElementById('gen-inset-live-btn');
+    const statusEl = document.getElementById('gen-inset-live-status');
+    if (liveBtn) {
+      liveBtn.addEventListener('click', async () => {
+        if (!_satLiveGroup || !_satMap) return;
+        _satLiveGroup.clearLayers();
+        if (statusEl) statusEl.textContent = 'Querying public adsb.lol & Open Waters AIS transponders (EMCON applies)…';
+        const b = _satMap.getBounds();
+        const c = _satMap.getCenter();
+        let acCount = 0;
+        let aisCount = 0;
+        try {
+          const r1 = await fetch(`https://api.adsb.lol/v2/lat/${c.lat.toFixed(2)}/lon/${c.lng.toFixed(2)}/dist/250`, { cache: 'no-store' });
+          if (r1.ok) {
+            const j = await r1.json();
+            (j.ac || []).slice(0, 80).forEach(ac => {
+              if (Number.isFinite(ac.lat) && Number.isFinite(ac.lon)) {
+                acCount++;
+                L.circleMarker([ac.lat, ac.lon], { radius: 3, color: '#00d4ff', fillColor: '#00d4ff', fillOpacity: 0.85, weight: 1 })
+                  .bindPopup(`<div class="font-mono text-[10px]">AIR: ${esc(ac.flight || ac.hex || 'ADS-B')} · ${esc(String(ac.alt_baro || ''))}ft</div>`, { className: 'gtrax-tm-popup' })
+                  .addTo(_satLiveGroup);
+              }
+            });
+          }
+        } catch (_) {}
+        try {
+          const latS = Math.max(-90, b.getSouth()).toFixed(2);
+          const latN = Math.min(90, b.getNorth()).toFixed(2);
+          const lonW = Math.max(-180, b.getWest()).toFixed(2);
+          const lonE = Math.min(180, b.getEast()).toFixed(2);
+          const r2 = await fetch(`https://ais.openwaters.io/v1/vessels?bbox=${latS},${lonW},${latN},${lonE}&max_age=30m`, { cache: 'no-store' });
+          if (r2.ok) {
+            const g = await r2.json();
+            (g.features || []).slice(0, 80).forEach(ft => {
+              const coords = ft.geometry?.coordinates;
+              if (Array.isArray(coords) && coords.length === 2) {
+                aisCount++;
+                L.circleMarker([coords[1], coords[0]], { radius: 3, color: '#43d98a', fillColor: '#43d98a', fillOpacity: 0.85, weight: 1 })
+                  .bindPopup(`<div class="font-mono text-[10px]">AIS: ${esc(ft.properties?.name || ft.properties?.mmsi || 'Vessel')}</div>`, { className: 'gtrax-tm-popup' })
+                  .addTo(_satLiveGroup);
+              }
+            });
+          }
+        } catch (_) {}
+        if (statusEl) statusEl.textContent = `Live feed snapshot: ${acCount} ADS-B aircraft · ${aisCount} AIS vessels (EMCON: combat aircraft & warships typically disable transponders)`;
+      });
+    }
 
     const coordsEl = document.getElementById('dossier-sat-coords');
     _satMap.on('mousemove', ev => {
@@ -738,7 +854,7 @@ function renderCasualtyAndBdaCard(d) {
         <span class="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-wider">
           <span class="text-[#ff8a8e] font-semibold">Casualty &amp; BDA Verification Audit</span>
           ${hasCas ? `<span class="px-1.5 py-0.5 border border-[#ff5a5f]/60 bg-[#241013] text-[#FFFFFF] text-[9px] font-bold">${esc(d.casualtyStatus.headline || '')}</span>` : ''}
-          <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542] text-[8px]">PENDING BDA (C-3)</span>
+          <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542] text-[8px]">${esc((hasCas && d.casualtyStatus.evidenceGrade) || 'PENDING BDA (C-3)')}</span>
         </span>
         <span class="dossier-acc-chev">▾</span>
       </summary>
@@ -784,10 +900,13 @@ function renderIntelAccordions(d) {
   const parts = [];
 
   if ((d.strikeTimeline || []).length) {
+    const timelineTitle = d.id === 'SC-23'
+      ? `Dec 28 Strike DTG Timeline (${d.strikeTimeline.length} events · incl. 281900Z FAA expiry)`
+      : `Target &amp; Event Ledger (${d.strikeTimeline.length} documented events)`;
     parts.push(`
       <details class="dossier-acc">
         <summary>
-          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">Dec 28 Strike DTG Timeline (${d.strikeTimeline.length} events · incl. 281900Z FAA expiry)</span>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">${timelineTitle}</span>
           <span class="dossier-acc-chev">▾</span>
         </summary>
         <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A]">
@@ -802,6 +921,26 @@ function renderIntelAccordions(d) {
               ${ev.sources ? `<div class="text-[8.5px] font-mono text-[#5E5E68] mt-0.5">Sources: ${esc(ev.sources)}</div>` : ''}
             </div>
           `).join('')}
+        </div>
+      </details>
+    `);
+  }
+
+  if (d.costAndPrimes) {
+    parts.push(`
+      <details class="dossier-acc" open>
+        <summary>
+          <span class="font-mono text-[9.5px] uppercase tracking-wider text-[#f5c542] font-semibold">Total Cost &amp; Prime Contractor Exposure Tally (Public Estimates)</span>
+          <span class="dossier-acc-chev">▾</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 space-y-2 bg-[#06070A] text-[10.5px]">
+          <div class="text-[#9BA3B0]">${esc(d.costAndPrimes.disclaimer || '')}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${(d.costAndPrimes.costs || []).map(c => `<div class="bg-[#0D0D10] border border-[#1E1E24] p-2"><div class="text-[#9BA3B0] text-[9.5px]">${esc(c.item)}</div><div class="text-[#E8E8EC] font-semibold">${esc(c.value)}</div></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+            ${(d.costAndPrimes.primes || []).map(p => `<div class="bg-[#0D0D10] border border-[#1E1E24] px-2 py-1.5"><strong class="text-[#A9B4DF]">${esc(p.company)}:</strong> <span class="text-[#C7C7CF]">${esc(p.association)}</span></div>`).join('')}
+          </div>
         </div>
       </details>
     `);
@@ -1002,7 +1141,7 @@ function renderActiveDrawer() {
             <span class="px-1.5 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] font-mono text-[9px] text-[#43d98a] font-semibold tracking-wider">UNCLASSIFIED // OSINT</span>
             <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#1B1D29] font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(d.id)} DOSSIER</span>
             <span class="hidden sm:inline-block px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#8E8E98]">2525D/E · JP 5-0 / JP 2-01.3</span>
-            <span class="font-mono text-[9px] text-[#8E8E98] truncate">ADM ${esc(d.admiralty || '')} · AS OF ${esc(d.asOfDtg || '')}</span>
+            <span class="font-mono text-[9px] text-[#8E8E98] truncate">Grade ${esc(d.admiralty || '')} · As of ${esc(d.asOfDtg || '')}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <div class="hidden sm:inline-flex border border-[#2A2A32] bg-[#050507] font-mono text-[9px] uppercase" role="group" aria-label="Dossier popup size">
@@ -1202,7 +1341,7 @@ export async function openScenarioDossier(scId, tabKey = 'defenseTerrain', expli
     if (!data) return;
     _activeDossier = data;
     _activeTab = data.tabs?.[tabKey] ? tabKey : 'defenseTerrain';
-    _mapView = getPrimaryStrikeZone(data) ? 'site' : 'theater';
+    _mapView = (data.id === 'SC-23' && getPrimaryStrikeZone(data)) ? 'site' : 'theater';
     _mapExpandedModal = false;
     renderActiveDrawer();
   } catch (err) {

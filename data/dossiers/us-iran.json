@@ -1,14 +1,14 @@
 {
   "id": "SC-03",
   "title": "U.S.\u2013Iran Escalation, Hormuz Maritime Attrition & Nuclear Hardening",
-  "asOfDtg": "020008Z JAN 27",
+  "asOfDtg": "020342Z JAN 27",
   "horizon": "0\u201390D / Structural",
   "evidenceGrade": "Documented / Corroborated",
   "admiralty": "B2",
   "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
   "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
-  "arcRef": "ARC-084",
-  "lastUpdated": "2027-01-02T00:08:00Z",
+  "arcRef": "ARC-087",
+  "lastUpdated": "2027-01-02T03:42:00Z",
   "disclaimer": "Strictly unclassified open-source analysis. Contingency/exposure zones are open-source assessments only \u2014 not operational target lists.",
   "summary": "Tracks historical roots (1953, 1979, Tanker War, 2003, JCPOA/2018, 2020), Axis of Resistance and domestic economic constraints, the 3-year U.S. operations audit (2024\u2013Jan 1, 2027) including Operation Epic Fury (Feb 28, 2026) and the PSAB E-3G 81-0005 loss (Mar 27, 2026), and the Jan 1, 2027 flashpoint.",
   "keySignals": [
@@ -19,10 +19,10 @@
     "Financial CI: CENTCOM $475M Iranian cryptocurrency seizure; Pickaxe Mountain deep-burial nuclear hardening."
   ],
   "mapFocus": {
-    "lat": 26.2,
-    "lon": 55.2,
+    "lat": 32.0,
+    "lon": 50.5,
     "zoom": 5,
-    "label": "Persian Gulf / Strait of Hormuz / Iran"
+    "label": "Iran / Persian Gulf / Levant (Op True Alliance)"
   },
   "aoLabel": "Persian Gulf, Strait of Hormuz, Iran & Arabian Peninsula",
   "tabs": {
@@ -225,5 +225,690 @@
         "Confirmed strikes or cyber disruptions affecting Gulf export terminals or desalination/grid hubs."
       ]
     }
+  },
+  "aoBounds": [
+    [
+      22.0,
+      34.0
+    ],
+    [
+      38.5,
+      61.5
+    ]
+  ],
+  "siteFocus": {
+    "lat": 35.69,
+    "lon": 51.39,
+    "zoom": 10,
+    "label": "Tehran Opening Strike Sector"
+  },
+  "nodes": [
+    {
+      "id": "IR-THR",
+      "name": "Tehran (\u226521 blasts \u2014 Jamaran)",
+      "kind": "strike",
+      "role": "Op True Alliance opening strike cluster",
+      "status": "Active Strike",
+      "grade": "Documented (A)",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG",
+      "pmesii": "P/M",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IR-MHD",
+      "name": "Mashhad (Mojtaba Khamenei targeted \u2014 cond. unknown)",
+      "kind": "strike",
+      "role": "Leadership-targeted strike (CBS/Axios/MEF)",
+      "status": "Condition Unknown",
+      "grade": "Corroborated (B)",
+      "lat": 36.2605,
+      "lon": 59.6168,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG",
+      "pmesii": "P/M",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IR-ISF",
+      "name": "Isfahan (UCF & military corridor)",
+      "kind": "nuclear",
+      "role": "Op True Alliance strike & nuclear conversion node",
+      "status": "Active Strike",
+      "grade": "Corroborated (B)",
+      "lat": 32.6546,
+      "lon": 51.668,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M/I",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-KRJ",
+      "name": "Karaj (TESA / western Tehran approach)",
+      "kind": "strike",
+      "role": "Centrifuge component / AD node",
+      "status": "Active Strike",
+      "grade": "Corroborated (B)",
+      "lat": 35.84,
+      "lon": 50.9391,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-QOM",
+      "name": "Qom",
+      "kind": "strike",
+      "role": "Op True Alliance strike node south of Tehran",
+      "status": "Active Strike",
+      "grade": "Corroborated (B)",
+      "lat": 34.6416,
+      "lon": 50.8746,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-TBZ",
+      "name": "Tabriz",
+      "kind": "strike",
+      "role": "NW Iran missile/air-defense node",
+      "status": "Reported Strike",
+      "grade": "Corroborated (B)",
+      "lat": 38.0962,
+      "lon": 46.2738,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-KHD",
+      "name": "Khorramabad",
+      "kind": "strike",
+      "role": "Lorestan missile-basing corridor",
+      "status": "Reported Strike",
+      "grade": "Corroborated (B)",
+      "lat": 33.4878,
+      "lon": 48.3558,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-HDN",
+      "name": "Hamadan",
+      "kind": "strike",
+      "role": "Western airbase / strike node",
+      "status": "Reported Strike",
+      "grade": "Corroborated (B)",
+      "lat": 34.799,
+      "lon": 48.515,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-ILM",
+      "name": "Ilam",
+      "kind": "strike",
+      "role": "Western border strike reported",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 33.6374,
+      "lon": 46.4227,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-QZN",
+      "name": "Qazvin",
+      "kind": "strike",
+      "role": "NW corridor strike reported",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 36.2688,
+      "lon": 50.0041,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-MRV",
+      "name": "Marivan",
+      "kind": "strike",
+      "role": "Kurdistan border sector strike reported",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 35.5219,
+      "lon": 46.176,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-KHM",
+      "name": "Khomein",
+      "kind": "strike",
+      "role": "Markazi Province strike reported",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 33.6422,
+      "lon": 50.0789,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-MMN",
+      "name": "Mamuniyeh",
+      "kind": "strike",
+      "role": "Zarandieh corridor strike reported",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 35.3056,
+      "lon": 50.4992,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-AHV",
+      "name": "Ahvaz",
+      "kind": "strike",
+      "role": "Khuzestan energy/military hub",
+      "status": "Reported Strike",
+      "grade": "Corroborated (B)",
+      "lat": 31.3183,
+      "lon": 48.6706,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M/E",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-DZF",
+      "name": "Dezful",
+      "kind": "strike",
+      "role": "Khuzestan airbase/missile sector",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 32.3811,
+      "lon": 48.4058,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-AND",
+      "name": "Andimeshk",
+      "kind": "strike",
+      "role": "Northern Khuzestan rail/military junction",
+      "status": "Reported Strike",
+      "grade": "Indicator (C)",
+      "lat": 32.4596,
+      "lon": 48.3526,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "NAI",
+      "pmesii": "M/E",
+      "dime": "M",
+      "dtg": "020135Z JAN 27",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-PKX",
+      "name": "Pickaxe Mountain (Grade C / UNVERIFIED \u2014 JPost/Ch12)",
+      "kind": "nuclear",
+      "role": "Deep-burial tunnel complex; IAEA NEVER inspected interior (Sep 10, 2026)",
+      "status": "Unverified Strike",
+      "grade": "Unverified (C)",
+      "lat": 33.7025,
+      "lon": 51.728,
+      "tab": "defenseTerrain",
+      "affiliation": "unverified",
+      "jpTag": "NAI",
+      "pmesii": "M/I",
+      "dime": "M",
+      "dtg": "020230Z JAN 27",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IR-NTZ",
+      "name": "Natanz (PFEP destroyed / FEP damaged \u2014 IAEA)",
+      "kind": "nuclear",
+      "role": "2026 Epic Fury enrichment damage",
+      "status": "Damaged (IAEA)",
+      "grade": "Documented (A)",
+      "lat": 33.7244,
+      "lon": 51.7275,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG",
+      "pmesii": "M/I",
+      "dime": "M",
+      "dtg": "280000Z FEB 26",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IR-FDW",
+      "name": "Fordow FFEP (Severely Damaged \u2014 2026)",
+      "kind": "nuclear",
+      "role": "Deep-burial uranium enrichment plant",
+      "status": "Severely Damaged",
+      "grade": "Documented (B)",
+      "lat": 34.8842,
+      "lon": 50.9961,
+      "tab": "defenseTerrain",
+      "affiliation": "hostile",
+      "jpTag": "COG",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "280000Z FEB 26",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IL-TLV",
+      "name": "Tel Aviv (Retaliatory Sirens & Blasts)",
+      "kind": "retaliation",
+      "role": "Confirmed Iranian missile retaliation; Huckabee SAFE alert",
+      "status": "Retaliation Hit/Alert",
+      "grade": "Documented (A)",
+      "lat": 32.0853,
+      "lon": 34.7818,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "DEF",
+      "pmesii": "M/S",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "IL-JRS",
+      "name": "Jerusalem (Retaliatory Sirens & SAFE Alert)",
+      "kind": "retaliation",
+      "role": "Confirmed retaliatory sirens",
+      "status": "Alert Active",
+      "grade": "Documented (A)",
+      "lat": 31.7683,
+      "lon": 35.2137,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "DEF",
+      "pmesii": "M/S",
+      "dime": "M",
+      "dtg": "020006Z JAN 27",
+      "echelonBadge": "STRAT"
+    },
+    {
+      "id": "SA-PSAB",
+      "name": "Prince Sultan AB (Mar 27 E-3G 81-0005 Lost)",
+      "kind": "airbase",
+      "role": "552nd ACW Sentry destroyed ($500M CBO); KC-135s damaged; 12 U.S. wounded (2 serious)",
+      "status": "Historical Loss",
+      "grade": "Documented (B)",
+      "lat": 24.0627,
+      "lon": 47.5805,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "BLUE",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "270000Z MAR 26",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "SA-RUH",
+      "name": "Riyadh / Saudi Interceptions",
+      "kind": "defense",
+      "role": "Cruise-missile/drone intercepts reported; State Dept advisory",
+      "status": "Interceptions",
+      "grade": "Corroborated (B)",
+      "lat": 24.7136,
+      "lon": 46.6753,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "DEF",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020132Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "AE-AUH",
+      "name": "UAE / Al Udeid Tanker & Interception Corridor",
+      "kind": "airbase",
+      "role": "KC-46/KC-135 staging & UAE AD intercepts",
+      "status": "Staging / Alert",
+      "grade": "Documented (B)",
+      "lat": 25.1173,
+      "lon": 51.315,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "BLUE",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020132Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "KW-KWI",
+      "name": "Kuwait Air-Defense Interceptions",
+      "kind": "defense",
+      "role": "Regional missile/drone interception node",
+      "status": "Interceptions",
+      "grade": "Corroborated (B)",
+      "lat": 29.3759,
+      "lon": 47.9774,
+      "tab": "defenseTerrain",
+      "affiliation": "friendly",
+      "jpTag": "DEF",
+      "pmesii": "M",
+      "dime": "M",
+      "dtg": "020132Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "OM-SOH",
+      "name": "Sohar, Oman (9nm & 10nm UKMTO Tanker Hits)",
+      "kind": "maritime",
+      "role": "Dual Jan 1 UKMTO tanker incidents south of Hormuz",
+      "status": "Active Maritime Risk",
+      "grade": "Documented (B)",
+      "lat": 24.58,
+      "lon": 56.78,
+      "tab": "marketsTickers",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/M",
+      "dime": "E",
+      "dtg": "012215Z JAN 27",
+      "echelonBadge": "OPS"
+    },
+    {
+      "id": "IR-MIN",
+      "name": "Minab School Strike Site (156 killed incl. 120 children \u2014 Euronews)",
+      "kind": "civilian",
+      "role": "Documented 2026 war civilian-casualty tragedy",
+      "status": "Historical Tragedy",
+      "grade": "Corroborated (B)",
+      "lat": 27.131,
+      "lon": 57.0872,
+      "tab": "narrativeFraming",
+      "affiliation": "neutral",
+      "jpTag": "CIV",
+      "pmesii": "S/I",
+      "dime": "D",
+      "dtg": "010000Z MAR 26",
+      "echelonBadge": "GND"
+    },
+    {
+      "id": "IR-HMZ",
+      "name": "Strait of Hormuz (~75% transit drop / 217 per 7d)",
+      "kind": "maritime",
+      "role": "CENTCOM 323 redir./17 disab. \u00b7 UKMTO 236 inc.",
+      "status": "Blockade Risk",
+      "grade": "Documented (A)",
+      "lat": 26.56,
+      "lon": 56.25,
+      "tab": "marketsTickers",
+      "affiliation": "neutral",
+      "jpTag": "SLOC",
+      "pmesii": "E/M",
+      "dime": "E",
+      "dtg": "020008Z JAN 27",
+      "echelonBadge": "STRAT"
+    }
+  ],
+  "strikeZones": [
+    {
+      "id": "SZ-THR-01",
+      "name": "Tehran Opening Strike Zone (\u226521 Blasts)",
+      "precisionLabel": "DOCUMENTED GRADE A \u00b7 APPROX. CITY ZONE",
+      "lat": 35.69,
+      "lon": 51.39,
+      "radiusMeters": 22000,
+      "strikeDtg": "020006Z JAN 27",
+      "lastUpdated": "2027-01-02T03:42:00Z",
+      "bdaStatus": "PENDING OFFICIAL BDA",
+      "casualtyHeadline": "Total Operation True Alliance fatalities: Pending Official BDA / Unconfirmed",
+      "casualtyBanner": "AS OF 020342Z JAN 27",
+      "evidenceGrade": "Documented (A/B)",
+      "dashed": false
+    },
+    {
+      "id": "SZ-MHD-01",
+      "name": "Mashhad Strike Zone (Mojtaba Khamenei Reported Targeted)",
+      "precisionLabel": "CORROBORATED GRADE B \u00b7 CONDITION UNKNOWN",
+      "lat": 36.26,
+      "lon": 59.62,
+      "radiusMeters": 18000,
+      "strikeDtg": "020006Z JAN 27",
+      "lastUpdated": "2027-01-02T03:42:00Z",
+      "bdaStatus": "CONDITION UNKNOWN (CBS/Axios/MEF)",
+      "casualtyHeadline": "Unknown",
+      "casualtyBanner": "UNVERIFIED STATUS",
+      "evidenceGrade": "Corroborated (B)",
+      "dashed": false
+    },
+    {
+      "id": "SZ-PKX-01",
+      "name": "Pickaxe Mountain (Reported Strike \u2014 UNVERIFIED)",
+      "precisionLabel": "GRADE C / UNVERIFIED \u00b7 JPost/Ch12 claim only",
+      "lat": 33.7025,
+      "lon": 51.728,
+      "radiusMeters": 14000,
+      "strikeDtg": "020230Z JAN 27",
+      "lastUpdated": "2027-01-02T03:42:00Z",
+      "bdaStatus": "UNVERIFIED BY REUTERS/AP/IAEA",
+      "casualtyHeadline": "Radiological status unknown",
+      "casualtyBanner": "UNVERIFIED CLAIM",
+      "evidenceGrade": "Unverified (C)",
+      "dashed": true
+    },
+    {
+      "id": "SZ-PSAB-01",
+      "name": "PSAB Mar 27, 2026 Attack (E-3G 81-0005 Lost)",
+      "precisionLabel": "DOCUMENTED GRADE B \u00b7 HISTORICAL LOSS",
+      "lat": 24.0627,
+      "lon": 47.5805,
+      "radiusMeters": 15000,
+      "strikeDtg": "270000Z MAR 26",
+      "lastUpdated": "2027-01-02T03:42:00Z",
+      "bdaStatus": "E-3G 81-0005 destroyed (CBO $500M); KC-135s damaged",
+      "casualtyHeadline": "12 U.S. wounded (2 serious)",
+      "casualtyBanner": "REUTERS / OFFICIALS",
+      "evidenceGrade": "Documented (B)",
+      "dashed": false
+    }
+  ],
+  "strikeTimeline": [
+    {
+      "dtg": "280000Z FEB 26",
+      "admiralty": "A1",
+      "grade": "Documented",
+      "event": "Operation Epic Fury begins; Natanz (PFEP destroyed / FEP damaged per IAEA) & Fordow severely damaged.",
+      "sources": "IAEA, AP, Reuters"
+    },
+    {
+      "dtg": "270000Z MAR 26",
+      "admiralty": "B2",
+      "grade": "Documented",
+      "event": "PSAB attack: USAF E-3G Sentry 81-0005 (552nd ACW, Tinker AFB) destroyed ($500M CBO), KC-135s damaged, 12 U.S. wounded (2 serious).",
+      "sources": "Reuters, CBO, USAF"
+    },
+    {
+      "dtg": "030000Z APR 26",
+      "admiralty": "B2",
+      "grade": "Documented",
+      "event": "Apr 3\u20135 F-15E rescue mission ($400M+ reported estimate).",
+      "sources": "Public defense reporting"
+    },
+    {
+      "dtg": "020006Z JAN 27",
+      "admiralty": "A1",
+      "grade": "Documented",
+      "event": "Operation True Alliance confirmed by Trump & IDF; Tehran (\u226521 blasts), Mashhad, Karaj, Qom & 12+ cities struck; Tel Aviv/Jerusalem retaliatory sirens & blasts; Iran closes airspace.",
+      "sources": "AP, Jewish Insider, ToI, CBS, Axios, Al Jazeera"
+    },
+    {
+      "dtg": "020230Z JAN 27",
+      "admiralty": "C3",
+      "grade": "Unverified",
+      "event": "Reported U.S. strike on Pickaxe Mountain (Kuh-e Kolang Gaz La) \u2014 JPost/Ch12 claim only; unverified by Reuters/AP/IAEA.",
+      "sources": "JPost, Ch12"
+    }
+  ],
+  "orderOfBattle": {
+    "summaryLine": "CENTCOM >20 warships / 2 CVNs \u00b7 ~250 fighters \u00b7 ~50,000 troops \u00b7 Strictly unclassified OSINT (zero fabricated tail/unit numbers)",
+    "commandAndUnits": [
+      {
+        "role": "USAF",
+        "entity": "B-1 strategic bombers (>15 hr CONUS flight, unit Not Disclosed), F-35, E-3G Sentry 81-0005 (552nd ACW, Tinker AFB \u2014 lost Mar 27, 2026), KC-46 & KC-135 tankers (Al Udeid / Qatar / off UAE), MQ-9A Reaper (up to 47 open-source count in 2026 war)",
+        "status": "Active / Historical"
+      },
+      {
+        "role": "USN / USMC",
+        "entity": "EA-18G Growler, >20 warships incl. 2 CVNs (e.g., USS George H.W. Bush), USS Boxer ARG / 11th MEU (South China Sea)",
+        "status": "Deployed"
+      }
+    ],
+    "aircraftAndEnablers": [
+      {
+        "platform": "Heavy / Tactical Air",
+        "detail": "B-1, F-35, EA-18G Growler, MQ-9A Reaper (up to 47 open-source 2026 count)"
+      },
+      {
+        "platform": "Tankers & C2",
+        "detail": "KC-46 & KC-135 tankers (Al Udeid / Qatar / off UAE); E-3G 81-0005 (552nd ACW, lost Mar 27)"
+      }
+    ],
+    "weaponsAndMunitions": [
+      {
+        "item": "Largest Non-Nuclear Bomb Reported",
+        "detail": "CNN Jan 1 \u2014 exact variant & target Not Disclosed"
+      },
+      {
+        "item": "Iranian / Proxy Munitions",
+        "detail": "Shahed-136 OWA drones, ballistic/cruise missiles, sea mines, Houthi USVs"
+      }
+    ]
+  },
+  "casualtyStatus": {
+    "headline": "Op True Alliance Total: Pending Official BDA / Unconfirmed \u00b7 PSAB Mar 27: 12 U.S. wounded (2 serious)",
+    "banner": "ATTRIBUTED & GRADE-SEPARATED",
+    "source": "Minab school (156 killed incl. 120 children, Euronews) \u00b7 Gaza Jan 1 (18\u201320 Gaza HM/AP/AJ; IDF 5 militants) \u00b7 Yemen Jan 1 (17 claimed Houthi HM) \u00b7 Maritime YTD: UKMTO 236 inc./138 cas./6 lost, IMO 192/33 fat., CENTCOM 323/17, UAE NG 584 SAR/135 rescued",
+    "evidenceGrade": "Mixed A\u2013C (strictly attributed)"
+  },
+  "costAndPrimes": {
+    "disclaimer": "Public estimates & program-level associations only \u2014 NOT contract-specific strike attribution or financial advice.",
+    "costs": [
+      {
+        "item": "House-Cited Iran War Baseline (Sep 2026)",
+        "value": "$38B (The Guardian)"
+      },
+      {
+        "item": "E-3G Sentry 81-0005 Loss (Mar 27, 2026)",
+        "value": "$500M (CBO estimate; 1 of 16 remaining Sentries, ~56% MC rate)"
+      },
+      {
+        "item": "Apr 3\u20135 F-15E Rescue Mission",
+        "value": "$400M+ reported estimate"
+      },
+      {
+        "item": "Dec 31 U.S. Naval Awards",
+        "value": "$210.9M base / $416.3M options"
+      },
+      {
+        "item": "Brent Crude Shock",
+        "value": "~$90.33/bbl (vs. Reuters 29-analyst 2027 poll $82.33/bbl)"
+      }
+    ],
+    "primes": [
+      {
+        "company": "Boeing",
+        "association": "E-3 / KC-46 / B-1 heritage / EA-18G"
+      },
+      {
+        "company": "Lockheed Martin",
+        "association": "F-35"
+      },
+      {
+        "company": "Northrop Grumman",
+        "association": "Radars / propulsion / naval IDIQ"
+      },
+      {
+        "company": "General Atomics",
+        "association": "MQ-9A / EMALS"
+      },
+      {
+        "company": "RTX / Raytheon",
+        "association": "Air defense / missiles"
+      },
+      {
+        "company": "L3Harris",
+        "association": "EW / comms"
+      }
+    ]
   }
 }

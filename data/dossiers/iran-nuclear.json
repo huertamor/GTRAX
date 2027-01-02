@@ -1,14 +1,14 @@
 {
   "id": "IRAN-NUC",
   "title": "Iranian Nuclear Program \u2014 Facilities, Hardening, Verification Gaps & Key Figures",
-  "asOfDtg": "020232Z JAN 27",
+  "asOfDtg": "020342Z JAN 27",
   "horizon": "Structural / Active Conflict",
   "evidenceGrade": "Documented / Mixed (Pickaxe Strike Grade C)",
   "admiralty": "B2 / C3 (Pickaxe)",
   "classificationBanner": "UNCLASSIFIED // OSINT \u2014 NUCLEAR PROGRAM DOSSIER",
   "doctrineStandard": "IAEA / Public OSINT \u00b7 ARC-050/051 sourcing separation",
-  "arcRef": "ARC-086",
-  "lastUpdated": "2027-01-02T02:32:00Z",
+  "arcRef": "ARC-087",
+  "lastUpdated": "2027-01-02T03:42:00Z",
   "disclaimer": "Strictly unclassified public-record overview. The reported Jan 1\u20132, 2027 strike on Pickaxe Mountain (JPost citing Western source) is NOT independently confirmed by Reuters, AP, or IAEA; radiological release status is unknown.",
   "summary": "Maps all 10 major open-source Iranian nuclear sites, tracks the 1957\u20132027 historical timeline, details the Sep 10, 2026 IAEA inspection gap at Pickaxe Mountain (Kuh-e Kolang Gaz La), outlines deep-burial hardening/munitions physics, and logs strictly clear-net public figures (living and deceased).",
   "keySignals": [
@@ -163,5 +163,138 @@
         "Iran formally withdraws from NPT or terminates remaining safeguards cooperation."
       ]
     }
-  }
+  },
+  "aoBounds": [
+    [
+      28.0,
+      47.5
+    ],
+    [
+      36.5,
+      53.0
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "NUC-01",
+      "name": "Pickaxe Mountain (Kuh-e Kolang Gaz La)",
+      "kind": "nuclear",
+      "role": "Deep-underground tunnel complex (suspected centrifuge assembly / hardened storage)",
+      "status": "Reported / Unverified (Grade C)",
+      "grade": "Unverified (C)",
+      "lat": 33.7025,
+      "lon": 51.728,
+      "affiliation": "unverified"
+    },
+    {
+      "id": "NUC-02",
+      "name": "Natanz Nuclear Facility (FEP & PFEP)",
+      "kind": "nuclear",
+      "role": "Fuel Enrichment Plant (FEP, underground) & Pilot Fuel Enrichment Plant (PFEP, above ground)",
+      "status": "Documented (Grade A/B)",
+      "grade": "Documented (A/B)",
+      "lat": 33.7244,
+      "lon": 51.7275,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-03",
+      "name": "Fordow Fuel Enrichment Plant (FFEP)",
+      "kind": "nuclear",
+      "role": "Deeply buried uranium enrichment plant",
+      "status": "Documented Exposure / Monitored (Grade B)",
+      "grade": "Documented (A/B)",
+      "lat": 34.8842,
+      "lon": 50.9961,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-04",
+      "name": "Isfahan Nuclear Technology Center (UCF & Labs)",
+      "kind": "nuclear",
+      "role": "Uranium Conversion Facility (UCF), fuel fabrication & research laboratories",
+      "status": "Documented (Grade B)",
+      "grade": "Documented (A/B)",
+      "lat": 32.5789,
+      "lon": 51.6906,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-05",
+      "name": "Arak / Khondab Heavy Water Complex (IR-40)",
+      "kind": "nuclear",
+      "role": "Heavy-water production plant & redesigned IR-40 research reactor",
+      "status": "Monitored (Grade B)",
+      "grade": "Documented (A/B)",
+      "lat": 34.3742,
+      "lon": 49.2439,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-06",
+      "name": "Bushehr Nuclear Power Plant (NPP)",
+      "kind": "nuclear",
+      "role": "Commercial light-water nuclear power reactor (VVER-1000, Russian-built)",
+      "status": "Civil NPP / Radiological Watch",
+      "grade": "Documented (A/B)",
+      "lat": 28.8297,
+      "lon": 50.885,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-07",
+      "name": "Parchin Military Complex",
+      "kind": "nuclear",
+      "role": "Conventional munitions, propellant & historical high-explosives/weaponization R&D watch site",
+      "status": "Documented Historical Strikes (Grade B)",
+      "grade": "Documented (A/B)",
+      "lat": 35.5186,
+      "lon": 51.7717,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-08",
+      "name": "Karaj Centrifuge Component Facility (TESA)",
+      "kind": "nuclear",
+      "role": "Centrifuge rotor/component manufacturing (historical sabotage/relocation hub)",
+      "status": "Documented \u2014 Jan 1 Karaj Strike Reported (Grade B)",
+      "grade": "Documented (A/B)",
+      "lat": 35.8058,
+      "lon": 50.8925,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-09",
+      "name": "Tehran Research Reactor (TRR)",
+      "kind": "nuclear",
+      "role": "U.S.-origin (1967) 5 MW research reactor / medical isotope production",
+      "status": "Safeguarded Urban Research Node",
+      "grade": "Documented (A/B)",
+      "lat": 35.7381,
+      "lon": 51.3878,
+      "affiliation": "hostile"
+    },
+    {
+      "id": "NUC-10",
+      "name": "Darkhovin (Planned Nuclear Power Reference)",
+      "kind": "nuclear",
+      "role": "Long-planned domestic 300 MW pressurized water reactor site",
+      "status": "Reference Site (Non-Operational)",
+      "grade": "Documented (A/B)",
+      "lat": 30.7167,
+      "lon": 48.3833,
+      "affiliation": "hostile"
+    }
+  ],
+  "strikeZones": [
+    {
+      "id": "SZ-PKX-NUC",
+      "name": "Pickaxe Mountain (Grade C / Unverified)",
+      "precisionLabel": "JPost/Ch12 claim only \u2014 unverified by Reuters/AP/IAEA",
+      "lat": 33.7025,
+      "lon": 51.728,
+      "radiusMeters": 14000,
+      "dashed": true
+    }
+  ]
 }

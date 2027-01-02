@@ -1,14 +1,14 @@
 {
   "id": "SC-13",
   "title": "Israel\u2013Iran Strategic Rivalry, PM Eisenkot Govt & Regional Corridor",
-  "asOfDtg": "020008Z JAN 27",
+  "asOfDtg": "020342Z JAN 27",
   "horizon": "0\u201390D / Structural",
   "evidenceGrade": "Documented / Corroborated",
   "admiralty": "B2",
   "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
   "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
-  "arcRef": "ARC-084",
-  "lastUpdated": "2027-01-02T00:08:00Z",
+  "arcRef": "ARC-087",
+  "lastUpdated": "2027-01-02T03:42:00Z",
   "disclaimer": "Strictly unclassified open-source analysis. Israel is tracked as a close U.S. security ally with discrete operational-compartmentalization/tech-vendor CI friction strictly separated from hostile adversaries.",
   "summary": "Traces the shift from pre-1979 Periphery Doctrine to shadow war to 2024\u20132027 direct exchanges, PM Gadi Eisenkot's government (Dec 10, 2026) and Dec 31 call with Trump, Mossad/Aman/Unit 8200 vs. MOIS/IRGC-IO CI asymmetry, Jan 1 Handala CCTV debunk, Gaza/UNIFIL wind-down, and IMEC/EMGA corridor dynamics.",
   "keySignals": [
@@ -172,5 +172,105 @@
         "Breakdown of Dec 31 U.S.\u2013Israel escalation coordination channel."
       ]
     }
-  }
+  },
+  "aoBounds": [
+    [
+      29.2,
+      33.5
+    ],
+    [
+      37.0,
+      52.5
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "IL-TLV",
+      "name": "Tel Aviv (Retaliatory Sirens & Blasts)",
+      "kind": "retaliation",
+      "role": "Confirmed Iranian missile retaliation; Huckabee SAFE alert",
+      "status": "Active Alert",
+      "grade": "Documented (A)",
+      "lat": 32.0853,
+      "lon": 34.7818,
+      "affiliation": "friendly"
+    },
+    {
+      "id": "IL-JRS",
+      "name": "Jerusalem (Retaliatory Sirens)",
+      "kind": "retaliation",
+      "role": "Confirmed retaliatory sirens",
+      "status": "Active Alert",
+      "grade": "Documented (A)",
+      "lat": 31.7683,
+      "lon": 35.2137,
+      "affiliation": "friendly"
+    },
+    {
+      "id": "IL-NVT",
+      "name": "Nevatim Airbase",
+      "kind": "airbase",
+      "role": "Key IAF strategic air hub",
+      "status": "Maximal Alert",
+      "grade": "Documented (B)",
+      "lat": 31.2083,
+      "lon": 35.0122,
+      "affiliation": "friendly"
+    },
+    {
+      "id": "IL-HFA",
+      "name": "Haifa Port / IMEC Corridor",
+      "kind": "port",
+      "role": "Eastern Med maritime & EMGA overland terminus",
+      "status": "Monitored",
+      "grade": "Documented (B)",
+      "lat": 32.8191,
+      "lon": 34.9983,
+      "affiliation": "friendly"
+    },
+    {
+      "id": "PS-GZA",
+      "name": "Gaza (Jan 1 Strikes \u2014 18\u201320 reported; IDF 5 militants)",
+      "kind": "strike",
+      "role": "100+ killed since Dec 10 Eisenkot govt",
+      "status": "Active Conflict",
+      "grade": "Corroborated (B)",
+      "lat": 31.42,
+      "lon": 34.38,
+      "affiliation": "neutral"
+    },
+    {
+      "id": "LB-BEY",
+      "name": "Beirut (Grenade Attack \u2014 24 LAF/security wounded)",
+      "kind": "strike",
+      "role": "UNIFIL 1-yr wind-down & northern escalation",
+      "status": "Elevated",
+      "grade": "Corroborated (B)",
+      "lat": 33.8938,
+      "lon": 35.5018,
+      "affiliation": "neutral"
+    },
+    {
+      "id": "IR-THR",
+      "name": "Tehran (Op True Alliance Strikes)",
+      "kind": "strike",
+      "role": "Joint U.S.\u2013Israel opening strikes",
+      "status": "Active Strike",
+      "grade": "Documented (A)",
+      "lat": 35.6892,
+      "lon": 51.389,
+      "affiliation": "hostile"
+    }
+  ],
+  "strikeZones": [
+    {
+      "id": "SZ-TLV-01",
+      "name": "Tel Aviv Retaliation Alert Zone",
+      "precisionLabel": "DOCUMENTED GRADE A",
+      "lat": 32.0853,
+      "lon": 34.7818,
+      "radiusMeters": 14000,
+      "dashed": false
+    }
+  ]
 }

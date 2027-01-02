@@ -3,23 +3,29 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `c54834a` (`feat(model): v3.0-beta.4 72-hr pre-kinetic lead indicator engine & backtest (ARC-085)`; base for `v3.0-beta.5` merged overlay)
-- **Patch Version:** `GTRAX-v3.0-beta.5-iran-nuclear-patch.zip` (cumulative, superseding `v2.57`–`v3.0-beta.4`; **Iranian Nuclear Program Mapping Layer (`10` sites) & Dedicated Dossier** + **Reported Pickaxe Mountain Strike (Grade C / Unverified)**; `?v=3.0b5` cache-busters normalized repo-wide)
-- **Verified Base Commit:** `c54834a` (ahead of `6e51a9e` / `66aeeb7` / `6728627` / `7470f4b` / `e3a2eb2` / `77f4014` / `a088aea` / `9d6baf4` / `4b82ab1` / `cfb1d4b` / `8e725ab` / `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
-- **Latest Archive Revision:** `ARC-086` (internal build `v3.0-beta.5`; client-facing header stays clean `v3.0`)
-- **Data Vintage:** Snapshot `2027-01-02T02:32:00Z` · `020232Z JAN 27` (`18:32 PT, Jan 1`, merged over `c54834a` / `6e51a9e` / `66aeeb7` / `37c72c5` / `45aebba` sync) · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
-- **Last Updated (UTC):** `2027-01-02T02:42:00Z` (`020242Z JAN 27`)
+- **Last Synced Commit:** `5ec6f79` (`feat(nuclear): v3.0-beta.5 Iranian nuclear sites layer, IRAN-NUC dossier & Pickaxe Mtn watch (ARC-086)`; base for `v3.0-beta.6` merged overlay)
+- **Patch Version:** `GTRAX-v3.0-beta.6-sc03-dossier-deep-patch.zip` (cumulative, superseding `v2.57`–`v3.0-beta.5`; **Fixes Empty `SC-03` SAT EVENT INSET**, adds **Live `adsb.lol`/AIS + EMCON Badge**, **Full Target Ledger**, **ORBAT**, **Cost & Primes Tally**, **Attributed Casualties**; `?v=3.0b6` cache-busters normalized repo-wide)
+- **Verified Base Commit:** `5ec6f79` (ahead of `c54834a` / `6e51a9e` / `66aeeb7` / `6728627` / `7470f4b` / `e3a2eb2` / `77f4014` / `a088aea` / `9d6baf4` / `4b82ab1` / `cfb1d4b` / `8e725ab` / `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
+- **Latest Archive Revision:** `ARC-087` (internal build `v3.0-beta.6`; client-facing header stays clean `v3.0`)
+- **Data Vintage:** Snapshot `2027-01-02T03:42:00Z` · `020342Z JAN 27` (`19:42 PT, Jan 1`, merged over `5ec6f79` / `c54834a` / `6e51a9e` / `66aeeb7` / `37c72c5` / `45aebba` sync) · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
+- **Last Updated (UTC):** `2027-01-02T03:49:00Z` (`020349Z JAN 27`)
 - **Live Site:** https://huertamor.github.io/GTRAX/
 
-## Changes Shipped in `v3.0-beta.5` (`ARC-086`)
-- **`data/iran_nuclear_sites.json` (New — `10` public-record sites):** Plots Pickaxe Mountain (`Kuh-e Kolang Gaz La` — uninspected interior as of Sep 10, 2026; Jan 1–2, 2027 strike **reported by JPost / unverified by Reuters/AP/IAEA**, Grade C), Natanz (`FEP`/`PFEP` — PFEP destroyed, FEP damaged per IAEA), Fordow (`FFEP`), Isfahan (`UCF`), Arak/Khondab (`IR-40`), Bushehr (`NPP`), Parchin, Karaj (`TESA`), Tehran Research Reactor (`TRR`), and Darkhovin (planned reference).
-- **`data/dossiers/iran-nuclear.json` & `data/dossiers/index.json` (`IRAN-NUC`):** Dedicated dossier covering historical timeline (`1957–2027`), all 10 facilities, clear-net public figures (living & deceased: Mohsen Fakhrizadeh, Mohammad Eslami, Ali Akbar Salehi, Fereydoon Abbasi, Gholamreza Aghazadeh, Majid Shahriari, Mostafa Ahmadi Roshan, Abbas Araghchi, Rafael Grossi / IAEA, Khamenei / Mojtaba Khamenei), deep-burial hardening/bunker-buster physics, and IAEA verification/radiological gaps.
-- **`js/tactical_map.js`:** Added opt-in **`NUCLEAR SITES`** toggle (`nuclearLayer`) with solid markers for documented/IAEA-known sites and dashed rings for unverified interiors or reported-only strikes; popups link directly to **`Nuclear Dossier →`** (`IRAN-NUC`) and **`U.S.–Iran Dossier →`** (`SC-03`); wired cleanly into `k` toggle handler, `syncAllLayers()`, and active COP pill styles while preserving all `v3.0` fixes.
-- **`data/snapshot.json` & `index.html` (MERGED):** Prepended `MF-NUC-01` logging reported Jan 1–2 Pickaxe Mountain strike strictly as **Grade C / Unverified** (`monitorFeed: 280`, `catalysts: 65`, `meta.spreadsheetId` redacted); kept client-facing header clean **`v3.0`**; normalized all cache-buster refs to `?v=3.0b5` (`0` stale refs).
+## Changes Shipped in `v3.0-beta.6` (`ARC-087`)
+- **Fixed Empty `SC-03` SAT EVENT INSET Map (Root Cause + Fix):**
+  - *Root Cause:* `us-iran.json`, `israel-iran.json`, and `iran-nuclear.json` previously omitted `nodes`/`strikeZones`/`aoBounds`, and `js/dossiers.js` filtered theater markers strictly to `SC-23` IDs.
+  - *Fix:* Populated exact `nodes` / `strikeZones` / `aoBounds` on **`us-iran.json`** (`28` nodes, `4` strikeZones, `siteFocus`), **`israel-iran.json`** (`7` nodes, `1` strikeZone), and **`iran-nuclear.json`** (`10` nodes, `1` strikeZone), and upgraded **`js/dossiers.js`** inside the v2.58+ split-pane satellite workspace with `SITE` / `THEATER` zoom (`aoBounds`/`siteFocus`), Grade-separated solid (Grade A/B) vs. dashed (Grade C unverified `Pickaxe Mountain`) markers/rings, clean `Grade` header, and **`Live ADS-B / AIS`** toggle with explicit **`EMCON: combat aircraft & warships typically disable transponders`** badge.
+- **Full `SC-03` Dossier Deep Content (`data/dossiers/us-iran.json` + `js/dossiers.js`):**
+  - **Target & Event Ledger (2025 – Jan 2, 2027):** All 16 Jan 1–2 Operation True Alliance cities (Tehran `≥21` blasts, Mashhad/Mojtaba condition unknown, Isfahan, Karaj, Qom, Tabriz, Khorramabad, Hamadan, Ilam, Qazvin, Marivan, Khomein, Mamuniyeh, Ahvaz, Dezful, Andimeshk), Pickaxe Mountain (dashed / Grade C unverified), Tel Aviv & Jerusalem, Saudi/UAE/Kuwait intercepts, Sohar 9nm & 10nm, Natanz, Fordow, PSAB, Minab, Hormuz.
+  - **ORBAT / Platforms / Munitions:** USAF (B-1 `>15 hr` CONUS flight, unit Not Disclosed; F-35; E-3G `81-0005` 552nd ACW Tinker AFB lost Mar 27; KC-46/KC-135; MQ-9A up to `47` OSINT count), USN/USMC (EA-18G, `>20` warships / `2` CVNs incl. `USS George H.W. Bush`, `USS Boxer` ARG / 11th MEU), munitions (largest non-nuclear bomb reported CNN Jan 1 — variant/target Not Disclosed; Shahed-136, ballistic/cruise missiles, sea mines, Houthi USVs).
+  - **Collapsible Cost & Prime Contractor Exposure Tally (`costAndPrimes`):** `$38B` House-cited baseline (*Guardian* Sep 2026), CBO `$500M` E-3G loss, `$400M+` Apr 3–5 F-15E rescue, Dec 31 naval awards (`$210.9M` base / `$416.3M` options), Brent `~$90.33/bbl`; primes associated strictly at program level (Boeing, LMT, NOC, General Atomics, RTX, L3Harris).
+  - **Grade-Separated Attributed Casualties:** PSAB Mar 27 (`12` wounded, `2` serious), Minab (`156` killed incl. `120` children — Euronews), Gaza Jan 1 (`18–20` Gaza HM/AP/AJ; IDF `5` militants), Yemen Jan 1 (`17` claimed Houthi HM), Op True Alliance total: `Pending Official BDA / Unconfirmed`, plus 2026 maritime tallies.
+- **Cache-Busters:** Normalized all `97` cache-buster refs to `?v=3.0b6` across `index.html` and `js/*.js` (`0` stale refs).
 
-## Preserved `v2.57`–`v3.0-beta.5` Dataset Snapshot Counts
+## Preserved `v2.57`–`v3.0-beta.6` Dataset Snapshot Counts
 - **Backing Tabs:** `13` (private Google Sheet; `meta.spreadsheetId` strictly redacted as `<YOUR_PRIVATE_SHEET_ID>`)
 - **Scenarios / Risk Matrix:** **`25`** (`SC-01`–`SC-25`, built dossiers: `SC-03`, `SC-13`, `SC-23`, `SC-24`, `SC-25` + standalone `IRAN-NUC`)
+- **Dossier Inset Geo Coverage:** `us-iran.json` (`28` nodes / `4` strikeZones), `israel-iran.json` (`7` nodes / `1` strikeZone), `iran-nuclear.json` (`10` nodes / `1` strikeZone)
 - **Iran Nuclear Sites (`data/iran_nuclear_sites.json`):** **`10`** (`7` documented/IAEA-known solid + `3` unverified-interior/reported-only dashed incl. Pickaxe Mountain Grade C)
 - **Combat Events & Exposure Zones (`data/combat_events_2026_2027.json`):** **`17`** solid documented events + **`11`** dashed Analytic Exposure Zones (`28` total)
 - **CI Indicators (`data/ci_indicators.json`):** **`25`** · **Border Posture (`data/border_posture.json`):** **`17`** USBP sectors + **`1`** AK/Yukon seam · **Congress:** **`537`** · **Strategic Islands:** **`36`** · **Actors:** **`242`** · **Monitor Feed:** **`280`** · **Catalysts:** **`65`** · **Country Profiles:** `55` · **Supply Chain:** `45` · **Innovation:** `54` · **Sources:** `258` · **Impact Points:** `9` · **Strike Waves:** `4` · **Dossier Timelines:** `4` · **U.S. Bases:** `81` · **Defense Budgets:** `48` (`$2,746.81B USD`, `0` nulls) · **Unified Hub:** `497` · **Archive:** `68`.
@@ -28,16 +34,18 @@ Public-safe synchronization ledger between the GTRAX live repository and handoff
 - `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml`
 
 ## Active Merge-Conflict Surfaces
-- `js/tactical_map.js`, `data/dossiers/index.json`, `data/snapshot.json`, `index.html`, `data/risk_matrix.json`, `js/risk_matrix.js`, `data/combat_events_2026_2027.json`, `data/dossiers/us-iran.json`, `data/dossiers/israel-iran.json`, `css/styles.css`, `js/app.js`, `js/airspace_monitor.js`, `js/v2views.js`, `js/exposure_graph.js`, `js/renderers.js`, `data/impact_points.json`, `SYNC_STATE.md`
-- **Conflict-free standalone files:** `data/iran_nuclear_sites.json`, `data/dossiers/iran-nuclear.json`, `data/iran_econ_stats.json`, `data/ci_indicators.json`, `data/border_posture.json`, `data/dossiers/border-posture.json`, `data/congress_members.json`, `js/congress.js`, `data/strike_waves.json`, `data/dossier_timelines.json`, `data/us_bases.json`, `js/coords.js`
+- `js/dossiers.js`, `data/dossiers/us-iran.json`, `data/dossiers/israel-iran.json`, `data/dossiers/iran-nuclear.json`, `index.html`, `js/tactical_map.js`, `data/dossiers/index.json`, `data/snapshot.json`, `data/risk_matrix.json`, `js/risk_matrix.js`, `data/combat_events_2026_2027.json`, `css/styles.css`, `js/app.js`, `js/airspace_monitor.js`, `js/v2views.js`, `js/exposure_graph.js`, `js/renderers.js`, `data/impact_points.json`, `SYNC_STATE.md`
+- **Conflict-free standalone files:** `data/iran_nuclear_sites.json`, `data/iran_econ_stats.json`, `data/ci_indicators.json`, `data/border_posture.json`, `data/dossiers/border-posture.json`, `data/congress_members.json`, `js/congress.js`, `data/strike_waves.json`, `data/dossier_timelines.json`, `data/us_bases.json`, `js/coords.js`
 
 ## Verification Checks Run (Pre-Push)
+- **Inset Schema Check:** Confirmed non-empty `nodes`, `strikeZones`, and `aoBounds` on `us-iran.json` (`28`/`4`), `israel-iran.json` (`7`/`1`), and `iran-nuclear.json` (`10`/`1`) — **PASSED**.
 - **JS Syntax Check:** `node --input-type=module --check` on all `30` `js/*.js` files — **PASSED (`0` errors)**.
 - **JSON Validation:** All `22` `data/*.json` & `data/dossiers/*.json` files parsed cleanly (`0` errors); `meta.spreadsheetId` verified as `<YOUR_PRIVATE_SHEET_ID>` — **PASSED**.
-- **Cache-Busters:** `0` leftover older refs (all normalized to `?v=3.0b5`) — **PASSED**.
+- **Cache-Busters:** `0` leftover older refs (all `97` normalized to `?v=3.0b6`) — **PASSED**.
 - **OPSEC & Guardrails:** `0` OPSEC hits; `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml` untouched — **PASSED**.
 
 ## Recent Sync Log
+- `5ec6f79` (2027-01-01) — `feat(nuclear): v3.0-beta.5 Iranian nuclear sites layer, IRAN-NUC dossier & Pickaxe Mtn watch (ARC-086)`
 - `c54834a` (2027-01-01) — `feat(model): v3.0-beta.4 72-hr pre-kinetic lead indicator engine & backtest (ARC-085)`
 - `6e51a9e` (2027-01-01) — `feat(flash): v3.0-beta.3 Operation True Alliance update & regional proxy flanks (ARC-084)`
 - `66aeeb7` (2027-01-01) — `feat(iran): v3.0-beta.2 Iran/Israel dossiers, combat exposure zones & econ stats (ARC-083)`
