@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-02T04:10:00Z",
+    "snapshotTimestamp": "2027-01-02T04:32:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 242,
-      "catalysts": 66,
-      "monitorFeed": 284,
+      "catalysts": 67,
+      "monitorFeed": 289,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 284,
+    "monitorFeedCount": 289,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -5781,6 +5781,15 @@
   ],
   "catalysts": [
     {
+      "id": "CAT-R130",
+      "date": "2027-01-31",
+      "dtg": "311700Z JAN 27",
+      "title": "R130: AI Accord Technical Standards Deadline",
+      "theater": "Global / AI Governance",
+      "impact": "High",
+      "linkedScenario": "SC-03"
+    },
+    {
       "id": "CAT-HILL-0103",
       "date": "2027-01-03",
       "dtg": "031400Z JAN 27",
@@ -6552,6 +6561,56 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-R435",
+      "dtg": "020432Z JAN 27",
+      "title": "Row 435: UNSC Document S/2026/1015 Circulated",
+      "theater": "UNSC / Multilateral",
+      "category": "Diplomatic / Legal",
+      "summary": "UN Security Council document S/2026/1015 logged into GTRAX Weekday Monitor Feed (Row 435).",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-R434",
+      "dtg": "020431Z JAN 27",
+      "title": "Row 434: AI Accord Independent Auditors Provision",
+      "theater": "Global / AI Governance",
+      "category": "Policy / Compliance",
+      "summary": "AI Accord auditor framework tracked ahead of Jan 31 technical standards milestone (Row 434).",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-R433",
+      "dtg": "020430Z JAN 27",
+      "title": "Row 433: Virginia EO 27 Cyber Emergency Declaration",
+      "theater": "U.S. Homeland / Cyber",
+      "category": "Cyber / Critical Infra",
+      "summary": "Virginia Executive Order 27 declaring cyber emergency logged in Weekday Monitor Feed (Row 433).",
+      "confidence": "Grade A",
+      "linkedScenario": "SC-24"
+    },
+    {
+      "id": "MF-R432",
+      "dtg": "020429Z JAN 27",
+      "title": "Row 432: Rep. Jeffries AI Pause Call",
+      "theater": "U.S. Congress / AI Policy",
+      "category": "Policy / Oversight",
+      "summary": "House Democratic Leader Jeffries call for an AI pause logged in Weekday Monitor Feed (Row 432).",
+      "confidence": "Grade A",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-R431",
+      "dtg": "020428Z JAN 27",
+      "title": "Row 431: PMF Strikes Across 5 Areas of Iraq (3 Killed)",
+      "theater": "CENTCOM / Iraq",
+      "category": "Kinetic / Spillover",
+      "summary": "Strikes targeting PMF sites across 5 areas of Iraq reported with 3 killed (Row 431).",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-03"
+    },
     {
       "id": "MF-ARC088-MOAB",
       "dtg": "020410Z JAN 27",

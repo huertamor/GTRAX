@@ -1403,3 +1403,125 @@ button.gt-sm-item:hover { border-color: #5D7F9E; background: #131822; }
   line-height: 1.35;
   margin-top: 2px;
 }
+
+/* === GTRAX v3.0-beta.9 Pilot Passcode Gate (4-Digit Mobile-First) === */
+html.gt-locked body > :not(#gt-passcode-gate),
+body.gt-locked > :not(#gt-passcode-gate) {
+  display: none !important;
+}
+html.gt-locked,
+body.gt-locked {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  background: #07090C !important;
+  overscroll-behavior: none;
+}
+#gt-passcode-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  background: #07090C;
+  color: #E8EBF0;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#gt-passcode-gate.hidden {
+  display: none !important;
+}
+.gt-gate-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+  border: 1px solid #2A313E;
+  background: #0E1014;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.gt-gate-header { text-align: center; }
+.gt-gate-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #E8EBF0;
+}
+.gt-gate-sub {
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  color: #8E95A5;
+}
+.gt-pin-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+.gt-pin-slot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 1.75px solid #5D7F9E;
+  background: transparent;
+  transition: background 110ms ease, transform 110ms ease, border-color 110ms ease;
+}
+.gt-pin-slot.filled {
+  background: #5D7F9E;
+  border-color: #8AB4DC;
+  transform: scale(1.12);
+}
+.gt-gate-status {
+  min-height: 16px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  color: #9BA3B0;
+  text-align: center;
+}
+.gt-gate-status.is-error { color: #ff8a8e; }
+.gt-keypad {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(68px, 1fr));
+  gap: 14px;
+}
+.gt-key {
+  min-width: 68px;
+  min-height: 68px;
+  border: 1px solid #252C38;
+  background: #12161D;
+  color: #E8EBF0;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 90ms ease, border-color 90ms ease, transform 70ms ease;
+}
+.gt-key:hover { border-color: #5D7F9E; background: #18202C; }
+.gt-key:active { transform: scale(0.95); background: #223044; border-color: #8AB4DC; }
+.gt-key-action { font-size: 13px; letter-spacing: 0.08em; color: #9BA3B0; }
+@keyframes gtGateShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.gt-gate-shake { animation: gtGateShake 320ms ease; }

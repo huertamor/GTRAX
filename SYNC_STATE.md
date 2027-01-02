@@ -3,44 +3,42 @@
 Public-safe synchronization ledger between the GTRAX live repository and handoff patches.  
 **Classification:** `UNCLASSIFIED // OSINT` · Zero secrets, private Sheet IDs, or personal contact data stored here.
 
-- **Last Synced Commit:** `3419499` (`fix(dossier): use keyless OSM dark-filtered basemap in SC-03 inset` over `90d1481` `v3.0-beta.7`; base for `v3.0-beta.8` merged overlay)
-- **Patch Version:** `GTRAX-v3.0-beta.8-ia-sitemap-patch.zip` (cumulative, superseding `v2.57`–`v3.0-beta.7`; **Adds Footer `Sitemap` Button + Interactive Clickable Sitemap Modal (`Cmd/Ctrl+K`)**, **Power Players Jump Pills (`All Actors` / `Congress 537`)**, **1-Click Dossiers Strip (5)**, **Mobile Secondary Clock TZ**; preserves ALL `v3.0-beta.7` fixes & `ARC-088` content; `?v=3.0b8` cache-busters normalized repo-wide)
-- **Verified Base Commit:** `3419499` (ahead of `90d1481` / `5cd7f1d` / `5ec6f79` / `c54834a` / `6e51a9e` / `66aeeb7` / `6728627` / `7470f4b` / `e3a2eb2` / `77f4014` / `a088aea` / `9d6baf4` / `4b82ab1` / `cfb1d4b` / `8e725ab` / `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
-- **Latest Archive Revision:** `ARC-089` (internal build `v3.0-beta.8`; client-facing header stays clean `v3.0`)
-- **Data Vintage:** Snapshot `2027-01-02T04:18:00Z` · `020418Z JAN 27` (`20:18 PT, Jan 1`, merged over `3419499` / `90d1481` / `5cd7f1d` sync) · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
-- **Last Updated (UTC):** `2027-01-02T04:19:00Z` (`020419Z JAN 27`)
+- **Last Synced Commit:** `9d8fc73` (`feat(ia): v3.0-beta.8 footer Sitemap modal (Cmd/Ctrl+K), Power Players jump pills & Dossiers quick-strip (ARC-089)`; base for `v3.0-beta.9` merged overlay)
+- **Patch Version:** `GTRAX-v3.0-beta.9-passcode-pilot-patch.zip` (cumulative, superseding `v2.57`–`v3.0-beta.8`; **4-Digit Mobile-First Pilot Keypad Gate (`js/passcode_gate.js`)**, **SHA-256 Hash Only (Zero Plaintext PIN)**, **120ms Auto-Submit**, **Footer `Lock` + Sitemap Hints**, **Rows 431–435 + Catalyst R130**; `?v=3.0b9` cache-busters normalized repo-wide)
+- **Verified Base Commit:** `9d8fc73` (ahead of `3419499` / `90d1481` / `5cd7f1d` / `5ec6f79` / `c54834a` / `6e51a9e` / `66aeeb7` / `6728627` / `7470f4b` / `e3a2eb2` / `77f4014` / `a088aea` / `9d6baf4` / `4b82ab1` / `cfb1d4b` / `8e725ab` / `75e4581` / `37c72c5` / `505266d` / `b13b6eb` / `592b427` / `45aebba` / `4a577ce` / `842db62` / `78915ef` / `0e2e91b` / `7f547bd` / `6a32839` / `061b11c` / `e5fcdd7`)
+- **Latest Archive Revision:** `ARC-090` (internal build `v3.0-beta.9`; client-facing header stays clean `v3.0`)
+- **Data Vintage:** Snapshot `2027-01-02T04:32:00Z` · `020432Z JAN 27` (`20:32 PT, Jan 1`, merged over `9d8fc73` / `3419499` / `90d1481` sync) · Budgets `SIPRI Apr 2026 / NATO 2026 / IISS 2026 / 2026 DoW China Military Power Report`
+- **Last Updated (UTC):** `2027-01-02T04:34:00Z` (`020434Z JAN 27`)
 - **Live Site:** https://huertamor.github.io/GTRAX/
 
-## Changes Shipped in `v3.0-beta.8` (`ARC-089`)
-- **Footer `Sitemap` Button + Clickable Sitemap Modal (`js/sitemap.js`, `css/styles.css`, `index.html`, `js/app.js`):** Visible on desktop and `390×844` mobile at bottom right of footer (outside `<details>`). Opens full searchable modal (`Esc`, `×`, and **`Cmd/Ctrl+K`**) with direct jump links across: 21 core tabs + Google Sheet crosswalk, 5 dedicated dossiers, 7 GeoMap layers/datasets, 8 researcher sub-panels/tools (incl. direct scroll to `#congress-registry-panel`), and active data architecture reference (documenting `data/api_manifest.json`).
-- **Tier 1 Discoverability Quick Wins:**
-  - **`Power Players` Jump Pills (`js/renderers.js`):** Added `All Actors (242)` and `Congress Registry (537) ↓` pills at the top of `Power Players` with smooth scroll handlers.
-  - **1-Click Dossiers Strip (`index.html`):** Compact quick-access row (`SC-03`, `SC-13`, `IRAN-NUC`, `Border Posture`, `SC-23`) inside `#executive-brief-strip`.
-  - **Mobile Clock TZ (`index.html`):** Removed `hidden md:` on `#header-clock-wrap` so `#header-tz-select` stays usable on `390px` mobile.
-- **All `v3.0-beta.7` Fixes Preserved:** Multi-city `THEATER` default on `SC-03` (`39` pins, `7` strike zones, Farsi Island GBU-43/B MOAB), compact popups (no permanent tooltip), `Theater Target Tally`, `Grade B2` headers (cleanly overwriting `js/dossiers.js` and `js/v2views.js` while keeping keyless OSM dark-filtered basemap tiles), and Standing Fiscal / Cost / Contracts Layer (`fiscalLayer`).
-- **Cache-Busters:** Normalized all `99` cache-buster refs to `?v=3.0b8` across `index.html` and `js/*.js` (`0` stale refs).
+## Changes Shipped in `v3.0-beta.9` (`ARC-090`)
+- **4-Digit Mobile-First Pilot Keypad Gate (`js/passcode_gate.js`, `css/styles.css`, `index.html`):**
+  - 4 masked `.gt-pin-slot` dots, `120ms` visual beat + auto-submit on 4th tap, client-side `SHA-256` hash verification only (zero plaintext PIN in repo; client-side deterrent only — rotate hash before sharing publicly).
+  - Hardened mobile CSS: `100dvh` centered flex, `env(safe-area-inset-*)`, `68×68px` min thumb keys, `14px` gap, `touch-action: manipulation`, `user-select: none`, and zero `<input>` elements (no mobile system keyboard popup).
+  - Desktop keyboard support (`0-9`, `Backspace`, `Escape`, `Enter`), `sessionStorage` unlock persistence, and footer **`Lock`** button (`#btn-footer-lock`) alongside desktop/mobile Sitemap hints.
+- **Snapshot Sync (`data/snapshot.json`, MERGED):** Prepended Rows `431–435` (`MF-R431` PMF strikes across 5 areas of Iraq, `MF-R432` Rep. Jeffries AI Pause call, `MF-R433` Virginia EO 27 Cyber Emergency, `MF-R434` AI Accord Independent Auditors, `MF-R435` UNSC `S/2026/1015`) for `monitorFeed: 289` and Catalyst `CAT-R130` (AI Accord Technical Standards Deadline) for `catalysts: 67`; `meta.spreadsheetId` strictly redacted as `<YOUR_PRIVATE_SHEET_ID>`.
+- **Preserved All `v3.0-beta.8` & `v3.0-beta.7` Features:** Footer `Sitemap` modal (`Cmd/Ctrl+K`), Power Players jump pills (`All Actors` / `Congress 537`), 1-click Dossiers (5) strip, mobile clock TZ, and `SC-03` multi-city `THEATER` view over keyless dark-filtered OSM tiles (`39` pins, `7` strikeZones, Theater Target Tally, Standing Fiscal Layer, `Grade B2`).
+- **Cache-Busters:** Normalized all cache-buster refs to `?v=3.0b9` across `index.html` and `js/*.js` (`0` stale refs).
 
-## Preserved `v2.57`–`v3.0-beta.8` Dataset Snapshot Counts
+## Preserved `v2.57`–`v3.0-beta.9` Dataset Snapshot Counts
 - **Backing Tabs:** `13` (private Google Sheet; `meta.spreadsheetId` strictly redacted as `<YOUR_PRIVATE_SHEET_ID>`)
 - **Scenarios / Risk Matrix:** **`25`** (`SC-01`–`SC-25`, built dossiers: `SC-03`, `SC-13`, `SC-23`, `SC-24`, `SC-25` + standalone `IRAN-NUC`)
 - **Dossier Inset Geo Coverage:** `us-iran.json` (`39` pins / `7` strikeZones / `4` tally groups / `fiscalLayer`), `israel-iran.json` (`7` pins / `1` strikeZone), `iran-nuclear.json` (`10` pins / `1` strikeZone)
 - **Iran Nuclear Sites (`data/iran_nuclear_sites.json`):** **`10`** (`7` documented/IAEA-known solid + `3` unverified-interior/reported-only dashed incl. Pickaxe Mountain Grade C)
 - **Combat Events & Exposure Zones (`data/combat_events_2026_2027.json`):** **`28`** solid documented events + **`11`** dashed Analytic Exposure Zones (`39` total)
-- **CI Indicators (`data/ci_indicators.json`):** **`25`** · **Border Posture (`data/border_posture.json`):** **`17`** USBP sectors + **`1`** AK/Yukon seam · **Congress:** **`537`** · **Strategic Islands:** **`36`** · **Actors:** **`242`** · **Monitor Feed:** **`284`** · **Catalysts:** **`66`** · **Country Profiles:** `55` · **Supply Chain:** `45` · **Innovation:** `54` · **Sources:** `258` · **Impact Points:** `9` · **Strike Waves:** `4` · **Dossier Timelines:** `4` · **U.S. Bases:** `81` · **Defense Budgets:** `48` (`$2,746.81B USD`, `0` nulls) · **Unified Hub:** `497` · **Archive:** `68`.
+- **CI Indicators (`data/ci_indicators.json`):** **`25`** · **Border Posture (`data/border_posture.json`):** **`17`** USBP sectors + **`1`** AK/Yukon seam · **Congress:** **`537`** · **Strategic Islands:** **`36`** · **Actors:** **`242`** · **Monitor Feed:** **`289`** · **Catalysts:** **`67`** · **Country Profiles:** `55` · **Supply Chain:** `45` · **Innovation:** `54` · **Sources:** `258` · **Impact Points:** `9` · **Strike Waves:** `4` · **Dossier Timelines:** `4` · **U.S. Bases:** `81` · **Defense Budgets:** `48` (`$2,746.81B USD`, `0` nulls) · **Unified Hub:** `497` · **Archive:** `68`.
 
 ## Untouched Guardrailed Files
 - `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml`
 
-## Active Merge-Conflict Surfaces
-- `js/sitemap.js`, `index.html`, `js/app.js`, `js/renderers.js`, `css/styles.css`, `js/dossiers.js`, `js/v2views.js`, `data/dossiers/us-iran.json`, `data/combat_events_2026_2027.json`, `data/snapshot.json`, `js/tactical_map.js`, `data/dossiers/index.json`, `data/dossiers/israel-iran.json`, `data/dossiers/iran-nuclear.json`, `data/risk_matrix.json`, `js/risk_matrix.js`, `js/airspace_monitor.js`, `js/exposure_graph.js`, `data/impact_points.json`, `SYNC_STATE.md`
-
 ## Verification Checks Run (Pre-Push)
-- **JS Syntax Check:** `node --input-type=module --check` on all `31` `js/*.js` files (incl. `js/sitemap.js`) — **PASSED (`0` errors)**.
+- **JS Syntax Check:** `node --input-type=module --check` on all `32` `js/*.js` files (incl. `js/passcode_gate.js`) — **PASSED (`0` errors)**.
 - **JSON Validation:** All `22` `data/*.json` & `data/dossiers/*.json` files parsed cleanly (`0` errors); `meta.spreadsheetId` verified as `<YOUR_PRIVATE_SHEET_ID>` — **PASSED**.
-- **Cache-Busters:** `0` leftover older refs (all `99` normalized to `?v=3.0b8`) — **PASSED**.
-- **OPSEC & Guardrails:** `0` OPSEC hits; `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml` untouched — **PASSED**.
+- **Cache-Busters:** `0` leftover older refs (all normalized to `?v=3.0b9`) — **PASSED**.
+- **OPSEC & Guardrails:** Zero plaintext PIN in code (SHA-256 hash only); `README.md`, `apps-script/Code.gs`, `.github/workflows/sync-snapshot.yml` untouched — **PASSED**.
 
 ## Recent Sync Log
+- `9d8fc73` (2027-01-01) — `feat(ia): v3.0-beta.8 footer Sitemap modal (Cmd/Ctrl+K), Power Players jump pills & Dossiers quick-strip (ARC-089)`
 - `3419499` (2027-01-01) — `fix(dossier): use keyless OSM dark-filtered basemap in SC-03 inset (replace CARTO API-key tiles)`
 - `90d1481` (2027-01-01) — `feat(dossier): v3.0-beta.7 SC-03 multi-city THEATER inset, Theater Target Tally & Standing Fiscal Layer (ARC-088)`
 - `5cd7f1d` (2027-01-01) — `feat(dossier): v3.0-beta.6 SC-03 SAT EVENT INSET, deep sections & Live ADS-B/AIS toggle (ARC-087)`

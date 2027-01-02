@@ -1,7 +1,7 @@
 // GTRAX — Interactive Sitemap & Quick-Jump Directory (v3.0-beta.8 / ARC-089)
 // Provides footer Sitemap modal, Cmd/Ctrl+K shortcut, live filter, and direct navigation
 // across all 21 web UI tabs, Sheet crosswalk, 5 dossiers, GeoMap layers, and researcher tools.
-import { state } from './utils.js?v=3.0b8';
+import { state } from './utils.js?v=3.0b9';
 
 let _bound = false;
 let _open = false;
