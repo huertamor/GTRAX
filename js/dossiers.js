@@ -660,10 +660,10 @@ function initGenericDossierInset(d) {
     updateWhenZooming: false,
   });
   _genInsetMap = map;
-  window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 18,
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
     crossOrigin: true,
-    attribution: '© OpenStreetMap · CARTO',
+    attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
 
   const zonesGrp = window.L.layerGroup().addTo(map);
