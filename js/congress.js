@@ -1,7 +1,7 @@
 // GTRAX — Sitting U.S. Congress Registry (119th Sitting; 120th Jan 3, 2027 assign. pending)
 // Standalone loader backed by data/congress_members.json (537 members: 100 Sen, 431 voting Rep, 6 Del/RC).
 // Strictly public clear-net records only (zero private/medical data).
-import { esc } from './utils.js?v=3.0b10';
+import { esc } from './utils.js?v=3.0b11';
 
 const cState = {
   loaded: false,
@@ -22,7 +22,7 @@ function isDelRc(m) {
 function ensureLoaded(hostId) {
   if (cState.loaded || cState.loading) return;
   cState.loading = true;
-  fetch('./data/congress_members.json?v=3.0b10', { cache: 'no-cache' })
+  fetch('./data/congress_members.json?v=3.0b11', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();

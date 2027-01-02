@@ -1,6 +1,6 @@
 // GTRAX v2.54 — Reusable Scenario-as-Entrypoint Dossier Loader & Slide-Over Tabbed Drawer
 // Any SC-* scenario plugs in automatically by adding data/dossiers/<file>.json + an entry in index.json (or snapshot dossierFile).
-import { esc } from './utils.js?v=3.0b10';
+import { esc } from './utils.js?v=3.0b11';
 
 let _manifestPromise = null;
 let _manifest = null;
@@ -13,7 +13,7 @@ let _escBound = false;
 export async function loadDossierManifest() {
   if (_manifest) return _manifest;
   if (!_manifestPromise) {
-    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0b10', { cache: 'no-store' })
+    _manifestPromise = fetch('./data/dossiers/index.json?v=3.0b11', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then(data => {
@@ -37,7 +37,7 @@ export async function fetchDossier(scId, explicitFile) {
   const manifest = await loadDossierManifest();
   const file = String(explicitFile || manifest[key] || '').trim();
   if (!file) return null;
-  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0b10`, { cache: 'no-store' });
+  const resp = await fetch(`./data/dossiers/${encodeURIComponent(file)}?v=3.0b11`, { cache: 'no-store' });
   if (!resp.ok) throw new Error(`Dossier HTTP ${resp.status}`);
   const data = await resp.json();
   _dossierCache.set(key, data);
@@ -323,24 +323,29 @@ function renderActiveDrawer() {
 
   root.innerHTML = `
     <div id="dossier-backdrop" class="fixed inset-0 z-[1200] bg-black/70"></div>
-    <aside role="dialog" aria-modal="true" aria-label="${esc(d.id)} Scenario Dossier" class="fixed top-0 right-0 z-[1201] h-full w-full max-w-3xl bg-[#050507] border-l border-[#2A2A32] flex flex-col shadow-2xl">
-      <div class="px-4 py-3 border-b border-[#1E1E24] bg-[#08080A] flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span class="px-1.5 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] font-mono text-[9px] text-[#43d98a] font-semibold tracking-wider">UNCLASSIFIED // OSINT</span>
-            <span class="px-1.5 py-0.5 border border-[#5D7F9E] bg-[#1B1D29] font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(d.id)} DOSSIER</span>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#8E8E98]">2525D/E · JP 5-0 / JP 2-01.3</span>
-            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#54A47D]">${esc(d.evidenceGrade || '')}</span>
-            <span class="font-mono text-[9px] text-[#8E8E98]">Grade ${esc(d.admiralty || '')} · As of ${esc(d.asOfDtg || '')}</span>
-          </div>
-          <h2 class="text-sm font-semibold text-[#E8E8EC] leading-snug">${esc(d.title)}</h2>
-          <p class="text-[11px] text-[#C7C7CF] mt-1 leading-snug">${esc(d.summary || '')}</p>
+    <aside role="dialog" aria-modal="true" aria-label="${esc(d.id)} Scenario Dossier" class="fixed top-0 right-0 z-[1201] h-[100dvh] w-full max-w-3xl bg-[#050507] border-l border-[#2A2A32] flex flex-col shadow-2xl">
+      <div class="shrink-0 min-h-[48px] px-3 py-1.5 border-b border-[#1E1E24] bg-[#08080A] flex items-center justify-between gap-2">
+        <div class="min-w-0 flex items-center gap-1.5 overflow-hidden">
+          <span class="shrink-0 px-1.5 py-0.5 border border-[#5D7F9E] bg-[#1B1D29] font-mono text-[10px] text-[#A9B4DF] font-semibold">${esc(d.id)}</span>
+          <span class="shrink-0 px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9.5px] text-[#54A47D]">Grade ${esc(d.admiralty || '')}</span>
+          <span class="truncate text-[12px] font-semibold text-[#E8E8EC]">${esc(d.title)}</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="dossier-focus-map-btn" class="px-2 py-1 border border-[#54A47D]/60 bg-[#102019] font-mono text-[10px] text-[#54A47D] hover:text-[#E8E8EC]">Focus Map ⌖</button>
-          <button type="button" id="dossier-close-btn" class="px-2 py-1 border border-[#2A2A32] bg-[#0D0D10] font-mono text-xs text-[#8E8E98] hover:text-[#E8E8EC]" aria-label="Close dossier">&times;</button>
+          <button type="button" id="dossier-focus-map-btn" class="min-h-[34px] px-2 py-1 border border-[#54A47D]/60 bg-[#102019] font-mono text-[10px] text-[#54A47D] hover:text-[#E8E8EC]">Map ⌖</button>
+          <button type="button" id="dossier-close-btn" class="min-w-[36px] min-h-[36px] px-2 py-1 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[16px] leading-none text-[#C7C7CF] hover:text-white" aria-label="Close dossier">&times;</button>
         </div>
       </div>
+
+      <div id="dossier-scroll-body" class="flex-1 overflow-y-auto thin-scroll" style="-webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
+        <div class="px-4 py-2.5 border-b border-[#1E1E24] bg-[#07080C]">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="px-1.5 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] font-mono text-[9px] text-[#43d98a] font-semibold tracking-wider">UNCLASSIFIED // OSINT</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#8E8E98]">2525D/E · JP 5-0 / JP 2-01.3</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] font-mono text-[9px] text-[#54A47D]">${esc(d.evidenceGrade || '')}</span>
+            <span class="font-mono text-[9px] text-[#8E8E98]">As of ${esc(d.asOfDtg || '')}</span>
+          </div>
+          <p class="text-[11.5px] text-[#C7C7CF] leading-snug">${esc(d.summary || '')}</p>
+        </div>
 
       ${d.casualtyStatus ? `
         <div class="px-4 py-2 border-b border-[#ff5a5f]/70 bg-[#241013] flex flex-wrap items-center justify-between gap-2 font-mono">
@@ -360,7 +365,7 @@ function renderActiveDrawer() {
 
       ${(d.strikeTimeline || []).length ? `
         <details class="border-b border-[#1E1E24] bg-[#08080A] px-4 py-1.5">
-          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">Dec 28 Strike DTG Timeline (${d.strikeTimeline.length} events · incl. 281900Z FAA expiry)</summary>
+          <summary class="cursor-pointer font-mono text-[9.5px] uppercase tracking-wider text-[#00d4ff] font-semibold">${d.id === 'SC-23' ? 'Dec 28 Strike DTG Timeline' : 'Event & Operation Timeline'} (${d.strikeTimeline.length} events)</summary>
           <div class="mt-2 mb-1 space-y-1.5 max-h-40 overflow-y-auto thin-scroll pr-1">
             ${d.strikeTimeline.map(ev => `
               <div class="border-l-2 border-[#ff5a5f]/70 pl-2 text-[9.5px] leading-snug">
@@ -510,11 +515,12 @@ function renderActiveDrawer() {
           `).join('')}
         </div>
       </div>
-      <div class="flex-1 overflow-y-auto thin-scroll p-4">
+      <div class="p-4">
         ${renderTabContent(d, _activeTab)}
       </div>
 
       ${d.disclaimer ? `<div class="px-4 py-2 border-t border-[#1E1E24] bg-[#08080A] font-mono text-[9px] text-[#5E5E68]">${esc(d.disclaimer)}</div>` : ''}
+      </div>
     </aside>
   `;
 
@@ -567,34 +573,55 @@ window.__gtraxOpenDossier = openScenarioDossier;
 
 let _genInsetMap = null;
 let _genInsetLiveGroup = null;
+let _genInsetRefLabelsLayer = null;
 let _genInsetMarkersById = {};
-let _genInsetLabelsOn = false;
+let _genInsetLabelsOn = true;
+let _genInsetMapLocked = false;
+let _genInsetExpanded = false;
 
-function buildMilStdIcon(n, showLabel) {
+function buildMilStdIcon(n, showChip, isSelected = false) {
   const isUnv = n.affiliation === 'unverified';
   const isFr = n.affiliation === 'friendly';
   const isNeu = n.affiliation === 'neutral';
   const col = isUnv ? '#f5c542' : (isFr ? '#4aa3ff' : (isNeu ? '#43d98a' : '#ff5a5f'));
   const borderStyle = isUnv ? 'dashed' : 'solid';
   const sym = n.symbol || (isUnv ? 'circle' : (isFr ? 'diamond' : 'circle'));
+  const ring = isSelected ? `box-shadow:0 0 0 3px #ffffff, 0 0 10px ${col};` : `box-shadow:0 0 0 1.5px rgba(5,5,7,0.9), 0 0 6px ${col}AA;`;
   let shapeHtml = '';
   if (sym === 'diamond') {
-    shapeHtml = `<span style="display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:${col};border:1.5px ${borderStyle} #050507;box-shadow:0 0 0 1px ${col}99;"></span>`;
+    shapeHtml = `<span style="display:inline-block;width:${isSelected ? 12 : 10}px;height:${isSelected ? 12 : 10}px;transform:rotate(45deg);background:${col};border:1.5px ${borderStyle} #050507;${ring}"></span>`;
   } else if (sym === 'square') {
-    shapeHtml = `<span style="display:inline-block;width:9px;height:9px;background:${col};border:1.5px ${borderStyle} #050507;box-shadow:0 0 0 1px ${col}99;"></span>`;
+    shapeHtml = `<span style="display:inline-block;width:${isSelected ? 12 : 10}px;height:${isSelected ? 12 : 10}px;background:${col};border:1.5px ${borderStyle} #050507;${ring}"></span>`;
   } else {
-    shapeHtml = `<span style="display:inline-block;width:10px;height:10px;border-radius:9999px;background:${isUnv ? '#1D1808' : col};border:2px ${borderStyle} ${isUnv ? '#f5c542' : '#050507'};box-shadow:0 0 0 1px ${col}AA;"></span>`;
+    shapeHtml = `<span style="display:inline-block;width:${isSelected ? 13 : 11}px;height:${isSelected ? 13 : 11}px;border-radius:9999px;background:${isUnv ? '#1D1808' : col};border:2px ${borderStyle} ${isUnv ? '#f5c542' : '#050507'};${ring}"></span>`;
   }
-  const shortLbl = n.shortLabel || (n.name || n.id).split('(')[0].trim().slice(0, 16);
-  const lblHtml = showLabel
-    ? `<span style="margin-left:3px;padding:0 3px;background:rgba(5,5,7,0.86);border:1px solid ${col}66;color:#E8E8EC;font-family:JetBrains Mono,monospace;font-size:8.5px;line-height:1.25;white-space:nowrap;border-radius:2px;pointer-events:none;">${esc(shortLbl)}</span>`
+  const shortLbl = n.shortLabel || (n.name || n.id).split('(')[0].trim().slice(0, 14);
+  const lblHtml = showChip
+    ? `<span style="margin-left:3px;padding:0 3px;background:rgba(5,5,7,0.82);border:1px solid ${col}88;color:#F2F5F8;font-family:JetBrains Mono,monospace;font-size:8.5px;line-height:1.25;white-space:nowrap;border-radius:2px;pointer-events:none;">${esc(shortLbl)}</span>`
     : '';
   return window.L.divIcon({
     className: 'gt-dossier-pin',
-    html: `<div style="display:flex;align-items:center;transform:translate(-5px,-5px);">${shapeHtml}${lblHtml}</div>`,
-    iconSize: [12, 12],
-    iconAnchor: [6, 6],
+    html: `<div style="display:flex;align-items:center;transform:translate(-5px,-5px);cursor:pointer;">${shapeHtml}${lblHtml}</div>`,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
   });
+}
+
+function getQuickPresets(d) {
+  if (d.id === 'SC-03') {
+    return [
+      { id: 'theater', label: 'THEATER', bounds: d.aoBounds || [[23.0, 34.0], [39.0, 61.0]] },
+      { id: 'tehran', label: 'TEHRAN', lat: 35.69, lon: 51.39, zoom: 12 },
+      { id: 'farsi', label: 'FARSI', lat: 27.993, lon: 50.173, zoom: 15 },
+      { id: 'nuclear', label: 'NUCLEAR', lat: 34.25, lon: 51.35, zoom: 10 },
+      { id: 'gulf', label: 'GULF', lat: 25.9, lon: 53.5, zoom: 8 },
+      { id: 'iraqil', label: 'IRAQ/IL', lat: 32.5, lon: 40.0, zoom: 7 },
+    ];
+  }
+  return [
+    { id: 'theater', label: 'THEATER', bounds: d.aoBounds || null, lat: d.mapFocus?.lat, lon: d.mapFocus?.lon, zoom: d.mapFocus?.zoom || 6 },
+    { id: 'site', label: 'SITE', lat: d.siteFocus?.lat || d.mapFocus?.lat, lon: d.siteFocus?.lon || d.mapFocus?.lon, zoom: d.siteFocus?.zoom || 12 },
+  ];
 }
 
 function renderGenericDossierInsetHtml(d) {
@@ -604,40 +631,46 @@ function renderGenericDossierInsetHtml(d) {
   const regObs = nodes.filter(n => n.tallyGroup === 'regional-observed');
   const regClm = nodes.filter(n => n.tallyGroup === 'regional-claimed');
   const hasGroups = iranConf.length || nucUnv.length || regObs.length || regClm.length;
+  const presets = getQuickPresets(d);
 
   const chipRow = (label, list, cls) => !list.length ? '' : `
     <div class="flex flex-wrap items-center gap-1">
       <span class="text-[8.5px] uppercase tracking-wider text-[#8E8E98] mr-1">${label} (${list.length}):</span>
-      ${list.map(n => `<button type="button" data-inset-focus-id="${esc(n.id)}" class="px-1.5 py-0.5 border font-mono text-[8.5px] rounded-[2px] cursor-pointer hover:brightness-125 transition ${cls}">${esc(n.shortLabel || n.id)}</button>`).join('')}
+      ${list.map(n => `<button type="button" data-inset-focus-id="${esc(n.id)}" class="min-h-[28px] px-1.5 py-0.5 border font-mono text-[9px] rounded-[2px] cursor-pointer hover:brightness-125 transition ${cls}">${esc(n.shortLabel || n.id)}</button>`).join('')}
     </div>
   `;
 
   return `
-    <div class="border-b border-[#1E1E24] bg-[#06070A] px-4 py-2 space-y-1.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+    <div class="border-b border-[#1E1E24] bg-[#06070A] px-3 py-2 space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[9.5px]">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="px-1.5 py-0.5 border border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e] font-semibold">SAT EVENT INSET</span>
-          <span class="text-[#C7C7CF]">${esc(d.mapFocus?.label || d.aoLabel || d.id)}</span>
-          <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542] text-[9px]" title="Combat aircraft and warships typically disable transponders">EMCON: combat aircraft &amp; warships typically disable transponders</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1">
-          <button type="button" id="gen-inset-site-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC] hover:border-[#00d4ff]">SITE</button>
-          <button type="button" id="gen-inset-theater-btn" class="px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold">THEATER</button>
-          <button type="button" id="gen-inset-lbl-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]" title="Toggle compact city labels">LBL</button>
-          <button type="button" id="gen-inset-live-btn" class="px-2 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a] hover:text-[#FFFFFF]">Live ADS-B / AIS</button>
+          <span class="px-1.5 py-0.5 border border-[#ff5a5f]/70 bg-[#241013] text-[#ff8a8e] font-semibold">SAT INSET</span>
+          <span class="px-1.5 py-0.5 border border-[#f5c542]/60 bg-[#1D1808] text-[#f5c542] text-[8.5px]" title="Combat aircraft and warships typically disable transponders">EMCON</span>
+          <button type="button" id="gen-inset-lbl-btn" class="min-h-[28px] px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold" title="Toggle satellite reference labels & chips">LBL</button>
+          <button type="button" id="gen-inset-lock-btn" class="min-h-[28px] px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC]" title="Toggle scroll-safe Map Lock vs Pan">PAN</button>
+          <button type="button" id="gen-inset-expand-btn" class="min-h-[28px] px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF]">EXPAND</button>
+          <button type="button" id="gen-inset-live-btn" class="min-h-[28px] px-2 py-0.5 border border-[#43d98a]/60 bg-[#0D1E16] text-[#43d98a]">ADS-B/AIS</button>
         </div>
       </div>
-      <div id="dossier-generic-inset-map" class="w-full h-[290px] sm:h-[320px] border border-[#1E1E24] bg-[#050507]"></div>
+
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Quick theater zoom presets">
+        ${presets.map((p, idx) => `<button type="button" data-inset-preset="${esc(p.id)}" class="whitespace-nowrap min-h-[28px] px-2 py-0.5 border font-mono text-[9.5px] ${idx === 0 ? 'border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold' : 'border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E]'}">${esc(p.label)}</button>`).join('')}
+      </div>
+
+      <div id="dossier-generic-inset-map" class="w-full h-[270px] border border-[#1E1E24] bg-[#050507] transition-[height] duration-150"></div>
+
+      <div id="gen-inset-detail-card" class="hidden border border-[#5D7F9E]/70 bg-[#0B0F16] px-3 py-2.5 font-mono text-[10.5px] space-y-1.5" aria-live="polite"></div>
+
       ${hasGroups ? `
-      <div class="border border-[#1E1E24] bg-[#090A0E] px-2.5 py-1.5 space-y-1 font-mono" aria-label="Theater Target Tally">
-        <div class="text-[8.5px] uppercase tracking-wider text-[#C7C7CF] font-semibold">Theater Target Tally — click any city/site to pan &amp; inspect</div>
+      <div class="border border-[#1E1E24] bg-[#090A0E] px-2.5 py-2 space-y-1.5 font-mono" aria-label="Theater Target Tally">
+        <div class="text-[8.5px] uppercase tracking-wider text-[#C7C7CF] font-semibold">Theater Target Tally — tap any city/site</div>
         ${chipRow('Iran Confirmed (A/B)', iranConf, 'border-[#ff5a5f]/50 bg-[#241013]/80 text-[#ffadb0]')}
         ${chipRow('Nuclear / Hormuz (C Unv.)', nucUnv, 'border-dashed border-[#f5c542]/70 bg-[#1D1808] text-[#f5c542]')}
         ${chipRow('Regional Observed (A/B)', regObs, 'border-[#4aa3ff]/50 bg-[#0B1726] text-[#8ec5ff]')}
         ${chipRow('IRGC Claims (C–D Unv.)', regClm, 'border-dashed border-[#f5c542]/60 bg-[#16140A] text-[#e6c987]')}
       </div>
       ` : ''}
-      <div id="gen-inset-live-status" class="font-mono text-[9.5px] text-[#8E8E98]">Default THEATER view · ${nodes.length} clickable pins &amp; ${(d.strikeZones || []).length} zones · Solid = Grade A/B · Dashed = Grade C/D unverified</div>
+      <div id="gen-inset-live-status" class="font-mono text-[9.5px] text-[#8E8E98]">Esri World Imagery (z19) + Labels · ${nodes.length} pins · ${(d.strikeZones || []).length} zones · Tap any pin to inspect below map</div>
     </div>
   `;
 }
@@ -650,7 +683,10 @@ function initGenericDossierInset(d) {
     _genInsetMap = null;
   }
   _genInsetMarkersById = {};
-  _genInsetLabelsOn = false;
+  _genInsetLabelsOn = true;
+  _genInsetExpanded = false;
+  // Default mobile to LOCK so vertical page scrolling never gets hijacked by map dragging
+  _genInsetMapLocked = window.innerWidth < 640;
 
   const map = window.L.map(el, {
     zoomControl: true,
@@ -658,17 +694,75 @@ function initGenericDossierInset(d) {
     scrollWheelZoom: false,
     fadeAnimation: false,
     updateWhenZooming: false,
+    maxZoom: 19,
   });
   _genInsetMap = map;
-  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+  // High-zoom Esri World Imagery base layer (z19, native z18)
+  window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
+    maxNativeZoom: 18,
     crossOrigin: true,
-    attribution: '&copy; OpenStreetMap contributors',
+    attribution: 'Tiles &copy; Esri',
   }).addTo(map);
+
+  // Reference Boundaries & Places overlay pane (ON by default, pointer-events: none)
+  if (!map.getPane('gtRefLabels')) {
+    const p = map.createPane('gtRefLabels');
+    p.style.zIndex = '450';
+    p.style.pointerEvents = 'none';
+  }
+  _genInsetRefLabelsLayer = window.L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 19, maxNativeZoom: 18, opacity: 0.9, pane: 'gtRefLabels', crossOrigin: true }
+  ).addTo(map);
 
   const zonesGrp = window.L.layerGroup().addTo(map);
   const pinsGrp = window.L.layerGroup().addTo(map);
   _genInsetLiveGroup = window.L.layerGroup().addTo(map);
+
+  let _selectedNodeId = null;
+
+  const detailCard = document.getElementById('gen-inset-detail-card');
+  const showNodeDetail = (n) => {
+    _selectedNodeId = n.id;
+    renderPins();
+    if (!detailCard) return;
+    const isUnv = n.affiliation === 'unverified';
+    const isFr = n.affiliation === 'friendly';
+    const col = isUnv ? '#f5c542' : (isFr ? '#4aa3ff' : (n.affiliation === 'neutral' ? '#43d98a' : '#ff5a5f'));
+    detailCard.classList.remove('hidden');
+    detailCard.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+            <span class="font-semibold text-[11px]" style="color:${col};">${esc(n.id)}</span>
+            <span class="px-1.5 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[9px] text-[#E8E8EC]">${esc(n.grade || '')}</span>
+            <span class="text-[9px] text-[#8E8E98]">${Number(n.lat).toFixed(3)}&deg;N, ${Number(n.lon).toFixed(3)}&deg;E</span>
+          </div>
+          <div class="text-[12px] font-semibold text-white leading-snug">${esc(n.name)}</div>
+        </div>
+        <button type="button" id="gen-detail-close" class="min-w-[30px] min-h-[30px] border border-[#2A2A32] bg-[#0D0D10] text-[#9BA3B0] hover:text-white text-[14px] leading-none shrink-0" aria-label="Close detail">&times;</button>
+      </div>
+      ${n.role ? `<div class="text-[10px] text-[#A9B4DF]">${esc(n.role)} · <span class="text-[#C7C7CF]">${esc(n.status || '')}</span></div>` : ''}
+      ${n.detail ? `<div class="text-[10.5px] text-[#E8E8EC] leading-relaxed">${esc(n.detail)}</div>` : ''}
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" id="gen-detail-zoom16" class="min-h-[32px] px-2.5 py-1 border border-[#00d4ff]/70 bg-[#071A21] text-[#00d4ff] text-[10px] font-semibold">Zoom z16 Satellite</button>
+        <button type="button" id="gen-detail-theater" class="min-h-[32px] px-2.5 py-1 border border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] text-[10px]">Back to THEATER</button>
+      </div>
+    `;
+    document.getElementById('gen-detail-close')?.addEventListener('click', () => {
+      detailCard.classList.add('hidden');
+      _selectedNodeId = null;
+      renderPins();
+    });
+    document.getElementById('gen-detail-zoom16')?.addEventListener('click', () => {
+      map.setView([n.lat, n.lon], 16, { animate: true });
+    });
+    document.getElementById('gen-detail-theater')?.addEventListener('click', () => {
+      applyPreset('theater');
+    });
+  };
 
   (d.strikeZones || []).forEach(sz => {
     const isDash = Boolean(sz.dashed);
@@ -679,88 +773,114 @@ function initGenericDossierInset(d) {
       weight: 1.5,
       dashArray: isDash ? '6 5' : null,
       fillColor: col,
-      fillOpacity: isDash ? 0.10 : 0.14,
-    }).bindPopup(`<div class="font-mono text-[10.5px] space-y-0.5"><div class="font-semibold" style="color:${col};">${esc(sz.name)}</div><div class="text-[#9BA3B0]">${esc(sz.precisionLabel || '')}</div></div>`).addTo(zonesGrp);
+      fillOpacity: isDash ? 0.08 : 0.12,
+    }).on('click', () => {
+      const match = (d.nodes || []).find(n => Math.abs(n.lat - sz.lat) < 0.08 && Math.abs(n.lon - sz.lon) < 0.08);
+      if (match) showNodeDetail(match);
+      else showNodeDetail({ id: sz.id || 'ZONE', name: sz.name, lat: sz.lat, lon: sz.lon, affiliation: isDash ? 'unverified' : 'hostile', grade: sz.precisionLabel || '', role: 'Strike Zone', status: isDash ? 'Unverified' : 'Documented', detail: sz.precisionLabel || '' });
+    }).addTo(zonesGrp);
   });
 
   const renderPins = () => {
     pinsGrp.clearLayers();
     _genInsetMarkersById = {};
     (d.nodes || []).forEach(n => {
-      const isUnv = n.affiliation === 'unverified';
-      const isFr = n.affiliation === 'friendly';
-      const col = isUnv ? '#f5c542' : (isFr ? '#4aa3ff' : (n.affiliation === 'neutral' ? '#43d98a' : '#ff5a5f'));
       const m = window.L.marker([n.lat, n.lon], {
-        icon: buildMilStdIcon(n, _genInsetLabelsOn),
-      }).bindPopup(`<div class="font-mono text-[10.5px] space-y-0.5 max-w-[230px]"><div class="font-semibold" style="color:${col};">${esc(n.id)} · ${esc(n.name)}</div><div>${esc(n.role || '')}</div>${n.detail ? `<div class="text-[#C7C7CF] text-[9.5px] pt-0.5">${esc(n.detail)}</div>` : ''}<div class="text-[#9BA3B0] text-[9.5px]">${esc(n.grade || '')} · ${esc(n.status || '')}</div></div>`);
+        icon: buildMilStdIcon(n, _genInsetLabelsOn && map.getZoom() >= 6, n.id === _selectedNodeId),
+        zIndexOffset: n.id === _selectedNodeId ? 1000 : 0,
+      }).on('click', () => {
+        showNodeDetail(n);
+      });
       m.addTo(pinsGrp);
       _genInsetMarkersById[n.id] = m;
     });
   };
-  renderPins();
 
-  const siteBtn = document.getElementById('gen-inset-site-btn');
-  const thBtn = document.getElementById('gen-inset-theater-btn');
+  map.on('zoomend', () => {
+    if (_genInsetLabelsOn) renderPins();
+  });
+
+  const lockBtn = document.getElementById('gen-inset-lock-btn');
+  const applyLockState = () => {
+    if (_genInsetMapLocked) {
+      map.dragging.disable();
+      if (map.touchZoom) map.touchZoom.disable();
+      if (lockBtn) {
+        lockBtn.textContent = 'LOCK';
+        lockBtn.className = 'min-h-[28px] px-2 py-0.5 border border-[#f5c542]/70 bg-[#1D1808] text-[#f5c542] font-semibold';
+      }
+    } else {
+      map.dragging.enable();
+      if (map.touchZoom) map.touchZoom.enable();
+      if (lockBtn) {
+        lockBtn.textContent = 'PAN';
+        lockBtn.className = 'min-h-[28px] px-2 py-0.5 border border-[#43d98a]/70 bg-[#0D1E16] text-[#43d98a] font-semibold';
+      }
+    }
+  };
+  applyLockState();
+  lockBtn?.addEventListener('click', () => {
+    _genInsetMapLocked = !_genInsetMapLocked;
+    applyLockState();
+  });
+
   const lblBtn = document.getElementById('gen-inset-lbl-btn');
-  const liveBtn = document.getElementById('gen-inset-live-btn');
-  const statusEl = document.getElementById('gen-inset-live-status');
-
-  const setActiveViewBtn = (mode) => {
-    if (thBtn) {
-      thBtn.className = mode === 'theater'
-        ? 'px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold'
-        : 'px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC] hover:border-[#00d4ff]';
-    }
-    if (siteBtn) {
-      siteBtn.className = mode === 'site'
-        ? 'px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold'
-        : 'px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#E8E8EC] hover:border-[#00d4ff]';
-    }
-  };
-
-  const fitTheater = () => {
-    if (Array.isArray(d.aoBounds) && d.aoBounds.length === 2) {
-      map.fitBounds(d.aoBounds, { padding: [14, 14] });
-    } else if (d.mapFocus) {
-      map.setView([d.mapFocus.lat, d.mapFocus.lon], d.mapFocus.zoom || 5);
-    }
-    setActiveViewBtn('theater');
-  };
-  const fitSite = () => {
-    const sf = d.siteFocus || d.mapFocus;
-    if (sf) map.setView([sf.lat, sf.lon], sf.zoom || 9);
-    setActiveViewBtn('site');
-  };
-
-  // Default strictly to THEATER view so every city in the region is visible
-  if (d.defaultView === 'site') fitSite();
-  else fitTheater();
-
-  if (siteBtn) siteBtn.addEventListener('click', fitSite);
-  if (thBtn) thBtn.addEventListener('click', fitTheater);
-  if (lblBtn) lblBtn.addEventListener('click', () => {
+  lblBtn?.addEventListener('click', () => {
     _genInsetLabelsOn = !_genInsetLabelsOn;
-    lblBtn.className = _genInsetLabelsOn
-      ? 'px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold'
-      : 'px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98] hover:text-[#E8E8EC]';
+    if (_genInsetLabelsOn) {
+      if (_genInsetRefLabelsLayer && !map.hasLayer(_genInsetRefLabelsLayer)) _genInsetRefLabelsLayer.addTo(map);
+      lblBtn.className = 'min-h-[28px] px-2 py-0.5 border border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold';
+    } else {
+      if (_genInsetRefLabelsLayer && map.hasLayer(_genInsetRefLabelsLayer)) map.removeLayer(_genInsetRefLabelsLayer);
+      lblBtn.className = 'min-h-[28px] px-2 py-0.5 border border-[#2A2A32] bg-[#0D0D10] text-[#8E8E98]';
+    }
     renderPins();
   });
 
-  // Wire clickable Theater Target Tally chips
+  const expandBtn = document.getElementById('gen-inset-expand-btn');
+  expandBtn?.addEventListener('click', () => {
+    _genInsetExpanded = !_genInsetExpanded;
+    el.style.height = _genInsetExpanded ? '460px' : '270px';
+    expandBtn.textContent = _genInsetExpanded ? 'COMPACT' : 'EXPAND';
+    setTimeout(() => map.invalidateSize(false), 180);
+  });
+
+  const presets = getQuickPresets(d);
+  const applyPreset = (presetId) => {
+    const p = presets.find(x => x.id === presetId) || presets[0];
+    if (!p) return;
+    document.querySelectorAll('[data-inset-preset]').forEach(b => {
+      const act = b.dataset.insetPreset === p.id;
+      b.className = act
+        ? 'whitespace-nowrap min-h-[28px] px-2 py-0.5 border font-mono text-[9.5px] border-[#00d4ff] bg-[#071A21] text-[#00d4ff] font-semibold'
+        : 'whitespace-nowrap min-h-[28px] px-2 py-0.5 border font-mono text-[9.5px] border-[#2A2A32] bg-[#0D0D10] text-[#C7C7CF] hover:border-[#5D7F9E]';
+    });
+    if (p.bounds && Array.isArray(p.bounds) && p.bounds.length === 2) {
+      map.fitBounds(p.bounds, { padding: [12, 12] });
+    } else if (Number.isFinite(p.lat) && Number.isFinite(p.lon)) {
+      map.setView([p.lat, p.lon], p.zoom || 8, { animate: true });
+    }
+  };
+
+  document.querySelectorAll('[data-inset-preset]').forEach(btn => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.insetPreset));
+  });
+
   document.querySelectorAll('[data-inset-focus-id]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.insetFocusId;
-      const m = _genInsetMarkersById[id];
       const node = (d.nodes || []).find(x => x.id === id);
-      if (node && m) {
-        map.setView([node.lat, node.lon], Math.max(map.getZoom(), 7), { animate: true });
-        m.openPopup();
-        setActiveViewBtn('site');
+      if (node) {
+        map.setView([node.lat, node.lon], Math.max(map.getZoom(), 9), { animate: true });
+        showNodeDetail(node);
+        detailCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
   });
 
-  if (liveBtn) liveBtn.addEventListener('click', async () => {
+  const liveBtn = document.getElementById('gen-inset-live-btn');
+  const statusEl = document.getElementById('gen-inset-live-status');
+  liveBtn?.addEventListener('click', async () => {
     if (!_genInsetLiveGroup) return;
     _genInsetLiveGroup.clearLayers();
     if (statusEl) statusEl.textContent = 'Querying public adsb.lol & Open Waters AIS transponders (EMCON applies)…';
@@ -775,7 +895,8 @@ function initGenericDossierInset(d) {
           if (Number.isFinite(ac.lat) && Number.isFinite(ac.lon)) {
             acCount++;
             window.L.circleMarker([ac.lat, ac.lon], { radius: 3, color: '#00d4ff', fillColor: '#00d4ff', fillOpacity: 0.85, weight: 1 })
-              .bindPopup(`<div class="font-mono text-[10px]">AIR: ${esc(ac.flight || ac.hex || 'ADS-B')} · ${esc(String(ac.alt_baro || ''))}ft</div>`).addTo(_genInsetLiveGroup);
+              .on('click', () => showNodeDetail({ id: ac.hex || 'ADS-B', name: `AIR: ${ac.flight || ac.hex || 'ADS-B'}`, lat: ac.lat, lon: ac.lon, affiliation: 'neutral', grade: 'Live ADS-B', role: 'Public Transponder', status: `${ac.alt_baro || '—'} ft`, detail: 'EMCON: combat aircraft typically disable transponders.' }))
+              .addTo(_genInsetLiveGroup);
           }
         });
       }
@@ -791,12 +912,16 @@ function initGenericDossierInset(d) {
           if (Array.isArray(coords) && coords.length === 2) {
             aisCount++;
             window.L.circleMarker([coords[1], coords[0]], { radius: 3, color: '#43d98a', fillColor: '#43d98a', fillOpacity: 0.85, weight: 1 })
-              .bindPopup(`<div class="font-mono text-[10px]">AIS: ${esc(ft.properties?.name || ft.properties?.mmsi || 'Vessel')}</div>`).addTo(_genInsetLiveGroup);
+              .on('click', () => showNodeDetail({ id: String(ft.properties?.mmsi || 'AIS'), name: `AIS: ${ft.properties?.name || ft.properties?.mmsi || 'Vessel'}`, lat: coords[1], lon: coords[0], affiliation: 'neutral', grade: 'Live AIS', role: 'Open Waters Vessel', status: 'Active', detail: 'EMCON: warships typically disable AIS transponders.' }))
+              .addTo(_genInsetLiveGroup);
           }
         });
       }
     } catch (_) {}
-    if (statusEl) statusEl.textContent = `Live feed snapshot: ${acCount} ADS-B aircraft · ${aisCount} AIS vessels (EMCON: combat aircraft & warships typically disable transponders)`;
+    if (statusEl) statusEl.textContent = `Live feed: ${acCount} ADS-B · ${aisCount} AIS (EMCON applies) · Esri World Imagery z19`;
   });
-  setTimeout(() => { try { map.invalidateSize(false); if (d.defaultView === 'site') fitSite(); else fitTheater(); } catch (_) {} }, 120);
+
+  renderPins();
+  applyPreset('theater');
+  setTimeout(() => { try { map.invalidateSize(false); applyPreset('theater'); } catch (_) {} }, 140);
 }

@@ -870,7 +870,8 @@ body[data-lens="military"] .sc-card.sc-lens-match { border-left-color: #C2994A; 
   background: #060A10 !important;
 }
 /* Critical: override global OSM invert filter from index.html so Esri World Imagery renders as true dark-graded satellite imagery */
-.dossier-sat-map .leaflet-tile-pane {
+.dossier-sat-map .leaflet-tile-pane,
+#dossier-generic-inset-map .leaflet-tile-pane {
   filter: brightness(0.76) contrast(1.16) saturate(0.76) !important;
 }
 .dossier-sat-map .leaflet-control-zoom {

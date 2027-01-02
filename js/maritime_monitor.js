@@ -1,7 +1,7 @@
 // GTRAX v2.54 — Live Maritime (AIS) Monitor (Open Waters AIS API, Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Endpoint: https://ais.openwaters.io/v1/vessels (GeoJSON FeatureCollection of Point features; NO token required for personal read)
 // NOTE: Do NOT use aisstream.io (shuts down Dec 31, 2026). Zero secrets, zero private pins, zero localStorage tracking.
-import { esc, STORAGE_KEYS, lsGet, showToast } from './utils.js?v=3.0b10';
+import { esc, STORAGE_KEYS, lsGet, showToast } from './utils.js?v=3.0b11';
 
 export const OPEN_WATERS_VESSELS_URL = 'https://ais.openwaters.io/v1/vessels';
 const MAX_ANON_AREA_SQ_DEG = 64; // Stay comfortably under Open Waters anonymous 100 sq deg cap
