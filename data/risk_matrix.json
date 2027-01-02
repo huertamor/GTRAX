@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfDtg": "020008Z JAN 27",
+  "asOfDtg": "020140Z JAN 27",
   "sourceNote": "Read-only mirror of GTRAX Dossier Priority & Risk-Calculus Matrix (SC-01 to SC-23). Informational research only — not personalized financial advice.",
   "weights": {
     "capitalImpact": 25,
@@ -35,7 +35,17 @@
       "keyDtg": "Op True Alliance (01 Jan)",
       "primaryTickers": "XLE, USO, RTX, LMT, ESLT",
       "buyerHook": "Marine insurers, tanker & energy",
-      "dossierBuilt": true
+      "dossierBuilt": true,
+      "leadSignals": {
+        "hardPhysical": 5,
+        "execCommandTempo": 5,
+        "calendarCompression": 5,
+        "proxyCoupling": 5,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": true,
+        "rhetoricalNote": "'Nothing imminent' rhetoric decoupled from KC-46 repositioning, UK Tehran exit & 2nd NSC mtg"
+      },
+      "kineticLeadScore": 100
     },
     {
       "scId": "SC-02",
@@ -61,7 +71,17 @@
       "keyDtg": "Jan 1 NdFeB; Jan 10 MOFCOM",
       "primaryTickers": "MP, LYC.AX, REMX, LMT, RTX",
       "buyerHook": "Beachhead core: magnet compliance",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 3,
+        "execCommandTempo": 3,
+        "calendarCompression": 4,
+        "proxyCoupling": 3,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 65
     },
     {
       "scId": "SC-16",
@@ -87,7 +107,17 @@
       "keyDtg": "Jan 15 S. 6088 sign deadline",
       "primaryTickers": "NVDA, AMD, ASML, TSM, KLAC",
       "buyerHook": "Export-control & AI compute teams",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 3,
+        "calendarCompression": 4,
+        "proxyCoupling": 3,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 59
     },
     {
       "scId": "SC-13",
@@ -113,7 +143,17 @@
       "keyDtg": "Tel Aviv / Jerus. Sirens",
       "primaryTickers": "ESLT, RTX, LMT, NOC, KTOS",
       "buyerHook": "IAMD interceptor supply-chain",
-      "dossierBuilt": true
+      "dossierBuilt": true,
+      "leadSignals": {
+        "hardPhysical": 5,
+        "execCommandTempo": 5,
+        "calendarCompression": 4,
+        "proxyCoupling": 5,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 95
     },
     {
       "scId": "SC-21",
@@ -139,7 +179,17 @@
       "keyDtg": "Dec 28 (280100Z) SG court",
       "primaryTickers": "NVDA, SMCI, AVGO, TSM",
       "buyerHook": "Compliance, KYC & BIS enforcement",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 3,
+        "calendarCompression": 4,
+        "proxyCoupling": 2,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 57
     },
     {
       "scId": "SC-20",
@@ -165,7 +215,17 @@
       "keyDtg": "UKMTO / Suez reroute tempo",
       "primaryTickers": "ZIM, MATX, XLE, RTX, LMT",
       "buyerHook": "Maritime logistics & war-risk",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 4,
+        "execCommandTempo": 3,
+        "calendarCompression": 3,
+        "proxyCoupling": 5,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 74
     },
     {
       "scId": "SC-06",
@@ -191,7 +251,17 @@
       "keyDtg": "CISA BOD 26-04 / KEV flow",
       "primaryTickers": "CRWD, PANW, ZS, PLTR, LDOS",
       "buyerHook": "DIB CISOs & cyber underwriters",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 3,
+        "execCommandTempo": 3,
+        "calendarCompression": 5,
+        "proxyCoupling": 3,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 70
     },
     {
       "scId": "SC-17",
@@ -217,7 +287,17 @@
       "keyDtg": "Post-Jan 10 +6M cliff",
       "primaryTickers": "MP, LYC.AX, REMX, UUUU",
       "buyerHook": "Merge track w/ SC-02",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 44
     },
     {
       "scId": "SC-01",
@@ -243,7 +323,17 @@
       "keyDtg": "2027 PLA drills / AIS watch",
       "primaryTickers": "TSM, ASML, NVDA, LMT, HII",
       "buyerHook": "Allocators & fab tail-risk",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 3,
+        "execCommandTempo": 3,
+        "calendarCompression": 3,
+        "proxyCoupling": 3,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 64
     },
     {
       "scId": "SC-04",
@@ -269,7 +359,17 @@
       "keyDtg": "Dec 24–25 truce; Dec 28 OSCE",
       "primaryTickers": "RHM.DE, BA.L, LMT, RTX",
       "buyerHook": "EU munitions & energetics",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 4,
+        "execCommandTempo": 4,
+        "calendarCompression": 4,
+        "proxyCoupling": 3,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 78
     },
     {
       "scId": "SC-24",
@@ -295,7 +395,17 @@
       "keyDtg": "FY27 C-UAS & Smart Wall",
       "primaryTickers": "OSIS, LDOS, MSI, RTX, UNP",
       "buyerHook": "Layer 1 Homeland (9 USBP sectors + DHS $1.5B C-UAS IDIQ)",
-      "dossierBuilt": true
+      "dossierBuilt": true,
+      "leadSignals": {
+        "hardPhysical": 4,
+        "execCommandTempo": 3,
+        "calendarCompression": 3,
+        "proxyCoupling": 2,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 68
     },
     {
       "scId": "SC-05",
@@ -321,7 +431,17 @@
       "keyDtg": "H1 Baltic/Taiwan fault log",
       "primaryTickers": "SUBC.OL, LMT, NOC, KTOS",
       "buyerHook": "Telecom, grid & marine insurers",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 44
     },
     {
       "scId": "SC-18",
@@ -347,7 +467,17 @@
       "keyDtg": "Jan 27 & Mar 17 FOMC",
       "primaryTickers": "TLT, ITA, XAR, LMT, RHM.DE",
       "buyerHook": "Macro & sovereign credit desks",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 2,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 40
     },
     {
       "scId": "SC-19",
@@ -373,7 +503,17 @@
       "keyDtg": "Mar 19 (192359Z) CR cliff",
       "primaryTickers": "PLTR, KTOS, AVAV, LMT, NOC",
       "buyerHook": "Defense-tech CFOs & gov-con",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 4,
+        "calendarCompression": 5,
+        "proxyCoupling": 2,
+        "ciAnomaly": 2,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 59
     },
     {
       "scId": "SC-23",
@@ -399,7 +539,17 @@
       "keyDtg": "Dec 28–Jan 4 NOTAMs",
       "primaryTickers": "XLE, CVX, CCL, AAL, NOC",
       "buyerHook": "Pilot benchmark (built)",
-      "dossierBuilt": true
+      "dossierBuilt": true,
+      "leadSignals": {
+        "hardPhysical": 5,
+        "execCommandTempo": 4,
+        "calendarCompression": 4,
+        "proxyCoupling": 3,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": true,
+        "rhetoricalNote": "'No imminent attack' vs. departure alert, NOTAMs & 61-acct Polymarket anomaly (Indicator / Corr. != Causation)"
+      },
+      "kineticLeadScore": 88
     },
     {
       "scId": "SC-25",
@@ -425,7 +575,17 @@
       "keyDtg": "Canada 35% Auto Tariff / Line 5",
       "primaryTickers": "ENB, TRP, GM, F, CP, CNI",
       "buyerHook": "Layer 1 Homeland (8 USBP sectors + AK/NORAD seam)",
-      "dossierBuilt": true
+      "dossierBuilt": true,
+      "leadSignals": {
+        "hardPhysical": 3,
+        "execCommandTempo": 3,
+        "calendarCompression": 4,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 61
     },
     {
       "scId": "SC-08",
@@ -451,7 +611,17 @@
       "keyDtg": "OPSGROUP GNSS / Space-Track",
       "primaryTickers": "RKLB, PL, IRDM, LHX, NOC",
       "buyerHook": "Aviation, satcom & PNT",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 44
     },
     {
       "scId": "SC-22",
@@ -477,7 +647,17 @@
       "keyDtg": "Q1–Q2 OT/ICS probes",
       "primaryTickers": "CRWD, PANW, RHM.DE, BA.L",
       "buyerHook": "Sovereign cyber & EU insurers",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 5,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 46
     },
     {
       "scId": "SC-11",
@@ -503,7 +683,17 @@
       "keyDtg": "Q1 CCG / resupply AIS",
       "primaryTickers": "HII, GD, LMT, RTX, PL",
       "buyerHook": "Indo-Pac maritime sponsors",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     },
     {
       "scId": "SC-07",
@@ -529,7 +719,17 @@
       "keyDtg": "NNSA FY27 budget watch",
       "primaryTickers": "CCJ, UEC, BWXT, NOC, GD",
       "buyerHook": "Policy & nuclear capital",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     },
     {
       "scId": "SC-15",
@@ -555,7 +755,17 @@
       "keyDtg": "ACP draft limits / Q1 dry",
       "primaryTickers": "MATX, ZIM, SBLK, XLE",
       "buyerHook": "Americas shipping & logistics",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     },
     {
       "scId": "SC-10",
@@ -581,7 +791,17 @@
       "keyDtg": "NOTAM / NLL missile watch",
       "primaryTickers": "LMT, RTX, 012450.KS",
       "buyerHook": "Regional ROK defense",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 4,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 44
     },
     {
       "scId": "SC-14",
@@ -607,7 +827,17 @@
       "keyDtg": "ICE Pact / Greenland",
       "primaryTickers": "HII, GD, KOG.OL, LMT",
       "buyerHook": "Long-horizon Arctic funds",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     },
     {
       "scId": "SC-09",
@@ -633,7 +863,17 @@
       "keyDtg": "Q1 J-10CE count disclosure",
       "primaryTickers": "HAL.NS, LMT, BA, AM.PA",
       "buyerHook": "Think tanks / posture",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     },
     {
       "scId": "SC-12",
@@ -659,7 +899,49 @@
       "keyDtg": "Monitoring only",
       "primaryTickers": "HAL.NS, BEL.NS, AVAV",
       "buyerHook": "Defer / passive watch",
-      "dossierBuilt": false
+      "dossierBuilt": false,
+      "leadSignals": {
+        "hardPhysical": 2,
+        "execCommandTempo": 2,
+        "calendarCompression": 2,
+        "proxyCoupling": 2,
+        "ciAnomaly": 3,
+        "rhetoricalDecoupling": false,
+        "rhetoricalNote": ""
+      },
+      "kineticLeadScore": 42
     }
-  ]
+  ],
+  "leadIndicatorWeights": {
+    "hardPhysical": 40,
+    "execCommandTempo": 25,
+    "calendarCompression": 15,
+    "proxyCoupling": 10,
+    "ciAnomaly": 10
+  },
+  "retrospectiveBacktest": {
+    "disclaimer": "Retrospective Calibration (not live alpha / guaranteed prediction)",
+    "cases": [
+      {
+        "case": "Cuba Dec 28 Strike (SC-23)",
+        "legacyT72": 58,
+        "legacyT24": 62,
+        "legacyT0": 67,
+        "leadT72": 72,
+        "leadT24": 84,
+        "leadT0": 92,
+        "keyDivergence": "'No imminent attack' rhetoric vs. departure alert, NOTAMs & 61-account Polymarket spike (Indicator / Corr. ≠ Causation)."
+      },
+      {
+        "case": "Iran Jan 1 Op True Alliance (SC-03)",
+        "legacyT72": 78,
+        "legacyT24": 85,
+        "legacyT0": 96,
+        "leadT72": 82,
+        "leadT24": 94,
+        "leadT0": 100,
+        "keyDivergence": "'Nothing imminent' rhetoric vs. KC-46 repositioning, UK Tehran exit, 2nd NSC mtg in 3d & Hormuz ~75% transit drop."
+      }
+    ]
+  }
 }

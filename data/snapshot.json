@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-02T00:08:00Z",
+    "snapshotTimestamp": "2027-01-02T01:40:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 242,
-      "catalysts": 64,
-      "monitorFeed": 276,
+      "catalysts": 65,
+      "monitorFeed": 279,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 276,
+    "monitorFeedCount": 279,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -5781,6 +5781,15 @@
   ],
   "catalysts": [
     {
+      "id": "CAT-R422",
+      "date": "2027-01-12",
+      "dtg": "121500Z JAN 27",
+      "title": "Senate Armed Services Hearing (SecDef Hegseth)",
+      "theater": "U.S. Congress / Oversight",
+      "impact": "High",
+      "linkedScenario": "SC-03"
+    },
+    {
       "dtg": "241800Z DEC 26",
       "localPT": "Thu Dec 24, 10:00 AM PST",
       "date": "2026-12-24",
@@ -6534,6 +6543,36 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-R420",
+      "dtg": "020135Z JAN 27",
+      "title": "Iran Strikes Expand to 12+ Cities; Jamaran Reports ≥21 Tehran Blasts",
+      "theater": "CENTCOM / Iran",
+      "category": "Combat / Assessment",
+      "summary": "Reported strikes expanded to 12+ Iranian cities incl. Tabriz, Khorramabad & Hamadan; Jamaran reports ≥21 Tehran blasts. Iran airspace closed to 04:30 GMT Jan 2; Starlink ban reported.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-R421",
+      "dtg": "020132Z JAN 27",
+      "title": "CENTCOM ORBAT Snapshot & State Dept Saudi/Qatar/UAE Advisories",
+      "theater": "CENTCOM / Gulf",
+      "category": "Force Posture / Advisory",
+      "summary": "Public CENTCOM posture baseline: >20 warships, 2 carriers, ~250 fighters, ~50,000 troops. State Dept added Saudi Arabia advisory alongside Qatar & UAE; Clalit moved 14 Israeli hospitals underground.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-R422",
+      "dtg": "020125Z JAN 27",
+      "title": "Jan 12 Senate Armed Services Hearing (SecDef Hegseth) & Ukraine Truce Expiry",
+      "theater": "U.S. Congress / Europe",
+      "category": "Oversight / Conflict",
+      "summary": "Senate Armed Services Committee scheduled Jan 12 hearing summoning SecDef Hegseth. Ukraine New Year truce expired 21:01Z.",
+      "linkedScenario": "SC-04",
+      "evidenceGrade": "Confirmed"
+    },
     {
       "id": "MF-OTA-01",
       "dtg": "020006Z JAN 27",

@@ -1,8 +1,8 @@
 // GTRAX Risk-Calculus & Dossier Priority Matrix (SC-01..SC-23)
 // Pure inline SVG quadrant scatter plot (zero external chart library), mobile-light & read-only.
-import { state, esc } from './utils.js?v=3.0b3';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0b3';
-import { openScenarioDossier } from './dossiers.js?v=3.0b3';
+import { state, esc } from './utils.js?v=3.0b4';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0b4';
+import { openScenarioDossier } from './dossiers.js?v=3.0b4';
 
 const TIER_META = {
   BUILT:  { label: 'BUILT',  color: '#43d98a', badge: 'border-[#43d98a]/70 bg-[#0D1E16] text-[#43d98a]' },
@@ -46,7 +46,7 @@ function ensureLoaded(hostId) {
   if (hydrateFromLiveSnapshot()) return;
   if (rmState.loaded || rmState.loading) return;
   rmState.loading = true;
-  fetch('./data/risk_matrix.json?v=3.0b3', { cache: 'no-cache' })
+  fetch('./data/risk_matrix.json?v=3.0b4', { cache: 'no-cache' })
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
@@ -128,7 +128,7 @@ let _econStatsLoading = false;
 function ensureEconStats(hostId) {
   if (_econStatsCache || _econStatsLoading) return;
   _econStatsLoading = true;
-  fetch('./data/iran_econ_stats.json?v=3.0b3', { cache: 'no-store' })
+  fetch('./data/iran_econ_stats.json?v=3.0b4', { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : null))
     .then(d => { _econStatsCache = d; })
     .catch(() => { _econStatsCache = null; })
@@ -137,6 +137,44 @@ function ensureEconStats(hostId) {
       if (_econStatsCache) renderRiskMatrixPanel(hostId);
     });
 }
+
+function renderLeadBacktestBlock(data) {
+  const bt = data?.retrospectiveBacktest;
+  if (!bt || !Array.isArray(bt.cases)) return '';
+  return `
+    <div class="mt-3 border-t border-[#1E1E24] pt-3 space-y-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="text-[11px] font-semibold text-[#E8E8EC]">72-Hour Pre-Kinetic Indicator Model &amp; Retrospective Calibration</div>
+        <div class="text-[11px] text-[#f5c542]">${esc(bt.disclaimer || 'Retrospective Calibration (not live alpha / guaranteed prediction)')}</div>
+      </div>
+      <div class="text-[11px] text-[#9BA3B0]">
+        Formula: <strong class="text-[#E8E8EC]">40%</strong> Hard Physical · <strong class="text-[#E8E8EC]">25%</strong> Exec/Command Tempo · <strong class="text-[#E8E8EC]">15%</strong> Calendar Compression · <strong class="text-[#E8E8EC]">10%</strong> Proxy Coupling · <strong class="text-[#E8E8EC]">10%</strong> CI/Anomaly Overlay.
+        <span class="text-[#f5c542]">⚑</span> = Rhetorical Decoupling (never downgrades hard signals).
+      </div>
+      <div class="gt-table-scroll overflow-x-auto border border-[#1E1E24]">
+        <table class="w-full text-left font-mono text-[11px] border-collapse">
+          <thead class="bg-[#08080A] text-[#8E8E98] border-b border-[#1E1E24]">
+            <tr>
+              <th class="py-1.5 px-2">Historical Case</th>
+              <th class="py-1.5 px-2 text-right">Legacy (T-72/24/0)</th>
+              <th class="py-1.5 px-2 text-right">Lead 72h (T-72/24/0)</th>
+              <th class="py-1.5 px-2">Observed Signal Divergence</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#1E1E24]">
+            ${bt.cases.map(c => `<tr class="bg-[#0A0B0F]">
+              <td class="py-1.5 px-2 font-semibold text-[#E8E8EC] whitespace-nowrap">${esc(c.case)}</td>
+              <td class="py-1.5 px-2 text-right tabular-nums text-[#9BA3B0] whitespace-nowrap">${c.legacyT72} → ${c.legacyT24} → ${c.legacyT0}</td>
+              <td class="py-1.5 px-2 text-right tabular-nums text-[#00d4ff] font-semibold whitespace-nowrap">${c.leadT72} → ${c.leadT24} → ${c.leadT0}</td>
+              <td class="py-1.5 px-2 text-[#C7C7CF]">${esc(c.keyDivergence)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function renderEconStatsBlock(d) {
   if (!d) return '';
   return `
@@ -289,6 +327,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                 <tr>
                   <th class="py-1.5 px-2">Scenario</th>
                   <th class="py-1.5 px-2 text-right">Score</th>
+                  <th class="py-1.5 px-2 text-right">Lead 72h</th>
                   <th class="py-1.5 px-2 text-right hidden sm:table-cell">CI</th>
                   <th class="py-1.5 px-2">Tier</th>
                   <th class="py-1.5 px-2 hidden sm:table-cell">Key DTG</th>
@@ -303,6 +342,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
                   return `<tr class="rm-row cursor-pointer ${isSel ? 'bg-[#111922]' : 'bg-[#0A0B0F] hover:bg-[#111319]'}" data-rm-id="${esc(s.scId)}">
                     <td class="py-1.5 px-2 text-[#E8E8EC]"><strong style="color:${tm.color};">${esc(s.scId)}</strong> ${esc(s.title)}</td>
                     <td class="py-1.5 px-2 text-right tabular-nums font-semibold" style="color:${tm.color};">${s.totalScore}</td>
+                    <td class="py-1.5 px-2 text-right tabular-nums whitespace-nowrap font-semibold text-[#00d4ff]">${s.kineticLeadScore ?? '—'}${s.leadSignals?.rhetoricalDecoupling ? ' <span class="text-[#f5c542]" title="Rhetorical Decoupling Flag: calming statements diverge from hard physical signals">⚑</span>' : ''}</td>
                     <td class="py-1.5 px-2 text-right tabular-nums text-[#ff8a8e] hidden sm:table-cell">${s.subScores?.ciExposure ?? 3}/5</td>
                     <td class="py-1.5 px-2"><span class="px-1 py-0.5 border text-[8.5px] whitespace-nowrap ${tm.badge}">${esc(s.tier)}</span></td>
                     <td class="py-1.5 px-2 text-[#E6C987] hidden sm:table-cell">${esc(s.keyDtg)}</td>
@@ -322,6 +362,7 @@ export function renderRiskMatrixPanel(hostId = 'dossier-risk-matrix-panel') {
             <span>Informational research only — not personalized financial advice. Correlation ≠ causation.</span>
             ${filtered.length > 6 ? `<button type="button" id="rm-toggle-all-btn" class="px-2 py-0.5 border border-[#2A2A32] bg-[#08080A] text-[#A9B4DF] hover:text-[#E8E8EC]">${rmState.showAllRows ? 'Show Top 6' : `Show All ${filtered.length}`}</button>` : ''}
           </div>
+          ${renderLeadBacktestBlock(rmState.data)}
           ${renderEconStatsBlock(_econStatsCache)}
         </div>
       `}
