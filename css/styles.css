@@ -1355,3 +1355,51 @@ html, body {
 #executive-brief-strip strong {
   font-weight: 600;
 }
+
+
+/* === GTRAX v3.0-beta.8 Sitemap & Quick-Jump Styles === */
+.gt-sm-section { display: flex; flex-direction: column; gap: 8px; }
+.gt-sm-heading {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5D7F9E;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #1E222B;
+}
+.gt-sm-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 600px) {
+  .gt-sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .gt-sm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.gt-sm-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #1E222B;
+  background: #0E1014;
+  color: #E8EBF0;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+button.gt-sm-item { cursor: pointer; }
+button.gt-sm-item:hover { border-color: #5D7F9E; background: #131822; }
+.gt-sm-static { opacity: 0.85; border-style: dashed; }
+.gt-sm-title { font-size: 11.5px; font-weight: 600; color: #E8EBF0; line-height: 1.3; }
+.gt-sm-meta {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  color: #8E95A5;
+  line-height: 1.35;
+  margin-top: 2px;
+}

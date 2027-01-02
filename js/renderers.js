@@ -1,8 +1,8 @@
-import { renderCongressPanel } from './congress.js?v=3.0b7';
-import { renderGeoMapCommand } from './geomap.js?v=3.0b7';
-import { renderPulseStripHtml } from './pulse_strip.js?v=3.0b7';
-import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0b7';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0b7';
+import { renderCongressPanel } from './congress.js?v=3.0b8';
+import { renderGeoMapCommand } from './geomap.js?v=3.0b8';
+import { renderPulseStripHtml } from './pulse_strip.js?v=3.0b8';
+import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0b8';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0b8';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -10,10 +10,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=3.0b7';
-import { renderCyber } from './v2views.js?v=3.0b7';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0b7';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0b7';
+} from './utils.js?v=3.0b8';
+import { renderCyber } from './v2views.js?v=3.0b8';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0b8';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0b8';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
@@ -833,7 +833,12 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         'Iran (State / IRGC)',
         'DPRK (State-Owned)'
       ];
+      const _cgCount = d.congressRegistryMeta?.totalSitting || 537;
       el.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5 pb-2 mb-2 border-b border-slate-800/80" role="tablist" aria-label="Power Players jump navigation">
+          <button type="button" id="pp-jump-actors" class="px-2.5 py-1 rounded-md border border-sky-500/60 bg-sky-950/50 text-sky-200 font-mono text-[11px] font-semibold cursor-pointer">All Actors (${d.powerPlayers.length})</button>
+          <button type="button" id="pp-jump-congress" class="px-2.5 py-1 rounded-md border border-slate-700 bg-slate-900 hover:border-sky-500 text-slate-200 font-mono text-[11px] font-semibold cursor-pointer">Congress Registry (${_cgCount}) ↓</button>
+        </div>
         <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1.5 mb-1.5" id="f-pp-super-pills">
           ${SP_PILLS.map(lbl => `<button type="button" class="sc-hz-pill whitespace-nowrap ${spPill === lbl ? 'active' : ''}" data-pp-pill="${esc(lbl)}">${esc(lbl)} <span class="text-[9px] opacity-70">(${alCount(lbl)})</span></button>`).join('')}
         </div>
@@ -939,6 +944,12 @@ import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml,
         el.appendChild(cgHost);
       }
       renderCongressPanel('congress-registry-panel');
+      document.getElementById('pp-jump-actors')?.addEventListener('click', () => {
+        document.getElementById('f-pp-super-pills')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('pp-jump-congress')?.addEventListener('click', () => {
+        document.getElementById('congress-registry-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
 
     // =========================================================================

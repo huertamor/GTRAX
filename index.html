@@ -28,8 +28,8 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=3.0b7" />
-  <script src="./assets/vendor/leaflet.js?v=3.0b7" defer></script>
+  <link rel="stylesheet" href="./assets/vendor/leaflet.css?v=3.0b8" />
+  <script src="./assets/vendor/leaflet.js?v=3.0b8" defer></script>
   <style>
     .gtrax-tm-popup .leaflet-popup-content-wrapper { background: #0E1014; color: #E8EBF0; border: 1px solid #2C3340; border-radius: 2px; }
     .gtrax-tm-popup .leaflet-popup-tip { background: #0E1014; border: 1px solid #2C3340; }
@@ -37,7 +37,7 @@
     .leaflet-container { background: #07080A; }
     .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%); }
   </style>
-  <link rel="stylesheet" href="./css/styles.css?v=3.0b7" />
+  <link rel="stylesheet" href="./css/styles.css?v=3.0b8" />
 </head>
 <body class="bg-[#07080A] text-[#E8EBF0] min-h-screen flex flex-col antialiased">
 
@@ -51,7 +51,7 @@
             <span id="active-tab-pill" class="gt-chip">Overview</span>
             <svg id="nav-dir-chevron" class="w-3 h-3 text-[#9BA3B0] group-hover:text-[#E8EBF0]" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.25L6 7.75L9.5 4.25"/></svg>
           </button>
-          <span class="hidden sm:inline-block gt-mono-data text-[11px] text-[var(--gt-text-subtle,#6E7685)]" data-build="v3.0-beta.7" data-arc="ARC-088">v3.0</span>
+          <span class="hidden sm:inline-block gt-mono-data text-[11px] text-[var(--gt-text-subtle,#6E7685)]" data-build="v3.0-beta.8" data-arc="ARC-089">v3.0</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -62,7 +62,7 @@
             <button type="button" data-lens="military" class="lens-btn px-2 py-0.5 font-medium">Military</button>
           </div>
           <span id="lens-active-badge" class="hidden sm:inline-flex items-center text-[11px] text-[#9BA3B0]">Lens: All</span>
-          <div id="header-clock-wrap" class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-[var(--gt-text-muted,#9BA3B0)]"><span id="header-clock" class="gt-mono-data px-1.5 py-0.5 tabular-nums whitespace-nowrap">UTC --:--:--Z · PT --:--:--</span><select id="header-tz-select" aria-label="Additional theater time zone" class="bg-[var(--gt-surface,#0E1014)] border border-[var(--gt-hairline,#1E222B)] text-[var(--gt-text,#E8EBF0)] text-[11px] gt-mono-data px-1.5 py-0.5 max-w-[116px]"><option value="">+ TZ</option><option value="America/Los_Angeles|PT">PT · LA</option><option value="America/New_York|ET">ET · DC</option><option value="Pacific/Honolulu|HST">HST · HNL</option><option value="America/Anchorage|AKST">AK · ANC</option><option value="Europe/Brussels|CET">CET · BRU</option><option value="Asia/Tehran|IRST">IRST · THR</option><option value="Asia/Riyadh|AST">AST · RUH</option><option value="Asia/Shanghai|CST">CST · BJS</option><option value="Asia/Tokyo|JST">JST · TYO</option></select></div>
+          <div id="header-clock-wrap" class="inline-flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--gt-text-muted,#9BA3B0)]"><span id="header-clock" class="gt-mono-data px-1.5 py-0.5 tabular-nums whitespace-nowrap">UTC --:--:--Z · PT --:--:--</span><select id="header-tz-select" aria-label="Additional theater time zone" class="bg-[var(--gt-surface,#0E1014)] border border-[var(--gt-hairline,#1E222B)] text-[var(--gt-text,#E8EBF0)] text-[11px] gt-mono-data px-1.5 py-0.5 max-w-[116px]"><option value="">+ TZ</option><option value="America/Los_Angeles|PT">PT · LA</option><option value="America/New_York|ET">ET · DC</option><option value="Pacific/Honolulu|HST">HST · HNL</option><option value="America/Anchorage|AKST">AK · ANC</option><option value="Europe/Brussels|CET">CET · BRU</option><option value="Asia/Tehran|IRST">IRST · THR</option><option value="Asia/Riyadh|AST">AST · RUH</option><option value="Asia/Shanghai|CST">CST · BJS</option><option value="Asia/Tokyo|JST">JST · TYO</option></select></div>
           <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2 py-1 bg-[#0E1014] text-[11px] text-[#9BA3B0]">
             <span id="sync-dot" class="gt-dot gt-dot-warn"></span>
             <span id="sync-label">Snapshot</span>
@@ -127,7 +127,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--gt-hairline,#1E222B)] pb-2">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 class="text-[13px] font-semibold tracking-tight text-[var(--gt-text,#E8EBF0)]">Executive Brief — What Moved</h2>
-          <span class="gt-mono-data text-[11px] text-[var(--gt-text-muted,#9BA3B0)]">Snapshot: Jan 1, 2027 · 20:10 PT (020410Z)</span>
+          <span class="gt-mono-data text-[11px] text-[var(--gt-text-muted,#9BA3B0)]">Snapshot: Jan 1, 2027 · 20:18 PT (020418Z)</span>
         </div>
         <button id="btn-print-brief" type="button" class="print-hide min-h-[36px] sm:min-h-[30px] px-3 py-1 border border-[var(--gt-accent,#5D7F9E)] bg-[var(--gt-surface-raised,#141820)] hover:bg-[#1B2230] text-[var(--gt-text,#E8EBF0)] text-[11px] font-medium">Print / Export Brief</button>
       </div>
@@ -152,6 +152,14 @@
       <div class="pt-1.5 border-t border-[var(--gt-hairline,#1E222B)] text-[11px] text-[var(--gt-text-subtle,#7A8394)] flex flex-wrap gap-x-4 gap-y-1">
         <span><strong class="text-[var(--gt-text-muted,#9BA3B0)]">Live best-effort feeds:</strong> adsb.lol, Open Waters AIS, CBP BWT links</span>
         <span><strong class="text-[var(--gt-text-muted,#9BA3B0)]">Periodic/static datasets:</strong> Congress, U.S. Bases, Border Posture, CI Indicators</span>
+      </div>
+          <div id="quick-dossiers-strip" aria-label="Quick Dossiers Access" class="mt-2 pt-2 border-t border-[var(--gt-hairline,#1E222B)] flex flex-wrap items-center gap-1.5">
+        <span class="gt-mono-data text-[10px] uppercase tracking-[0.06em] text-[var(--gt-text-subtle,#6E7685)] mr-1">Dossiers (5):</span>
+        <button type="button" data-open-dossier="SC-03" class="min-h-[30px] px-2 py-0.5 border border-[#5D7F9E]/60 bg-[#0D131D] hover:border-[#8AB4DC] text-[#E8EBF0] text-[10.5px] gt-mono-data cursor-pointer">SC-03 U.S.–Iran</button>
+        <button type="button" data-open-dossier="SC-13" class="min-h-[30px] px-2 py-0.5 border border-[#1E222B] bg-[#0E1014] hover:border-[#5D7F9E] text-[#C7C7CF] text-[10.5px] gt-mono-data cursor-pointer">SC-13 Israel–Iran</button>
+        <button type="button" data-open-dossier="IRAN-NUC" class="min-h-[30px] px-2 py-0.5 border border-[#1E222B] bg-[#0E1014] hover:border-[#5D7F9E] text-[#C7C7CF] text-[10.5px] gt-mono-data cursor-pointer">Iran Nuclear</button>
+        <button type="button" data-open-dossier="SC-24" class="min-h-[30px] px-2 py-0.5 border border-[#1E222B] bg-[#0E1014] hover:border-[#5D7F9E] text-[#C7C7CF] text-[10.5px] gt-mono-data cursor-pointer">Border Posture</button>
+        <button type="button" data-open-dossier="SC-23" class="min-h-[30px] px-2 py-0.5 border border-[#1E222B] bg-[#0E1014] hover:border-[#5D7F9E] text-[#C7C7CF] text-[10.5px] gt-mono-data cursor-pointer">SC-23 Cuba</button>
       </div>
     </section>
     <section id="tab-overview" class="tab-panel space-y-3"></section>
@@ -180,8 +188,8 @@
 
   <footer class="border-t border-[#1E222B] bg-[#090B0E] py-2.5 px-3 lg:px-5 text-[11px] text-[#6E7685]">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div id="footer-meta" class="flex flex-wrap items-center justify-between gap-2"><span>GTRAX v3.0 · Unclassified open-source intelligence workspace</span><details class="text-[11px] text-[var(--gt-text-subtle,#6E7685)] cursor-pointer" data-build="v3.0-beta.7" data-arc="ARC-088"><summary class="select-none hover:text-[var(--gt-text-muted,#9BA3B0)]">Build &amp; data notes</summary><span class="block pt-1 gt-mono-data">Read-only lagged OSINT snapshot · Live feeds (adsb.lol, Open Waters AIS) are best-effort · Release v3.0-beta.7</span></details></div>
-      <div>Unclassified public OSINT only · No investment, legal, or export-control advice · No cookies</div>
+      <div id="footer-meta" class="flex flex-wrap items-center justify-between gap-2"><span>GTRAX v3.0 · Unclassified open-source intelligence workspace</span><details class="text-[11px] text-[var(--gt-text-subtle,#6E7685)] cursor-pointer" data-build="v3.0-beta.8" data-arc="ARC-089"><summary class="select-none hover:text-[var(--gt-text-muted,#9BA3B0)]">Build &amp; data notes</summary><span class="block pt-1 gt-mono-data">Read-only lagged OSINT snapshot · Live feeds (adsb.lol, Open Waters AIS) are best-effort · Release v3.0-beta.8</span></details></div>
+      <div class="flex flex-wrap items-center gap-3"><span>Unclassified public OSINT only · No investment, legal, or export-control advice · No cookies</span><button type="button" id="btn-footer-sitemap" class="min-h-[30px] px-2.5 py-0.5 border border-[#2A2F3A] bg-[#0E1014] hover:border-[#5D7F9E] text-[#C7C7CF] hover:text-white gt-mono-data text-[11px] cursor-pointer" aria-haspopup="dialog" aria-controls="gt-sitemap-modal">Sitemap</button></div>
     </div>
   </footer>
 
@@ -259,6 +267,6 @@
 
   <div id="toast-container" class="fixed bottom-3 right-3 left-3 sm:left-auto z-[60] flex flex-col gap-1.5 pointer-events-none sm:max-w-sm"></div>
 
-  <script type="module" src="./js/app.js?v=3.0b7"></script>
+  <script type="module" src="./js/app.js?v=3.0b8"></script>
 </body>
 </html>
