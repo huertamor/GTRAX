@@ -1404,7 +1404,7 @@ button.gt-sm-item:hover { border-color: #5D7F9E; background: #131822; }
   margin-top: 2px;
 }
 
-/* === GTRAX v3.0-beta.9 Pilot Passcode Gate (4-Digit Mobile-First) === */
+/* === GTRAX v3.0-beta.10 Cipher Keypad Gate (Zero Text / Zero Length / 3s Cycle) === */
 html.gt-locked body > :not(#gt-passcode-gate),
 body.gt-locked > :not(#gt-passcode-gate) {
   display: none !important;
@@ -1450,50 +1450,29 @@ body.gt-locked {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
-.gt-gate-header { text-align: center; }
-.gt-gate-kicker {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #E8EBF0;
-}
-.gt-gate-sub {
-  margin-top: 4px;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 10.5px;
-  color: #8E95A5;
-}
-.gt-pin-row {
+.gt-cipher-display {
+  width: 72px;
+  height: 56px;
+  border: 1px solid #2A313E;
+  background: #090B0E;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 8px 0;
-}
-.gt-pin-slot {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  border: 1.75px solid #5D7F9E;
-  background: transparent;
-  transition: background 110ms ease, transform 110ms ease, border-color 110ms ease;
-}
-.gt-pin-slot.filled {
-  background: #5D7F9E;
-  border-color: #8AB4DC;
-  transform: scale(1.12);
-}
-.gt-gate-status {
-  min-height: 16px;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
-  color: #9BA3B0;
-  text-align: center;
+  font-size: 26px;
+  line-height: 1;
+  color: #8AB4DC;
+  letter-spacing: 0;
 }
-.gt-gate-status.is-error { color: #ff8a8e; }
+@keyframes gtGlyphPop {
+  0% { opacity: 0.25; transform: scale(0.82); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.gt-glyph-pop {
+  animation: gtGlyphPop 140ms ease-out;
+}
 .gt-keypad {
   width: 100%;
   display: grid;
@@ -1508,7 +1487,7 @@ body.gt-locked {
   color: #E8EBF0;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
@@ -1516,9 +1495,17 @@ body.gt-locked {
   -webkit-tap-highlight-color: transparent;
   transition: background 90ms ease, border-color 90ms ease, transform 70ms ease;
 }
+.gt-key-glyph {
+  display: inline-block;
+  transition: opacity 90ms ease, transform 90ms ease;
+}
+.gt-key-glyph.is-swapping {
+  opacity: 0;
+  transform: scale(0.86);
+}
 .gt-key:hover { border-color: #5D7F9E; background: #18202C; }
 .gt-key:active { transform: scale(0.95); background: #223044; border-color: #8AB4DC; }
-.gt-key-action { font-size: 13px; letter-spacing: 0.08em; color: #9BA3B0; }
+.gt-key-action { font-size: 18px; color: #9BA3B0; }
 @keyframes gtGateShake {
   0%, 100% { transform: translateX(0); }
   20%, 60% { transform: translateX(-8px); }

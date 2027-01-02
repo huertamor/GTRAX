@@ -1,8 +1,8 @@
-import { renderCongressPanel } from './congress.js?v=3.0b9';
-import { renderGeoMapCommand } from './geomap.js?v=3.0b9';
-import { renderPulseStripHtml } from './pulse_strip.js?v=3.0b9';
-import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0b9';
-import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0b9';
+import { renderCongressPanel } from './congress.js?v=3.0b10';
+import { renderGeoMapCommand } from './geomap.js?v=3.0b10';
+import { renderPulseStripHtml } from './pulse_strip.js?v=3.0b10';
+import { renderMarketsDirectoryPanel } from './markets_directory.js?v=3.0b10';
+import { buildExecSummaryHtml, buildThreatV2Html, bindThreatV2Events, buildContractQualityHtml, buildUnifiedHubBannerHtml } from './v2views.js?v=3.0b10';
 // GTRAX — Institutional Renderers (Charts, Tables, Cards, Drawers, Blueprint, Nuclear & AI/IC)
 import {
   STORAGE_KEYS, lsSet, lsGet,
@@ -10,10 +10,10 @@ import {
   fmtUsd, fmtPrice, fmtPct, fmtBillions, chgClass, uniqueVals, matchSearch,
   sortRows, sortArrow, showToast, parseDtgUtc, formatCountdown,
   severityBadge, alignBadge, biasBadge
-} from './utils.js?v=3.0b9';
-import { renderCyber } from './v2views.js?v=3.0b9';
-import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0b9';
-import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0b9';
+} from './utils.js?v=3.0b10';
+import { renderCyber } from './v2views.js?v=3.0b10';
+import { buildConsolidatedCalendarEvents } from './calendar.js?v=3.0b10';
+import { openEquityDeepDive, resetEquityDrawerWidth, buildEquityQuickSelectHtml, bindEquityQuickSelect } from './equity.js?v=3.0b10';
 
     // 6. DRAWER & MODAL CONTROLLERS
     // =========================================================================
