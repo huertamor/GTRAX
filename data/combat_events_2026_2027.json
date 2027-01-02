@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "revision": "ARC-083",
-  "asOfDtg": "012235Z JAN 27",
+  "asOfDtg": "020008Z JAN 27",
   "classification": "UNCLASSIFIED // OSINT",
   "disclaimer": "Strictly unclassified open-source records. Dashed rings represent Analytic Exposure Zones \u2014 Open-Source Assessment ONLY, NOT operational target lists.",
   "documentedEvents": [
@@ -114,6 +114,83 @@
       "kind": "regional",
       "linkedSc": "SC-09",
       "note": "Northwest Nigeria / Sahel spillover regional security note."
+    },
+    {
+      "id": "CE-11",
+      "date": "2027-01-01",
+      "name": "Tehran \u2014 Operation True Alliance Opening Strikes",
+      "lat": 35.69,
+      "lon": 51.39,
+      "grade": "A",
+      "kind": "strike",
+      "linkedSc": "SC-03",
+      "note": "Joint U.S.\u2013Israel missile/aerial/drone opening strikes confirmed by Trump & IDF targeting commanders, missile sites, and air defenses (AP, Jewish Insider, Times of Israel)."
+    },
+    {
+      "id": "CE-12",
+      "date": "2027-01-01",
+      "name": "Mashhad \u2014 Strike (Mojtaba Khamenei Reported Targeted)",
+      "lat": 36.26,
+      "lon": 59.62,
+      "grade": "B",
+      "kind": "strike",
+      "linkedSc": "SC-03",
+      "note": "U.S. officials told CBS/Axios Supreme Leader Mojtaba Khamenei was targeted in Mashhad; condition UNKNOWN (MEF)."
+    },
+    {
+      "id": "CE-13",
+      "date": "2027-01-01",
+      "name": "Karaj \u2014 Opening Strike Reported",
+      "lat": 35.84,
+      "lon": 50.94,
+      "grade": "B",
+      "kind": "strike",
+      "linkedSc": "SC-03",
+      "note": "Documented Jan 1 Operation True Alliance strike node west of Tehran."
+    },
+    {
+      "id": "CE-14",
+      "date": "2027-01-01",
+      "name": "Qom \u2014 Opening Strike Reported",
+      "lat": 34.64,
+      "lon": 50.88,
+      "grade": "B",
+      "kind": "strike",
+      "linkedSc": "SC-03",
+      "note": "Documented Jan 1 Operation True Alliance strike node south of Tehran."
+    },
+    {
+      "id": "CE-15",
+      "date": "2027-01-01",
+      "name": "Tel Aviv \u2014 Iranian Missile Retaliation (Sirens & Blasts)",
+      "lat": 32.08,
+      "lon": 34.78,
+      "grade": "A",
+      "kind": "retaliation",
+      "linkedSc": "SC-13",
+      "note": "Confirmed Iranian missile retaliation: sirens & blasts heard in Tel Aviv; U.S. Envoy Mike Huckabee SAFE shelter-in-place alert (Al Jazeera)."
+    },
+    {
+      "id": "CE-16",
+      "date": "2027-01-01",
+      "name": "Jerusalem \u2014 Retaliatory Sirens & Shelter-in-Place",
+      "lat": 31.77,
+      "lon": 35.21,
+      "grade": "A",
+      "kind": "retaliation",
+      "linkedSc": "SC-13",
+      "note": "Confirmed Iranian missile retaliation sirens across Jerusalem; U.S. Embassy SAFE shelter-in-place alert (Al Jazeera)."
+    },
+    {
+      "id": "CE-17",
+      "date": "2027-01-01",
+      "name": "Iran Airspace Closure (OIIX FIR)",
+      "lat": 32.43,
+      "lon": 53.69,
+      "grade": "A",
+      "kind": "airspace",
+      "linkedSc": "SC-03",
+      "note": "Iran closed national airspace following Operation True Alliance opening strikes (Al Jazeera)."
     }
   ],
   "exposureZones": [

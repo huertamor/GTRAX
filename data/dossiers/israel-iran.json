@@ -1,17 +1,18 @@
 {
   "id": "SC-13",
   "title": "Israel\u2013Iran Strategic Rivalry, PM Eisenkot Govt & Regional Corridor",
-  "asOfDtg": "012235Z JAN 27",
+  "asOfDtg": "020008Z JAN 27",
   "horizon": "0\u201390D / Structural",
   "evidenceGrade": "Documented / Corroborated",
   "admiralty": "B2",
   "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
   "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
-  "arcRef": "ARC-083",
-  "lastUpdated": "2027-01-01T22:35:00Z",
+  "arcRef": "ARC-084",
+  "lastUpdated": "2027-01-02T00:08:00Z",
   "disclaimer": "Strictly unclassified open-source analysis. Israel is tracked as a close U.S. security ally with discrete operational-compartmentalization/tech-vendor CI friction strictly separated from hostile adversaries.",
   "summary": "Traces the shift from pre-1979 Periphery Doctrine to shadow war to 2024\u20132027 direct exchanges, PM Gadi Eisenkot's government (Dec 10, 2026) and Dec 31 call with Trump, Mossad/Aman/Unit 8200 vs. MOIS/IRGC-IO CI asymmetry, Jan 1 Handala CCTV debunk, Gaza/UNIFIL wind-down, and IMEC/EMGA corridor dynamics.",
   "keySignals": [
+    "FLASH (Jan 1, 16:06 PT): Joint U.S.\u2013Israel Operation True Alliance active; IDF struck Iranian commanders, missile sites & air defenses (ToI). Confirmed Iranian missile retaliation: sirens in Tel Aviv & Jerusalem, blasts in Tel Aviv, U.S. Envoy Mike Huckabee SAFE shelter-in-place (Al Jazeera). Cross-linked to us-iran.json for all 5 regional proxy/militia flanks.",
     "PM Gadi Eisenkot govt (installed Dec 10, 2026) held Dec 31 call with Trump; maximal alert posture while calibrated to U.S. lead.",
     "Jan 1 Handala CCTV debunk: purported sensitive breach clip traced to Kibbutz Hatzerim museum (Grade D / debunked IO).",
     "Gaza Jan 1 strikes & Lebanon UNIFIL wind-down reshaping northern/southern buffer requirements.",
@@ -29,6 +30,16 @@
       "label": "Posture & Doctrine Arc",
       "netBalance": "Israel balances maximal air-defense/readiness alert and independent intelligence superiority against coalition alignment with Washington and ongoing Gaza/Lebanon stabilization demands.",
       "metrics": [
+        {
+          "item": "FLASH \u2014 Operation True Alliance & Retaliation (Jan 1)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ],
+          "grade": "A",
+          "detail": "Joint U.S.\u2013Israel strikes active; Tel Aviv/Jerusalem sirens & Tel Aviv blasts confirmed; Gaza Jan 1 strikes (18\u201320 reported killed; IDF cites 5 militants; 100+ since Dec 10 Eisenkot govt); Beirut grenade attack (24 LAF/security wounded) & UNIFIL 1-yr wind-down."
+        },
         {
           "item": "Historical Arc (Pre-1979 \u2192 2027)",
           "echelon": [

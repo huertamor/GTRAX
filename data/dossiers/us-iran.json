@@ -1,17 +1,18 @@
 {
   "id": "SC-03",
   "title": "U.S.\u2013Iran Escalation, Hormuz Maritime Attrition & Nuclear Hardening",
-  "asOfDtg": "012235Z JAN 27",
+  "asOfDtg": "020008Z JAN 27",
   "horizon": "0\u201390D / Structural",
   "evidenceGrade": "Documented / Corroborated",
   "admiralty": "B2",
   "classificationBanner": "UNCLASSIFIED // OSINT \u2014 ANALYTIC DOSSIER",
   "doctrineStandard": "MIL-STD-2525D/E \u00b7 ARC-050/051 sourcing separation",
-  "arcRef": "ARC-083",
-  "lastUpdated": "2027-01-01T22:35:00Z",
+  "arcRef": "ARC-084",
+  "lastUpdated": "2027-01-02T00:08:00Z",
   "disclaimer": "Strictly unclassified open-source analysis. Contingency/exposure zones are open-source assessments only \u2014 not operational target lists.",
   "summary": "Tracks historical roots (1953, 1979, Tanker War, 2003, JCPOA/2018, 2020), Axis of Resistance and domestic economic constraints, the 3-year U.S. operations audit (2024\u2013Jan 1, 2027) including Operation Epic Fury (Feb 28, 2026) and the PSAB E-3G 81-0005 loss (Mar 27, 2026), and the Jan 1, 2027 flashpoint.",
   "keySignals": [
+    "FLASH (Jan 1, 16:06 PT): Trump confirms joint U.S.\u2013Israel Operation True Alliance missile/aerial/drone campaign (AP, Jewish Insider). IDF confirms strikes on commanders, missile sites & air defenses (ToI). CBS/Axios report Mojtaba Khamenei targeted in Mashhad (condition UNKNOWN; MEF). Iranian missiles retaliate: sirens/blasts in Tel Aviv & Jerusalem, Huckabee SAFE shelter-in-place, Iran airspace closed (Al Jazeera).",
     "Jan 1 flashpoint: UK embassy withdrawal from Tehran, U.S. pressure on 5 states over Jan 3 summit, Trump's 2nd NSC meeting in 3 days, Rezaei X warning.",
     "Oman/Sohar: 2 UKMTO tanker incidents (9nm & 10nm) on Jan 1 amid year-end 2026 Hormuz attrition tallies.",
     "3-Year Audit: Feb 28, 2026 Operation Epic Fury; Mar 27, 2026 PSAB E-3G 81-0005 loss (CBO $500M; 1 of 16 Sentries, ~56% MC rate) + Jan 1 archival 5.8s Shahed-136 clip (~9-mo delay, Grade C provenance).",
@@ -29,6 +30,59 @@
       "label": "3-Year Ops Audit & Roots",
       "netBalance": "Direct U.S.\u2013Iran friction has shifted from shadow-proxy deterrence into sustained maritime attrition, periodic long-range standoff operations, and hardened nuclear infrastructure competition.",
       "metrics": [
+        {
+          "item": "FLASH \u2014 Operation True Alliance (Jan 1, 16:06 PT)",
+          "echelon": [
+            "strategic",
+            "operational",
+            "ground"
+          ],
+          "grade": "A/B",
+          "detail": "Confirmed joint U.S.\u2013Israel campaign calling to eradicate IRGC (AP, Jewish Insider). Opening strikes hit Tehran, Mashhad, Karaj & Qom (commanders, missile sites, air defenses; ToI). Mojtaba Khamenei reportedly targeted in Mashhad (condition UNKNOWN; CBS/Axios/MEF). Retaliation: Tel Aviv/Jerusalem sirens & blasts, Huckabee SAFE alert, Iran airspace closed (AJ)."
+        },
+        {
+          "item": "Yemen / Houthis & Red Sea Flank",
+          "echelon": [
+            "operational",
+            "ground"
+          ],
+          "grade": "B/D",
+          "detail": "Jan 1 alleged Saudi strikes (17 claimed killed), Taiz mosque claim (unverified), Riyadh cruise-missile/drone intercepts, explosives-laden USV destroyed in southern Red Sea, and 26 mines cleared."
+        },
+        {
+          "item": "Lebanon / Hezbollah Front",
+          "echelon": [
+            "operational",
+            "ground"
+          ],
+          "grade": "B",
+          "detail": "Beirut grenade attack (24 LAF/security wounded), UNIFIL 1-year wind-down, and elevated northern border escalation posture."
+        },
+        {
+          "item": "Gaza / Hamas & PIJ Theater",
+          "echelon": [
+            "ground"
+          ],
+          "grade": "B",
+          "detail": "Jan 1 strikes (18\u201320 Palestinians killed per Gaza health ministry/AP/AJ; IDF cites 5 militants); 100+ killed since Dec 10 Eisenkot govt."
+        },
+        {
+          "item": "Iraq PMFs / Kata'ib Hezbollah & Syria",
+          "echelon": [
+            "operational"
+          ],
+          "grade": "B/C",
+          "detail": "Reported Syria/Iraq overflights, post-Assad corridor erosion, Netanyahu/Syria rift, and elevated U.S. base force-protection exposure."
+        },
+        {
+          "item": "Gulf / Hormuz / Oman Maritime Flank",
+          "echelon": [
+            "strategic",
+            "operational"
+          ],
+          "grade": "A/B",
+          "detail": "Sohar 9nm & 10nm UKMTO tanker incidents, ~75% drop in Hormuz transits (217/7d), ongoing GNSS interference, Fujairah/Jizan attacks, and 2026 tallies (CENTCOM 323/17, UKMTO 236, IMO 192, UAE NG 584)."
+        },
         {
           "item": "Historical Arc (1953\u20132020)",
           "echelon": [

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfDtg": "011847Z JAN 27",
+  "asOfDtg": "020008Z JAN 27",
   "sourceNote": "Read-only mirror of GTRAX Dossier Priority & Risk-Calculus Matrix (SC-01 to SC-23). Informational research only — not personalized financial advice.",
   "weights": {
     "capitalImpact": 25,
@@ -11,6 +11,32 @@
     "buildEfficiency": 10
   },
   "scenarios": [
+    {
+      "scId": "SC-03",
+      "title": "Iran–Israel / Strait of Hormuz",
+      "tier": "TIER 1",
+      "tierLabel": "BUILT — ACTIVE CONFLICT",
+      "status": "BUILD NEXT",
+      "totalScore": 96,
+      "probability": "Active",
+      "horizon": "0–30D",
+      "evidenceGrade": "Inf",
+      "subScores": {
+        "capitalImpact": 5,
+        "tradeActionability": 5,
+        "buyerPull": 3,
+        "nearTermCatalyst": 5,
+        "osintEdge": 5,
+        "buildEfficiency": 4,
+        "ciExposure": 5
+      },
+      "xVal": 100.0,
+      "yVal": 96.0,
+      "keyDtg": "Op True Alliance (01 Jan)",
+      "primaryTickers": "XLE, USO, RTX, LMT, ESLT",
+      "buyerHook": "Marine insurers, tanker & energy",
+      "dossierBuilt": true
+    },
     {
       "scId": "SC-02",
       "title": "China Rare-Earth & NdFeB Ban",
@@ -64,29 +90,29 @@
       "dossierBuilt": false
     },
     {
-      "scId": "SC-03",
-      "title": "Iran–Israel / Strait of Hormuz",
-      "tier": "TIER 1",
-      "tierLabel": "Tier 1 — Build Next",
-      "status": "BUILD NEXT",
-      "totalScore": 90,
-      "probability": "45%",
+      "scId": "SC-13",
+      "title": "Israel–Lebanon–Syria Attrition",
+      "tier": "TIER 2",
+      "tierLabel": "BUILT — ACTIVE CONFLICT",
+      "status": "WATCH / Q1",
+      "totalScore": 92,
+      "probability": "Active",
       "horizon": "0–30D",
-      "evidenceGrade": "Inf",
+      "evidenceGrade": "Doc",
       "subScores": {
         "capitalImpact": 5,
-        "tradeActionability": 5,
-        "buyerPull": 3,
+        "tradeActionability": 3,
+        "buyerPull": 2,
         "nearTermCatalyst": 5,
-        "osintEdge": 5,
+        "osintEdge": 4,
         "buildEfficiency": 4,
-        "ciExposure": 5
+        "ciExposure": 4
       },
-      "xVal": 100.0,
-      "yVal": 80.8,
-      "keyDtg": "Q1 sea-mine / UKMTO alerts",
-      "primaryTickers": "XLE, USO, RTX, LMT, ESLT",
-      "buyerHook": "Marine insurers, tanker & energy",
+      "xVal": 50.0,
+      "yVal": 93.0,
+      "keyDtg": "Tel Aviv / Jerus. Sirens",
+      "primaryTickers": "ESLT, RTX, LMT, NOC, KTOS",
+      "buyerHook": "IAMD interceptor supply-chain",
       "dossierBuilt": true
     },
     {
@@ -399,32 +425,6 @@
       "keyDtg": "Canada 35% Auto Tariff / Line 5",
       "primaryTickers": "ENB, TRP, GM, F, CP, CNI",
       "buyerHook": "Layer 1 Homeland (8 USBP sectors + AK/NORAD seam)",
-      "dossierBuilt": true
-    },
-    {
-      "scId": "SC-13",
-      "title": "Israel–Lebanon–Syria Attrition",
-      "tier": "TIER 2",
-      "tierLabel": "Tier 2 — Watch / Q1",
-      "status": "WATCH / Q1",
-      "totalScore": 63,
-      "probability": "50%",
-      "horizon": "0–30D",
-      "evidenceGrade": "Doc",
-      "subScores": {
-        "capitalImpact": 3,
-        "tradeActionability": 3,
-        "buyerPull": 2,
-        "nearTermCatalyst": 4,
-        "osintEdge": 4,
-        "buildEfficiency": 4,
-        "ciExposure": 4
-      },
-      "xVal": 50.0,
-      "yVal": 66.3,
-      "keyDtg": "Dec 27 NSC / FMF shift",
-      "primaryTickers": "ESLT, RTX, LMT, NOC, KTOS",
-      "buyerHook": "IAMD interceptor supply-chain",
       "dossierBuilt": true
     },
     {

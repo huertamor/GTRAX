@@ -1,6 +1,6 @@
 // GTRAX v2.54 — Live Viewport-Synced & IP-Located Airspace Monitor (Strictly Unclassified, Ephemeral, OPSEC-Safe)
 // Zero raw IP display, zero coordinates/tracks saved to storage or GitHub.
-import { esc, STORAGE_KEYS, lsGet, lsSet, showToast } from './utils.js?v=3.0b2';
+import { esc, STORAGE_KEYS, lsGet, lsSet, showToast } from './utils.js?v=3.0b3';
 
 const PRESETS = [
   { id: 'la_basin', label: 'LA Basin / South Bay', sub: 'LAX–KHHR Sector', lat: 33.92, lon: -118.35, dist: 25, regionCode: 'CA', countryCode: 'US' },

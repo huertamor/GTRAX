@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-01T22:35:00Z",
+    "snapshotTimestamp": "2027-01-02T00:08:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 242,
       "catalysts": 64,
-      "monitorFeed": 272,
+      "monitorFeed": 276,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 272,
+    "monitorFeedCount": 276,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -6534,6 +6534,46 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-OTA-01",
+      "dtg": "020006Z JAN 27",
+      "title": "FLASH: Trump Confirms Joint U.S.–Israel Operation True Alliance",
+      "theater": "CENTCOM / Iran",
+      "category": "Combat / Escalation",
+      "summary": "Joint U.S.–Israel missile, aerial & drone campaign confirmed, calling to eradicate IRGC (AP, Jewish Insider). IDF confirms opening strikes targeted commanders, missile sites & air defenses (Times of Israel).",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-OTA-02",
+      "dtg": "020006Z JAN 27",
+      "title": "FLASH: Mojtaba Khamenei Reported Targeted in Mashhad (Condition Unknown)",
+      "theater": "CENTCOM / Iran",
+      "category": "Leadership / Strike",
+      "summary": "U.S. officials told CBS/Axios Supreme Leader Mojtaba Khamenei was targeted in Mashhad; condition remains UNKNOWN (MEF).",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Corroborated"
+    },
+    {
+      "id": "MF-OTA-03",
+      "dtg": "020006Z JAN 27",
+      "title": "FLASH: Iranian Missile Retaliation — Tel Aviv & Jerusalem Sirens / Airspace Closed",
+      "theater": "Israel / Iran",
+      "category": "Retaliation / Airspace",
+      "summary": "Confirmed Iranian missile retaliation: sirens in Tel Aviv & Jerusalem, blasts heard in Tel Aviv, U.S. Envoy Mike Huckabee SAFE shelter-in-place alert, and Iran closed national airspace (Al Jazeera).",
+      "linkedScenario": "SC-13",
+      "evidenceGrade": "Confirmed"
+    },
+    {
+      "id": "MF-OTA-04",
+      "dtg": "012355Z JAN 27",
+      "title": "Hormuz Transits ~75% Drop (217/7d) & Red Sea USV / 26 Mines Cleared",
+      "theater": "Red Sea / Hormuz",
+      "category": "Maritime / Proxy",
+      "summary": "Hormuz commercial transits down ~75% (217/7d). Southern Red Sea: explosives-laden USV destroyed & 26 mines cleared; Riyadh cruise-missile/drone intercepts reported.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Corroborated"
+    },
     {
       "id": "MF-J01PM-01",
       "dtg": "012230Z JAN 27",
@@ -28104,7 +28144,7 @@
       "region": "Iran / Israel / Gulf / U.S.",
       "linkedVectors": "TH-12, TH-17, TH-18, TH-20",
       "severityLabel": "Critical",
-      "severity": 5,
+      "severity": 96,
       "probability": 0.45,
       "marketOdds": "No liquid market / Unverified",
       "trend": "↑",
@@ -28123,10 +28163,10 @@
       "bskyUrl": "https://bsky.app/search?q=Strait%20of%20Hormuz%20tanker%20Iran",
       "newsTerms": "UKMTO Hormuz advisory, VLCC war-risk insurance, Iran naval mine claim",
       "hubRefs": "BP-11 (Arabic/Persian Feeds), BP-34 (MarineTraffic), TG-03 (IDF), TG-29 (Israel War Live)",
-      "lastDtg": "252135Z DEC 26",
+      "lastDtg": "020008Z JAN 27",
       "conflictTier": "Gray-Zone Warfare",
       "evidenceGrade": "Corroborated Inference",
-      "latestShift": "Jan 1 PM: UK Tehran withdrawal, U.S. pressure on 5 states over Jan 3 summit, 2nd NSC mtg in 3 days, Rezaei warning, 2 UKMTO Sohar tanker incidents.",
+      "latestShift": "FLASH: Trump confirms joint U.S.–Israel Operation True Alliance (AP, JI); IDF hits commanders/missile sites/AD (ToI); Mojtaba Khamenei reportedly targeted in Mashhad (condition unknown; CBS/Axios/MEF); Iran retaliates & closes airspace (AJ).",
       "dossierFile": "us-iran.json"
     },
     {
@@ -28398,8 +28438,8 @@
       "title": "Israel–Lebanon–Syria Northern Front & Regional Air-Defense Attrition",
       "region": "Levant / Eastern Mediterranean",
       "linkedVectors": "TH-10, TH-17, TH-20",
-      "severityLabel": "Severe",
-      "severity": 4,
+      "severityLabel": "Critical",
+      "severity": 92,
       "probability": 0.5,
       "marketOdds": "No liquid market / Unverified",
       "trend": "↑",
@@ -28418,11 +28458,11 @@
       "bskyUrl": "https://bsky.app/search?q=Israel%20Lebanon%20Syria%20IDF",
       "newsTerms": "Israel Lebanon border strikes, IAMD interceptor stockpile, Syria corridor interdiction",
       "hubRefs": "BP-11 (Arabic Feeds), TG-03 (IDF), TG-29 (Israel War Live), TG-30 (Israel RealTime)",
-      "lastDtg": "252135Z DEC 26",
+      "lastDtg": "020008Z JAN 27",
       "conflictTier": "All-Out War",
       "evidenceGrade": "Documented",
       "dossierFile": "israel-iran.json",
-      "latestShift": "Jan 1 PM: PM Eisenkot govt (Dec 10) / Dec 31 Trump call; Handala CCTV debunk (Kibbutz Hatzerim museum); Gaza strikes & UNIFIL wind-down."
+      "latestShift": "FLASH: Joint U.S.–Israel Operation True Alliance active; confirmed Iranian missile retaliation with Tel Aviv/Jerusalem sirens, Tel Aviv blasts & Huckabee SAFE shelter-in-place (Al Jazeera)."
     },
     {
       "id": "SC-14",

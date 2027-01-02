@@ -4,7 +4,7 @@
 //
 // Custom passcode hash: replace GATE_SHA256_HEX with the output of:
 //   echo -n "YOUR_CODE" | shasum -a 256
-import { state } from './utils.js?v=3.0b2';
+import { state } from './utils.js?v=3.0b3';
 
 const GATE_SHA256_HEX = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
 

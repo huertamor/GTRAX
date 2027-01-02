@@ -2,8 +2,8 @@
 import {
   state, esc, safeUrl, normalizeKey, extractFirstUrl,
   matchSearch, parseDtgUtc, formatCountdown, showToast
-} from './utils.js?v=3.0b2';
-import { openDrawer } from './renderers.js?v=3.0b2';
+} from './utils.js?v=3.0b3';
+import { openDrawer } from './renderers.js?v=3.0b3';
 
     // =========================================================================
     // 10. TAB 3: VISUAL CATALYST CALENDAR + AGENDA + CARD LIST (.ICS EXPORT)
