@@ -1,24 +1,24 @@
-import { renderAutonomousSystems } from './autonomous_systems.js?v=3.0b6';
-import { renderCrossCultural } from './cross_cultural.js?v=3.0b6';
-import { initBriefLab } from './brief_lab.js?v=3.0b6';
-import { renderBriefingForensics } from './briefing_forensics.js?v=3.0b6';
+import { renderAutonomousSystems } from './autonomous_systems.js?v=3.0b7';
+import { renderCrossCultural } from './cross_cultural.js?v=3.0b7';
+import { initBriefLab } from './brief_lab.js?v=3.0b7';
+import { renderBriefingForensics } from './briefing_forensics.js?v=3.0b7';
 // GTRAX — Application Entry Point, Data Loader & Tab Orchestration
 import {
   STORAGE_KEYS, lsGet, lsSet, state,
   deepClone, deduplicateAndNormalize, parseDtgUtc, formatCountdown,
   showToast
-} from './utils.js?v=3.0b6';
-import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=3.0b6';
-import { onProxyConfigSaved } from './airspace_monitor.js?v=3.0b6';
-import { refreshEquityDrawerIfOpen } from './equity.js?v=3.0b6';
-import { applyLensToGeoMap } from './geomap.js?v=3.0b6';
-import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=3.0b6';
-import { renderCatalysts } from './calendar.js?v=3.0b6';
-import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=3.0b6';
+} from './utils.js?v=3.0b7';
+import { syncLiveSheet, updateSyncIndicator, registerSyncCallback } from './sync.js?v=3.0b7';
+import { onProxyConfigSaved } from './airspace_monitor.js?v=3.0b7';
+import { refreshEquityDrawerIfOpen } from './equity.js?v=3.0b7';
+import { applyLensToGeoMap } from './geomap.js?v=3.0b7';
+import { initAnalytics, trackEvent, getLocalStatsSummary, resetLocalStats, saveGoatCounterEndpoint } from './analytics.js?v=3.0b7';
+import { renderCatalysts } from './calendar.js?v=3.0b7';
+import { renderScenarios, renderSupplyChain, renderForecasts, renderBudgets, renderCountries, renderArchive, renderAcademia, renderLobbying, renderCyber, renderNexus, renderPdb } from './v2views.js?v=3.0b7';
 import {
   closeDrawer, renderOverview, renderMarkets, renderMonitorFeed,
   renderPlayers, renderThreats, renderSources, renderNuclear, renderAiIc
-} from './renderers.js?v=3.0b6';
+} from './renderers.js?v=3.0b7';
 
 function setNavDirectoryOpen(open) {
   const dir = document.getElementById('gtrax-nav-directory');
@@ -284,7 +284,7 @@ async function init() {
 
   document.getElementById('btn-reset-snapshot')?.addEventListener('click', async () => {
     try {
-      const resp = await fetch('./data/snapshot.json?v=3.0b6', { cache: 'no-store' });
+      const resp = await fetch('./data/snapshot.json?v=3.0b7', { cache: 'no-store' });
       const snap = await resp.json();
       state.data = deduplicateAndNormalize(deepClone(snap));
       state.syncMode = 'snapshot';
@@ -310,7 +310,7 @@ async function init() {
 
   // Load initial snapshot via HTTP fetch (works on GitHub Pages & localhost)
   try {
-    const resp = await fetch('./data/snapshot.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/snapshot.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const snap = await resp.json();
     state.data = deduplicateAndNormalize(deepClone(snap));
@@ -351,7 +351,7 @@ async function init() {
       mainEl.innerHTML = `<div class="bg-[#1A0D10] border border-[#9E3A41] rounded p-6 text-sm text-[#F4D5D7] space-y-2 m-4">
         <div class="font-semibold">GTRAX Render Error (Recovered)</div>
         <p class="text-xs text-[#C7C7CF] font-mono">${String(err?.message || err)}</p>
-        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=3.0b6</code>.</p>
+        <p class="text-xs text-[#8E8E98]">Check browser console for details or clear cache and reload <code>?v=3.0b7</code>.</p>
       </div>`;
     }
   }

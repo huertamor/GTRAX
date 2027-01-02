@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-02T02:32:00Z",
+    "snapshotTimestamp": "2027-01-02T04:10:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -16,8 +16,8 @@
       "adjacentLayers": 14,
       "contracts": 14,
       "powerPlayersUnique": 242,
-      "catalysts": 65,
-      "monitorFeed": 280,
+      "catalysts": 66,
+      "monitorFeed": 284,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 280,
+    "monitorFeedCount": 284,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -5781,6 +5781,15 @@
   ],
   "catalysts": [
     {
+      "id": "CAT-HILL-0103",
+      "date": "2027-01-03",
+      "dtg": "031400Z JAN 27",
+      "title": "House Push: Jeffries Binding War-End Bill; Khanna / Gonzales-Torres (CA-34) Impeachment Articles",
+      "theater": "U.S. Congress / War Powers",
+      "impact": "High",
+      "linkedScenario": "SC-03"
+    },
+    {
       "id": "CAT-R422",
       "date": "2027-01-12",
       "dtg": "121500Z JAN 27",
@@ -6543,6 +6552,46 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-ARC088-MOAB",
+      "dtg": "020410Z JAN 27",
+      "title": "Operation Epic Fury (Resumed): CENTCOM Confirms GBU-43/B MOAB on Farsi Island",
+      "theater": "CENTCOM / Persian Gulf",
+      "category": "Kinetic / Weapons",
+      "summary": "First combat use of GBU-43/B MOAB since April 2017 (Nangarhar, Afghanistan), dropped via C-130 on Farsi Island (27.993°N, 50.173°E). Initial footage showed a communications tower surviving structurally. U.S. campaign operates as Operation Epic Fury (Resumed) alongside Israel's Operation True Alliance and IRGC's Operation Clear Victory (naming Grade B; IRGC destruction claims Grade C–D).",
+      "confidence": "Grade A",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-ARC088-SPILL",
+      "dtg": "020408Z JAN 27",
+      "title": "Multi-City Theater Spillover: Baghdad/Karbala, Dubai Shelter Alert, Amman Airspace, Tel Aviv/Jerusalem 7th+ Wave",
+      "theater": "Levant / Iraq / GCC",
+      "category": "Regional Spillover",
+      "summary": "Observed Grade A/B effects expand beyond Tehran/Mashhad across Baghdad & Karbala (explosions; Green Zone closed), Dubai (witness blasts, UAE MoI shelter alert, Flydubai disruptions), Amman (airspace breaches), and Tel Aviv/Jerusalem (7th+ wave intercepts). IRGC destruction claims for Palmachim/Haifa/MoD, Al Minhad, Ali Al Salem, Al Udeid, King Khalid AB, Fordow attack, and 4 Hormuz tankers hitting mines remain Grade C unverified.",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-ARC088-FISC",
+      "dtg": "020405Z JAN 27",
+      "title": "Standing Fiscal Layer: $0 Dedicated FY26/27 Appn, $87.6B Supplemental, CBO $38B / Lead IG $46.6B / Pentagon $48.3B",
+      "theater": "U.S. Budget / DIB",
+      "category": "Fiscal & Contracting",
+      "summary": "Operation Epic Fury ran on base-budget pull under CR P.L. 119-103 ($0 dedicated FY26/27 appn). Pending White House supplemental: $87.6B ($67.1B DoW); SecDef Hegseth separately sought $40B munitions capacity. Running costs: CBO $38B (Aug 1), Lead IG $46.6B (Sept 30, $124.6M State), Pentagon $48.3B (Nov 13, excl. base damage). Interceptors: ~$4M Patriot/SM-6, ~$12M THAAD, ~$28M SM-3. Boeing F-47 cost-plus shift; Cuba Dec 28 carries no new dedicated contracts/funding yet.",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-03"
+    },
+    {
+      "id": "MF-ARC088-CUBA",
+      "dtg": "020400Z JAN 27",
+      "title": "WSJ Cuba Contingency Note (Grade B Contingency; Reuters Unable to Immediately Verify)",
+      "theater": "SOUTHCOM / Caribbean",
+      "category": "Contingency / Oversight",
+      "summary": "WSJ reports U.S. Cuba contingency planning (Grade B contingency); Reuters unable to immediately verify. No new dedicated contracts or supplemental funding tied to Dec 28 Cuba strikes.",
+      "confidence": "Grade B",
+      "linkedScenario": "SC-23"
+    },
     {
       "id": "MF-NUC-01",
       "dtg": "020230Z JAN 27",

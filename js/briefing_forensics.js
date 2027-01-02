@@ -1,7 +1,7 @@
 // GTRAX — Video & Briefing Forensics Module (ARC-064)
 // Strictly static / client-side safe OSINT framework aligned with ARC-050 / ARC-051.
 // Zero live ASR/API calls. Zero automated emotion, micro-expression, or vocal-stress lie detection.
-import { esc, state, showToast } from './utils.js?v=3.0b6';
+import { esc, state, showToast } from './utils.js?v=3.0b7';
 
 const STATUS_BADGE_CLASS = {
   'Verified': 'border-[#2F7D57] bg-[#102019] text-[#54A47D]',

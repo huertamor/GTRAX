@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "revision": "ARC-083",
-  "asOfDtg": "020008Z JAN 27",
+  "revision": "ARC-088",
+  "asOfDtg": "020410Z JAN 27",
   "classification": "UNCLASSIFIED // OSINT",
-  "disclaimer": "Strictly unclassified open-source records. Dashed rings represent Analytic Exposure Zones \u2014 Open-Source Assessment ONLY, NOT operational target lists.",
+  "disclaimer": "Strictly unclassified open-source records. Dashed rings represent Analytic Exposure Zones — Open-Source Assessment ONLY, NOT operational target lists.",
   "documentedEvents": [
     {
       "id": "CE-01",
@@ -96,7 +96,7 @@
     {
       "id": "CE-09",
       "date": "2027-01-01",
-      "name": "Metemma, Ethiopia \u2014 Regional Security Note",
+      "name": "Metemma, Ethiopia — Regional Security Note",
       "lat": 12.96,
       "lon": 36.16,
       "grade": "C",
@@ -107,7 +107,7 @@
     {
       "id": "CE-10",
       "date": "2027-01-01",
-      "name": "Zamfara, Nigeria \u2014 Regional Security Note",
+      "name": "Zamfara, Nigeria — Regional Security Note",
       "lat": 12.17,
       "lon": 6.66,
       "grade": "C",
@@ -118,18 +118,18 @@
     {
       "id": "CE-11",
       "date": "2027-01-01",
-      "name": "Tehran \u2014 Operation True Alliance Opening Strikes",
+      "name": "Tehran — Operation True Alliance Opening Strikes",
       "lat": 35.69,
       "lon": 51.39,
       "grade": "A",
       "kind": "strike",
       "linkedSc": "SC-03",
-      "note": "Joint U.S.\u2013Israel missile/aerial/drone opening strikes confirmed by Trump & IDF targeting commanders, missile sites, and air defenses (AP, Jewish Insider, Times of Israel)."
+      "note": "Joint U.S.–Israel missile/aerial/drone opening strikes confirmed by Trump & IDF targeting commanders, missile sites, and air defenses (AP, Jewish Insider, Times of Israel)."
     },
     {
       "id": "CE-12",
       "date": "2027-01-01",
-      "name": "Mashhad \u2014 Strike (Mojtaba Khamenei Reported Targeted)",
+      "name": "Mashhad — Strike (Mojtaba Khamenei Reported Targeted)",
       "lat": 36.26,
       "lon": 59.62,
       "grade": "B",
@@ -140,7 +140,7 @@
     {
       "id": "CE-13",
       "date": "2027-01-01",
-      "name": "Karaj \u2014 Opening Strike Reported",
+      "name": "Karaj — Opening Strike Reported",
       "lat": 35.84,
       "lon": 50.94,
       "grade": "B",
@@ -151,7 +151,7 @@
     {
       "id": "CE-14",
       "date": "2027-01-01",
-      "name": "Qom \u2014 Opening Strike Reported",
+      "name": "Qom — Opening Strike Reported",
       "lat": 34.64,
       "lon": 50.88,
       "grade": "B",
@@ -162,7 +162,7 @@
     {
       "id": "CE-15",
       "date": "2027-01-01",
-      "name": "Tel Aviv \u2014 Iranian Missile Retaliation (Sirens & Blasts)",
+      "name": "Tel Aviv — Iranian Missile Retaliation (Sirens & Blasts)",
       "lat": 32.08,
       "lon": 34.78,
       "grade": "A",
@@ -173,7 +173,7 @@
     {
       "id": "CE-16",
       "date": "2027-01-01",
-      "name": "Jerusalem \u2014 Retaliatory Sirens & Shelter-in-Place",
+      "name": "Jerusalem — Retaliatory Sirens & Shelter-in-Place",
       "lat": 31.77,
       "lon": 35.21,
       "grade": "A",
@@ -191,6 +191,127 @@
       "kind": "airspace",
       "linkedSc": "SC-03",
       "note": "Iran closed national airspace following Operation True Alliance opening strikes (Al Jazeera)."
+    },
+    {
+      "id": "CE-FRS-MOAB",
+      "date": "2027-01-02",
+      "name": "Farsi Island — GBU-43/B MOAB",
+      "lat": 27.993,
+      "lon": 50.173,
+      "grade": "A",
+      "kind": "strike",
+      "linkedSc": "SC-03",
+      "note": "CENTCOM confirmed C-130 GBU-43/B MOAB drop (1st combat use since Apr 2017, Nangarhar). Initial imagery showed comms tower surviving structurally."
+    },
+    {
+      "id": "CE-IQ-BGW",
+      "date": "2027-01-02",
+      "name": "Baghdad Explosions / Green Zone Closed",
+      "lat": 33.315,
+      "lon": 44.366,
+      "grade": "B",
+      "kind": "spillover",
+      "linkedSc": "SC-03",
+      "note": "Explosions reported; Green Zone closed."
+    },
+    {
+      "id": "CE-IQ-KBL",
+      "date": "2027-01-02",
+      "name": "Karbala Explosions",
+      "lat": 32.616,
+      "lon": 44.025,
+      "grade": "B",
+      "kind": "spillover",
+      "linkedSc": "SC-03",
+      "note": "Explosions reported in Karbala governorate."
+    },
+    {
+      "id": "CE-AE-DXB",
+      "date": "2027-01-02",
+      "name": "Dubai Blasts & UAE MoI Shelter Alert",
+      "lat": 25.205,
+      "lon": 55.271,
+      "grade": "B",
+      "kind": "spillover",
+      "linkedSc": "SC-03",
+      "note": "Witness blasts, UAE Interior Ministry missile-shelter alert, Flydubai disruptions."
+    },
+    {
+      "id": "CE-JO-AMM",
+      "date": "2027-01-02",
+      "name": "Amman / Jordanian Airspace Breaches",
+      "lat": 31.954,
+      "lon": 35.911,
+      "grade": "B",
+      "kind": "air_defense",
+      "linkedSc": "SC-03",
+      "note": "Jordanian spokesman reported airspace breaches during missile/UAS exchanges."
+    },
+    {
+      "id": "CE-IR-FDW-CLM",
+      "date": "2027-01-02",
+      "name": "Fordow Attack Claim (UNVERIFIED)",
+      "lat": 34.88,
+      "lon": 51.0,
+      "grade": "C",
+      "kind": "nuclear_claim",
+      "linkedSc": "SC-03",
+      "note": "Iran claim of attack / radiation-free status — unverified independently."
+    },
+    {
+      "id": "CE-HMZ-MINE",
+      "date": "2027-01-02",
+      "name": "Hormuz 4-Tanker Mine Claim (UNVERIFIED)",
+      "lat": 26.42,
+      "lon": 56.6,
+      "grade": "C",
+      "kind": "maritime_claim",
+      "linkedSc": "SC-03",
+      "note": "Iranian Navy claim of 4 tankers hitting mines — unverified."
+    },
+    {
+      "id": "CE-IRGC-PLM",
+      "date": "2027-01-02",
+      "name": "Palmachim / Haifa / MoD Claim (UNVERIFIED)",
+      "lat": 31.898,
+      "lon": 34.69,
+      "grade": "C",
+      "kind": "claim",
+      "linkedSc": "SC-03",
+      "note": "IRGC Operation Clear Victory destruction claim — Grade C unverified."
+    },
+    {
+      "id": "CE-IRGC-MIN",
+      "date": "2027-01-02",
+      "name": "Al Minhad AB Claim (UNVERIFIED)",
+      "lat": 25.027,
+      "lon": 55.366,
+      "grade": "C",
+      "kind": "claim",
+      "linkedSc": "SC-03",
+      "note": "IRGC damage claim — Grade C unverified."
+    },
+    {
+      "id": "CE-IRGC-ASB",
+      "date": "2027-01-02",
+      "name": "Ali Al Salem AB Radar Claim (UNVERIFIED)",
+      "lat": 29.347,
+      "lon": 47.521,
+      "grade": "C",
+      "kind": "claim",
+      "linkedSc": "SC-03",
+      "note": "IRGC radar claim — Grade C unverified."
+    },
+    {
+      "id": "CE-IRGC-UAD",
+      "date": "2027-01-02",
+      "name": "Al Udeid AB Claim (UNVERIFIED)",
+      "lat": 25.117,
+      "lon": 51.315,
+      "grade": "C",
+      "kind": "claim",
+      "linkedSc": "SC-03",
+      "note": "IRGC damage claim — Grade C unverified."
     }
   ],
   "exposureZones": [
@@ -201,7 +322,7 @@
       "lon": 56.25,
       "radiusKm": 55,
       "category": "Maritime Chokepoint",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-02",
@@ -210,7 +331,7 @@
       "lon": 50.32,
       "radiusKm": 35,
       "category": "Energy Export",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-03",
@@ -219,7 +340,7 @@
       "lon": 56.21,
       "radiusKm": 40,
       "category": "Naval Infrastructure",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-04",
@@ -228,7 +349,7 @@
       "lon": 51.73,
       "radiusKm": 110,
       "category": "Nuclear Corridor",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-05",
@@ -237,7 +358,7 @@
       "lon": 50.89,
       "radiusKm": 30,
       "category": "Nuclear / Energy",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-06",
@@ -246,7 +367,7 @@
       "lon": 56.34,
       "radiusKm": 30,
       "category": "Energy Export",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-07",
@@ -255,7 +376,7 @@
       "lon": 49.68,
       "radiusKm": 35,
       "category": "Energy Infrastructure",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-08",
@@ -264,7 +385,7 @@
       "lon": 42.55,
       "radiusKm": 30,
       "category": "Energy / Maritime",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-09",
@@ -273,7 +394,7 @@
       "lon": 51.32,
       "radiusKm": 30,
       "category": "Coalition Air Hub",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-10",
@@ -282,7 +403,7 @@
       "lon": 35.01,
       "radiusKm": 25,
       "category": "Allied Air Hub",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     },
     {
       "id": "EZ-11",
@@ -291,7 +412,7 @@
       "lon": 35.0,
       "radiusKm": 25,
       "category": "Maritime / IMEC Hub",
-      "label": "Analytic Exposure Zone \u2014 Open-Source Assessment"
+      "label": "Analytic Exposure Zone — Open-Source Assessment"
     }
   ]
 }

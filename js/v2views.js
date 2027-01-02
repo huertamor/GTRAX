@@ -1,12 +1,12 @@
 // GTRAX v2.0 — Executive Decision Views, Threat Predictive Model & 6 New Tab Renderers
 // Austere dark obsidian design system (#050507 / #0D0D10 / #1E1E24 / 0-2px radius / tabular-nums)
-import { state, esc, safeUrl } from './utils.js?v=3.0b6';
-import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0b6';
-import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0b6';
-import { renderInnovationPanel } from './innovation.js?v=3.0b6';
-import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0b6';
-import { freshnessBadgeHtml } from './freshness.js?v=3.0b6';
-import { formatCoordBlock } from './coords.js?v=3.0b6';
+import { state, esc, safeUrl } from './utils.js?v=3.0b7';
+import { loadDossierManifest, getDossierFileSync, openScenarioDossier } from './dossiers.js?v=3.0b7';
+import { renderRiskMatrixPanel } from './risk_matrix.js?v=3.0b7';
+import { renderInnovationPanel } from './innovation.js?v=3.0b7';
+import { renderExposureGraphPanel } from './exposure_graph.js?v=3.0b7';
+import { freshnessBadgeHtml } from './freshness.js?v=3.0b7';
+import { formatCoordBlock } from './coords.js?v=3.0b7';
 
 function pct(v, digits = 1) {
   if (v === null || v === undefined || v === '' || Number.isNaN(Number(v))) return '—';
@@ -796,7 +796,7 @@ function hydrateImpactInsets(hostId = 'impact-points-inset-panel') {
     });
   };
   if (_impactPtsCache) { render(_impactPtsCache); return; }
-  fetch('./data/impact_points.json?v=3.0b6', { cache: 'no-cache' })
+  fetch('./data/impact_points.json?v=3.0b7', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { points: [] })
     .then(d => { _impactPtsCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -905,7 +905,7 @@ function hydrateDossierTimelines(hostId = 'dossier-timelines-panel') {
     });
   };
   if (_dossierTimelinesCache) { render(_dossierTimelinesCache); return; }
-  fetch('./data/dossier_timelines.json?v=3.0b6', { cache: 'no-cache' })
+  fetch('./data/dossier_timelines.json?v=3.0b7', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { timelines: [] })
     .then(d => { _dossierTimelinesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1000,7 +1000,7 @@ function hydrateStrikeWaves(hostId = 'strike-waves-panel') {
     });
   };
   if (_strikeWavesCache) { render(_strikeWavesCache); return; }
-  fetch('./data/strike_waves.json?v=3.0b6', { cache: 'no-cache' })
+  fetch('./data/strike_waves.json?v=3.0b7', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { waves: [] })
     .then(d => { _strikeWavesCache = d; render(d); })
     .catch(() => { host.innerHTML = ''; });
@@ -1141,7 +1141,7 @@ export function renderScenarios() {
                   ${_scSevPill(r.severityLabel, r.severity)}
                   ${_scStatusPill(r.status)}
                   <span class="sc-badge sc-meta-tag">${esc(r.horizon || '—')}</span>
-                  <span class="sc-badge sc-meta-tag">ADM ${esc(r.confidence || '—')}</span>
+                  <span class="sc-badge sc-meta-tag">Grade ${esc(r.confidence || '—')}</span>
                   <span class="sc-badge sc-lens-tag">${esc(r.primaryLens || 'Cross-Lens')}</span>
                   ${r.conflictTier ? `<span class="sc-badge tx-ct">${esc(r.conflictTier)}</span>` : ''}
                   ${r.evidenceGrade ? `<span class="sc-badge tx-eg">${esc(r.evidenceGrade)}</span>` : ''}
@@ -1961,18 +1961,16 @@ export function renderCountries(subTab) {
     <div class="bg-[#0D0D10] border border-[#1E1E24] p-3 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E8E8EC]">Country &amp; Regional Intelligence Profiles (${esc(firstCpId)}–${esc(lastCpId)} // Unclassified IC)</h2>
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+        <div class="flex flex-wrap items-center gap-2">
           <input id="v2-cp-search" type="search" value="${esc(state.v2CpSearch || '')}" placeholder="Search country, island, agency, HQ..." class="px-2 py-1 text-xs font-mono w-full sm:w-56" />
-          <div class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
-            <select id="v2-cp-subregion" class="w-full sm:w-auto px-2 py-1 text-xs font-mono" title="Filter by Subregion / Island Bucket">
-              <option value="all">All Subregions</option>
-              ${subregionsForCont.map(sr => `<option value="${esc(sr)}" ${subregion === sr ? 'selected' : ''}>${esc(sr)}</option>`).join('')}
-            </select>
-            <select id="v2-cp-theater" class="w-full sm:w-auto px-2 py-1 text-xs font-mono">
-              <option value="all">All Theaters</option>
-              ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
-            </select>
-          </div>
+          <select id="v2-cp-subregion" class="px-2 py-1 text-xs font-mono" title="Filter by Subregion / Island Bucket">
+            <option value="all">All Subregions</option>
+            ${subregionsForCont.map(sr => `<option value="${esc(sr)}" ${subregion === sr ? 'selected' : ''}>${esc(sr)}</option>`).join('')}
+          </select>
+          <select id="v2-cp-theater" class="px-2 py-1 text-xs font-mono">
+            <option value="all">All Theaters</option>
+            ${theaters.map(t => `<option value="${esc(t)}" ${theater === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+          </select>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1 pb-0.5" id="v2-cp-continent-pills">

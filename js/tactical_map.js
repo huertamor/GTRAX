@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0b6';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0b7';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,12 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=3.0b6';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0b6';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0b6';
-import { fetchDossier } from './dossiers.js?v=3.0b6';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b6';
-import { formatCoordBlock } from './coords.js?v=3.0b6';
+} from './airspace_monitor.js?v=3.0b7';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0b7';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0b7';
+import { fetchDossier } from './dossiers.js?v=3.0b7';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b7';
+import { formatCoordBlock } from './coords.js?v=3.0b7';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -31,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=3.0b6';
+} from './maritime_monitor.js?v=3.0b7';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -1452,7 +1452,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2292,7 +2292,7 @@ async function ensureStrikeWavesLoaded() {
   if (tmState.strikeWavesData || tmState.strikeWavesLoading) return;
   tmState.strikeWavesLoading = true;
   try {
-    const resp = await fetch('./data/strike_waves.json?v=3.0b6', { cache: 'no-cache' });
+    const resp = await fetch('./data/strike_waves.json?v=3.0b7', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.strikeWavesData = await resp.json();
   } catch (_) {
@@ -2464,7 +2464,7 @@ async function ensureImpactPointsLoaded() {
   if (tmState.impactPointsData || tmState.impactPointsLoading) return;
   tmState.impactPointsLoading = true;
   try {
-    const resp = await fetch('./data/impact_points.json?v=3.0b6', { cache: 'no-cache' });
+    const resp = await fetch('./data/impact_points.json?v=3.0b7', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.impactPointsData = await resp.json();
   } catch (_) {
@@ -2599,7 +2599,7 @@ async function ensureUsBasesLoaded() {
   if (tmState.usBasesData || tmState.usBasesLoading) return;
   tmState.usBasesLoading = true;
   try {
-    const resp = await fetch('./data/us_bases.json?v=3.0b6', { cache: 'no-cache' });
+    const resp = await fetch('./data/us_bases.json?v=3.0b7', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.usBasesData = await resp.json();
     tmState.usBasesError = null;
@@ -2704,7 +2704,7 @@ async function loadBorderPostureData() {
   if (tmState.borderPostureData || tmState.borderPostureLoading) return;
   tmState.borderPostureLoading = true;
   try {
-    const resp = await fetch('./data/border_posture.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/border_posture.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.borderPostureData = await resp.json();
     tmState.borderPostureError = null;
@@ -2829,7 +2829,7 @@ async function loadCiIndicatorsData() {
   if (tmState.ciData || tmState.ciLoading) return;
   tmState.ciLoading = true;
   try {
-    const resp = await fetch('./data/ci_indicators.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/ci_indicators.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.ciData = await resp.json();
     tmState.ciError = null;
@@ -2908,7 +2908,7 @@ async function loadCombatZonesData() {
   if (tmState.combatZonesData || tmState.combatZonesLoading) return;
   tmState.combatZonesLoading = true;
   try {
-    const resp = await fetch('./data/combat_events_2026_2027.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/combat_events_2026_2027.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.combatZonesData = await resp.json();
   } catch (_) {
@@ -2972,7 +2972,7 @@ async function loadNuclearSitesData() {
   if (tmState.nuclearData || tmState.nuclearLoading) return;
   tmState.nuclearLoading = true;
   try {
-    const resp = await fetch('./data/iran_nuclear_sites.json?v=3.0b6', { cache: 'no-store' });
+    const resp = await fetch('./data/iran_nuclear_sites.json?v=3.0b7', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.nuclearData = await resp.json();
   } catch (_) {
