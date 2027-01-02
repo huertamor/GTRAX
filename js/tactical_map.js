@@ -4,7 +4,7 @@
 // Public-domain / open-license overlays with attribution:
 //   - CIA World Factbook (Public Domain) · adsb.lol (ODbL 1.0) · NOAA HMS (Public Domain)
 //   - FAA Boundary_Airspace (Public Domain) · DoD MIRTA (CC BY 4.0) · NGA World Port Index / NAVWARNs (Public Domain)
-import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0b4';
+import { esc, state, safeUrl, parseDtgUtc, formatCountdown } from './utils.js?v=3.0b5';
 import {
   getAirspaceLayerSnapshot,
   fetchAirspaceData,
@@ -17,12 +17,12 @@ import {
   getFollowMapView,
   setFollowMapView,
   activateAirspaceLayer,
-} from './airspace_monitor.js?v=3.0b4';
-import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0b4';
-import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0b4';
-import { fetchDossier } from './dossiers.js?v=3.0b4';
-import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b4';
-import { formatCoordBlock } from './coords.js?v=3.0b4';
+} from './airspace_monitor.js?v=3.0b5';
+import { parseEventSymbols, deriveFlowCompromiseAlerts, EVENT_DOMAIN_META, FLOW_TYPE_META } from './geomap_intel.js?v=3.0b5';
+import { INTEL_HQ_NODES } from './intel_hqs.js?v=3.0b5';
+import { fetchDossier } from './dossiers.js?v=3.0b5';
+import { freshnessBadgeHtml, parseGtraxDate } from './freshness.js?v=3.0b5';
+import { formatCoordBlock } from './coords.js?v=3.0b5';
 import {
   getMaritimeLayerSnapshot,
   fetchMaritimeData,
@@ -31,7 +31,7 @@ import {
   renderMaritimeMonitor,
   formatSeenAge,
   VESSEL_CLASSES,
-} from './maritime_monitor.js?v=3.0b4';
+} from './maritime_monitor.js?v=3.0b5';
 
 const ADSBLOL_ATTRIBUTION = 'Contains information derived from adsb.lol contributors (https://adsb.lol/), made available under ODbL 1.0.';
 
@@ -58,6 +58,7 @@ const tmState = {
     borderPosture: false,
     ciLayer: false,
     combatZones: false,
+    nuclearLayer: false,
     impactPoints: false,
     strikeVectors: false,
     infraLinks: false,
@@ -131,6 +132,9 @@ const tmState = {
   combatZonesData: null,
   combatZonesLoading: false,
   combatZonesGroup: null,
+  nuclearData: null,
+  nuclearLoading: false,
+  nuclearGroup: null,
   hqGroup: null,
   scenarioGroup: null,
   restrictionsGroup: null,
@@ -1448,7 +1452,7 @@ async function ensureOsintFeedsLoaded() {
   if (tmState.osintFeeds || tmState.osintFeedsLoading) return;
   tmState.osintFeedsLoading = true;
   try {
-    const resp = await fetch('./data/osint_feeds.json?v=3.0b4', { cache: 'no-store' });
+    const resp = await fetch('./data/osint_feeds.json?v=3.0b5', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.osintFeeds = await resp.json();
     tmState.osintFeedsError = null;
@@ -2288,7 +2292,7 @@ async function ensureStrikeWavesLoaded() {
   if (tmState.strikeWavesData || tmState.strikeWavesLoading) return;
   tmState.strikeWavesLoading = true;
   try {
-    const resp = await fetch('./data/strike_waves.json?v=3.0b4', { cache: 'no-cache' });
+    const resp = await fetch('./data/strike_waves.json?v=3.0b5', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.strikeWavesData = await resp.json();
   } catch (_) {
@@ -2460,7 +2464,7 @@ async function ensureImpactPointsLoaded() {
   if (tmState.impactPointsData || tmState.impactPointsLoading) return;
   tmState.impactPointsLoading = true;
   try {
-    const resp = await fetch('./data/impact_points.json?v=3.0b4', { cache: 'no-cache' });
+    const resp = await fetch('./data/impact_points.json?v=3.0b5', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.impactPointsData = await resp.json();
   } catch (_) {
@@ -2595,7 +2599,7 @@ async function ensureUsBasesLoaded() {
   if (tmState.usBasesData || tmState.usBasesLoading) return;
   tmState.usBasesLoading = true;
   try {
-    const resp = await fetch('./data/us_bases.json?v=3.0b4', { cache: 'no-cache' });
+    const resp = await fetch('./data/us_bases.json?v=3.0b5', { cache: 'no-cache' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.usBasesData = await resp.json();
     tmState.usBasesError = null;
@@ -2608,6 +2612,7 @@ async function ensureUsBasesLoaded() {
   renderBorderPostureLayer();
   renderCiLayer();
   renderCombatZonesLayer();
+  renderNuclearSitesLayer();
   renderImpactPointsLayer();
       updateUsBasesBarUI();
     }
@@ -2699,7 +2704,7 @@ async function loadBorderPostureData() {
   if (tmState.borderPostureData || tmState.borderPostureLoading) return;
   tmState.borderPostureLoading = true;
   try {
-    const resp = await fetch('./data/border_posture.json?v=3.0b4', { cache: 'no-store' });
+    const resp = await fetch('./data/border_posture.json?v=3.0b5', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.borderPostureData = await resp.json();
     tmState.borderPostureError = null;
@@ -2824,7 +2829,7 @@ async function loadCiIndicatorsData() {
   if (tmState.ciData || tmState.ciLoading) return;
   tmState.ciLoading = true;
   try {
-    const resp = await fetch('./data/ci_indicators.json?v=3.0b4', { cache: 'no-store' });
+    const resp = await fetch('./data/ci_indicators.json?v=3.0b5', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.ciData = await resp.json();
     tmState.ciError = null;
@@ -2903,7 +2908,7 @@ async function loadCombatZonesData() {
   if (tmState.combatZonesData || tmState.combatZonesLoading) return;
   tmState.combatZonesLoading = true;
   try {
-    const resp = await fetch('./data/combat_events_2026_2027.json?v=3.0b4', { cache: 'no-store' });
+    const resp = await fetch('./data/combat_events_2026_2027.json?v=3.0b5', { cache: 'no-store' });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     tmState.combatZonesData = await resp.json();
   } catch (_) {
@@ -2963,6 +2968,58 @@ function renderCombatZonesLayer() {
   });
 }
 
+async function loadNuclearSitesData() {
+  if (tmState.nuclearData || tmState.nuclearLoading) return;
+  tmState.nuclearLoading = true;
+  try {
+    const resp = await fetch('./data/iran_nuclear_sites.json?v=3.0b5', { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    tmState.nuclearData = await resp.json();
+  } catch (_) {
+    tmState.nuclearData = null;
+  } finally {
+    tmState.nuclearLoading = false;
+    if (tmState.layers.nuclearLayer) renderNuclearSitesLayer();
+  }
+}
+
+function renderNuclearSitesLayer() {
+  if (!tmState.map || !tmState.nuclearGroup) return;
+  tmState.nuclearGroup.clearLayers();
+  if (!tmState.layers.nuclearLayer) return;
+  if (!tmState.nuclearData) {
+    loadNuclearSitesData();
+    return;
+  }
+  (tmState.nuclearData.sites || []).forEach(site => {
+    const isUnverified = !site.verifiedInterior || site.reportedOnly;
+    const col = site.reportedOnly ? '#ff5a5f' : (isUnverified ? '#f5c542' : '#43d98a');
+    const borderCss = isUnverified ? `2px dashed ${col}` : `1.5px solid #050507`;
+    const bgCss = isUnverified ? `${col}33` : col;
+    const marker = window.L.marker([site.lat, site.lon], {
+      icon: window.L.divIcon({
+        className: 'gt-nuc-icon',
+        html: `<div style="width:16px;height:16px;border-radius:50%;background:${bgCss};border:${borderCss};display:flex;align-items:center;justify-content:center;font-size:10px;color:#050507;font-weight:700;" title="${esc(site.name)}">☢</div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+      }),
+    });
+    marker.bindPopup(`<div class="font-mono text-[11px] space-y-1">
+      <div class="font-semibold" style="color:${col};">${esc(site.id)} · ${esc(site.name)}</div>
+      <div class="text-[#9BA3B0]">${esc(site.province)} Province · ${esc(site.strikeStatus)}</div>
+      <div><span class="text-[#8E8E98]">Function:</span> ${esc(site.function)}</div>
+      <div><span class="text-[#8E8E98]">Hardening:</span> ${esc(site.hardening)}</div>
+      <div><span class="text-[#8E8E98]">IAEA:</span> ${esc(site.iaeaStatus)}</div>
+      <div class="text-[#C7C7CF] leading-snug">${esc(site.strikeDetail)}</div>
+      <div class="pt-1 flex gap-3">
+        <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('IRAN-NUC')" class="text-[#43d98a] underline">Nuclear Dossier →</button>
+        <button type="button" onclick="window.__gtraxOpenDossier && window.__gtraxOpenDossier('SC-03')" class="text-[#4aa3ff] underline">U.S.–Iran Dossier →</button>
+      </div>
+    </div>`, { maxWidth: getResponsivePopupWidth(330) });
+    marker.addTo(tmState.nuclearGroup);
+  });
+}
+
 function syncAllLayers({ panToSector = false } = {}) {
   if (!tmState.map) return;
   renderCountriesLayer();
@@ -2978,6 +3035,7 @@ function syncAllLayers({ panToSector = false } = {}) {
   renderBorderPostureLayer();
   renderCiLayer();
   renderCombatZonesLayer();
+  renderNuclearSitesLayer();
   renderScenarioNodesLayer();
   renderRestrictionsLayer();
   renderRefNgaPortsLayer();
@@ -3031,6 +3089,7 @@ export function destroyTacticalMap() {
     tmState.borderPostureGroup = null;
     tmState.ciGroup = null;
     tmState.combatZonesGroup = null;
+    tmState.nuclearGroup = null;
     tmState.impactPointsGroup = null;
     tmState.strikeVectorsGroup = null;
     tmState.infraLinksGroup = null;
@@ -3086,6 +3145,7 @@ function applyTmLayerButtonStyles(host) {
     borderPosture: ['border-[#43d98a] bg-[#0D1E16] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     ciLayer: ['border-[#ff8a8e] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     combatZones: ['border-[#f5c542] bg-[#221B10] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
+    nuclearLayer: ['border-[#f5c542] bg-[#221B10] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     impactPoints: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     strikeVectors: ['border-[#E6C987] bg-[#221B10] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
     infraLinks: ['border-[#E37A80] bg-[#1F0F12] text-[#E8E8EC]', 'border-[#2A2A32] bg-[#08080A] text-[#8E8E98]'],
@@ -3161,6 +3221,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
           <button type="button" data-tm-layer="borderPosture" title="Toggle U.S. Border Posture (9 South + 8 North USBP Sectors, AK/Yukon seam, chokepoints, Smart Wall/AST/NII)">BORDER POSTURE <span id="tm-bp-count" class="ml-0.5 text-[#43d98a]">18</span></button>
           <button type="button" data-tm-layer="ciLayer" title="Toggle Cross-Sector Counterintelligence Layer (Adversaries &amp; Partner Friction clearly separated)">CI LAYER <span id="tm-ci-count" class="ml-0.5 text-[#ff8a8e]">25</span></button>
           <button type="button" data-tm-layer="combatZones" title="Toggle documented 2026–Jan 1 combat events (solid) &amp; open-source Analytic Exposure Zones (dashed)">COMBAT &amp; ZONES <span id="tm-cz-count" class="ml-0.5 text-[#f5c542]">21</span></button>
+          <button type="button" data-tm-layer="nuclearLayer" title="Toggle 10 Iranian nuclear sites (solid = documented/IAEA-known, dashed = unverified interior or reported-only strike)">NUCLEAR SITES <span id="tm-nuc-count" class="ml-0.5 text-[#f5c542]">10</span></button>
           <button type="button" data-tm-layer="impactPoints" title="Toggle unclassified precision target &amp; point-of-impact coordinates (DD/DMS/MGRS + confidence tags)">IMPACT PTS <span id="tm-impact-count" class="ml-0.5 text-[#E37A80]">7</span></button>
           <button type="button" data-tm-layer="strikeVectors" title="Toggle origin-to-target corridor arcs (solid = Documented, dashed = Inference/Unverified)">STRIKE VECTORS <span id="tm-vectors-count" class="ml-0.5 text-[#E6C987]">6</span></button>
           <button type="button" data-tm-layer="infraLinks" title="Toggle cascading energy/grid/maritime infrastructure dependency links">INFRA LINKS <span id="tm-infra-count" class="ml-0.5 text-[#E37A80]">4</span></button>
@@ -3306,6 +3367,9 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
     else if (k === 'combatZones') {
       renderCombatZonesLayer();
     }
+    else if (k === 'nuclearLayer') {
+      renderNuclearSitesLayer();
+    }
     else if (k === 'scenario') renderScenarioNodesLayer();
     else if (k === 'restrictions' || k === 'showInactiveRestrictions' || k === 'showUnverifiedExtensions') renderRestrictionsLayer();
     else if (k === 'refNgaPorts') renderRefNgaPortsLayer();
@@ -3435,6 +3499,7 @@ export function renderTacticalMap(hostId = 'tactical-map-root') {
   tmState.borderPostureGroup = window.L.layerGroup().addTo(map);
   tmState.ciGroup = window.L.layerGroup().addTo(map);
   tmState.combatZonesGroup = window.L.layerGroup().addTo(map);
+  tmState.nuclearGroup = window.L.layerGroup().addTo(map);
   tmState.impactPointsGroup = window.L.layerGroup().addTo(map);
   tmState.strikeVectorsGroup = window.L.layerGroup().addTo(map);
   tmState.infraLinksGroup = window.L.layerGroup().addTo(map);

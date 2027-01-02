@@ -3,5 +3,6 @@
   "SC-24": "border-posture.json",
   "SC-25": "border-posture.json",
   "SC-03": "us-iran.json",
-  "SC-13": "israel-iran.json"
+  "SC-13": "israel-iran.json",
+  "IRAN-NUC": "iran-nuclear.json"
 }

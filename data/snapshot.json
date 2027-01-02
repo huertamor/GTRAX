@@ -2,7 +2,7 @@
   "meta": {
     "title": "Global Defense & Cross-Market Intelligence Tracker",
     "spreadsheetId": "<YOUR_PRIVATE_SHEET_ID>",
-    "snapshotTimestamp": "2027-01-02T01:40:00Z",
+    "snapshotTimestamp": "2027-01-02T02:32:00Z",
     "tabsRead": 13,
     "legacyMigrationNotes": [
       "• defense.gov → war.gov (Department of War domain transition for official DoW daily contracts, press releases, and Comptroller budget books at comptroller.war.gov).",
@@ -17,7 +17,7 @@
       "contracts": 14,
       "powerPlayersUnique": 242,
       "catalysts": 65,
-      "monitorFeed": 279,
+      "monitorFeed": 280,
       "sourcesUnique": 258,
       "threats": 24,
       "apts": 20,
@@ -117,7 +117,7 @@
       "DPRK (State-Owned)": 1,
       "Belarus (State-Owned)": 2
     },
-    "monitorFeedCount": 279,
+    "monitorFeedCount": 280,
     "schemaVersion": "2.50.0",
     "updatedAt": "2026-12-31T00:30:36.412Z",
     "blufTearline": {
@@ -6543,6 +6543,16 @@
     }
   ],
   "monitorFeed": [
+    {
+      "id": "MF-NUC-01",
+      "dtg": "020230Z JAN 27",
+      "title": "Reported Strike on Pickaxe Mountain (Kuh-e Kolang Gaz La) — Unverified (Grade C)",
+      "theater": "CENTCOM / Iran (Isfahan Province)",
+      "category": "Nuclear / Verification",
+      "summary": "The Jerusalem Post cites a Western source reporting a Jan 1–2, 2027 U.S. airstrike on Pickaxe Mountain near Natanz (excavation since ~2020; never inspected by IAEA as of Sep 10, 2026). NOT independently confirmed by Reuters, AP, or IAEA; radiological release status unknown.",
+      "linkedScenario": "SC-03",
+      "evidenceGrade": "Indicator / Unverified (Grade C)"
+    },
     {
       "id": "MF-R420",
       "dtg": "020135Z JAN 27",
